@@ -5,12 +5,7 @@ This is outdated so currently don't reference this (I am updating - des)
 - `assets`
 - `resources`
 - `shaders`
-- `scenes`
-  - `entities`
-  - `ui`
-  - `components`
-  - `worlds`
-- `scripts`
+- `code`
   - `entities`
   - `ui`
   - `components`
@@ -46,55 +41,27 @@ Don't forget that changing a resource at runtime changes it for every script tha
 
 Contains every shader file of the project.
 
-## scenes
-
-Contains every `.tscn` file.
-This directory has subdirectories that mirror some of the `scripts` directories: `ui`, `entities` and `components` (this list must be updated when more directories are added).
-A `scripts` directory is mirrored when its objects need a script attached to them.
-If a child node of an object (`.tscn`) needs its own script, it is better to make that node a separate `.tscn` inside `components`.
-
-### scenes/components
-
-Mirrors `scripts/components`.
-Contains reusable objects of the project.
-These can be objects like HitboxComponent, HurtboxComponent, PickableComponent etc., as well as PoolingManagerComponent etc.
-
-### scenes/entities
-
-Mirrors `scripts/entities`.
-The scenes in this directory are the main interactive objects in the game.
-These can be Player, Enemy, Door, Sword etc.
-
-### scenes/ui
-
-Mirrors `scripts/ui`.
-
-### scenes/worlds
-
-Contains in-game scenes that hold a collection of other scenes.
-These can be levels, house rooms etc.
-
 ## scripts
 
 Contains every `.gd` file, except the ones that define resources (those live in `resources`).
-Subdirectories `entities`, `ui` and `components` are mirrored by the directories of the same name in `scenes`.
 
-### scripts/components
+### code/components
 
-Mirrored by `scenes/components`.
-Scripts of the reusable objects.
+Components are reusable objects in an editor we can easily add to a node and use signals to interact with it.
+For every component that will be create there must be a subdirectory for it that will contain the .gd and .tscn files of the component.
 
-### scripts/entities
+### code/entities
 
-Mirrored by `scenes/entities`.
-Scripts of the main interactive objects.
+Interactive objects in scenes.
+Think of `Player`, `Item` etc.
+Every new entity must have a new directory for it. For example `Player` will have a player directory.
 
-### scripts/ui
+### code/ui
 
-Mirrored by `scenes/ui`.
-Scripts of menus, HUD etc.
+Contains every ui scene and element.
+Each scene/element must have its own directory.
 
-### scripts/abstract
+### code/abstract
 
 Base classes that other scripts extend. They are not attached to a scene directly.
 Example:
@@ -108,7 +75,8 @@ func move(direction: Vector3) -> void:
 	pass
 ```
 
-### scripts/globals
+### code/globals
 
 Autoload scripts (singletons) that must exist across every scene.
 Examples are `global_constants.gd` and `global_events.gd`.
+
