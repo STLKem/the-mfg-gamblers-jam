@@ -79,4 +79,3 @@ func move(direction: Vector3) -> void:
 
 Autoload scripts (singletons) that must exist across every scene.
 Examples are `global_constants.gd` and `global_events.gd`.
-
