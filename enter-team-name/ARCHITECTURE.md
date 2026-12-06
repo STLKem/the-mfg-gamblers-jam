@@ -53,12 +53,16 @@ The parent owns its components and wires them together.
 3. Create a scene in `scenes/components/` with the script attached to the root node.
 4. Expose settings with `@export` and events with `signal`.
 5. Make sure it works alone and does not assume anything about its parent.
+6. Add a description for every public function and signal of the component (use godot's `##`).
 
 ```gdscript
 class_name HealthComponent
 extends Node
 
+## reports a change of the helth
 signal health_changed(new_health: int)
+
+## is emitted only once, when the health is less or equal to zero
 signal died
 
 @export var max_health: int = 100
@@ -68,6 +72,7 @@ var health: int
 func _ready() -> void:
 	health = max_health
 
+## decrements the components health variable by value in the amount
 func take_damage(amount: int) -> void:
 	health = max(health - amount, 0)
 	health_changed.emit(health)
@@ -129,11 +134,12 @@ Custom resources hold shared data. See `resources` in `STRUCTURE.md`.
 
 | Thing | Style | Example |
 |-------|-------|---------|
-| Files and folders | `snake_case` | `health_component.gd` |
+| files | `snake_case` | `health_component.gd` |
+| directories | plural `snake case` | `components` |
 | class_names (`class_name`) | `PascalCase` | `HealthComponent` |
 | classes (`class`) | `PascalCase` | `StateMachine` |
-| Nodes in scenes | `PascalCase` | `HurtboxComponent` |
-| Variables and functions | `snake_case` | `take_damage` |
-| Signals | past tense `snake_case` | `health_changed`, `died` |
-| Constants | `UPPER_SNAKE_CASE` | `MAX_SPEED` |
-| Private members | leading underscore | `_velocity` |
+| nodes in scenes | `PascalCase` | `HurtboxComponent` |
+| variables and functions | `snake_case` | `take_damage` |
+| signals | past tense `snake_case` | `health_changed`, `died` |
+| constants | `UPPER_SNAKE_CASE` | `MAX_SPEED` |
+| private members | leading underscore `snake_case` | `_velocity` |
