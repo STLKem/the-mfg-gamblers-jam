@@ -35,7 +35,7 @@ We have'nt decided yet.
     <h3><u>Leads</u></h3>
     Shynor - Eric - Herogon - Accipiter
     <h3><u>Programmers⌨️</u></h3>
-    Breaddysticks - DayZe - Yщnш Gшsшш - juiwxyz - RoboWhisperer - Wyderyn - Oz - plusplus - mikokoi12 - Deniswth. - Gozinga - Leviathan TFM
+    Breaddysticks - DayZe - Yщnш Gшsшш - juiwxyz - RoboWhisperer - Wyderyn - Ozrite - plusplus - mikokoi12 - Deniswth. - Gozinga - Leviathan TFM
     <h3><u>SFX🎵</u></h3>
     Tsering - RustImp622 - TrumpetGuy - Pielson - Laas - Archie - Kero - Melkor - Combusle - Shadow
     <h3><u>Art and VFX🖌️</u></h3>
