@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://yksfoxv3weas"]
+
+[ext_resource type="Script" uid="uid://by11vfpr818fb" path="res://code/worlds/des-test/des_test_scene.gd" id="1_2ghi5"]
+[ext_resource type="PackedScene" uid="uid://l7tx1io8ye5j" path="res://code/components/interactions/interactive_component.tscn" id="1_ktkkp"]
+[ext_resource type="PackedScene" uid="uid://cndsoc3058iot" path="res://code/components/interactions/interactable_component.tscn" id="2_2ghi5"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vnctb"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fwqnn"]
+
+[node name="des-test-scene" type="Node3D" unique_id=938841440]
+script = ExtResource("1_2ghi5")
+
+[node name="interactive_component" parent="." unique_id=1184570123 instance=ExtResource("1_ktkkp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0494708, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="interactive_component" unique_id=1726443331]
+shape = SubResource("SphereShape3D_vnctb")
+
+[node name="interactable_component" parent="." unique_id=2087150001 instance=ExtResource("2_2ghi5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37961745, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="interactable_component" unique_id=1200713017]
+shape = SubResource("SphereShape3D_fwqnn")

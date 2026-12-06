@@ -13,11 +13,9 @@ This document describes how the project is structured: the main classes, how the
 
 | Class | Type | Responsibility |
 |-------|------|----------------|
-| `GameTree` | Scene | Entry point. Loads levels, updates UI. |
-
+| `GameTree` | Node | Entry point. Loads levels, updates UI. |
 
 # Class relationships
-
 
 ```mermaid
 graph TD
@@ -44,7 +42,14 @@ Global singletons registered in **Project Settings → Globals → Autoload**. T
 # Components
 
 A component is a small scene with a script that adds **one** piece of behavior to its parent (for example health, hitbox, or pickup logic).
-The parent owns its components and wires them together.
+The parent owns its components and wires them together. Check COMPONENTS.md to see the detailed explanation for each component.
+
+## The list of component we currently have
+
+| Name | Type | Short description |
+|------|------|------------------|
+| `InteractableComponent` | Area3D | Pair with `InteractiveComponent` to make interactions between objects |
+| `InteractiveComponent` | Area3D | Pair with `InteractableComponent` to make interactions between objects |
 
 ## Creating a new component
 
