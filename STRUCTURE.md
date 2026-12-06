@@ -1,3 +1,5 @@
+This is outdated so currently don't reference this (I am updating - des)
+
 # Directories
 
 - `assets`
