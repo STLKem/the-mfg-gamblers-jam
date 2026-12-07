@@ -8,7 +8,7 @@ script/source = "extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	AudioBus._play_sound(\"test_music\")
+	AudioBus._play_song(\"spider_song\")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -16,7 +16,15 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	AudioBus._play_sound(\"test_sfx\")
+	AudioBus._play_sfx(\"ball_sfx\")
+
+
+func _on_button_2_pressed() -> void:
+	AudioBus._change_song(\"spider_song\")
+
+
+func _on_button_3_pressed() -> void:
+	AudioBus._change_song(\"uke_song\")
 "
 
 [sub_resource type="GDScript" id="GDScript_q1buw"]
@@ -72,6 +80,24 @@ offset_right = 1103.0
 offset_bottom = 600.0
 icon = ExtResource("1_q1buw")
 
+[node name="Button2" type="Button" parent="." unique_id=120494132]
+modulate = Color(0, 1, 0.019607844, 1)
+layout_mode = 0
+offset_left = 77.0
+offset_top = 275.0
+offset_right = 213.0
+offset_bottom = 411.0
+icon = ExtResource("1_q1buw")
+
+[node name="Button3" type="Button" parent="." unique_id=1993174718]
+modulate = Color(0, 1, 0.019607844, 1)
+layout_mode = 0
+offset_left = 77.0
+offset_top = 470.0
+offset_right = 213.0
+offset_bottom = 606.0
+icon = ExtResource("1_q1buw")
+
 [node name="Label" type="Label" parent="." unique_id=963662469]
 layout_mode = 0
 offset_left = 962.0
@@ -103,13 +129,31 @@ text = "SFX Volume Slider
 
 [node name="Label4" type="Label" parent="." unique_id=4679867]
 layout_mode = 0
-offset_left = 434.0
-offset_top = 383.0
-offset_right = 600.0
-offset_bottom = 437.0
+offset_left = 438.0
+offset_top = 391.0
+offset_right = 604.0
+offset_bottom = 445.0
 theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
 text = "Music Volume Slider
 "
+
+[node name="Label5" type="Label" parent="." unique_id=344098346]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 217.0
+offset_right = 231.0
+offset_bottom = 271.0
+theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
+text = "change to spider song"
+
+[node name="Label6" type="Label" parent="." unique_id=1051510884]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 438.0
+offset_right = 235.0
+offset_bottom = 492.0
+theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
+text = "change to Uke song"
 
 [node name="volume_slider_master" type="HSlider" parent="." unique_id=811884638]
 layout_mode = 0
@@ -145,3 +189,5 @@ script = SubResource("GDScript_q1buw")
 bus_name = "Music"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
