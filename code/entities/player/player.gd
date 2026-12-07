@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 @export var movement_speed : float = 4.0
 @export var mouse_sensitivity : float = 0.005
-@export var joypad_sensitivity : float = 0.05  
+@export var joypad_sensitivity: float = 2.0 
 
 @onready var head : Node3D = $Head
 
@@ -15,7 +15,7 @@ func _physics_process(delta: float) -> void:
 	var input_dir : Vector2 = Input.get_vector("left","right","forward","backwards")
 	
 	#Created a function to keep _process tidy
-	_process_joypad_movement()
+	_process_joypad_movement(delta)
 	
 	#we convert the vector2 to 3 since its a 3d game, transform.basis represents the player's orientation and scale
 	var dir : Vector3 = transform.basis * Vector3( input_dir.x, 0.0, input_dir.y )
@@ -47,12 +47,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			head.rotation.x = clampf(head.rotation.x,deg_to_rad(-89.0),deg_to_rad(89.0))
 	
 # Basic joypad movement controls, put in _process for smooth feel
-func _process_joypad_movement() -> void:
+func _process_joypad_movement(delta: float) -> void:
 	var joypad_camera_input_dir_hor : float = Input.get_axis("cam_left","cam_right")
 	var joypad_camera_input_dir_ver : float = Input.get_axis("cam_up","cam_down")
 	#turns player horizontaly with right joystick
-	rotate_y(-joypad_camera_input_dir_hor * joypad_sensitivity)
+	rotate_y(-joypad_camera_input_dir_hor * joypad_sensitivity * delta)
 	#turns head up and down with right joystick
-	head.rotate_x(-joypad_camera_input_dir_ver * joypad_sensitivity)
+	head.rotate_x(-joypad_camera_input_dir_ver * joypad_sensitivity * delta)
 	#clamps the head so it doesnt rotate on itself
 	head.rotation.x = clampf(head.rotation.x,deg_to_rad(-89.0),deg_to_rad(89.0))
