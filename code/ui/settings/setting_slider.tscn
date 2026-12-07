@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d07fm7x8bmhhr"]
+
+[ext_resource type="Script" uid="uid://be6xjfqnq3sql" path="res://code/ui/settings/setting_slider.gd" id="1_yssec"]
+
+[node name="SettingSlider" type="HBoxContainer" unique_id=867603506]
+offset_right = 205.0
+offset_bottom = 23.0
+alignment = 2
+script = ExtResource("1_yssec")
+
+[node name="Label" type="Label" parent="." unique_id=571175028]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="." unique_id=836403254]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+rounded = true
+
+[connection signal="drag_ended" from="HSlider" to="." method="_on_h_slider_drag_ended"]
