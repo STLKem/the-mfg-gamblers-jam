@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://dxvpecpmckcb8"
 
 GlobalConstants="*uid://b0x5bjp0ujwsd"
 GlobalSignals="*uid://v5q5mmcd6q7i"
+AudioBus="*uid://clto8xv8cirot"
 
 [physics]
 

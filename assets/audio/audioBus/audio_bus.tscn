@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://clto8xv8cirot"]
+
+[ext_resource type="AudioStream" uid="uid://20r3muhe5axq" path="res://assets/audio/audioBus/music/Spider Dance.mp3" id="1_pyoo7"]
+[ext_resource type="AudioStream" uid="uid://yv318h4bv7hs" path="res://assets/audio/audioBus/sfx/open pokeball.wav" id="2_ktgx1"]
+
+[sub_resource type="GDScript" id="GDScript_xdiie"]
+script/source = "extends Node
+
+@onready var test_song = $test_music
+@onready var test_sfx = $test_sfx
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+func _play_sound(sound: String):
+	match sound:
+		\"test_music\":
+			test_song.play()
+		\"test_sfx\":
+			test_sfx.play()
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="audio_bus" type="Node" unique_id=766750898]
+script = SubResource("GDScript_xdiie")
+
+[node name="test_music" type="AudioStreamPlayer" parent="." unique_id=157468226]
+stream = ExtResource("1_pyoo7")
+bus = &"Music"
+
+[node name="test_sfx" type="AudioStreamPlayer" parent="." unique_id=1862982592]
+stream = ExtResource("2_ktgx1")
+bus = &"SFX"

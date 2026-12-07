@@ -1,9 +1,9 @@
 # <p align="center">The MFG Gamblers Jam!</p>
 
 <div align="center">
-    <h2>ereh eman emag eht tuP</h2>
-    <p>By</p>
-    <h2>> 「 <i>Enter Team Name</i> 」 <</h2>
+	<h2>ereh eman emag eht tuP</h2>
+	<p>By</p>
+	<h2>> 「 <i>Enter Team Name</i> 」 <</h2>
 </div>
 
 <br>

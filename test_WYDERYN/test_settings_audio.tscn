@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://dmc3s8jhlhoip"]
 
 [ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="1_q1buw"]
-[ext_resource type="PackedScene" uid="uid://cmf3l5b2qgap5" path="res://audio/sfx/test_sfx.tscn" id="2_xbydg"]
-[ext_resource type="PackedScene" uid="uid://bh8fq11h5pew7" path="res://audio/music/test_music.tscn" id="3_plxgy"]
 
 [sub_resource type="GDScript" id="GDScript_5gdw0"]
 script/source = "extends Control
@@ -10,7 +8,7 @@ script/source = "extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	$test_music.play()
+	AudioBus._play_sound(\"test_music\")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -18,7 +16,7 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	$test_sfx.play()
+	AudioBus._play_sound(\"test_sfx\")
 "
 
 [sub_resource type="GDScript" id="GDScript_q1buw"]
@@ -145,9 +143,5 @@ max_value = 1.0
 step = 0.001
 script = SubResource("GDScript_q1buw")
 bus_name = "Music"
-
-[node name="test_music" parent="." unique_id=564148758 instance=ExtResource("3_plxgy")]
-
-[node name="test_sfx" parent="." unique_id=38861488 instance=ExtResource("2_xbydg")]
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
