@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://mjejvqd8ox7q" path="res://code/ui/settings/settings.gd" id="1_v6aof"]
 [ext_resource type="Script" uid="uid://lsght2jbqbu6" path="res://code/ui/settings/categories_expand.gd" id="2_ih54q"]
 [ext_resource type="PackedScene" uid="uid://d07fm7x8bmhhr" path="res://code/ui/settings/setting_slider.tscn" id="2_xnrao"]
+[ext_resource type="PackedScene" uid="uid://ml41eq4efucp" path="res://code/ui/settings/check_box.tscn" id="4_7otjp"]
+[ext_resource type="Script" uid="uid://c28itxcrakgq7" path="res://code/ui/settings/graphics_category.gd" id="4_o7kvl"]
+[ext_resource type="PackedScene" uid="uid://x5bneuxh4x13" path="res://code/ui/settings/value_box.tscn" id="5_oi0v7"]
 
 [node name="Settings" type="Control" unique_id=1801627303]
 layout_mode = 3
@@ -48,10 +51,6 @@ text = "Sound"
 [node name="Graphics" type="Button" parent="HBoxContainer/Categories" unique_id=1286210857]
 layout_mode = 2
 text = "Graphics"
-
-[node name="Controls" type="Button" parent="HBoxContainer/Categories" unique_id=1088706344]
-layout_mode = 2
-text = "Controls"
 
 [node name="CategoriesExpand" type="Control" parent="HBoxContainer" unique_id=503662120]
 layout_mode = 2
@@ -114,14 +113,29 @@ offset_top = -20.0
 offset_right = 40.0
 offset_bottom = 20.0
 grow_vertical = 2
+script = ExtResource("4_o7kvl")
 
-[node name="ControlsCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=643069283]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CheckBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=2066334290 instance=ExtResource("4_7otjp")]
+layout_mode = 2
+setting_name = "Fullscreen"
+
+[node name="CheckBox2" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=1538563035 instance=ExtResource("4_7otjp")]
+layout_mode = 2
+setting_name = "V-sync"
+value = true
+
+[node name="ValueBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=492755054 instance=ExtResource("5_oi0v7")]
+layout_mode = 2
+setting_name = "Max FPS"
+min_value = 30
+max_value = 999
+step = 1
+value = 60
 
 [connection signal="pressed" from="HBoxContainer/Categories/Gameplay" to="HBoxContainer/CategoriesExpand" method="_on_gameplay_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Sound" to="HBoxContainer/CategoriesExpand" method="_on_sound_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Graphics" to="HBoxContainer/CategoriesExpand" method="_on_graphics_pressed"]
-[connection signal="pressed" from="HBoxContainer/Categories/Controls" to="HBoxContainer/CategoriesExpand" method="_on_controls_pressed"]
+[connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_value_change"]
+[connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox2" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_2_value_change"]
+[connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/ValueBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_value_box_value_change"]

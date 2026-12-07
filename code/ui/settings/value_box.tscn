@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://x5bneuxh4x13"]
+
+[ext_resource type="Script" uid="uid://d0wxk3hh18t2k" path="res://code/ui/settings/value_box.gd" id="1_hivyi"]
+
+[node name="ValueBox" type="HBoxContainer" unique_id=2066334290]
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 2
+script = ExtResource("1_hivyi")
+
+[node name="Label" type="Label" parent="." unique_id=885505076]
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="." unique_id=2070761779]
+layout_mode = 2
+
+[connection signal="value_changed" from="SpinBox" to="." method="_on_spin_box_value_changed"]
