@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://20r3muhe5axq"
+path="res://.godot/imported/Spider Dance.mp3-993d553201b7a831c4dbadeef36547bd.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/audioBus/music/Spider Dance.mp3"
+dest_files=["res://.godot/imported/Spider Dance.mp3-993d553201b7a831c4dbadeef36547bd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
