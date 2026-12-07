@@ -8,16 +8,37 @@ script/source = "extends Node
 
 @onready var test_song = $test_music
 @onready var test_sfx = $test_sfx
+
+var songs = {
+	\"spider_song\" : preload(\"res://assets/audio/audioBus/music/Spider Dance.mp3\"),
+	\"uke_song\" : preload(\"res://assets/audio/audioBus/music/BoyWithUke_-_Toxic_Official_Lyric_(getmp3.pro).mp3\")
+
+}
+var sounds = {
+		\"ball_sfx\" : preload(\"res://assets/audio/audioBus/sfx/open pokeball.wav\")
+}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
 
-func _play_sound(sound: String):
-	match sound:
-		\"test_music\":
-			test_song.play()
-		\"test_sfx\":
-			test_sfx.play()
+func _play_song(song: String):
+	
+	test_song.stream = songs[song] 
+	test_song.play()
+func _play_sfx(sfx: String):
+	
+	test_sfx.stream = sounds[sfx]
+	test_sfx.play()
+			
+			
+func _stop_song(song: String):
+	if test_song.stream == songs[song]:
+		test_song.stop()
+		
+func _change_song(song: String):
+	_stop_song(song)
+	test_song.stream = songs[song]
+	test_song.play()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
