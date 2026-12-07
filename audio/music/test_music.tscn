@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bh8fq11h5pew7"]
+
+[ext_resource type="AudioStream" uid="uid://20r3muhe5axq" path="res://assets/audio/music/Spider Dance.mp3" id="1_mr82c"]
+
+[node name="test_music" type="AudioStreamPlayer2D" unique_id=564148758]
+stream = ExtResource("1_mr82c")
+bus = &"Music"
+parameters/looping = false
