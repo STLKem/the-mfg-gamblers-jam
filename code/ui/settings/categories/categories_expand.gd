@@ -1,3 +1,4 @@
+class_name CategoriesExpand
 extends Control
 
 @onready var gameplay_category: VBoxContainer = $GameplayCategory

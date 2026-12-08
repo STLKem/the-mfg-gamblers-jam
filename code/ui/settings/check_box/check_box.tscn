@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ml41eq4efucp"]
 
-[ext_resource type="Script" uid="uid://cspuhc3tsv6if" path="res://code/ui/settings/check_box.gd" id="1_0m8us"]
+[ext_resource type="Script" uid="uid://cspuhc3tsv6if" path="res://code/ui/settings/check_box/check_box.gd" id="1_0m8us"]
 
 [node name="CheckBox" type="HBoxContainer" unique_id=2066334290]
 offset_right = 40.0

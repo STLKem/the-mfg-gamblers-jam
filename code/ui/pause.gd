@@ -1,6 +1,7 @@
+class_name PauseMenu
 extends Control
 
-@onready var settings: Control = $"../../Settings/Settings"
+@onready var settings: Control = $"../../Settings/SettingsMenu"
 
 var paused: bool = false
 
