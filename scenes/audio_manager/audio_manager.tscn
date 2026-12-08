@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://dikkqup258oya"]
 
-[ext_resource type="Script" uid="uid://dkl5n4wugh0rs" path="res://scripts/globals/audio_manager.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dkl5n4wugh0rs" path="res://scripts/globals/audio_manager/audio_manager.gd" id="1_script"]
 [ext_resource type="AudioStream" uid="uid://yv318h4bv7hs" path="res://assets/audio/sfx/open_pokeball.wav" id="2_hit"]
 [ext_resource type="AudioStream" uid="uid://20r3muhe5axq" path="res://assets/audio/music/spider_dance.mp3" id="3_spider"]
 [ext_resource type="AudioStream" uid="uid://blb6ia24on76x" path="res://assets/audio/music/uke_toxic.mp3" id="4_uke"]
 
-[node name="AudioManager" type="Node" unique_id=2023259148]
+[node name="AudioManager" type="Node"]
 script = ExtResource("1_script")
 
-[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=1540743983]
+[node name="Hit" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_hit")
 bus = &"SFX"
 
-[node name="SpiderSong" type="AudioStreamPlayer" parent="." unique_id=38822777]
+[node name="SpiderSong" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_spider")
 bus = &"Music"
 
-[node name="UkeSong" type="AudioStreamPlayer" parent="." unique_id=1475626521]
+[node name="UkeSong" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_uke")
 bus = &"Music"
