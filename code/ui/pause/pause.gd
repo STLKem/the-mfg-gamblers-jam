@@ -1,29 +1,12 @@
 class_name PauseMenu
 extends Control
 
-@onready var settings: Control = $"../SettingsMenu"
-
-var paused: bool = false
-
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("Pause"):
-		if paused:
-			unpause()
-		else:
-			pause()
-
-func pause() -> void:
-	show()
-	paused = true
-
-func unpause() -> void:
-	hide()
-	paused = false
-
+signal close_pause_menu()
+signal open_settings_menu()
 
 func _on_button_pressed() -> void:
-	unpause()
+	emit_signal("close_pause_menu")
 
 
 func _on_button_2_pressed() -> void:
-	settings.open_settings()
+	emit_signal("open_settings_menu")
