@@ -1,3 +1,5 @@
+This is outdated so currently don't reference this (I am updating - des)
+
 # Directories
 
 - `assets`
@@ -16,6 +18,7 @@
   - `worlds`
 - `scripts`
   - `game_tree`
+- `code`
   - `entities`
   - `ui`
   - `components`
@@ -55,74 +58,27 @@ Don't forget that changing a resource at runtime changes it for every script tha
 
 Contains every shader file of the project.
 
-## scenes
-
-Contains every `.tscn` file.
-This directory has subdirectories that mirror some of the `scripts` directories: `ui`, `entities` and `components` (this list must be updated when more directories are added).
-A `scripts` directory is mirrored when its objects need a script attached to them.
-If a child node of an object (`.tscn`) needs its own script, it is better to make that node a separate `.tscn` inside `components`.
-
-Each feature lives in its own folder:
-- `scenes/game_tree/game_tree.tscn`
-- `scenes/audio_manager/audio_manager.tscn`
-- `scenes/ui/volume_slider/volume_slider.tscn`
-
-### scenes/game_tree
-
-Entry-point scene. Pairs with `scripts/game_tree/game_tree.gd`.
-
-### scenes/audio_manager
-
-Autoload scene for `AudioManager`. Script lives in `scripts/globals/audio_manager/audio_manager.gd`.
-
-### scenes/components
-
-Mirrors `scripts/components`.
-Contains reusable objects of the project.
-These can be objects like HitboxComponent, HurtboxComponent, PickableComponent etc., as well as PoolingManagerComponent etc.
-
-### scenes/entities
-
-Mirrors `scripts/entities`.
-The scenes in this directory are the main interactive objects in the game.
-These can be Player, Enemy, Door, Sword etc.
-Every entity gets its own subdirectory, e.g. `scenes/entities/player/player.tscn`.
-
-### scenes/ui
-
-Mirrors `scripts/ui`.
-Every UI element/scene gets its own subdirectory, e.g. `scenes/ui/volume_slider/volume_slider.tscn`.
-
-### scenes/worlds
-
-Contains in-game scenes that hold a collection of other scenes.
-These can be levels, house rooms etc.
-
 ## scripts
 
 Contains every `.gd` file, except the ones that define resources (those live in `resources`).
-Subdirectories `entities`, `ui` and `components` are mirrored by the directories of the same name in `scenes`.
 
-### scripts/game_tree
+### code/components
 
-Script for the entry-point `GameTree` scene.
+Components are reusable objects in an editor we can easily add to a node and use signals to interact with it.
+For every component that will be create there must be a subdirectory for it that will contain the .gd and .tscn files of the component.
 
-### scripts/components
+### code/entities
 
-Mirrored by `scenes/components`.
-Scripts of the reusable objects.
+Interactive objects in scenes.
+Think of `Player`, `Item` etc.
+Every new entity must have a new directory for it. For example `Player` will have a player directory.
 
-### scripts/entities
+### code/ui
 
-Mirrored by `scenes/entities`.
-Scripts of the main interactive objects.
+Contains every ui scene and element.
+Each scene/element must have its own directory.
 
-### scripts/ui
-
-Mirrored by `scenes/ui`.
-Scripts of menus, HUD etc.
-
-### scripts/abstract
+### code/abstract
 
 Base classes that other scripts extend. They are not attached to a scene directly.
 Example:
@@ -136,7 +92,7 @@ func move(direction: Vector3) -> void:
 	pass
 ```
 
-### scripts/globals
+### code/globals
 
 Autoload scripts (singletons) that must exist across every scene.
 Examples are `global_constants.gd`, `global_signals.gd`, and `audio_manager/audio_manager.gd`.
