@@ -1,193 +1,123 @@
 [gd_scene format=3 uid="uid://dmc3s8jhlhoip"]
 
-[ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="1_q1buw"]
+[ext_resource type="Script" path="res://test_wyderyn/test_settings_audio.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://d10g85bbj7r1y" path="res://scenes/ui/volume_slider/volume_slider.tscn" id="2_slider"]
+[ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="3_icon"]
 
-[sub_resource type="GDScript" id="GDScript_5gdw0"]
-script/source = "extends Control
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	
-	AudioBus._play_song(\"spider_song\")
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_button_pressed() -> void:
-	AudioBus._play_sfx(\"ball_sfx\")
-
-
-func _on_button_2_pressed() -> void:
-	AudioBus._change_song(\"spider_song\")
-
-
-func _on_button_3_pressed() -> void:
-	AudioBus._change_song(\"uke_song\")
-"
-
-[sub_resource type="GDScript" id="GDScript_q1buw"]
-script/source = "extends HSlider
-@export 
-var bus_name:  String # Choose the name of the bus in editer
-
-var bus_index: int # holds bus incex
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	bus_index = AudioServer.get_bus_index(bus_name) # collects bus index based on given name
-	value_changed.connect(_on_value_changed) #connects to slider   ... so itself
-	value = db_to_linear( # initailizes default value
-		AudioServer.get_bus_volume_db(bus_index) 
-)
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db( # updates the new audio based on value
-		bus_index,
-		linear_to_db(value)
-	)
-"
-
-[node name="test_settings_audio" type="Control" unique_id=873652480]
+[node name="TestSettingsAudio" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_5gdw0")
+script = ExtResource("1_script")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1637335646]
-layout_mode = 0
-offset_left = -39.0
-offset_top = -28.0
-offset_right = 1187.0
-offset_bottom = 669.0
-color = Color(0.5764706, 0, 0.89411765, 1)
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.12, 0.14, 1)
 
-[node name="Button" type="Button" parent="." unique_id=855005135]
-modulate = Color(0, 1, 0.019607844, 1)
+[node name="PlaySfxButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 967.0
 offset_top = 464.0
 offset_right = 1103.0
 offset_bottom = 600.0
-icon = ExtResource("1_q1buw")
+icon = ExtResource("3_icon")
 
-[node name="Button2" type="Button" parent="." unique_id=120494132]
-modulate = Color(0, 1, 0.019607844, 1)
+[node name="ChangeSpiderButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 77.0
 offset_top = 275.0
 offset_right = 213.0
 offset_bottom = 411.0
-icon = ExtResource("1_q1buw")
+icon = ExtResource("3_icon")
 
-[node name="Button3" type="Button" parent="." unique_id=1993174718]
-modulate = Color(0, 1, 0.019607844, 1)
+[node name="ChangeUkeButton" type="Button" parent="."]
 layout_mode = 0
 offset_left = 77.0
 offset_top = 470.0
 offset_right = 213.0
 offset_bottom = 606.0
-icon = ExtResource("1_q1buw")
+icon = ExtResource("3_icon")
 
-[node name="Label" type="Label" parent="." unique_id=963662469]
+[node name="PlaySfxLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 962.0
 offset_top = 399.0
 offset_right = 1109.0
 offset_bottom = 453.0
-theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
 text = "Play Test Sound"
 
-[node name="Label2" type="Label" parent="." unique_id=284783856]
+[node name="MasterLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 445.0
 offset_top = 197.0
 offset_right = 611.0
 offset_bottom = 251.0
-theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
-text = "Master Volume Slider
-"
+text = "Master Volume"
 
-[node name="Label3" type="Label" parent="." unique_id=1818329486]
+[node name="SfxLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 430.0
 offset_top = 290.0
 offset_right = 596.0
 offset_bottom = 344.0
-theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
-text = "SFX Volume Slider
-"
+text = "SFX Volume"
 
-[node name="Label4" type="Label" parent="." unique_id=4679867]
+[node name="MusicLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 438.0
 offset_top = 391.0
 offset_right = 604.0
 offset_bottom = 445.0
-theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
-text = "Music Volume Slider
-"
+text = "Music Volume"
 
-[node name="Label5" type="Label" parent="." unique_id=344098346]
+[node name="ChangeSpiderLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 61.0
 offset_top = 217.0
 offset_right = 231.0
 offset_bottom = 271.0
-theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
 text = "change to spider song"
 
-[node name="Label6" type="Label" parent="." unique_id=1051510884]
+[node name="ChangeUkeLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 65.0
 offset_top = 438.0
 offset_right = 235.0
 offset_bottom = 492.0
-theme_override_colors/font_color = Color(2.9047782, 10.088535, 0, 1)
 text = "change to Uke song"
 
-[node name="volume_slider_master" type="HSlider" parent="." unique_id=811884638]
+[node name="VolumeSliderMaster" parent="." instance=ExtResource("2_slider")]
 layout_mode = 0
 offset_left = 356.0
 offset_top = 230.0
 offset_right = 686.0
 offset_bottom = 264.0
-max_value = 1.0
-step = 0.001
-script = SubResource("GDScript_q1buw")
 bus_name = "Master"
 
-[node name="volume_slider_sfx" type="HSlider" parent="." unique_id=622744730]
+[node name="VolumeSliderSfx" parent="." instance=ExtResource("2_slider")]
 layout_mode = 0
 offset_left = 361.0
 offset_top = 333.0
 offset_right = 691.0
 offset_bottom = 367.0
-max_value = 1.0
-step = 0.001
-script = SubResource("GDScript_q1buw")
 bus_name = "SFX"
 
-[node name="volume_slider_music" type="HSlider" parent="." unique_id=493736052]
+[node name="VolumeSliderMusic" parent="." instance=ExtResource("2_slider")]
 layout_mode = 0
 offset_left = 356.0
 offset_top = 419.0
 offset_right = 686.0
 offset_bottom = 453.0
-max_value = 1.0
-step = 0.001
-script = SubResource("GDScript_q1buw")
 bus_name = "Music"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
-[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="PlaySfxButton" to="." method="_on_play_sfx_pressed"]
+[connection signal="pressed" from="ChangeSpiderButton" to="." method="_on_change_spider_pressed"]
+[connection signal="pressed" from="ChangeUkeButton" to="." method="_on_change_uke_pressed"]

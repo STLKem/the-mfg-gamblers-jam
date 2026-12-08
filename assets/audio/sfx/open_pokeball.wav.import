@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://yv318h4bv7hs"
-path="res://.godot/imported/open pokeball.wav-11bc9f0c4312b74d237e259e34f2798c.sample"
+path="res://.godot/imported/open_pokeball.wav-bccb5d4209e3543c98f75ac06cec5daa.sample"
 
 [deps]
 
-source_file="res://assets/audio/audioBus/sfx/open pokeball.wav"
-dest_files=["res://.godot/imported/open pokeball.wav-11bc9f0c4312b74d237e259e34f2798c.sample"]
+source_file="res://assets/audio/sfx/open_pokeball.wav"
+dest_files=["res://.godot/imported/open_pokeball.wav-bccb5d4209e3543c98f75ac06cec5daa.sample"]
 
 [params]
 
