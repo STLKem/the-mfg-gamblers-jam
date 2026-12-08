@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://fl00groswqdy"]
+
+[ext_resource type="Script" uid="uid://dxebt1wq4ebad" path="res://code/ui/order_ui/order_task.gd" id="1_i17bh"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_fe6jf"]
+
+[node name="OrderTask" type="Control" unique_id=1358062481]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i17bh")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=44157384]
+layout_mode = 0
+offset_right = 281.0
+offset_bottom = 116.0
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=1872779462]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-92.38, 7.65)
+offset_transform_scale = Vector2(0.3, 0.7)
+texture = SubResource("CanvasTexture_fe6jf")
+
+[node name="ClientNameLabel" type="Label" parent="PanelContainer" unique_id=1678524129]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(4.96, 0)
+text = "Client"
+
+[node name="ClientOrderLabel" type="Label" parent="PanelContainer" unique_id=1740614418]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(93.79, 0)
+theme_override_font_sizes/font_size = 36
+text = "Order"

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bip13v8dviyns"]
+
+[ext_resource type="Script" uid="uid://bppdtisryqgw4" path="res://code/ui/order_ui/order_ui.gd" id="1_m4f67"]
+[ext_resource type="PackedScene" uid="uid://fl00groswqdy" path="res://code/ui/order_ui/order_task.tscn" id="2_nee8l"]
+
+[node name="OrderUi" type="Control" unique_id=1270131473]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4f67")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1909086926]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -347.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="PanelContainer" unique_id=1146400389]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 86
+text = "ORDER"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1511757006]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 139
+
+[node name="OrderTask" parent="PanelContainer/VBoxContainer" unique_id=1358062481 instance=ExtResource("2_nee8l")]
+layout_mode = 2
