@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://bkgmhoy6tqc76"]
 
 [ext_resource type="Script" uid="uid://bsm4g56h8jer0" path="res://code/game_tree/game_tree.gd" id="1_4dfya"]
-[ext_resource type="PackedScene" uid="uid://d3cbwwmo4aihf" path="res://code/ui/settings/settings.tscn" id="2_s8qf3"]
-[ext_resource type="Script" uid="uid://2soc4x1xc2hu" path="res://code/ui/pause.gd" id="3_0jrtf"]
+[ext_resource type="PackedScene" uid="uid://d3cbwwmo4aihf" path="res://code/ui/settings/settings/settings.tscn" id="2_s8qf3"]
+[ext_resource type="Script" uid="uid://2soc4x1xc2hu" path="res://code/ui/pause/pause.gd" id="3_0jrtf"]
 
 [node name="game tree" type="Node" unique_id=95169724]
 script = ExtResource("1_4dfya")
 
 [node name="Settings" type="CanvasLayer" parent="." unique_id=629109795]
 
-[node name="SettingsMenu" parent="Settings" unique_id=1801627303 instance=ExtResource("2_s8qf3")]
+[node name="SettingsMenu" parent="Settings" unique_id=1801627303 node_paths=PackedStringArray("ui") instance=ExtResource("2_s8qf3")]
 visible = false
+ui = NodePath("../../UI")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1247611537]
 
