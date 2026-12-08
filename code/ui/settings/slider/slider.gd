@@ -23,4 +23,4 @@ func _ready() -> void:
 	update()
 
 func _on_h_slider_drag_ended(value_changed: bool) -> void:
-	emit_signal("value_change", h_slider.value)
+	emit_signal("value_change", value_changed)
