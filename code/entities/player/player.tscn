@@ -15,3 +15,8 @@ shape = SubResource("CapsuleShape3D_xepy2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=621455864]
+
+[node name="InteractRay" type="RayCast3D" parent="Head" unique_id=665013425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1)
+collide_with_areas = true
