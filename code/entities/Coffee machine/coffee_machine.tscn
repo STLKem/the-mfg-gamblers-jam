@@ -164,15 +164,17 @@ script = ExtResource("1_460vi")
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 mesh = SubResource("ArrayMesh_h2dy4")
 
-[node name="Lever" type="StaticBody3D" parent="Main_body" unique_id=1885136305]
-transform = Transform3D(0.010000001, 0, 0, 0, -1.1920932e-09, -0.010000002, 0, 0.010000002, -1.1920932e-09, 0, 0, 0)
-
-[node name="Lever" type="MeshInstance3D" parent="Main_body/Lever" unique_id=1445351698]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
+[node name="Lever" type="MeshInstance3D" parent="Main_body" unique_id=1445351698]
+transform = Transform3D(1.0000002, 0, 0, 0, 1.0000002, -2.842171e-14, 0, 2.842171e-14, 1.0000002, 0, 0, 0)
 mesh = SubResource("ArrayMesh_qykql")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Main_body/Lever" unique_id=200702136]
-transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, 0.17883883, 0.26883882, -0.25)
+[node name="InteractableButtonComponent2" type="Area3D" parent="Main_body/Lever" unique_id=1586228976]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 2.842171e-14, 0, -2.842171e-14, 1, 0, -4.7683715e-11, 0.0004000001)
+script = ExtResource("2_fr07v")
+metadata/_custom_type_script = "uid://df31r4tqcum1r"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Main_body/Lever/InteractableButtonComponent2" unique_id=200702136]
+transform = Transform3D(0.0070710676, 0.0070710676, 0, 8.4293705e-10, -8.4293705e-10, -0.01, -0.0070710676, 0.0070710676, -1.192093e-09, 0.0017883882, 0.0024999997, 0.0022883883)
 shape = SubResource("CylinderShape3D_hrijv")
 
 [node name="Cog" type="MeshInstance3D" parent="Main_body" unique_id=1579323108]
@@ -185,6 +187,7 @@ mesh = SubResource("ArrayMesh_ildx4")
 
 [node name="InteractableButtonComponent" type="Area3D" parent="Main_body/Button_1" unique_id=3492350]
 script = ExtResource("2_fr07v")
+button_number = 1
 metadata/_custom_type_script = "uid://df31r4tqcum1r"
 
 [node name="Collision_button_1" type="CollisionShape3D" parent="Main_body/Button_1/InteractableButtonComponent" unique_id=446662731]
@@ -197,6 +200,7 @@ mesh = SubResource("ArrayMesh_ildx4")
 
 [node name="InteractableButtonComponent" type="Area3D" parent="Main_body/Button_2" unique_id=1729040661 groups=["coffee_machine_buttons"]]
 script = ExtResource("2_fr07v")
+button_number = 2
 metadata/_custom_type_script = "uid://df31r4tqcum1r"
 
 [node name="Collision_button_2" type="CollisionShape3D" parent="Main_body/Button_2/InteractableButtonComponent" unique_id=1499949840]
@@ -209,6 +213,7 @@ mesh = SubResource("ArrayMesh_ildx4")
 
 [node name="InteractableButtonComponent" type="Area3D" parent="Main_body/Button_3" unique_id=405885597]
 script = ExtResource("2_fr07v")
+button_number = 3
 metadata/_custom_type_script = "uid://df31r4tqcum1r"
 
 [node name="Collision_button_3" type="CollisionShape3D" parent="Main_body/Button_3/InteractableButtonComponent" unique_id=2121400199]
@@ -221,6 +226,7 @@ mesh = SubResource("ArrayMesh_ildx4")
 
 [node name="InteractableButtonComponent" type="Area3D" parent="Main_body/Button_4" unique_id=842264072]
 script = ExtResource("2_fr07v")
+button_number = 4
 metadata/_custom_type_script = "uid://df31r4tqcum1r"
 
 [node name="Collision_button_4" type="CollisionShape3D" parent="Main_body/Button_4/InteractableButtonComponent" unique_id=1939730461]
@@ -233,6 +239,7 @@ mesh = SubResource("ArrayMesh_ildx4")
 
 [node name="InteractableButtonComponent" type="Area3D" parent="Main_body/Button_5" unique_id=1247580307]
 script = ExtResource("2_fr07v")
+button_number = 5
 metadata/_custom_type_script = "uid://df31r4tqcum1r"
 
 [node name="Collision_button_5" type="CollisionShape3D" parent="Main_body/Button_5/InteractableButtonComponent" unique_id=1222815849]
@@ -245,6 +252,7 @@ mesh = SubResource("ArrayMesh_ildx4")
 
 [node name="InteractableButtonComponent" type="Area3D" parent="Main_body/Button_6" unique_id=246736371]
 script = ExtResource("2_fr07v")
+button_number = 6
 metadata/_custom_type_script = "uid://df31r4tqcum1r"
 
 [node name="Collision_button_6" type="CollisionShape3D" parent="Main_body/Button_6/InteractableButtonComponent" unique_id=286698058]

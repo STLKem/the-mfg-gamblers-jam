@@ -14,6 +14,7 @@ func _process(delta: float) -> void:
 func _on_button_pressed(button_number: int) -> void:
 	print("Pressed button %d" % button_number)
 	match button_number:
+		0: pass #time travel thingy
 		1: pass
 		2: pass
 		3: pass
