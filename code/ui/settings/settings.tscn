@@ -133,6 +133,14 @@ max_value = 999
 step = 1
 value = 60
 
+[node name="Button" type="Button" parent="." unique_id=1807502374]
+layout_mode = 0
+offset_left = 460.0
+offset_top = -284.0
+offset_right = 501.0
+offset_bottom = -253.0
+text = "EXIT"
+
 [connection signal="pressed" from="HBoxContainer/Categories/Gameplay" to="HBoxContainer/CategoriesExpand" method="_on_gameplay_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Sound" to="HBoxContainer/CategoriesExpand" method="_on_sound_pressed"]
@@ -140,3 +148,4 @@ value = 60
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_value_change"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox2" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_2_value_change"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/ValueBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_value_box_value_change"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

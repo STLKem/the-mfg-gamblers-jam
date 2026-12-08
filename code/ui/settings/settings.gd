@@ -14,3 +14,6 @@ func open_settings() -> void:
 func close_settings() -> void:
 	ui.show()
 	hide()
+
+func _on_button_pressed() -> void:
+	close_settings()
