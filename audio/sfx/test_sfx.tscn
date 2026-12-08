@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://cmf3l5b2qgap5"]
-
-[ext_resource type="AudioStream" uid="uid://yv318h4bv7hs" path="res://assets/audio/audioBus/sfx/open pokeball.wav" id="1_y4mh1"]
-
-[node name="test_sfx" type="AudioStreamPlayer2D" unique_id=38861488]
-stream = ExtResource("1_y4mh1")
-bus = &"SFX"

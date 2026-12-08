@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bkgmhoy6tqc76"]
+
+[ext_resource type="Script" uid="uid://bsm4g56h8jer0" path="res://scripts/game_tree/game_tree.gd" id="1_4dfya"]
+
+[node name="GameTree" type="Node"]
+script = ExtResource("1_4dfya")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="World" type="Node3D" parent="."]
