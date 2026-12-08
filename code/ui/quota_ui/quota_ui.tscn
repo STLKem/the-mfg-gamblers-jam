@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://k6i25mre5j2e"]
+
+[ext_resource type="Script" uid="uid://miq80f2t307p" path="res://code/ui/quota_ui/quota_ui.gd" id="1_db7a4"]
+
+[node name="QuotaUI" type="Control" unique_id=583290793]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_db7a4")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=689673720]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 114.0
+offset_bottom = 60.0
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1911346320]
+layout_mode = 2
+text = "Quota:  0 / 5"
