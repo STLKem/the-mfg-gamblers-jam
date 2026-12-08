@@ -30,16 +30,18 @@ graph TD
 
 `World` means what is currently loaded from `scenes/worlds`.
 `Entity` means an interactive object from `scenes/entities`.
-`Component` means 
+`Component` means a reusable behavior scene from `scenes/components`.
 
 # Autoloads
 
-Global singletons registered in **Project Settings → Globals → Autoload**. They live in `scripts/globals`.
+Global singletons registered in **Project Settings → Globals → Autoload**.
+Scripts live in `scripts/globals`. If an autoload needs a scene, the `.tscn` lives under `scenes/` (for example `scenes/audio_manager/audio_manager.tscn`).
 
 | Name | Responsibility |
 |------|----------------|
-| `global_constants` | Constants that every object can use in the game. |
-| `global_signals` | Global signals. |
+| `GlobalConstants` | Constants that every object can use in the game. |
+| `GlobalSignals` | Global signals. |
+| `AudioManager` | Plays and switches music/SFX via named `AudioStreamPlayer` nodes. |
 
 # Components
 

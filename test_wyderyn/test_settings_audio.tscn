@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmc3s8jhlhoip"]
 
-[ext_resource type="Script" path="res://test_wyderyn/test_settings_audio.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bovt41tg1imtt" path="res://test_wyderyn/test_settings_audio.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://d10g85bbj7r1y" path="res://scenes/ui/volume_slider/volume_slider.tscn" id="2_slider"]
 [ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="3_icon"]
 
