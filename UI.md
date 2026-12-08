@@ -10,10 +10,15 @@ How getting into settings menu works for now:
 3. `close_settings()` function will use hide() on SettingsMenu and show() on `UI` CanvasLayer.
 
 Usage of settings menu:
-1. After getting into settings there are for categories. To add setting to a category you need to add one of three settings components:
+1. After getting into settings there are four categories. To add setting to a category you need to add one of three settings components:
 	- `check_box` button to change a bool value
 	- `slider` slider changing int value
 	- `value_box` box to enter int value
+These settings components are supposed to go to:
+	`SettingsMenu` Root node of `settings.tscn`
+		`HBoxContainer`
+			`CategoriesExpand`
+				Category you have choosen
 Every component have a signal `value_change()` that activates when player changes value of setting and it gives that value as `v`.
 Also every component have their own values to change in inspector:
 	- `Setting Name` changes name of setting that will be shown in game
