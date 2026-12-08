@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://d10g85bbj7r1y"]
-
-[ext_resource type="Script" path="res://scripts/ui/volume_slider/volume_slider.gd" id="1_script"]
-
-[node name="VolumeSlider" type="HSlider"]
-max_value = 1.0
-step = 0.001
-script = ExtResource("1_script")
