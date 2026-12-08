@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var joypad_sensitivity: float = 2.0 
 
 @onready var head : Node3D = $Head
+@onready var raycast = $Head/RayCast3D
 
 
 func _physics_process(delta: float) -> void:
@@ -45,6 +46,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			head.rotate_x(-event.relative.y * mouse_sensitivity)
 			#clamps the head so it doesnt rotate on itself
 			head.rotation.x = clampf(head.rotation.x,deg_to_rad(-89.0),deg_to_rad(89.0))
+
+	# Detects if the player is hovering over the NPC node and prints a statement when the left mouse button is clicked.
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if raycast.is_colliding():
+			var hit_object = raycast.get_collider()
+			if hit_object is Node3D and hit_object.name == "NPCBody3D":
+				print("Ow!")
+
 	
 # Basic joypad movement controls, put in _process for smooth feel
 func _process_joypad_movement(delta: float) -> void:
