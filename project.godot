@@ -15,10 +15,15 @@ run/main_scene="uid://nvpehq1fk7p2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://dxvpecpmckcb8"
+
 [autoload]
 
 GlobalConstants="*uid://b0x5bjp0ujwsd"
 GlobalSignals="*uid://v5q5mmcd6q7i"
+AudioManager="*uid://dikkqup258oya"
 DialogueManager="*uid://c3rodes2l3gxb"
 
 [editor_plugins]
