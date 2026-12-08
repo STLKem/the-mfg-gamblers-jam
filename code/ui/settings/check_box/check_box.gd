@@ -1,4 +1,4 @@
-@tool
+class_name CheckButtonComponent
 extends HBoxContainer
 
 @onready var label: Label = $Label
@@ -6,7 +6,6 @@ extends HBoxContainer
 
 @export var setting_name: String
 @export var value : bool
-@export_tool_button("Update") var update_action = update
 
 signal value_change(v: bool)
 

@@ -1,4 +1,4 @@
-@tool
+class_name ValueBoxComponent
 extends HBoxContainer
 
 @onready var label: Label = $Label
@@ -9,7 +9,6 @@ extends HBoxContainer
 @export var max_value : int
 @export var step : int
 @export var value : int
-@export_tool_button("Update") var update_action = update
 
 signal value_change(v: int)
 

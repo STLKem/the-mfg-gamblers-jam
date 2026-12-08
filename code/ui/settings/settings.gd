@@ -1,3 +1,4 @@
+class_name SettingsMenu
 extends Control
 
 @onready var ui: CanvasLayer = $"../../UI"

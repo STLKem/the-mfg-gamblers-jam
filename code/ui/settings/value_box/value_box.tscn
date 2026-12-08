@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://x5bneuxh4x13"]
 
-[ext_resource type="Script" uid="uid://d0wxk3hh18t2k" path="res://code/ui/settings/value_box.gd" id="1_hivyi"]
+[ext_resource type="Script" uid="uid://d0wxk3hh18t2k" path="res://code/ui/settings/value_box/value_box.gd" id="1_hivyi"]
 
 [node name="ValueBox" type="HBoxContainer" unique_id=2066334290]
 offset_right = 40.0
@@ -13,5 +13,7 @@ layout_mode = 2
 
 [node name="SpinBox" type="SpinBox" parent="." unique_id=2070761779]
 layout_mode = 2
+max_value = 0.0
+step = 0.0
 
 [connection signal="value_changed" from="SpinBox" to="." method="_on_spin_box_value_changed"]
