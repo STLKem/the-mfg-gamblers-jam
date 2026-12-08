@@ -2,12 +2,8 @@ This is made on adding settings menu, so there won't be every ui included yet
 
 # Settings Menu
 
-For now settings menu is in seperate canvas layers. That is for convenience of using diffrent menus (for example going into settings menu from pause menu).
-
-How getting into settings menu works for now:
-1. Use `open_settings()` function inside SettingsMenu Node. (For now its used in PauseMenu for settings button)
-2. Function will use show() on SettingsMenu and hide() on every other node in `UI` CanvasLayer, so every other ui is hidden while player is in settings menu.
-3. `close_settings()` function will use hide() on SettingsMenu and show() on every other node in `UI` CanvasLayer.
+Signals for menus managment:
+	- `close_settings_menu()` its inside `SettingsMenu node` in `settings.tscn`. It will activate after pressing `EXIT` button in settings menu
 
 Usage of settings menu:
 1. After getting into settings there are four categories. To add setting to a category you need to add one of three settings components:
@@ -41,4 +37,7 @@ If category doesn't have script, attach one and place it in:
 
 # Pause Menu
 
-For now pause menu is simple 3 button menu that show after clicking `esc` button
+Signals for menus managment:
+	- `close_pause_menu()` it will activate after pressing resume button in pause menu
+	- `open_settings_menu()` it will activate after pressing settings button in pause menu
+	Both of this signals are in `PauseMenu` node inside main game tree
