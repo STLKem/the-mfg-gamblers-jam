@@ -23,7 +23,7 @@ mesh = SubResource("BoxMesh_xepy2")
 shape = SubResource("BoxShape3D_xepy2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=445607373]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5, 0)
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.8660254, 0, -0.8660254, 0.49999997, 0, 5, 0)
 
 [node name="Coffee_machine" parent="." unique_id=637180587 instance=ExtResource("2_w0omd")]
 transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 0.85737085, 1.6166407, -1.9243675)
