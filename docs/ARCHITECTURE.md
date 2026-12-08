@@ -137,6 +137,12 @@ Custom resources hold shared data. See `resources` in `STRUCTURE.md`.
 - A resource is shared by every object that loads it. Use `duplicate()` or **Local to Scene** if each object needs its own copy.
 - Do not store runtime state in a shared resource.
 
+# How to use balloon
+
+the start_balloon uses dialogue_resource which is DialogueResource and a context about the called, which is a callee,
+the callee doesn't have a type, which means we basically guess it may have functions that dialogue can call.
+Use GlobalSignals.start_balloon(dialogue_resouce, self).
+
 # Conventions
 
 | Thing | Style | Example |
