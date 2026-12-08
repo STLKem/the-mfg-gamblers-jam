@@ -6,8 +6,8 @@ For now settings menu is in seperate canvas layers. That is for convenience of u
 
 How getting into settings menu works for now:
 1. Use `open_settings()` function inside SettingsMenu Node. (For now its used in PauseMenu for settings button)
-2. Function will use show() on SettingsMenu and hide() on `UI` CanvasLayer, so every other ui is hidden while player is in settings menu.
-3. `close_settings()` function will use hide() on SettingsMenu and show() on `UI` CanvasLayer.
+2. Function will use show() on SettingsMenu and hide() on every other node in `UI` CanvasLayer, so every other ui is hidden while player is in settings menu.
+3. `close_settings()` function will use hide() on SettingsMenu and show() on every other node in `UI` CanvasLayer.
 
 Usage of settings menu:
 1. After getting into settings there are four categories. To add setting to a category you need to add one of three settings components:
