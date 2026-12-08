@@ -9,15 +9,6 @@ This is outdated so currently don't reference this (I am updating - des)
 - `resources`
   - `audio_bus_layouts`
 - `shaders`
-- `scenes`
-  - `game_tree`
-  - `audio_manager`
-  - `entities`
-  - `ui`
-  - `components`
-  - `worlds`
-- `scripts`
-  - `game_tree`
 - `code`
   - `entities`
   - `ui`
@@ -58,9 +49,9 @@ Don't forget that changing a resource at runtime changes it for every script tha
 
 Contains every shader file of the project.
 
-## scripts
+## code
 
-Contains every `.gd` file, except the ones that define resources (those live in `resources`).
+Contains every file that will be used directly (or indirectly in the game), except the ones that define resources (those live in `resources`).
 
 ### code/components
 
@@ -98,7 +89,3 @@ Autoload scripts (singletons) that must exist across every scene.
 Examples are `global_constants.gd`, `global_signals.gd`, and `audio_manager/audio_manager.gd`.
 If the autoload is a scene (nodes + script), keep the `.gd` here and the `.tscn` under `scenes/` (see `scenes/audio_manager/audio_manager.tscn`).
 Do not put `.tscn` files inside `scripts/`.
-
-## test_wyderyn
-
-Local scratch/test content only. Do not duplicate shipping scenes here just to copy them — open `scenes/...` instead.
