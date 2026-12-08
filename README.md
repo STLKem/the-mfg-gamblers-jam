@@ -35,11 +35,11 @@ We have'nt decided yet.
     <h3><u>Leads</u></h3>
     Shynor - Eric - Herogon - Accipiter
     <h3><u>Programmers⌨️</u></h3>
-    Breaddysticks - DayZe - Yщnш Gшsшш - juiwxyz - Robowhisperer - Wyderyn - Oz - plusplus - mikokoi12
+    Breaddysticks - DayZe - Yщnш Gшsшш - juiwxyz - RoboWhisperer - Wyderyn - Ozrite - plusplus - mikokoi12 - Deniswth. - Gozinga - Leviathan TFM
     <h3><u>SFX🎵</u></h3>
-    Tesering - RustImp622 - TrumpetGuy - Pielson - Laas - Archie - Kero - Melkor - Combusle
-    <h3><u>Art and Vfx🖌️</u></h3>
+    Tsering - RustImp622 - TrumpetGuy - Pielson - Laas - Archie - Kero - Melkor - Combusle - Shadow
+    <h3><u>Art and VFX🖌️</u></h3>
     Albinos - Tsubaki - SomeGuy - Misty - Richord - Rose Royale - WitchWare - doobnoob
-    <h3><u>Writters🖊️</u></h3>
+    <h3><u>Writers🖊️</u></h3>
     TommyLostLiver - |Laura|
 </div>

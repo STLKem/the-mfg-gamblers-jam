@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cndsoc3058iot"]
+
+[ext_resource type="Script" uid="uid://da4t3k0qck3eq" path="res://code/components/interactions/interactable_component.gd" id="1_hdvw4"]
+
+[node name="interactable_component" type="Area3D" unique_id=2087150001]
+script = ExtResource("1_hdvw4")
