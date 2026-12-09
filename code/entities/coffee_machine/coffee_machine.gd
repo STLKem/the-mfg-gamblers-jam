@@ -63,7 +63,7 @@ func get_slot_transform() -> Transform3D:
 	return _cup_slot_marker.global_transform
 
 
-func try_snap_cup(cup: CoffeeCup) -> bool:
+func try_snap_cup(cup: CoffeeCup) -> bool:z`
 	if cup == null:
 		return false
 	_ensure_cup_slot_marker()
