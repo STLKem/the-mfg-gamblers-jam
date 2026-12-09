@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bcvf74y301ayb"]
+
+[ext_resource type="Script" uid="uid://bi7de3fdx2u2e" path="res://code/entities/items/pickable_item.gd" id="1_ggi85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iqdwj"]
+albedo_color = Color(1, 0.21960784, 0.2784314, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vnctb"]
+add_uv2 = true
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnctb"]
+size = Vector3(0.4, 0.2, 0.4)
+
+[node name="topping test" type="RigidBody3D" unique_id=104091528]
+script = ExtResource("1_ggi85")
+id = &"topping_test"
+metadata/_custom_type_script = "uid://bi7de3fdx2u2e"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1719783432]
+material_overlay = SubResource("StandardMaterial3D_iqdwj")
+mesh = SubResource("PlaneMesh_vnctb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1149634004]
+shape = SubResource("BoxShape3D_vnctb")
