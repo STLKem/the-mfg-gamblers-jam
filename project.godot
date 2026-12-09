@@ -30,6 +30,10 @@ DialogueManager="*uid://c3rodes2l3gxb"
 
 runtime/balloon_path="uid://b5uwxyv2rc5j2"
 
+[dotnet]
+
+project/assembly_name="EnterTeamName"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
