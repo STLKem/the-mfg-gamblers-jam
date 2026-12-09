@@ -3,9 +3,11 @@ extends CharacterBody3D
 @export var movement_speed : float = 4.0
 @export var mouse_sensitivity : float = 0.005
 @export var joypad_sensitivity: float = 2.0 
+@export var ray_length : float = 2.0
 
 @onready var head : Node3D = $Head
-
+@onready var camera : Camera3D = $Head/Camera3D
+@onready var ray: RayCast3D = $Head/InteractRay
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -37,6 +39,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			
+		#All of the raycast logic for interaction
+		if event.is_action_pressed("interact"):
+			
+			var object: Node3D
+			var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+			
+			ray.target_position = camera.project_local_ray_normal(mouse_pos) * ray_length
+			ray.force_raycast_update() 
+			
+			if ray.is_colliding():
+				
+				object = ray.get_collider()
+				print(object)
+			
+				if object is InteractableComponent and object.has_method("interact"):
+					object.interact()
+			
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			#turns player horizontaly
@@ -46,7 +65,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			#clamps the head so it doesnt rotate on itself
 			head.rotation.x = clampf(head.rotation.x,deg_to_rad(-89.0),deg_to_rad(89.0))
 	
-# Basic joypad movement controls, put in _process for smooth feel
+# Basic joypad movement controls, put inside _process for smooth feel
 func _process_joypad_movement(delta: float) -> void:
 	var joypad_camera_input_dir_hor : float = Input.get_axis("cam_left","cam_right")
 	var joypad_camera_input_dir_ver : float = Input.get_axis("cam_up","cam_down")
