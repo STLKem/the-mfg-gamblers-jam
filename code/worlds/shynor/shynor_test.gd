@@ -8,7 +8,6 @@ const TRIAL_NPC_SCENE := preload("res://code/entities/trial_npc/trial_npc.tscn")
 @onready var _front_marker: Marker3D = $CameraAngles/FrontMarker
 @onready var _machine_marker: Marker3D = $CameraAngles/MachineMarker
 @onready var _npc_spawn: Marker3D = $NpcSpawnPoint
-@onready var _order_board: OrderBoard = $OrderBoard
 
 
 func _ready() -> void:
@@ -16,7 +15,6 @@ func _ready() -> void:
 	_camera_movement.machine_marker = _machine_marker
 	_camera_movement.snap_to_angle(CameraMovement.Angle.FRONT)
 
-	_order_board.bind_camera(_camera_movement)
 	GlobalSignals.request_next_npc.connect(_on_request_next_npc)
 
 	_spawn_npc()
