@@ -12,10 +12,22 @@
   - `entities`
     - `player`
     - `camera_movement`
+    - `trial_npc`
+    - `order_board`
   - `ui`
+    - `dialogue_baloon`
+    - `main_menu`
+    - `main_menu_button`
+    - `quota_ui`
+    - `screen_fade`
+    - `volume_slider`
+    - `patience_meter`
+    - `temp_coffee_craft`
   - `components`
+    - `interactions`
   - `abstract`
   - `globals`
+    - `audio_manager`
   - `game_tree`
   - `worlds`
     - `des-test`
@@ -73,11 +85,23 @@ Every new entity must have a new directory for it. For example `Player` will hav
 |--------|------|------|
 | `Player` | `code/entities/player/` | Legacy FPS controller (unused by the shynor barista test) |
 | `CameraMovement` | `code/entities/camera_movement/` | Fixed barista camera with two angles (front and machine) |
+| `TrialNpc` | `code/entities/trial_npc/` | Trial customer (click dialogue, order, DropZone stub) |
+| `OrderBoard` | `code/entities/order_board/` | 3D order ticket on the front counter |
 
 ### code/ui
 
 Contains every ui scene and element.
 Each scene/element must have its own directory.
+
+| UI | Path | Role |
+|----|------|------|
+| `DialogueBalloon` | `code/ui/dialogue_baloon/` | Dialogue Manager balloon |
+| `MainMenu` | `code/ui/main_menu/` | Main menu |
+| `QuotaUI` | `code/ui/quota_ui/` | Daily coffee quota (not wired into order flow yet) |
+| `PatienceMeter` | `code/ui/patience_meter/` | Always-on order patience bar |
+| `TempCoffeeCraft` | `code/ui/temp_coffee_craft/` | Temporary brew/give buttons until #49/#52 |
+| `ScreenFade` | `code/ui/screen_fade/` | Fade overlay |
+| `VolumeSlider` | `code/ui/volume_slider/` | Audio volume control |
 
 ### code/abstract
 
@@ -96,7 +120,14 @@ func move(direction: Vector3) -> void:
 ### code/globals
 
 Autoload scripts (singletons) that must exist across every scene.
-Examples are `global_constants.gd`, `global_signals.gd`, and `audio_manager/audio_manager.gd` (+ matching `.tscn` beside the script when the autoload is a scene).
+Script-only autoloads live as flat files here; autoloads that need a scene get their own subdirectory (+ matching `.tscn`).
+
+| Global | Path | Role |
+|--------|------|------|
+| `GlobalConstants` | `code/globals/global_constants.gd` | Shared constants |
+| `GlobalSignals` | `code/globals/global_signals.gd` | Signal bus (clues, dialogue, orders, patience) |
+| `CoffeeManager` | `code/globals/coffee_manager.gd` | Needed/current coffee recipe state |
+| `AudioManager` | `code/globals/audio_manager/` | Music/SFX players (scene autoload) |
 
 ### code/worlds
 
@@ -106,4 +137,4 @@ Scratch and test levels. Each person/feature gets a subdirectory under `code/wor
 |-------|------|------|
 | `des-test` | `code/worlds/des-test/` | Dialogue / des scratch |
 | `test_wyderyn` | `code/worlds/test_wyderyn/` | Audio settings scratch |
-| `shynor` | `code/worlds/shynor/` | Barista camera blockout (`shynor_test.tscn` + `shynor_test.gd`) |
+| `shynor` | `code/worlds/shynor/` | Barista camera + trial NPC order loop (`shynor_test.tscn` + `shynor_test.gd`) |
