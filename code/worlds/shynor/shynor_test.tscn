@@ -17,24 +17,6 @@ albedo_color = Color(0.35, 0.32, 0.28, 1)
 [sub_resource type="BoxShape3D" id="BoxShapeFloor"]
 size = Vector3(14, 0.1, 10)
 
-[sub_resource type="BoxShape3D" id="BoxShapeTableWallX"]
-size = Vector3(0.12, 0.8, 3.14)
-
-[sub_resource type="BoxShape3D" id="BoxShapeTableWallZ"]
-size = Vector3(1.54, 0.8, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShapeFrontWallX"]
-size = Vector3(0.12, 0.8, 0.82)
-
-[sub_resource type="BoxShape3D" id="BoxShapeFrontWallZ"]
-size = Vector3(7.24, 0.8, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShapeFrontWallZLeft"]
-size = Vector3(2.9, 0.8, 0.12)
-
-[sub_resource type="BoxShape3D" id="BoxShapeFrontWallZRight"]
-size = Vector3(2.6, 0.8, 0.12)
-
 [sub_resource type="BoxMesh" id="MeshFrontCounter"]
 size = Vector3(7, 1.1, 0.7)
 
@@ -52,6 +34,24 @@ albedo_color = Color(0.22, 0.22, 0.25, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShapeMachineCounter"]
 size = Vector3(1.3974609, 1.1318359, 3.3955688)
+
+[sub_resource type="BoxShape3D" id="BoxShapeTableWallX"]
+size = Vector3(0.12, 0.8, 3.14)
+
+[sub_resource type="BoxShape3D" id="BoxShapeTableWallZ"]
+size = Vector3(1.54, 0.8, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShapeFrontWallX"]
+size = Vector3(0.12, 0.8, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShapeFrontWallZ"]
+size = Vector3(7.24, 0.8, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShapeFrontWallZLeft"]
+size = Vector3(2.9, 0.8, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShapeFrontWallZRight"]
+size = Vector3(2.6, 0.8, 0.12)
 
 [node name="ShynorTest" type="Node3D" unique_id=754383659]
 script = ExtResource("1_shynor_test")
@@ -132,46 +132,46 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36528778, 1.2, 0.15)
 [node name="ToppingShelf" parent="." unique_id=462246524 instance=ExtResource("6_shelf")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6320202, 1.28, 2.9472997)
 
-[node name="TableBounds" type="StaticBody3D" parent="."]
+[node name="TableBounds" type="StaticBody3D" parent="." unique_id=2070455360]
 collision_layer = 2
 collision_mask = 0
 
-[node name="WallMinX" type="CollisionShape3D" parent="TableBounds"]
+[node name="WallMinX" type="CollisionShape3D" parent="TableBounds" unique_id=499787807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64, 1.4, 2.05)
 shape = SubResource("BoxShapeTableWallX")
 
-[node name="WallMaxX" type="CollisionShape3D" parent="TableBounds"]
+[node name="WallMaxX" type="CollisionShape3D" parent="TableBounds" unique_id=720516386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.06, 1.4, 2.05)
 shape = SubResource("BoxShapeTableWallX")
 
-[node name="WallMinZ" type="CollisionShape3D" parent="TableBounds"]
+[node name="WallMinZ" type="CollisionShape3D" parent="TableBounds" unique_id=1733889892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.4, 0.54)
 shape = SubResource("BoxShapeTableWallZ")
 
-[node name="WallMaxZ" type="CollisionShape3D" parent="TableBounds"]
+[node name="WallMaxZ" type="CollisionShape3D" parent="TableBounds" unique_id=954193504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.4, 3.56)
 shape = SubResource("BoxShapeTableWallZ")
 
-[node name="FrontTableBounds" type="StaticBody3D" parent="."]
+[node name="FrontTableBounds" type="StaticBody3D" parent="." unique_id=1015758902]
 collision_layer = 2
 collision_mask = 0
 
-[node name="WallMinX" type="CollisionShape3D" parent="FrontTableBounds"]
+[node name="WallMinX" type="CollisionShape3D" parent="FrontTableBounds" unique_id=1662310475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.94, 1.3, 0)
 shape = SubResource("BoxShapeFrontWallX")
 
-[node name="WallMaxX" type="CollisionShape3D" parent="FrontTableBounds"]
+[node name="WallMaxX" type="CollisionShape3D" parent="FrontTableBounds" unique_id=1114860209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.94, 1.3, 0)
 shape = SubResource("BoxShapeFrontWallX")
 
-[node name="WallMaxZ" type="CollisionShape3D" parent="FrontTableBounds"]
+[node name="WallMaxZ" type="CollisionShape3D" parent="FrontTableBounds" unique_id=1533443256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.3, 0.41)
 shape = SubResource("BoxShapeFrontWallZ")
 
-[node name="WallMinZLeft" type="CollisionShape3D" parent="FrontTableBounds"]
+[node name="WallMinZLeft" type="CollisionShape3D" parent="FrontTableBounds" unique_id=443618876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 1.3, -0.41)
 shape = SubResource("BoxShapeFrontWallZLeft")
 
-[node name="WallMinZRight" type="CollisionShape3D" parent="FrontTableBounds"]
+[node name="WallMinZRight" type="CollisionShape3D" parent="FrontTableBounds" unique_id=531444506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
 shape = SubResource("BoxShapeFrontWallZRight")
