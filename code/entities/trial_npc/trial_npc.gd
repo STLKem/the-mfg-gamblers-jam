@@ -10,16 +10,19 @@ const START_CUE := "start"
 
 @export var dialogue_resource: DialogueResource
 @export var drink_menu: PackedStringArray = PackedStringArray([
-	"espresso",
-	"latte",
-	"cappuccino-caramel",
-	"americano-caramel",
-	"mocha",
-	"latte-caramel",
+	"hot-espresso",
+	"room-latte",
+	"hot-cappuccino-caramel",
+	"cold-americano",
+	"hot-mocha",
+	"room-latte-caramel",
+	"hot-macchiato",
+	"cold-espresso-vanilla",
 ])
-@export var patience_seconds: float = 15.0
+@export var patience_seconds: float = 45.0
 
 @onready var _click_body: StaticBody3D = $ClickBody
+@onready var _drop_zone: Area3D = $DropZone
 
 var ordered_drink: String = ""
 var _has_ordered: bool = false
@@ -53,10 +56,9 @@ func _process(delta: float) -> void:
 		_on_patience_expired()
 
 
-# Called from dialogue when the NPC orders.
 func place_order() -> void:
 	if drink_menu.is_empty():
-		ordered_drink = "espresso"
+		ordered_drink = "hot-espresso"
 	else:
 		ordered_drink = drink_menu[randi() % drink_menu.size()]
 
@@ -66,7 +68,6 @@ func place_order() -> void:
 	GlobalSignals.order_placed.emit(ordered_drink)
 
 
-# Used in dialogue text: {{get_ordered_drink()}}
 func get_ordered_drink() -> String:
 	return ordered_drink
 
@@ -75,7 +76,6 @@ func is_order_correct() -> bool:
 	return CoffeeManager.is_order_correct()
 
 
-# Called from dialogue when the NPC leaves.
 func on_leave() -> void:
 	_patience_running = false
 	_is_resolving = true
@@ -83,12 +83,14 @@ func on_leave() -> void:
 	GlobalSignals.patience_updated.emit(0.0)
 
 
-# Give the current coffee to this NPC (temp button for now).
-func try_serve_current_coffee() -> bool:
-	if not _has_ordered or _is_resolving or _is_in_dialogue:
+func try_serve_cup(cup: CoffeeCup) -> bool:
+	if cup == null or not _has_ordered or _is_resolving or _is_in_dialogue:
 		return false
-	if CoffeeManager.coffee_current.is_empty():
+	var recipe := cup.get_recipe()
+	if recipe.is_empty():
 		return false
+
+	CoffeeManager.set_from_cup(cup.brew_temp, cup.brew_base, cup.brew_topping)
 
 	_patience_running = false
 	_is_resolving = true
@@ -96,6 +98,9 @@ func try_serve_current_coffee() -> bool:
 	var success := CoffeeManager.is_order_correct()
 	GlobalSignals.order_resolved.emit(success)
 	CoffeeManager.clear_coffee_current()
+	GlobalSignals.cup_consumed.emit()
+
+	cup.queue_free()
 
 	if success:
 		_start_dialogue(SERVE_CORRECT_CUE)
@@ -104,9 +109,14 @@ func try_serve_current_coffee() -> bool:
 	return true
 
 
-# Hook for drag and drop later. DropZone is already on the scene.
 func receive_dropped_coffee(_recipe: String) -> void:
-	try_serve_current_coffee()
+	pass
+
+
+func is_drop_near(cup: CoffeeCup, max_distance: float = 1.0) -> bool:
+	if cup == null or _drop_zone == null:
+		return false
+	return cup.global_position.distance_to(_drop_zone.global_position) <= max_distance
 
 
 func _start_patience() -> void:
