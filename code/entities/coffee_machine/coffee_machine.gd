@@ -16,6 +16,8 @@ const CUP_SLOT_SNAP_DISTANCE: float = 0.8
 @export var cup_slot_anchor: Marker3D
 
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
+@onready var _body_collision: CollisionShape3D = $BodyCollision
+@onready var _cup_collision: CollisionShape3D = $CupCollision
 
 var temp_index: int = 0
 var base_index: int = 0
@@ -103,6 +105,40 @@ func is_cup_near_slot(cup: CoffeeCup, max_distance: float = CUP_SLOT_SNAP_DISTAN
 	if cup == null:
 		return false
 	return is_near_slot(cup.global_position, max_distance)
+
+'''
+umidh contributions (please feel free to move location if this spot is not appropriate)
+'''
+## Func to ensure cup does not go through CupCollision
+func blocks_cup(world_pos: Vector3, rad: float) -> bool:
+	return _circle_overlaps_box_xz(_cup_collision, world_pos, rad)
+
+## Checks if cup is within BodyCollision, if so, adjusts position to not clip into coffee_machine
+func is_in_coffee_machine(world_pos: Vector3) -> bool:
+	return _circle_overlaps_box_xz(_body_collision, world_pos, 0.0)
+
+## sets y pos
+func get_body_lift_y() -> float:
+	return get_slot_transform().origin.y
+
+## Helper func to determine if within xz coords, ignoring y cuz we set it here
+func _circle_overlaps_box_xz(shape_node: CollisionShape3D, world_pos: Vector3, rad: float) -> bool:
+	var box := shape_node.shape as BoxShape3D
+	if box == null:
+		return false
+	
+	var local_coord := shape_node.to_local(world_pos)
+	var half := box.size * .5
+	# The machine is scaled 2x in the world, so convert the radius to local units.
+	var local_radius := rad / shape_node.global_basis.get_scale().x
+	var dx := maxf(absf(local_coord.x) - half.x, 0.0)
+	var dz := maxf(absf(local_coord.z) - half.z, 0.0)
+	return dx * dx + dz * dz <= local_radius * local_radius
+
+
+'''
+end of umidh new funcs
+'''
 
 
 func _cycle_temp() -> void:
