@@ -1,5 +1,3 @@
-This is outdated so currently don't reference this (I am updating - des)
-
 # Directories
 
 - `assets`
@@ -8,14 +6,21 @@ This is outdated so currently don't reference this (I am updating - des)
     - `sfx`
 - `resources`
   - `audio_bus_layouts`
+  - `dialogue_resources`
 - `shaders`
 - `code`
   - `entities`
+    - `player`
+    - `camera_movement`
   - `ui`
   - `components`
   - `abstract`
   - `globals`
-- `test_wyderyn` (scratch/test only; not shipping layout)
+  - `game_tree`
+  - `worlds`
+    - `des-test`
+    - `test_wyderyn`
+    - `shynor`
 
 # Description
 
@@ -43,7 +48,7 @@ class_name ItemResource
 
 will have a directory `item_resources/` that contains every `.tres` file of that resource.
 
-Don't forget that changing a resource at runtime changes it for every script that uses it, because the resource is shared. Use `duplicate()` or enable "Local to Scene" if you need a unique copy.
+Don't forget that changing a resource at runtime changes it for every object that uses it, because the resource is shared. Use `duplicate()` or enable "Local to Scene" if you need a unique copy.
 
 ## shaders
 
@@ -61,8 +66,13 @@ For every component that will be create there must be a subdirectory for it that
 ### code/entities
 
 Interactive objects in scenes.
-Think of `Player`, `Item` etc.
-Every new entity must have a new directory for it. For example `Player` will have a player directory.
+Think of `Player`, `CameraMovement`, `Item` etc.
+Every new entity must have a new directory for it. For example `Player` will have a `player` directory, and `CameraMovement` lives in `camera_movement/`.
+
+| Entity | Path | Role |
+|--------|------|------|
+| `Player` | `code/entities/player/` | Legacy FPS controller (unused by the shynor barista test) |
+| `CameraMovement` | `code/entities/camera_movement/` | Fixed barista camera with two angles (front and machine) |
 
 ### code/ui
 
@@ -86,6 +96,14 @@ func move(direction: Vector3) -> void:
 ### code/globals
 
 Autoload scripts (singletons) that must exist across every scene.
-Examples are `global_constants.gd`, `global_signals.gd`, and `audio_manager/audio_manager.gd`.
-If the autoload is a scene (nodes + script), keep the `.gd` here and the `.tscn` under `scenes/` (see `scenes/audio_manager/audio_manager.tscn`).
-Do not put `.tscn` files inside `scripts/`.
+Examples are `global_constants.gd`, `global_signals.gd`, and `audio_manager/audio_manager.gd` (+ matching `.tscn` beside the script when the autoload is a scene).
+
+### code/worlds
+
+Scratch and test levels. Each person/feature gets a subdirectory under `code/worlds/<name>/`.
+
+| World | Path | Role |
+|-------|------|------|
+| `des-test` | `code/worlds/des-test/` | Dialogue / des scratch |
+| `test_wyderyn` | `code/worlds/test_wyderyn/` | Audio settings scratch |
+| `shynor` | `code/worlds/shynor/` | Barista camera blockout (`shynor_test.tscn` + `shynor_test.gd`) |
