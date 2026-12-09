@@ -382,6 +382,10 @@ func _pickable_exclude_rids(extra: PickableItem) -> Array[RID]:
 ## Stop kinematic drag from tunneling through static obstacles (coffee machine, table walls).
 func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableItem) -> Vector3:
 	var motion := Vector3(to.x - from.x, 0.0, to.z - from.z)
+
+	#cap per-frame travel to avoid stepping over thin walls
+	const MAX_DRAG_STEP := 0.5
+	motion = motion.limit_length(MAX_DRAG_STEP)
 	if motion.length_squared() < 0.000001:
 		return to
 
