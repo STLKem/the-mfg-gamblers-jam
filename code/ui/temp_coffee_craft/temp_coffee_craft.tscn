@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3 uid="uid://d5vqfpqe3sjl"]
+
+[ext_resource type="Script" uid="uid://c8a64f86i5jep" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.gd" id="1_craft"]
+
+[node name="TempCoffeeCraft" type="CanvasLayer"]
+layer = 11
+script = ExtResource("1_craft")
+
+[node name="BrewRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -421.0
+offset_top = -293.0
+offset_right = -80.0
+offset_bottom = -73.0
+grow_horizontal = 0
+grow_vertical = 0
+visible = false
+
+[node name="Panel" type="PanelContainer" parent="BrewRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="BrewRoot/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="BrewRoot/Panel/VBox"]
+layout_mode = 2
+text = "Temp Coffee Craft"
+horizontal_alignment = 1
+
+[node name="CurrentLabel" type="Label" parent="BrewRoot/Panel/VBox"]
+layout_mode = 2
+text = "Brewed: -"
+
+[node name="BaseHint" type="Label" parent="BrewRoot/Panel/VBox"]
+layout_mode = 2
+text = "Base"
+
+[node name="BaseRow" type="HBoxContainer" parent="BrewRoot/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ToppingHint" type="Label" parent="BrewRoot/Panel/VBox"]
+layout_mode = 2
+text = "Topping"
+
+[node name="ToppingRow" type="HBoxContainer" parent="BrewRoot/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ClearButton" type="Button" parent="BrewRoot/Panel/VBox"]
+layout_mode = 2
+text = "Clear cup"
+
+[node name="GiveRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -70.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="GiveButton" type="Button" parent="GiveRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Give coffee to NPC"
