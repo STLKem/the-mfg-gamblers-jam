@@ -3,7 +3,7 @@ This is made on adding settings menu, so there won't be every ui included yet
 # Settings Menu
 
 Signals for menus managment:
-	- `close_settings_menu()` its inside `SettingsMenu node` in `settings.tscn`. It will activate after pressing `EXIT` button in settings menu
+	- `exit_settings_button_pressed()` its inside `SettingsMenu` node in `settings.tscn`. It will activate after pressing `EXIT` button in settings menu
 
 Usage of settings menu:
 1. After getting into settings there are four categories. To add setting to a category you need to add one of three settings components:
@@ -38,6 +38,7 @@ If category doesn't have script, attach one and place it in:
 # Pause Menu
 
 Signals for menus managment:
-	- `close_pause_menu()` it will activate after pressing resume button in pause menu
-	- `open_settings_menu()` it will activate after pressing settings button in pause menu
-	Both of this signals are in `PauseMenu` node inside main game tree
+	- `resume_button_pressed()` it will activate after pressing resume button in pause menu
+	- `open_settings_button_pressed()` it will activate after pressing settings button in pause menu'
+	- `quit_game_button_pressed()` it will activate after pressing quit button in pause menu'
+	All of those signals are in `PauseMenu` node inside main game tree
