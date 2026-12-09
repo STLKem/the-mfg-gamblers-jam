@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj10ac7jhcesw" path="res://code/worlds/shynor/shynor_test.gd" id="1_shynor_test"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_camera_movement"]
+[ext_resource type="PackedScene" uid="uid://bob4si7idueoq" path="res://code/entities/items/pickable_items/coffee_test.tscn" id="3_w0utd"]
 [ext_resource type="PackedScene" uid="uid://blr4d4dyv4m3y" path="res://code/entities/order_board/order_board.tscn" id="3_order_board"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="4_patience"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="5_craft"]
@@ -23,6 +24,9 @@ size = Vector3(1.4, 1.2, 3.3020508)
 
 [sub_resource type="StandardMaterial3D" id="MatMachine"]
 albedo_color = Color(0.22, 0.22, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnctb"]
+size = Vector3(1.3974609, 1.1318359, 3.3955688)
 
 [sub_resource type="CylinderMesh" id="MeshMachineBody"]
 top_radius = 0.28
@@ -51,7 +55,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.6, 2.1010253)
 mesh = SubResource("MeshMachineCounter")
 surface_material_override/0 = SubResource("MatMachine")
 
-[node name="CoffeeMachine" type="MeshInstance3D" parent="." unique_id=106640505]
+[node name="StaticBody3D" type="StaticBody3D" parent="MachineCounter" unique_id=1371798210]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MachineCounter/StaticBody3D" unique_id=1243270490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
+shape = SubResource("BoxShape3D_vnctb")
+
+[node name="CoffeeMachine" type="MeshInstance3D" parent="." unique_id=105404784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.55, 0.9)
 mesh = SubResource("MeshMachineBody")
 surface_material_override/0 = SubResource("MatMachine")
@@ -77,6 +87,8 @@ gizmo_extents = 0.35
 front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
 
+[node name="coffee test" parent="." unique_id=1857475295 instance=ExtResource("3_w0utd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3900616, 1.5740085, 2.327307)
 [node name="PatienceMeter" parent="." unique_id=1842945186 instance=ExtResource("4_patience")]
 
 [node name="TempCoffeeCraft" parent="." unique_id=1961090204 instance=ExtResource("5_craft")]

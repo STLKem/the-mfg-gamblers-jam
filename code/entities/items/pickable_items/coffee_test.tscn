@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bob4si7idueoq"]
+
+[ext_resource type="Script" uid="uid://bi7de3fdx2u2e" path="res://code/entities/items/pickable_item.gd" id="1_jetcv"]
+[ext_resource type="PackedScene" uid="uid://dh2c6tpl334jd" path="res://assets/models/3D_Coffee_Cup.fbx" id="2_x2eb4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnctb"]
+size = Vector3(0.3, 0.5, 0.3)
+
+[node name="coffee test" type="RigidBody3D" unique_id=1857475295]
+script = ExtResource("1_jetcv")
+id = &"coffee_test"
+metadata/_custom_type_script = "uid://bi7de3fdx2u2e"
+
+[node name="3D_Coffee_Cup" parent="." unique_id=1039034887 instance=ExtResource("2_x2eb4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=89098013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2558899, 0)
+shape = SubResource("BoxShape3D_vnctb")
