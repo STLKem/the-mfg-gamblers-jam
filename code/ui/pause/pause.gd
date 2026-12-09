@@ -1,12 +1,17 @@
 class_name PauseMenu
 extends Control
 
-signal close_pause_menu()
-signal open_settings_menu()
+signal resume_button_pressed()
+signal open_settings_button_pressed()
+signal quit_game_button_pressed()
 
 func _on_button_pressed() -> void:
-	emit_signal("close_pause_menu")
+	emit_signal("resume_button_pressed")
 
 
 func _on_button_2_pressed() -> void:
-	emit_signal("open_settings_menu")
+	emit_signal("open_settings_button_pressed")
+
+
+func _on_button_3_pressed() -> void:
+	emit_signal("quit_game_button_pressed")

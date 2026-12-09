@@ -58,3 +58,4 @@ text = "Quit"
 
 [connection signal="pressed" from="UI/PauseMenu/VBoxContainer/Button" to="UI/PauseMenu" method="_on_button_pressed"]
 [connection signal="pressed" from="UI/PauseMenu/VBoxContainer/Button2" to="UI/PauseMenu" method="_on_button_2_pressed"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer/Button3" to="UI/PauseMenu" method="_on_button_3_pressed"]
