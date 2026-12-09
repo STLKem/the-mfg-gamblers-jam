@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://f3xki7s31vnk"]
 
 [ext_resource type="Script" uid="uid://dj10ac7jhcesw" path="res://code/worlds/shynor/shynor_test.gd" id="1_shynor_test"]
-[ext_resource type="PackedScene" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_camera_movement"]
+[ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_camera_movement"]
+[ext_resource type="PackedScene" uid="uid://bob4si7idueoq" path="res://code/entities/items/pickable_items/coffee_test.tscn" id="3_w0utd"]
 
 [sub_resource type="BoxMesh" id="MeshFloor"]
 size = Vector3(14, 0.1, 10)
@@ -20,6 +21,9 @@ size = Vector3(1.4, 1.2, 3.3020508)
 
 [sub_resource type="StandardMaterial3D" id="MatMachine"]
 albedo_color = Color(0.22, 0.22, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnctb"]
+size = Vector3(1.3974609, 1.1318359, 3.3955688)
 
 [sub_resource type="CylinderMesh" id="MeshMachineBody"]
 top_radius = 0.28
@@ -55,6 +59,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.6, 2.1010253)
 mesh = SubResource("MeshMachineCounter")
 surface_material_override/0 = SubResource("MatMachine")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="MachineCounter" unique_id=1371798210]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MachineCounter/StaticBody3D" unique_id=1243270490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
+shape = SubResource("BoxShape3D_vnctb")
+
 [node name="CoffeeMachine" type="MeshInstance3D" parent="." unique_id=105404784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.55, 0.9)
 mesh = SubResource("MeshMachineBody")
@@ -77,9 +87,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 1.85)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=362960300]
-transform = Transform3D(-4.3711392e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, -4.3711392e-08, 2.0441284, 1.5, 2.1398234)
+transform = Transform3D(-2.1855696e-08, 0.86602545, -0.5, 3.785518e-08, 0.49999997, 0.86602557, 1.0000001, 0, -4.3711395e-08, 2.7620938, 2.6647916, 2.1398234)
 gizmo_extents = 0.35
 
 [node name="CameraMovement" parent="." unique_id=804601795 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_camera_movement")]
 front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
+
+[node name="coffee test" parent="." unique_id=1857475295 instance=ExtResource("3_w0utd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3900616, 1.5740085, 2.327307)
