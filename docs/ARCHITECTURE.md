@@ -14,6 +14,7 @@ This document describes how the project is structured: the main classes, how the
 | Class | Type | Responsibility |
 |-------|------|----------------|
 | `GameTree` | Node | Entry point. Loads levels, updates UI. |
+| `CameraMovement` | Node3D | Fixed barista camera with two angles (front and coffee machine). Edge peek and A/D to switch. See `code/entities/camera_movement/`. Set the two markers in the world scene. |
 
 # Class relationships
 
@@ -26,20 +27,21 @@ graph TD
 	Entity --> Component
 ```
 
-`World` means what is currently loaded from `scenes/worlds`.
-`Entity` means an interactive object from `scenes/entities`.
-`Component` means a reusable behavior scene from `scenes/components`.
+`World` means what is currently loaded from `code/worlds`.
+`Entity` means an interactive object from `code/entities`.
+`Component` means a reusable behavior scene from `code/components`.
 
 # Autoloads
 
 Global singletons registered in **Project Settings → Globals → Autoload**.
-Scripts live in `scripts/globals`. If an autoload needs a scene, the `.tscn` lives under `scenes/` (for example `scenes/audio_manager/audio_manager.tscn`).
+Scripts/scenes live under `code/globals` (for example `code/globals/audio_manager/audio_manager.tscn`).
 
 | Name | Responsibility |
 |------|----------------|
 | `GlobalConstants` | Constants that every object can use in the game. |
 | `GlobalSignals` | Global signals. |
 | `AudioManager` | Plays and switches music/SFX via named `AudioStreamPlayer` nodes. |
+| `DialogueManager` | Dialogue addon autoload (balloon + dialogue flow). |
 
 # Components
 
@@ -55,9 +57,9 @@ The parent owns its components and wires them together. Check COMPONENTS.md to s
 
 ## Creating a new component
 
-1. Create the script in `scripts/components/`, for example `health_component.gd`.
-2. Give it a `class_name` ending with `Component`.
-3. Create a scene in `scenes/components/` with the script attached to the root node.
+1. Create a subdirectory under `code/components/`, for example `health_component/`.
+2. Create the script there, for example `health_component.gd`, with a `class_name` ending with `Component`.
+3. Create the matching `.tscn` in that same subdirectory with the script on the root node.
 4. Expose settings with `@export` and events with `signal`.
 5. Make sure it works alone and does not assume anything about its parent.
 6. Add a description for every public function and signal of the component (use godot's `##`).
