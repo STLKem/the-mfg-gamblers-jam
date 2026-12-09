@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpatiencemeter1"]
+
+[ext_resource type="Script" path="res://code/ui/patience_meter/patience_meter.gd" id="1_patience"]
+
+[node name="PatienceMeter" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_patience")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 72.0
+grow_horizontal = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 0.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="Root/VBox"]
+layout_mode = 2
+text = "Patience"
+horizontal_alignment = 1
+
+[node name="PatienceBar" type="ProgressBar" parent="Root/VBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
