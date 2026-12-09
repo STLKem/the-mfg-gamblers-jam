@@ -21,4 +21,4 @@ func _on_pressed() -> void:
 	if state == -1:
 		state = 1
 	else:
-		state = not state
+		state -= 1
