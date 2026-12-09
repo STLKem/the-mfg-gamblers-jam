@@ -5,7 +5,7 @@ var temp: int = 0
 
 @export var max_temp:int = 4
 @export var needle_step: float = 60.0
-
+@export var tween_time: float = 0.5
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -26,8 +26,12 @@ func raise_temp() -> int:
 	
 func move_needle(temp:int):
 	var tween = create_tween()
-	tween.tween_property(needle,"rotation_degrees",Vector3(0,0,needle_step*temp),2)
-	print(temp)
+	tween.set_ease(Tween.EASE_OUT)
+	if temp == 0:
+		tween.set_trans(Tween.TRANS_BOUNCE)
+	else: 
+		tween.set_trans(Tween.TRANS_ELASTIC)
+	tween.tween_property(needle,"rotation_degrees",Vector3(0,0,-needle_step*temp), tween_time)
 	
 	
 	
