@@ -25,6 +25,7 @@ GlobalConstants="*uid://b0x5bjp0ujwsd"
 GlobalSignals="*uid://v5q5mmcd6q7i"
 AudioManager="*uid://dikkqup258oya"
 DialogueManager="*uid://c3rodes2l3gxb"
+CoffeeManager="*uid://cvvoh5iergynl"
 
 [dialogue_manager]
 
@@ -97,7 +98,7 @@ camera_angle_right={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue")
+locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue", "res://resources/dialogue_resources/trial_npc_order.dialogue")
 
 [physics]
 
