@@ -3,6 +3,8 @@ extends Node3D
 
 ## Fired when we start moving to a new angle.
 signal angle_changed(angle: Angle)
+## Fired after a dragged pickable is released.
+signal item_dropped(item: PickableItem)
 
 enum Angle {
 	FRONT,
@@ -14,16 +16,21 @@ enum Angle {
 @export var machine_marker: Marker3D
 @export var switch_duration: float = 0.5
 @export var enable_side_click_switch: bool = true
-@export_range(0.01, 0.45, 0.01) var side_click_zone_ratio: float = 0.15
+## Narrow empty-edge strip for camera switch. Grab/click always wins over this.
+@export_range(0.01, 0.45, 0.01) var side_click_zone_ratio: float = 0.06
 @export_range(0.01, 0.4, 0.01) var edge_margin: float = 0.12
 @export var peek_yaw_degrees: float = 3.0
 @export var peek_pitch_degrees: float = 2.0
 @export_group("camera grabbing")
 @export var max_distance: float = 100.0
-## How high above its original position the item is lifted while dragged.
-@export var lift_height: float = 1.5
+## Extra height while dragging. Cups use 0 so they stay on the table.
+@export var lift_height: float = 0.0
 ## Higher = snappier, lower = floatier.
-@export var follow_speed: float = 20.0
+@export var follow_speed: float = 24.0
+## Optional fixed table Y fallback. If >= 0 and no ray hit, use this.
+@export var table_drag_y: float = -1.0
+## Toppings can sit slightly above the shelf surface.
+@export var topping_lift_height: float = 0.04
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _ray: RayCast3D = $RayCast3D
@@ -32,9 +39,12 @@ var _current_angle: Angle = Angle.FRONT
 var _switch_tween: Tween
 var _is_dialogue_active: bool = false
 
-# this is for picked items management
 var _picked_item: PickableItem = null
 var _drag_height: float = 0.0
+var _lmb_held: bool = false
+var _drag_block_shape: SphereShape3D = SphereShape3D.new()
+## True when this drag started from CupSlot — free to leave the machine body.
+var _drag_from_cup_slot: bool = false
 
 
 func _ready() -> void:
@@ -50,51 +60,79 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	_apply_peek()
 
+
 func _physics_process(delta: float) -> void:
+	# Always release if LMB is up (avoids lost unhandled mouse-up / edge cases).
+	if _picked_item != null and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_handle_ungrab_item()
+		return
+
 	if _picked_item == null:
 		return
-	
+	# Kinematic drag: upright, glued to table/shelf surface.
+	_picked_item.freeze = true
+	_picked_item.angular_velocity = Vector3.ZERO
+	_picked_item.linear_velocity = Vector3.ZERO
 	var point: Variant = _get_mouse_point_on_plane(_drag_height)
 	if point is Vector3:
-		var target: Vector3 = point
-		_picked_item.global_position = _picked_item.global_position.lerp(
-			target, clampf(follow_speed * delta, 0.0, 1.0)
+		var from_xz := _picked_item.global_position
+		var target_xz: Vector3 = from_xz.lerp(
+			point, clampf(follow_speed * delta, 0.0, 1.0)
 		)
-
+		target_xz = _clamp_drag_through_obstacles(from_xz, target_xz, _picked_item)
+		var surface_y := _sample_surface_y(target_xz, _picked_item)
+		var lift := topping_lift_height if _picked_item is ShelfTopping else lift_height
+		var next := Vector3(target_xz.x, surface_y + lift, target_xz.z)
+		_picked_item.global_transform = Transform3D(Basis.IDENTITY, next)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _is_dialogue_active:
 		return
-	
-	if event.is_action_pressed("grab_item"):
-		_handle_grab_item()
-	elif event.is_action_pressed("ungrab_item"):
-		_handle_ungrab_item()
 
-	
 	if event.is_action_pressed("camera_angle_left"):
+		_force_drop_before_angle()
 		set_angle(Angle.FRONT)
 		get_viewport().set_input_as_handled()
 		return
 
 	if event.is_action_pressed("camera_angle_right"):
+		_force_drop_before_angle()
 		set_angle(Angle.MACHINE)
 		get_viewport().set_input_as_handled()
 		return
 
-	if not enable_side_click_switch:
-		return
-
 	if event is InputEventMouseButton:
 		var mouse_button := event as InputEventMouseButton
-		if mouse_button.pressed and mouse_button.button_index == MOUSE_BUTTON_LEFT:
-			var side: int = _get_side_click_zone(mouse_button.position)
-			if side == Angle.FRONT:
-				set_angle(Angle.FRONT)
+		if mouse_button.button_index != MOUSE_BUTTON_LEFT:
+			return
+
+		if mouse_button.pressed:
+			_lmb_held = true
+			# Grab / button click always wins over edge camera switch.
+			if _try_begin_drag():
 				get_viewport().set_input_as_handled()
-			elif side == Angle.MACHINE:
-				set_angle(Angle.MACHINE)
+				return
+			if _try_click_interactable():
+				get_viewport().set_input_as_handled()
+				return
+			# Empty edge strip → change camera angle (A/D still work anywhere).
+			if enable_side_click_switch:
+				var side: int = _get_side_click_zone(mouse_button.position)
+				if side == Angle.FRONT:
+					_force_drop_before_angle()
+					set_angle(Angle.FRONT)
+					get_viewport().set_input_as_handled()
+					return
+				if side == Angle.MACHINE:
+					_force_drop_before_angle()
+					set_angle(Angle.MACHINE)
+					get_viewport().set_input_as_handled()
+					return
+		else:
+			_lmb_held = false
+			if _picked_item != null:
+				_handle_ungrab_item()
 				get_viewport().set_input_as_handled()
 
 
@@ -104,42 +142,43 @@ func set_angle(angle: Angle) -> void:
 		return
 	if angle == _current_angle:
 		return
-
-	var target_marker := _get_marker(angle)
-	if target_marker == null:
-		##TODO: add warning ? maybe
-		return
-
-	_current_angle = angle
-	angle_changed.emit(angle)
-
-	if _switch_tween != null and _switch_tween.is_running():
-		_switch_tween.kill()
-
-	_switch_tween = create_tween()
-	_switch_tween.set_trans(Tween.TRANS_CUBIC)
-	_switch_tween.set_ease(Tween.EASE_IN_OUT)
-	_switch_tween.tween_property(self, "global_transform", target_marker.global_transform, switch_duration)
+	_apply_angle(angle)
 
 
 ## Jump straight to an angle with no animation.
 func snap_to_angle(angle: Angle) -> void:
 	var target_marker := _get_marker(angle)
 	if target_marker == null:
-		##TODO: add warning ? maybe
 		return
 	if _switch_tween != null and _switch_tween.is_running():
 		_switch_tween.kill()
 	_current_angle = angle
 	global_transform = target_marker.global_transform
 	_camera.make_current()
+	angle_changed.emit(angle)
 
 
 # Same as set_angle, but works even during dialogue (used on timeout).
 func force_set_angle(angle: Angle) -> void:
 	if angle == _current_angle:
 		return
+	_apply_angle(angle)
 
+
+func get_current_angle() -> Angle:
+	return _current_angle
+
+
+func force_drop() -> void:
+	if _picked_item != null:
+		_handle_ungrab_item()
+
+
+func get_picked_item() -> PickableItem:
+	return _picked_item
+
+
+func _apply_angle(angle: Angle) -> void:
 	var target_marker := _get_marker(angle)
 	if target_marker == null:
 		return
@@ -154,10 +193,6 @@ func force_set_angle(angle: Angle) -> void:
 	_switch_tween.set_trans(Tween.TRANS_CUBIC)
 	_switch_tween.set_ease(Tween.EASE_IN_OUT)
 	_switch_tween.tween_property(self, "global_transform", target_marker.global_transform, switch_duration)
-
-
-func get_current_angle() -> Angle:
-	return _current_angle
 
 
 func _get_marker(angle: Angle) -> Marker3D:
@@ -172,25 +207,20 @@ func _get_marker(angle: Angle) -> Marker3D:
 func _apply_peek() -> void:
 	if _camera == null:
 		return
-
 	var viewport := get_viewport()
 	if viewport == null:
 		return
-
 	var size := viewport.get_visible_rect().size
 	if size.x <= 0.0 or size.y <= 0.0:
 		_camera.rotation = Vector3.ZERO
 		return
-
 	var mouse := viewport.get_mouse_position()
 	var normalized := Vector2(
 		clampf(mouse.x / size.x, 0.0, 1.0),
 		clampf(mouse.y / size.y, 0.0, 1.0)
 	)
-
 	var yaw_amount := _edge_amount(normalized.x)
 	var pitch_amount := _edge_amount(normalized.y)
-
 	_camera.rotation_degrees = Vector3(
 		-pitch_amount * peek_pitch_degrees,
 		-yaw_amount * peek_yaw_degrees,
@@ -206,7 +236,6 @@ func _edge_amount(normalized_axis: float) -> float:
 	return 0.0
 
 
-# Returns Angle.FRONT/Angle.MACHINE, or -1 if the click is not on a side.
 func _get_side_click_zone(mouse_position: Vector2) -> int:
 	var size := get_viewport().get_visible_rect().size
 	if size.x <= 0.0:
@@ -221,47 +250,230 @@ func _get_side_click_zone(mouse_position: Vector2) -> int:
 
 func _on_dialogue_started(_resource: DialogueResource) -> void:
 	_is_dialogue_active = true
+	force_drop()
 
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	_is_dialogue_active = false
 
-########### Camera items picking up section ##############
 
-func _handle_grab_item() -> void:
-	if _picked_item != null:
-		return
-	
+func _force_drop_before_angle() -> void:
+	force_drop()
+
+
+func _raycast_collider() -> Object:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
-	_ray.global_position = global_position
-	# target_position is in the ray's LOCAL space, so convert the world point
-	_ray.target_position = _ray.to_local(_ray.global_position + _camera.project_ray_normal(mouse_pos) * max_distance)
+	_ray.global_position = _camera.global_position
+	_ray.target_position = _ray.to_local(
+		_ray.global_position + _camera.project_ray_normal(mouse_pos) * max_distance
+	)
 	_ray.force_raycast_update()
-	
 	if not _ray.is_colliding():
-		return
-	
-	var item: Node3D = _ray.get_collider()
-	if (item == null or not item is PickableItem):
-		return
-	
+		return null
+	return _ray.get_collider()
+
+
+## Prefer pickables even if a static obstacle sits in front (e.g. machine body over CupSlot).
+func _raycast_pickable() -> PickableItem:
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var from: Vector3 = _camera.project_ray_origin(mouse_pos)
+	var to: Vector3 = from + _camera.project_ray_normal(mouse_pos) * max_distance
+	var exclude: Array[RID] = []
+	for node in get_tree().get_nodes_in_group("coffee_machine"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			exclude.append((node as CollisionObject3D).get_rid())
+	var space := get_world_3d().direct_space_state
+	for _i in 8:
+		var query := PhysicsRayQueryParameters3D.create(from, to)
+		query.collide_with_areas = false
+		query.collide_with_bodies = true
+		query.exclude = exclude
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			return null
+		var collider: Object = hit.collider
+		if collider is PickableItem:
+			return collider as PickableItem
+		# Skip non-pickable body and continue the ray.
+		if collider is CollisionObject3D:
+			exclude.append((collider as CollisionObject3D).get_rid())
+		else:
+			return null
+	return null
+
+
+func _try_begin_drag() -> bool:
+	if _picked_item != null:
+		return false
+	var item := _raycast_pickable()
+	if item == null:
+		return false
 	_picked_item = item
-	_picked_item.linear_velocity = Vector3.ZERO
-	_picked_item.angular_velocity = Vector3.ZERO
-	_picked_item.set_physics_enabled(false)
-	_drag_height = _picked_item.global_position.y + lift_height
+	# Stay kinematic while dragging so collisions can't flip the cup/topping.
+	if item is ShelfTopping:
+		(item as ShelfTopping).begin_drag()
+	else:
+		_picked_item.freeze = true
+		_picked_item.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+		_picked_item.linear_velocity = Vector3.ZERO
+		_picked_item.angular_velocity = Vector3.ZERO
+		_picked_item.set_physics_enabled(false)
+	_picked_item.global_transform = Transform3D(Basis.IDENTITY, _picked_item.global_position)
+	_drag_from_cup_slot = false
+	# Keep cup at its current height while leaving the slot (don't slam to table under the machine).
+	if item is CoffeeCup:
+		var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
+		if machine != null:
+			# Only a cup that was actually slotted may ignore BodyCollision (pull-out).
+			var was_slotted := machine.get_cup() == item
+			machine.release_cup(item as CoffeeCup)
+			if was_slotted:
+				_drag_from_cup_slot = true
+				_drag_height = item.global_position.y
+			else:
+				_drag_height = _resolve_table_drag_height(_picked_item)
+		else:
+			_drag_height = _resolve_table_drag_height(_picked_item)
+	else:
+		_drag_height = _resolve_table_drag_height(_picked_item)
+	return true
+
+
+## Horizontal drag plane follows the table under the item.
+func _resolve_table_drag_height(item: PickableItem) -> float:
+	return _sample_surface_y(item.global_position, item)
+
+
+func _sample_surface_y(around: Vector3, exclude_item: PickableItem) -> float:
+	var from := Vector3(around.x, around.y + 1.5, around.z)
+	var to := Vector3(around.x, around.y - 3.0, around.z)
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	# Never sit on cups/toppings/machine body — that traps items on the collider.
+	var exclude := _pickable_exclude_rids(exclude_item)
+	for node in get_tree().get_nodes_in_group("coffee_machine"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			exclude.append((node as CollisionObject3D).get_rid())
+	query.exclude = exclude
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		return float(hit.position.y)
+	if table_drag_y >= 0.0:
+		return table_drag_y
+	return around.y
+
+
+func _pickable_exclude_rids(extra: PickableItem) -> Array[RID]:
+	var rids: Array[RID] = []
+	if extra != null:
+		rids.append(extra.get_rid())
+	for node in get_tree().get_nodes_in_group("pickable_cups"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			rids.append((node as CollisionObject3D).get_rid())
+	for node in get_tree().get_nodes_in_group("shelf_toppings"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			rids.append((node as CollisionObject3D).get_rid())
+	return rids
+
+
+## Stop kinematic drag from tunneling through static obstacles (coffee machine, table walls).
+func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableItem) -> Vector3:
+	var motion := Vector3(to.x - from.x, 0.0, to.z - from.z)
+	if motion.length_squared() < 0.000001:
+		return to
+
+	if item is CoffeeCup:
+		_drag_block_shape.radius = 0.14
+	elif item is ShelfTopping:
+		_drag_block_shape.radius = 0.1
+	else:
+		_drag_block_shape.radius = 0.12
+
+	# Cup leaving CupSlot may ignore the machine body, but table walls always block.
+	var ignore_machine := item is CoffeeCup and _drag_from_cup_slot
+
+	var from_inside := _xz_hits_drag_blocker(from, ignore_machine)
+	if from_inside and not ignore_machine:
+		# Already clipped into a blocker: allow motion that moves away from the machine.
+		var machine := get_tree().get_first_node_in_group("coffee_machine") as Node3D
+		if machine != null:
+			var center := machine.global_position
+			var from_d := _xz_dist_sq(from, center)
+			var to_d := _xz_dist_sq(to, center)
+			if to_d >= from_d - 0.0001:
+				# Still never cross table walls while "escaping" the machine.
+				if not _xz_hits_drag_blocker(to, true):
+					return to
+
+	var best := from
+	const STEPS := 10
+	for i in STEPS:
+		var t := float(i + 1) / float(STEPS)
+		var candidate := Vector3(from.x + motion.x * t, from.y, from.z + motion.z * t)
+		if _xz_hits_drag_blocker(candidate, ignore_machine):
+			if from_inside and ignore_machine:
+				continue
+			break
+		best = candidate
+		if from_inside and ignore_machine:
+			break
+	return Vector3(best.x, to.y, best.z)
+
+
+func _xz_dist_sq(a: Vector3, b: Vector3) -> float:
+	var dx := a.x - b.x
+	var dz := a.z - b.z
+	return dx * dx + dz * dz
+
+
+func _machine_exclude_rids() -> Array[RID]:
+	var rids: Array[RID] = []
+	for node in get_tree().get_nodes_in_group("coffee_machine"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			rids.append((node as CollisionObject3D).get_rid())
+	return rids
+
+
+## Layer 2 drag blockers (machine BodyCollision, TableBounds). Never on click layer 1.
+func _xz_hits_drag_blocker(pos: Vector3, ignore_machine: bool = false) -> bool:
+	var params := PhysicsShapeQueryParameters3D.new()
+	params.shape = _drag_block_shape
+	params.transform = Transform3D(Basis.IDENTITY, Vector3(pos.x, pos.y + 0.08, pos.z))
+	params.collision_mask = 2
+	params.collide_with_areas = false
+	params.collide_with_bodies = true
+	if ignore_machine:
+		params.exclude = _machine_exclude_rids()
+	var hits := get_world_3d().direct_space_state.intersect_shape(params, 1)
+	return not hits.is_empty()
+
+
+func _try_click_interactable() -> bool:
+	var collider := _raycast_collider()
+	if collider == null:
+		return false
+	var node: Node = collider as Node
+	while node != null:
+		if node is InteractableComponent and node.has_method("interact"):
+			(node as InteractableComponent).interact()
+			return true
+		node = node.get_parent()
+	return false
 
 
 func _handle_ungrab_item() -> void:
 	if _picked_item == null:
 		return
-	
-	_picked_item.set_physics_enabled(true)
+	var item := _picked_item
 	_picked_item = null
+	_drag_from_cup_slot = false
+	item_dropped.emit(item)
+	# Always return toppings to the shelf slot after any drop (again next frame).
+	if item is ShelfTopping and is_instance_valid(item):
+		var topping := item as ShelfTopping
+		topping.snap_home()
+		topping.call_deferred("snap_home")
 
 
-## Point under the mouse on a horizontal plane at the given world height.
-## Returns a Vector3, or null if the ray never reaches the plane.
 func _get_mouse_point_on_plane(height: float) -> Variant:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	var from: Vector3 = _camera.project_ray_origin(mouse_pos)
