@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xca8ym2kjix6" path="res://code/entities/coffee_machine/coffee_machine.gd" id="1_460vi"]
 [ext_resource type="Script" uid="uid://df31r4tqcum1r" path="res://code/components/interactions/interactable_button_component.gd" id="2_fr07v"]
+[ext_resource type="Script" uid="uid://bh6lqweejuiam" path="res://code/entities/coffee_machine/screen.gd" id="2_lsasg"]
 [ext_resource type="Script" uid="uid://f53o3sf1gtdm" path="res://code/entities/coffee_machine/temperature_gauge.gd" id="3_fr07v"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6t7u1"]
@@ -201,7 +202,7 @@ _surfaces = [{
 "index_count": 90,
 "index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAEAAUAAAAFAAYAAAAGAAcAAAAIAAEAAAAHAAkAAAAKAAgACgALAAgADAAAAAkADAAJAA0ADgAMAA0ADwAOAA0AEAAPAA0AEQAQAA0AEgARAA0AEwASAA0AFAATAA0AFAANABUAFAAVABYAFAAWABcAFAAXABgAGQAUABgAGgAZABgAGwAaABgAHAAbABgAHQAcABgAHgAdABgAHgAYAB8A"),
 "material": SubResource("StandardMaterial3D_3t3ef"),
-"name": "Glass",
+"name": "Placeholder",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 32,
@@ -209,6 +210,8 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_p6h3r")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6xint"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r4yww"]
 resource_name = "Material.001"
@@ -520,6 +523,8 @@ mesh = SubResource("ArrayMesh_r277i")
 [node name="Screen" type="MeshInstance3D" parent="Main_body" unique_id=129668869]
 transform = Transform3D(1.0000005, 0, 0, 0, -1.1920936e-07, 1.0000007, 0, -1.0000007, -1.1920936e-07, 0.0020794412, -0.0011714058, 0.0017140739)
 mesh = SubResource("ArrayMesh_kcc28")
+surface_material_override/1 = SubResource("StandardMaterial3D_6xint")
+script = ExtResource("2_lsasg")
 
 [node name="Button_temp" type="MeshInstance3D" parent="Main_body" unique_id=971363547]
 transform = Transform3D(1.0000005, 0, 0, 0, -4.3711445e-08, -1.0000007, 0, 1.0000007, -4.3711445e-08, 0, -0.001987845, 0.0030355956)
@@ -589,7 +594,7 @@ mesh = SubResource("ArrayMesh_sbku8")
 script = ExtResource("3_fr07v")
 
 [node name="Gauge_needle" type="MeshInstance3D" parent="Main_body/Temperature_gauge" unique_id=991841958]
-transform = Transform3D(-0.10916943, 1.3014012e-08, -9.760507e-09, -9.76051e-09, -0.10916943, -3.8784778e-16, 2.062182e-08, 1.0310907e-08, -0.3459767, -7.450581e-09, 1.4901161e-08, 0)
+transform = Transform3D(-0.107510895, -0.018957056, -1.0605092e-08, 0.018957056, -0.107510895, -9.653725e-09, 2.0308526e-08, 1.3891844e-08, -0.34597665, 0, 1.1175871e-08, 0)
 mesh = SubResource("ArrayMesh_bojju")
 
 [node name="Lever" type="MeshInstance3D" parent="Main_body" unique_id=969022642]

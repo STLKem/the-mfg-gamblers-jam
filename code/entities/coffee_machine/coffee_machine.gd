@@ -10,12 +10,24 @@ const BASES: Array[String] = [
 	"mocha",
 	"macchiato",
 ]
+# should change color type for ImageTexture
+const BASES_SCREEN_SPRITE: Array[Color] = [ 
+	Color(1.0, 0.0, 0.0, 1.0),
+	Color(0.0, 1.0, 0.0, 1.0),
+	Color(0.0, 0.0, 1.0, 1.0),
+	Color(1.0, 1.0, 0.0, 1.0),
+	Color(1.0, 0.0, 1.0, 1.0),
+	Color(0.0, 1.0, 1.0, 1.0)
+]
+
+
 ## How close the cup must be to CupSlot to snap in.
 const CUP_SLOT_SNAP_DISTANCE: float = 0.8
 
 @export var cup_slot_anchor: Marker3D
 
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
+@onready var screen: MeshInstance3D = $Main_body/Screen
 
 var temp_index: int = 0
 var base_index: int = 0
@@ -34,6 +46,9 @@ func _ready() -> void:
 		temp_gauge.set_temp(0)
 	# Defer so button components have joined the group.
 	call_deferred("_connect_buttons")
+	
+	if screen != null and screen.has_method("_change_screen"):
+		screen._change_screen(BASES_SCREEN_SPRITE[0])
 
 
 func _connect_buttons() -> void:
@@ -114,11 +129,14 @@ func _cycle_temp() -> void:
 
 func _prev_coffee() -> void:
 	base_index = (base_index - 1 + BASES.size()) % BASES.size()
-
+	_set_coffee_screen(base_index)
 
 func _next_coffee() -> void:
 	base_index = (base_index + 1) % BASES.size()
+	_set_coffee_screen(base_index)
 
+func _set_coffee_screen(base_number: int):
+	screen._change_screen(BASES_SCREEN_SPRITE[base_number])
 
 func _make_coffee() -> void:
 	if not has_cup():
