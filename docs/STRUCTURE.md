@@ -2,25 +2,25 @@
 
 - `assets`
   - `audio`
-    - `music`
-    - `sfx`
+	- `music`
+	- `sfx`
 - `resources`
   - `audio_bus_layouts`
   - `dialogue_resources`
 - `shaders`
 - `code`
   - `entities`
-    - `player`
-    - `camera_movement`
+	- `player`
+	- `camera_movement`
   - `ui`
   - `components`
   - `abstract`
   - `globals`
   - `game_tree`
   - `worlds`
-    - `des-test`
-    - `test_wyderyn`
-    - `shynor`
+	- `des-test`
+	- `test_wyderyn`
+	- `shynor`
 
 # Description
 
