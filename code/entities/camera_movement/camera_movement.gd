@@ -185,8 +185,9 @@ func _apply_angle(angle: Angle) -> void:
 	
 	_current_angle = angle
 	
-	if _switch_tween != null and _switch_tween.is_running():
+	if _switch_tween != null:
 		_switch_tween.kill()
+		_switch_tween = null
 	
 	_switch_tween = create_tween()
 	_switch_tween.set_trans(Tween.TRANS_CUBIC)
