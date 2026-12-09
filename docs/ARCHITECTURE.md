@@ -145,6 +145,13 @@ Use GlobalSignals.start_balloon(dialogue_resouce, self).
 
 # Conventions
 
+- Don't connect signals in editor, only in code.
+- Don't make groups in editor, they must be created in code and a constant that contains this group name must be created in global_constants.gd.
+- When you make a group, the group name MUST have only the objects of the same type and a clear name that explains what objects are there, 
+this group name MUST be saved in global_constants in const with the name of the group in one/two words and a _GROUP at the end 
+(type must be String) (example const BULLETS_GROUP: String = "bullets".
+- No @tool scripts inside scripts that will be used in a game (any script that will be run in a game), also normally if you want to make a @tool script, please explain the reason to me.
+
 | Thing | Style | Example |
 |-------|-------|---------|
 | files | `snake_case` | `health_component.gd` |
