@@ -508,7 +508,10 @@ height = 0.25
 radius = 0.02
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
-size = Vector3(0.4619751, 0.47978514, 0.6263952)
+size = Vector3(0.41688538, 0.47978514, 0.60008025)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2dd1r"]
+size = Vector3(0.22679138, 0.45251465, 0.6040039)
 
 [node name="Coffee_machine" type="StaticBody3D" unique_id=967153821]
 script = ExtResource("1_460vi")
@@ -606,5 +609,9 @@ transform = Transform3D(0.0070710676, 0.0070710676, 0, 8.4293705e-10, -8.4293705
 shape = SubResource("CylinderShape3D_hrijv")
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005279541, 0.035107415, 0.09407408)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0028915405, 0.035107415, 0.09919233)
 shape = SubResource("BoxShape3D_body")
+
+[node name="CupCollision" type="CollisionShape3D" parent="." unique_id=73398838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.086586, 0.024597168, 0.099853516)
+shape = SubResource("BoxShape3D_2dd1r")
