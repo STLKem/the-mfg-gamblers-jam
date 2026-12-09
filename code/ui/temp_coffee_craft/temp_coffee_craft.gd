@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-# Temp buttons to brew and give coffee until the real machine is ready.
+# Temp brew UI on machine angle. Give button on counter angle.
 
 var _bases: Array[String] = [
 	"espresso",
@@ -17,21 +17,38 @@ var _toppings: Array[String] = [
 	"cinnamon",
 ]
 
-@onready var _current_label: Label = $Root/Panel/VBox/CurrentLabel
-@onready var _needed_label: Label = $Root/Panel/VBox/NeededLabel
-@onready var _base_row: HBoxContainer = $Root/Panel/VBox/BaseRow
-@onready var _topping_row: HBoxContainer = $Root/Panel/VBox/ToppingRow
-@onready var _give_button: Button = $Root/Panel/VBox/GiveButton
+@onready var _brew_root: Control = $BrewRoot
+@onready var _give_root: Control = $GiveRoot
+@onready var _current_label: Label = $BrewRoot/Panel/VBox/CurrentLabel
+@onready var _base_row: HBoxContainer = $BrewRoot/Panel/VBox/BaseRow
+@onready var _topping_row: HBoxContainer = $BrewRoot/Panel/VBox/ToppingRow
+@onready var _give_button: Button = $GiveRoot/GiveButton
 
 
 func _ready() -> void:
 	_build_base_buttons()
 	_build_topping_buttons()
 	_give_button.pressed.connect(_on_give_pressed)
-	$Root/Panel/VBox/ClearButton.pressed.connect(_on_clear_pressed)
+	$BrewRoot/Panel/VBox/ClearButton.pressed.connect(_on_clear_pressed)
 	CoffeeManager.current_coffee_updated.connect(_on_current_updated)
 	CoffeeManager.coffee_changed.connect(_on_needed_updated)
 	_refresh_labels()
+	call_deferred("_bind_camera")
+
+
+func _bind_camera() -> void:
+	var camera := get_tree().get_first_node_in_group("camera_movement") as CameraMovement
+	if camera == null:
+		_brew_root.visible = false
+		_give_root.visible = false
+		return
+	camera.angle_changed.connect(_on_camera_angle_changed)
+	_on_camera_angle_changed(camera.get_current_angle())
+
+
+func _on_camera_angle_changed(angle: CameraMovement.Angle) -> void:
+	_brew_root.visible = angle == CameraMovement.Angle.MACHINE
+	_give_root.visible = angle == CameraMovement.Angle.FRONT
 
 
 func _build_base_buttons() -> void:
@@ -79,10 +96,8 @@ func _on_needed_updated(_value: String) -> void:
 
 func _refresh_labels() -> void:
 	var current := CoffeeManager.coffee_current
-	var needed := CoffeeManager.coffee_needed
 	_current_label.text = "Brewed: %s" % (current if not current.is_empty() else "-")
-	_needed_label.text = "Ordered: %s" % (needed if not needed.is_empty() else "-")
-	_give_button.disabled = current.is_empty() or needed.is_empty()
+	_give_button.disabled = current.is_empty() or CoffeeManager.coffee_needed.is_empty()
 
 
 func _find_active_npc() -> TrialNpc:

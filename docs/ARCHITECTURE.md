@@ -15,10 +15,10 @@ This document describes how the project is structured: the main classes, how the
 |-------|------|----------------|
 | `GameTree` | Node | Entry point. Loads levels, updates UI. |
 | `CameraMovement` | Node3D | Fixed barista camera with two angles (front and coffee machine). Edge peek and A/D to switch. See `code/entities/camera_movement/`. Set the two markers in the world scene. |
-| `TrialNpc` | Node3D | 2.5D clickable customer: places coffee orders via dialogue, DropZone for future drag-drop, patience timeout. Lives in `code/entities/trial_npc/`. |
-| `OrderBoard` | Node3D | Front-counter 3D order ticket; visible only from the FRONT camera angle. Lives in `code/entities/order_board/`. |
-| `PatienceMeter` | CanvasLayer | Always-on patience HUD. Lives in `code/ui/patience_meter/`. |
-| `TempCoffeeCraft` | CanvasLayer | Temporary brew/give buttons (no drag-drop yet). Lives in `code/ui/temp_coffee_craft/`. |
+| `TrialNpc` | Node3D | 2.5D clickable customer: places coffee orders via dialogue, DropZone for future drag-drop, patience timeout.`code/entities/trial_npc/`. |
+| `OrderBoard` | Node3D | Front-counter 3D order ticket (always on the counter). `code/entities/order_board/`. |
+| `PatienceMeter` | CanvasLayer | Always-on patience HUD.`code/ui/patience_meter/`. |
+| `TempCoffeeCraft` | CanvasLayer | Temporary brew/give buttons (no drag-drop yet).`code/ui/temp_coffee_craft/`. |
 
 # Class relationships
 

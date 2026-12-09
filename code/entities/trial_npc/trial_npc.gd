@@ -12,12 +12,12 @@ const START_CUE := "start"
 @export var drink_menu: PackedStringArray = PackedStringArray([
 	"espresso",
 	"latte",
-	"cappuccino",
-	"americano",
+	"cappuccino-caramel",
+	"americano-caramel",
 	"mocha",
 	"latte-caramel",
 ])
-@export var patience_seconds: float = 45.0
+@export var patience_seconds: float = 15.0
 
 @onready var _click_body: StaticBody3D = $ClickBody
 
@@ -131,13 +131,7 @@ func _on_patience_expired() -> void:
 	_start_dialogue(TOO_SLOW_CUE)
 
 
-func _on_click_body_input_event(
-	_camera: Node,
-	event: InputEvent,
-	_position: Vector3,
-	_normal: Vector3,
-	_shape_idx: int
-) -> void:
+func _on_click_body_input_event(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if _is_resolving or _is_in_dialogue or _has_ordered:
 		return
 	if event is InputEventMouseButton:
