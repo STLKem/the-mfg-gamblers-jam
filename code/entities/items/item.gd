@@ -3,7 +3,8 @@ extends RigidBody3D
 class_name Item
 
 @export var id: StringName
-@export var tags: Array[StringName] = []
+
+var tags: Array[StringName] = []
 
 ## used only to save the gravity scale
 var _gravity_scale: float
