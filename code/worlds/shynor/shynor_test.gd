@@ -65,6 +65,7 @@ func _spawn_cup() -> void:
 func _on_camera_angle_changed(angle: CameraMovement.Angle) -> void:
 	if _cup == null or not is_instance_valid(_cup):
 		return
+	
 	_camera_movement.force_drop()
 	if angle == CameraMovement.Angle.FRONT:
 		_machine_park_pose = _cup.global_transform
