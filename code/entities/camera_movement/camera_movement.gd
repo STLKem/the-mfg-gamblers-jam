@@ -182,18 +182,17 @@ func _apply_angle(angle: Angle) -> void:
 	var target_marker := _get_marker(angle)
 	if target_marker == null:
 		return
-
+	
 	_current_angle = angle
-	angle_changed.emit(angle)
-
+	
 	if _switch_tween != null and _switch_tween.is_running():
 		_switch_tween.kill()
-
+	
 	_switch_tween = create_tween()
 	_switch_tween.set_trans(Tween.TRANS_CUBIC)
 	_switch_tween.set_ease(Tween.EASE_IN_OUT)
 	_switch_tween.tween_property(self, "global_transform", target_marker.global_transform, switch_duration)
-
+	_switch_tween.finished.connect(func(): angle_changed.emit(angle))
 
 func _get_marker(angle: Angle) -> Marker3D:
 	match angle:
