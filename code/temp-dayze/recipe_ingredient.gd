@@ -1,5 +1,4 @@
 class_name RecipeIngredient
-extends Resource
 
 # i made this incase we'd use the quantity, cuz i was thinkin right
 # if the resource defined its own quantity, then it would be hard coded wouldnt it
