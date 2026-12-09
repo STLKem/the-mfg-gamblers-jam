@@ -1,7 +1,10 @@
-[gd_scene format=3 uid="uid://f3xki7s31vnk"]
+[gd_scene load_steps=12 format=3 uid="uid://f3xki7s31vnk"]
 
 [ext_resource type="Script" uid="uid://dj10ac7jhcesw" path="res://code/worlds/shynor/shynor_test.gd" id="1_shynor_test"]
 [ext_resource type="PackedScene" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_camera_movement"]
+[ext_resource type="PackedScene" path="res://code/entities/order_board/order_board.tscn" id="3_order_board"]
+[ext_resource type="PackedScene" path="res://code/ui/patience_meter/patience_meter.tscn" id="4_patience"]
+[ext_resource type="PackedScene" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="5_craft"]
 
 [sub_resource type="BoxMesh" id="MeshFloor"]
 size = Vector3(14, 0.1, 10)
@@ -26,60 +29,54 @@ top_radius = 0.28
 bottom_radius = 0.32
 height = 0.7
 
-[sub_resource type="CapsuleMesh" id="MeshNpc"]
-radius = 0.28
-height = 1.5
-
-[sub_resource type="StandardMaterial3D" id="MatNpc"]
-albedo_color = Color(0.65, 0.45, 0.4, 1)
-
-[node name="ShynorTest" type="Node3D" unique_id=1544910528]
+[node name="ShynorTest" type="Node3D"]
 script = ExtResource("1_shynor_test")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1283853165]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 2, 6, 3)
 shadow_enabled = true
 
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=1124903252]
+[node name="Floor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("MeshFloor")
 surface_material_override/0 = SubResource("MatFloor")
 
-[node name="FrontCounter" type="MeshInstance3D" parent="." unique_id=350597076]
+[node name="FrontCounter" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.55, 0)
 mesh = SubResource("MeshFrontCounter")
 surface_material_override/0 = SubResource("MatCounter")
 
-[node name="MachineCounter" type="MeshInstance3D" parent="." unique_id=2113058834]
+[node name="MachineCounter" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.6, 2.1010253)
 mesh = SubResource("MeshMachineCounter")
 surface_material_override/0 = SubResource("MatMachine")
 
-[node name="CoffeeMachine" type="MeshInstance3D" parent="." unique_id=105404784]
+[node name="CoffeeMachine" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.55, 0.9)
 mesh = SubResource("MeshMachineBody")
 surface_material_override/0 = SubResource("MatMachine")
 
-[node name="NpcStubA" type="MeshInstance3D" parent="." unique_id=2067985705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.75, -1.6)
-mesh = SubResource("MeshNpc")
-surface_material_override/0 = SubResource("MatNpc")
+[node name="NpcSpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.0, -1.7)
+gizmo_extents = 0.4
 
-[node name="NpcStubB" type="MeshInstance3D" parent="." unique_id=470097589]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.75, -1.8)
-mesh = SubResource("MeshNpc")
-surface_material_override/0 = SubResource("MatNpc")
+[node name="OrderBoard" parent="." instance=ExtResource("3_order_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.45, -0.32)
 
-[node name="CameraAngles" type="Node3D" parent="." unique_id=1584678623]
+[node name="CameraAngles" type="Node3D" parent="."]
 
-[node name="FrontMarker" type="Marker3D" parent="CameraAngles" unique_id=1302071595]
+[node name="FrontMarker" type="Marker3D" parent="CameraAngles"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 1.85)
 gizmo_extents = 0.35
 
-[node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=362960300]
+[node name="MachineMarker" type="Marker3D" parent="CameraAngles"]
 transform = Transform3D(-4.3711392e-08, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, -4.3711392e-08, 2.0441284, 1.5, 2.1398234)
 gizmo_extents = 0.35
 
-[node name="CameraMovement" parent="." unique_id=804601795 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_camera_movement")]
+[node name="CameraMovement" parent="." node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_camera_movement")]
 front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
+
+[node name="PatienceMeter" parent="." instance=ExtResource("4_patience")]
+
+[node name="TempCoffeeCraft" parent="." instance=ExtResource("5_craft")]
