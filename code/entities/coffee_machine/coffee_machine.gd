@@ -1,0 +1,143 @@
+class_name CoffeeMachine
+extends StaticBody3D
+
+const TEMP_NAMES: Array[String] = ["cold", "room", "hot"]
+const BASES: Array[String] = [
+	"espresso",
+	"latte",
+	"cappuccino",
+	"americano",
+	"mocha",
+	"macchiato",
+]
+## How close the cup must be to CupSlot to snap in.
+const CUP_SLOT_SNAP_DISTANCE: float = 0.8
+
+@export var cup_slot_anchor: Marker3D
+
+@onready var temp_gauge: Node = $Main_body/Temperature_gauge
+
+var temp_index: int = 0
+var base_index: int = 0
+var _slotted_cup: CoffeeCup = null
+var _cup_slot_marker: Marker3D
+
+
+func _ready() -> void:
+	add_to_group("coffee_machine")
+	# Layer 2 = drag obstacle only. Stay off layer 1 so mouse can still pick the cup in the slot.
+	collision_layer = 2
+	collision_mask = 0
+	_ensure_cup_slot_marker()
+	if temp_gauge != null and temp_gauge.has_method("set_temp"):
+		temp_gauge.max_temp = 2
+		temp_gauge.set_temp(0)
+	# Defer so button components have joined the group.
+	call_deferred("_connect_buttons")
+
+
+func _connect_buttons() -> void:
+	for item in get_tree().get_nodes_in_group(GlobalConstants.COFFEE_BUTTONS_GROUP):
+		if not (item is Node) or not is_ancestor_of(item):
+			continue
+		if item.has_signal("button_pressed") and not item.button_pressed.is_connected(_on_button_pressed):
+			item.button_pressed.connect(_on_button_pressed)
+
+
+func _on_button_pressed(button_number: int) -> void:
+	match button_number:
+		0:
+			pass # time travel noop
+		1:
+			_cycle_temp()
+		2:
+			_prev_coffee()
+		3:
+			_next_coffee()
+		4:
+			_make_coffee()
+
+
+func get_slot_transform() -> Transform3D:
+	_ensure_cup_slot_marker()
+	return _cup_slot_marker.global_transform
+
+
+func try_snap_cup(cup: CoffeeCup) -> bool:
+	if cup == null:
+		return false
+	_ensure_cup_slot_marker()
+	if _slotted_cup != null and is_instance_valid(_slotted_cup) and _slotted_cup != cup:
+		return false
+	_slotted_cup = cup
+	# Exact CupSlot pose — do not raycast onto the table.
+	cup.place_upright_at(_cup_slot_marker.global_position)
+	return true
+
+
+func release_cup(cup: CoffeeCup) -> void:
+	if _slotted_cup == cup:
+		_slotted_cup = null
+
+
+func has_cup() -> bool:
+	return _slotted_cup != null and is_instance_valid(_slotted_cup)
+
+
+func get_cup() -> CoffeeCup:
+	if has_cup():
+		return _slotted_cup
+	return null
+
+
+func is_near_slot(world_pos: Vector3, max_distance: float = CUP_SLOT_SNAP_DISTANCE) -> bool:
+	_ensure_cup_slot_marker()
+	# XZ only — cup sits on the table, slot Y differs, 3D distance falsely fails snap.
+	var slot := _cup_slot_marker.global_position
+	var dx := world_pos.x - slot.x
+	var dz := world_pos.z - slot.z
+	return dx * dx + dz * dz <= max_distance * max_distance
+
+
+func is_cup_near_slot(cup: CoffeeCup, max_distance: float = CUP_SLOT_SNAP_DISTANCE) -> bool:
+	if cup == null:
+		return false
+	return is_near_slot(cup.global_position, max_distance)
+
+
+func _cycle_temp() -> void:
+	if temp_gauge != null and temp_gauge.has_method("raise_temp"):
+		temp_index = int(temp_gauge.raise_temp())
+	else:
+		temp_index = (temp_index + 1) % TEMP_NAMES.size()
+
+
+func _prev_coffee() -> void:
+	base_index = (base_index - 1 + BASES.size()) % BASES.size()
+
+
+func _next_coffee() -> void:
+	base_index = (base_index + 1) % BASES.size()
+
+
+func _make_coffee() -> void:
+	if not has_cup():
+		return
+	var cup := _slotted_cup
+	var temp_name := TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
+	var base_name := BASES[clampi(base_index, 0, BASES.size() - 1)]
+	# Re-brew replaces whatever was in the cup (including topping).
+	cup.apply_brew(temp_name, base_name)
+
+
+func _ensure_cup_slot_marker() -> void:
+	if cup_slot_anchor != null:
+		_cup_slot_marker = cup_slot_anchor
+		return
+	_cup_slot_marker = get_node_or_null("CupSlotMarker") as Marker3D
+	if _cup_slot_marker != null:
+		return
+	_cup_slot_marker = Marker3D.new()
+	_cup_slot_marker.name = "CupSlotMarker"
+	_cup_slot_marker.position = Vector3(0.0, 0.1, 0.4)
+	add_child(_cup_slot_marker)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://swubjhs08x2u"]
 
 [ext_resource type="PackedScene" uid="uid://bnkvuevv6x0ud" path="res://code/entities/player/player.tscn" id="1_yuu5u"]
-[ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/Coffee machine/coffee_machine.tscn" id="2_w0omd"]
+[ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="2_w0omd"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_xepy2"]
 size = Vector3(20, 0.1, 20)

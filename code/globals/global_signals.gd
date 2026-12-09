@@ -21,3 +21,6 @@ signal patience_updated(ratio: float)
 
 ## spawn the next npc
 signal request_next_npc
+
+## cup was served / consumed and should respawn empty
+signal cup_consumed

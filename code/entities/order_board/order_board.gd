@@ -17,4 +17,5 @@ func _update_label(recipe: String) -> void:
 	if recipe.is_empty():
 		_label.text = "ORDER\n---"
 	else:
-		_label.text = "ORDER\n%s" % recipe.replace("-", "\n+")
+		# Full order: hot-latte-caramel → lines for each part.
+		_label.text = "ORDER\n%s" % recipe.replace("-", "\n")

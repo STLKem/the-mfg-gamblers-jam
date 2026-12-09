@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://dtihnynt3b8q3"]
 
-[ext_resource type="Script" uid="uid://xca8ym2kjix6" path="res://code/entities/Coffee machine/coffee_machine.gd" id="1_460vi"]
+[ext_resource type="Script" uid="uid://xca8ym2kjix6" path="res://code/entities/coffee_machine/coffee_machine.gd" id="1_460vi"]
 [ext_resource type="Script" uid="uid://df31r4tqcum1r" path="res://code/components/interactions/interactable_button_component.gd" id="2_fr07v"]
-[ext_resource type="Script" uid="uid://f53o3sf1gtdm" path="res://code/entities/Coffee machine/temperature_gauge.gd" id="3_fr07v"]
+[ext_resource type="Script" uid="uid://f53o3sf1gtdm" path="res://code/entities/coffee_machine/temperature_gauge.gd" id="3_fr07v"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6t7u1"]
 resource_name = "Material"
@@ -507,6 +507,9 @@ shadow_mesh = SubResource("ArrayMesh_40o2l")
 height = 0.25
 radius = 0.02
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.4619751, 0.47978514, 0.6263952)
+
 [node name="Coffee_machine" type="StaticBody3D" unique_id=967153821]
 script = ExtResource("1_460vi")
 
@@ -540,7 +543,7 @@ mesh = SubResource("ArrayMesh_2ruwg")
 transform = Transform3D(1.0000004, 0, 0, 0, 1.0000002, -4.2632564e-14, 0, 4.2632564e-14, 1.0000002, 0, 4.768375e-11, -0.00040000014)
 priority = 4
 script = ExtResource("2_fr07v")
-button_number = 1
+button_number = 4
 metadata/_custom_type_script = "uid://df31r4tqcum1r"
 
 [node name="Collision_button" type="CollisionShape3D" parent="Main_body/Button_coffee_make/InteractableButtonComponent" unique_id=434064926]
@@ -601,3 +604,7 @@ metadata/_custom_type_script = "uid://df31r4tqcum1r"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Main_body/Lever/InteractableButtonComponent2" unique_id=200702136]
 transform = Transform3D(0.0070710676, 0.0070710676, 0, 8.4293705e-10, -8.4293705e-10, -0.01, -0.0070710676, 0.0070710676, -1.192093e-09, 0.0017883882, 0.0024999997, 0.0022883883)
 shape = SubResource("CylinderShape3D_hrijv")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005279541, 0.035107415, 0.09407408)
+shape = SubResource("BoxShape3D_body")

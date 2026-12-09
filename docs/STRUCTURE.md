@@ -14,6 +14,10 @@
     - `camera_movement`
     - `trial_npc`
     - `order_board`
+    - `coffee_machine`
+    - `items`
+      - `pickable_items`
+    - `topping_shelf`
   - `ui`
     - `dialogue_baloon`
     - `main_menu`
@@ -83,10 +87,13 @@ Every new entity must have a new directory for it. For example `Player` will hav
 
 | Entity | Path | Role |
 |--------|------|------|
-| `Player` | `code/entities/player/` | Legacy FPS controller (unused by the shynor barista test) |
-| `CameraMovement` | `code/entities/camera_movement/` | Fixed barista camera with two angles (front and machine) |
-| `TrialNpc` | `code/entities/trial_npc/` | Trial customer (click dialogue, order, DropZone stub) |
+| `Player` | `code/entities/player/` | Legacy FPS controller (plusplus_test machine raycast) |
+| `CameraMovement` | `code/entities/camera_movement/` | Barista camera: angles + LMB drag/click |
+| `TrialNpc` | `code/entities/trial_npc/` | Customer order + drop serve |
 | `OrderBoard` | `code/entities/order_board/` | 3D order ticket on the front counter |
+| `CoffeeMachine` | `code/entities/coffee_machine/` | Brew UI (temp/base/brew) + CupSlot |
+| `ToppingShelf` | `code/entities/topping_shelf/` | Placeholder 3D toppings beside machine |
+| `CoffeeCup` | `code/entities/items/` | Single drag cup with brew state |
 
 ### code/ui
 
@@ -99,7 +106,7 @@ Each scene/element must have its own directory.
 | `MainMenu` | `code/ui/main_menu/` | Main menu |
 | `QuotaUI` | `code/ui/quota_ui/` | Daily coffee quota (not wired into order flow yet) |
 | `PatienceMeter` | `code/ui/patience_meter/` | Always-on order patience bar |
-| `TempCoffeeCraft` | `code/ui/temp_coffee_craft/` | Temporary brew/give buttons until #49/#52 |
+| `TempCoffeeCraft` | `code/ui/temp_coffee_craft/` | Legacy HUD brew (unused on shynor; 3D machine replaced it) |
 | `ScreenFade` | `code/ui/screen_fade/` | Fade overlay |
 | `VolumeSlider` | `code/ui/volume_slider/` | Audio volume control |
 
@@ -137,4 +144,5 @@ Scratch and test levels. Each person/feature gets a subdirectory under `code/wor
 |-------|------|------|
 | `des-test` | `code/worlds/des-test/` | Dialogue / des scratch |
 | `test_wyderyn` | `code/worlds/test_wyderyn/` | Audio settings scratch |
-| `shynor` | `code/worlds/shynor/` | Barista camera + trial NPC order loop (`shynor_test.tscn` + `shynor_test.gd`) |
+| `shynor` | `code/worlds/shynor/` | Full barista loop: machine, toppings, ServeSpot, NPC orders |
+| `plusplus_test` | `code/worlds/plusplus_test/` | FPS player + coffee machine button raycast scratch |
