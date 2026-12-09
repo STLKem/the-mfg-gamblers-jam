@@ -26,6 +26,7 @@ var _is_dialogue_active: bool = false
 
 
 func _ready() -> void:
+	add_to_group("camera_movement")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if DialogueManager != null:
 		DialogueManager.dialogue_started.connect(_on_dialogue_started)
@@ -102,6 +103,31 @@ func snap_to_angle(angle: Angle) -> void:
 	_current_angle = angle
 	global_transform = target_marker.global_transform
 	_camera.make_current()
+
+
+# Same as set_angle, but works even during dialogue (used on timeout).
+func force_set_angle(angle: Angle) -> void:
+	if angle == _current_angle:
+		return
+
+	var target_marker := _get_marker(angle)
+	if target_marker == null:
+		return
+
+	_current_angle = angle
+	angle_changed.emit(angle)
+
+	if _switch_tween != null and _switch_tween.is_running():
+		_switch_tween.kill()
+
+	_switch_tween = create_tween()
+	_switch_tween.set_trans(Tween.TRANS_CUBIC)
+	_switch_tween.set_ease(Tween.EASE_IN_OUT)
+	_switch_tween.tween_property(self, "global_transform", target_marker.global_transform, switch_duration)
+
+
+func get_current_angle() -> Angle:
+	return _current_angle
 
 
 func _get_marker(angle: Angle) -> Marker3D:
