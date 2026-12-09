@@ -82,6 +82,10 @@ func _physics_process(delta: float) -> void:
 		target_xz = _clamp_drag_through_obstacles(from_xz, target_xz, _picked_item)
 		var surface_y := _sample_surface_y(target_xz, _picked_item)
 		var lift := topping_lift_height if _picked_item is ShelfTopping else lift_height
+		if _picked_item is CoffeeCup:
+			var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
+			if machine != null and machine.is_in_coffee_machine(target_xz):
+				surface_y = maxf(surface_y, machine.get_body_lift_y())
 		var next := Vector3(target_xz.x, surface_y + lift, target_xz.z)
 		_picked_item.global_transform = Transform3D(Basis.IDENTITY, next)
 
@@ -378,11 +382,30 @@ func _pickable_exclude_rids(extra: PickableItem) -> Array[RID]:
 ## Stop kinematic drag from tunneling through static obstacles (coffee machine, table walls).
 func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableItem) -> Vector3:
 	var motion := Vector3(to.x - from.x, 0.0, to.z - from.z)
+
+	#cap per-frame travel to avoid stepping over thin walls
+	const MAX_DRAG_STEP := 0.5
+	motion = motion.limit_length(MAX_DRAG_STEP)
 	if motion.length_squared() < 0.000001:
 		return to
 
 	if item is CoffeeCup:
 		_drag_block_shape.radius = 0.14
+
+		# Walk cup's path in small slices and stop at the first blocked on
+		const PATH_SLICES := 10
+		var furthest_free_pos := from
+		for slice in PATH_SLICES:
+			var path_fraction := float(slice + 1) / float(PATH_SLICES)
+			var test_pos := Vector3(
+				from.x + motion.x * path_fraction,
+				from.y,
+				from.z + motion.z * path_fraction
+			)
+			if _cup_blocked_at(test_pos):
+				break
+			furthest_free_pos = test_pos
+		return Vector3(furthest_free_pos.x, to.y, furthest_free_pos.z)
 	elif item is ShelfTopping:
 		_drag_block_shape.radius = 0.1
 	else:
@@ -479,3 +502,12 @@ func _get_mouse_point_on_plane(height: float) -> Variant:
 	var from: Vector3 = _camera.project_ray_origin(mouse_pos)
 	var dir: Vector3 = _camera.project_ray_normal(mouse_pos)
 	return Plane(Vector3.UP, height).intersects_ray(from, dir)
+
+'''
+umidh contributions (please feel free to move location if this spot is not appropriate)
+'''
+func _cup_blocked_at(pos: Vector3) -> bool: 
+	if _xz_hits_drag_blocker(pos, true):
+		return true
+	var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
+	return machine != null and machine.blocks_cup(pos, _drag_block_shape.radius)
