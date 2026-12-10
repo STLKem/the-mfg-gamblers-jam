@@ -20,16 +20,25 @@ func _ready() -> void:
 	circle.visible = false
 	cross.visible = false
 
-func get_label():
+# returns text of button
+func get_label() -> String:
 	return self.text
 
-func set_label(value: String):
+# sets text of button to value
+func set_label(value: String) -> void:
 	self.text = value
 
-func get_state():
+## returns state of button in [-1, 0, 1].
+## -1 is unselected, 0 is false selected, 1 is true selected
+func get_state() -> int:
 	return self.state
 
-func set_state(value: int):
+## sets state of button to given value in [-1, 0, 1].
+## -1 is unselected, 0 is false selected, 1 is true selected
+func set_state(value: int) -> void:
+	if self.disabled:
+		return
+	
 	if value in range(-1, 2):
 		self.state = value
 
