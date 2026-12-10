@@ -328,18 +328,8 @@ func _try_begin_drag() -> bool:
 	if item is CoffeeCup:
 		var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
 		if machine != null:
-			# Only a cup that was actually slotted may ignore BodyCollision (pull-out).
-			var was_slotted := machine.get_cup() == item
 			machine.release_cup(item as CoffeeCup)
-			if was_slotted:
-				_drag_from_cup_slot = true
-				_drag_height = item.global_position.y
-			else:
-				_drag_height = _resolve_table_drag_height(_picked_item)
-		else:
-			_drag_height = _resolve_table_drag_height(_picked_item)
-	else:
-		_drag_height = _resolve_table_drag_height(_picked_item)
+	_drag_height = _resolve_table_drag_height(_picked_item)
 	return true
 
 
