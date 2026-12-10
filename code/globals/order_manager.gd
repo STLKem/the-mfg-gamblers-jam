@@ -1,20 +1,26 @@
 extends Node
 
+############################################################################
 ## SIGNALS
+############################################################################
 signal new_order(recipe: String)
 
-
+############################################################################
 ## CONSTS...?
+############################################################################
 
 
-
+############################################################################
 ## GLOBALS
+############################################################################
 var _order_temp: String = ""
 var _order_base: String = ""
 var _order_topping: String = ""
 var _order_str: String = ""
 
+############################################################################
 ## FUNCS
+############################################################################
 # creates order
 func place_order(recipe: String) -> String:
 
@@ -37,4 +43,4 @@ func clear_order() -> void:
 	_order_str = ""
 
 	# TODO: add logic to clear menu
-	# TODO con't: should be hooked into when customer recieves their cawfee
+	# TODO con't: should be hooked into when customer recieves their cawfeh
