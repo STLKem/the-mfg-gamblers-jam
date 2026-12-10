@@ -10,6 +10,7 @@ func _ready() -> void:
 
 
 func _on_coffee_changed(new_coffee: String) -> void:
+	print("LOGGING order_board.gd: new_coffee ", new_coffee)
 	_update_label(new_coffee)
 
 
