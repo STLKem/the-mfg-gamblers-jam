@@ -32,6 +32,7 @@ const SPOKEN_NAMES: Dictionary[String, String] = {
 	"glimglam": "glimglam milk",
 	"fleeble": "fleeble milk",
 	"snarfbeast": "snarfbeast milk",
+	"future_eggnog": "future eggnog",
 }
 
 
