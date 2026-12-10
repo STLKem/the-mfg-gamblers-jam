@@ -130,7 +130,7 @@ func _resolve_cup_drop(cup: CoffeeCup) -> void:
 		_place_cup_at(_serve_spot.global_transform, true)
 		return
 
-	if _coffee_machine.is_cup_near_slot(cup) and _coffee_machine.try_snap_cup(cup):
+	if _coffee_machine.is_in_coffee_machine(cup.global_position) and _coffee_machine.try_snap_cup(cup):
 		_machine_park_pose = cup.global_transform
 		_park_pose_valid = true
 		return
