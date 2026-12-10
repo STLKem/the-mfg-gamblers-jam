@@ -3,7 +3,7 @@ extends Node
 ############################################################################
 ## SIGNALS
 ############################################################################
-signal new_order(recipe: String)
+signal order_changed(recipe: String)
 
 ############################################################################
 ## CONSTS...?
@@ -13,10 +13,7 @@ signal new_order(recipe: String)
 ############################################################################
 ## GLOBALS
 ############################################################################
-var _order_temp: String = ""
-var _order_base: String = ""
-var _order_topping: String = ""
-var _order_str: String = ""
+var _order: CoffeeRecipe
 
 ############################################################################
 ## FUNCS
@@ -37,10 +34,9 @@ func place_order(recipe: String) -> String:
 
 # self-explanatory
 func clear_order() -> void:
-	_order_temp = ""
-	_order_base = ""
-	_order_topping = ""
-	_order_str = ""
-
-	# TODO: add logic to clear menu
+	_order = null
+	# clears current cup too, unsure if right choice but it feels right rn
+	CoffeeManager.clear_order()  
+	order_changed.emit("")
+	# TODO: add logic to clear the menu UI element
 	# TODO con't: should be hooked into when customer recieves their cawfeh
