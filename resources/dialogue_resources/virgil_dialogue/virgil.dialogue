@@ -1,0 +1,110 @@
+~ start
+Virgil: placeholder greeting
+=> END
+
+~ order_incorrect
+Virgil: placeholder incorrect order
+=> END
+
+~ order_correct
+Virgil: placeholder correct order
+ - Option 1
+	=> branch_1A
+ - Option 2
+	=> branch_1B
+ - Option 3
+	=> branch_1C
+
+~ branch_1A
+Player: placeholder dialogue 1A
+Virgil: placeholder response 1A
+ - Option 1
+	=> branch_2A
+ - Option 2
+	=> branch_2B
+
+~ branch_1B
+Player: placeholder dialogue 1B
+Virgil: placeholder response 1B
+ - Option 1
+	=> branch_2C
+ - Option 2
+	=> branch_2D
+
+~ branch_1C
+Player: placeholder dialogue 1C
+Virgil: placeholder response 1C
+ - Option 1
+	=> branch_2E
+ - Option 2
+	=> branch_2F
+
+
+
+~ branch_2A
+Player: placeholder dialogue 2A
+Virgil: placeholder response 2A
+ - Option 1
+	Player: placeholder dialogue 3A (rev 2)
+ - Option 2
+	Player: placeholder dialogue 3B (rev 2)
+=> branch_final_rev_2
+
+~ branch_2B
+Player: placeholder dialogue 2B
+Virgil: placeholder response 2B
+ - Option 1
+	Player: placeholder dialogue 3C (rev 3)
+ - Option 2
+	Player: placeholder dialogue 3D (rev 3)
+=> branch_final_rev_3
+
+~ branch_2C
+Player: placeholder dialogue 2C
+Virgil: placeholder response 2C
+ - Option 1
+	Player: placeholder dialogue 3E (rev 1)
+ - Option 2
+	Player: placeholder dialogue 3F (rev 1)
+=> branch_final_rev_1
+
+~ branch_2D
+Player: placeholder dialogue 2D
+Virgil: placeholder response 2D
+ - Option 1
+	Player: placeholder dialogue 3G (rev denied)
+ - Option 2
+	Player: placeholder dialogue 3H (rev denied)
+=> branch_deny_rev
+
+~ branch_2E
+Player: placeholder dialogue 2E
+Virgil: placeholder response 2E
+ - Option 1
+	Player: placeholder dialogue 3I (rev 1)
+ - Option 2
+	Player: placeholder dialogue 3J (rev 1)
+=> branch_final_rev_1
+
+~ branch_2F
+Player: placeholder dialogue 2F
+Virgil: placeholder response 2F
+ - Option 1
+	Player: placeholder dialogue 3K (rev 3)
+ - Option 2
+	Player: placeholder dialogue 3L (rev 3)
+=> branch_final_rev_3
+
+
+
+~ branch_final_rev_1
+=> END
+
+~ branch_final_rev_2
+=> END
+
+~ branch_final_rev_3
+=> END
+
+~ branch_deny_rev
+=> END

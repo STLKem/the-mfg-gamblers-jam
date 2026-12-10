@@ -1,0 +1,110 @@
+~ start
+Vivienne: placeholder greeting
+=> END
+
+~ order_incorrect
+Vivienne: placeholder incorrect order
+=> END
+
+~ order_correct
+Vivienne: placeholder correct order
+ - Option 1
+	=> branch_1A
+ - Option 2
+	=> branch_1B
+ - Option 3
+	=> branch_1C
+
+~ branch_1A
+Player: placeholder dialogue 1A
+Vivienne: placeholder response 1A
+ - Option 1
+	=> branch_2A
+ - Option 2
+	=> branch_2B
+
+~ branch_1B
+Player: placeholder dialogue 1B
+Vivienne: placeholder response 1B
+ - Option 1
+	=> branch_2C
+ - Option 2
+	=> branch_2D
+
+~ branch_1C
+Player: placeholder dialogue 1C
+Vivienne: placeholder response 1C
+ - Option 1
+	=> branch_2E
+ - Option 2
+	=> branch_2F
+
+
+
+~ branch_2A
+Player: placeholder dialogue 2A
+Vivienne: placeholder response 2A
+ - Option 1
+	Player: placeholder dialogue 3A (rev 1)
+ - Option 2
+	Player: placeholder dialogue 3B (rev 1)
+=> branch_final_rev_1
+
+~ branch_2B
+Player: placeholder dialogue 2B
+Vivienne: placeholder response 2B
+ - Option 1
+	Player: placeholder dialogue 3C (rev 2)
+ - Option 2
+	Player: placeholder dialogue 3D (rev 2)
+=> branch_final_rev_2
+
+~ branch_2C
+Player: placeholder dialogue 2C
+Vivienne: placeholder response 2C
+ - Option 1
+	Player: placeholder dialogue 3E (rev 3)
+ - Option 2
+	Player: placeholder dialogue 3F (rev 3)
+=> branch_final_rev_3
+
+~ branch_2D
+Player: placeholder dialogue 2D
+Vivienne: placeholder response 2D
+ - Option 1
+	Player: placeholder dialogue 3G (rev 2)
+ - Option 2
+	Player: placeholder dialogue 3H (rev 2)
+=> branch_final_rev_2
+
+~ branch_2E
+Player: placeholder dialogue 2E
+Vivienne: placeholder response 2E
+ - Option 1
+	Player: placeholder dialogue 3I (rev denied)
+ - Option 2
+	Player: placeholder dialogue 3J (rev denied)
+=> branch_deny_rev
+
+~ branch_2F
+Player: placeholder dialogue 2F
+Vivienne: placeholder response 2F
+ - Option 1
+	Player: placeholder dialogue 3K (rev 1)
+ - Option 2
+	Player: placeholder dialogue 3L (rev 1)
+=> branch_final_rev_1
+
+
+
+~ branch_final_rev_1
+=> END
+
+~ branch_final_rev_2
+=> END
+
+~ branch_final_rev_3
+=> END
+
+~ branch_deny_rev
+=> END

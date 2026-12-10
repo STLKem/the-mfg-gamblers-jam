@@ -36,7 +36,7 @@ func _ready() -> void:
 	add_to_group("trial_npc")
 	if dialogue_resource == null:
 		# dialogue_resource = load("res://resources/dialogue_resources/trial_npc_order.dialogue") as DialogueResource
-		dialogue_resource = load("res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue") as DialogueResource
+		dialogue_resource = load("res://resources/dialogue_resources/gpt_dialogue/gpt.dialogue") as DialogueResource
 	_click_body.input_event.connect(_on_click_body_input_event)
 	if DialogueManager != null:
 		DialogueManager.dialogue_started.connect(_on_dialogue_started)
