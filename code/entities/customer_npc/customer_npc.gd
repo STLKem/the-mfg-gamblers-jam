@@ -1,4 +1,4 @@
-class_name TrialNpc
+class_name CustomerNPC
 extends Node3D
 
 signal left_counter
@@ -33,7 +33,7 @@ var _patience_running: bool = false
 
 
 func _ready() -> void:
-	add_to_group("trial_npc")
+	add_to_group("customer_npc")
 	if dialogue_resource == null:
 		# dialogue_resource = load("res://resources/dialogue_resources/trial_npc_order.dialogue") as DialogueResource
 		dialogue_resource = load("res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue") as DialogueResource
@@ -63,7 +63,7 @@ func place_order() -> void:
 	else:
 		ordered_drink = drink_menu[randi() % drink_menu.size()]
 	
-	print("LOGGING trial_npc: place_order order_drink: ", ordered_drink)
+	print("LOGGING customer_npc: place_order order_drink: ", ordered_drink)
 	
 	_has_ordered = true
 	CoffeeManager.set_coffee_needed(ordered_drink)
@@ -91,7 +91,7 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 	if cup == null:
 		return false
 
-	print("LOGGING trial_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping])
+	print("LOGGING customer_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping])
 	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
 	if cup == null or not _has_ordered or _is_resolving or _is_in_dialogue:
 		return false
@@ -110,7 +110,7 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 	GlobalSignals.order_resolved.emit(success)
 	CoffeeManager.clear_coffee_current()
 	GlobalSignals.cup_consumed.emit()
-	print("LOGGING trial_npc: cup_consumed emitted")
+	print("LOGGING customer_npc: cup_consumed emitted")
 	cup.queue_free()
 
 	if success:

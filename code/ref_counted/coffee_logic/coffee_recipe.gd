@@ -120,11 +120,9 @@ static func recipe_from_key(key: String) -> CoffeeRecipe:
 
 # generate a random coffee recipe
 static func gen_random_recipe() -> CoffeeRecipe:
-	var recipe := CoffeeRecipe.new(TEMP.pick_random(), BASE.pick_random(), "", "")
+	var recipe := CoffeeRecipe.new(TEMP.pick_random(), BASE.pick_random(), "cow", "")
 	if randf() >= PLAIN_CHANCE:
 		MILK.pick_random()
-	else:
-		recipe._milk = "cow"
 	if randf() >= PLAIN_CHANCE:
 		recipe._topping = TOPPING.pick_random()
 	return recipe
