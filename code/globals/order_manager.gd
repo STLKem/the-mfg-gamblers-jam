@@ -64,5 +64,3 @@ func clear_order() -> void:
 	# clears current cup too, unsure if right choice but it feels right rn
 	CoffeeManager.clear_order()  
 	order_changed.emit("")
-	# TODO: add logic to clear the menu UI element
-	# TODO con't: should be hooked into when customer recieves their cawfeh
