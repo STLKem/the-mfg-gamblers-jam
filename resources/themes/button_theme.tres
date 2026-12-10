@@ -1,0 +1,27 @@
+[gd_resource type="Theme" format=3 uid="uid://dw320uoa3ll3j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vcuue"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jx0iw"]
+bg_color = Color(0.52156866, 0.36862746, 0.25882354, 1)
+border_width_bottom = 6
+border_color = Color(0.24313726, 0.15294118, 0.13725491, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b40q5"]
+bg_color = Color(0.43529412, 0.30588236, 0.21568628, 1)
+border_width_bottom = 6
+border_color = Color(0.24313726, 0.15294118, 0.13725491, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[resource]
+Button/styles/focus = SubResource("StyleBoxFlat_vcuue")
+Button/styles/hover = SubResource("StyleBoxFlat_jx0iw")
+Button/styles/normal = SubResource("StyleBoxFlat_b40q5")
