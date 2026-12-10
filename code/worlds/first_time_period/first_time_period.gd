@@ -52,7 +52,7 @@ func _spawn_npc() -> void:
 		return
 	 
 	_npc_served += 1
-	var npc := CUSTOMER_NPC_SCENE.instantiate() as TrialNpc
+	var npc := CUSTOMER_NPC_SCENE.instantiate() as CustomerNPC
 	add_child(npc)
 	npc.global_transform = _npc_spawn.global_transform
 	npc.place_order()
@@ -170,8 +170,8 @@ func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 	return null
 
 
-func _find_active_npc() -> TrialNpc:
+func _find_active_npc() -> CustomerNPC:
 	for node in get_tree().get_nodes_in_group("customer_npc"):
-		if node is TrialNpc and is_instance_valid(node) and not node.is_queued_for_deletion():
-			return node as TrialNpc
+		if node is CustomerNPC and is_instance_valid(node) and not node.is_queued_for_deletion():
+			return node as CustomerNPC
 	return null
