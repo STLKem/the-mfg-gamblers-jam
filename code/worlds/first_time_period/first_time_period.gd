@@ -35,9 +35,14 @@ func _ready() -> void:
 
 func _on_dialogue_ended(_dialogue_resource: DialogueResource) -> void:
 	print("LOGGING _on_dialogue_endeded: DIALOGUE ENDED")
+	if _npc_served >= GlobalConstants.MAX_NPCS_IN_WORLD:
+		return
+	
+	_spawn_npc()
 
 func _spawn_npc() -> void:
 	_npc_manager.spawn_npc(preload("res://resources/npc_resource/resources/npc_resource_test.tres"))
+	_npc_served += 1
 
 func _on_cup_consumed() -> void:
 	_cup = null
@@ -99,7 +104,7 @@ func _resolve_topping_drop(topping: ShelfTopping) -> void:
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
 	if _camera_movement.get_current_angle() == CameraMovement.Angle.FRONT:
-		var npc := _find_active_npc()
+		var npc: NPC = _npc_manager.get_npc()
 		if npc != null and npc.is_drop_near(cup) and npc.try_serve_cup(cup):
 			_cup = null
 			return

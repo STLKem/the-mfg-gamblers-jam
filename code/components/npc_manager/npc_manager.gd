@@ -7,10 +7,13 @@ class_name NPCManager
 @export var _npc_spawn: Marker3D
 
 var npc_packed_scene: PackedScene = preload("res://code/entities/npc/npc.tscn")
-var current_npc: NPC
+var _current_npc: NPC
 
 func _ready() -> void:
 	pass
+
+func get_npc() -> NPC:
+	return _current_npc
 
 func spawn_npc(npc_resource: NPCResource) -> void:
 	var npc: NPC = npc_packed_scene.instantiate()
@@ -20,9 +23,9 @@ func spawn_npc(npc_resource: NPCResource) -> void:
 	_add_npc(npc)
 
 func _add_npc(npc: NPC) -> void:
-	if current_npc != null:
-		current_npc.queue_free()
+	if _current_npc != null:
+		_current_npc.queue_free()
 	
-	current_npc = npc 
-	add_child(current_npc)
-	current_npc.global_position = _npc_spawn.global_position
+	_current_npc = npc 
+	add_child(_current_npc)
+	_current_npc.global_position = _npc_spawn.global_position
