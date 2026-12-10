@@ -11,7 +11,7 @@ const CUP_SCENE := preload("res://code/entities/items/pickable_items/coffee_test
 @onready var _npc_spawn: Marker3D = $NpcSpawnPoint
 @onready var _serve_spot: Marker3D = $ServeSpot
 @onready var _cup_park: Marker3D = $CupPark
-@onready var _cup_slot_anchor: Marker3D = $CupSlotAnchor
+#@onready var _cup_slot_anchor: Marker3D = $CupSlotAnchor
 @onready var _coffee_machine: CoffeeMachine = $CoffeeMachine
 
 var _cup: CoffeeCup = null
@@ -22,7 +22,7 @@ var _park_pose_valid: bool = false
 func _ready() -> void:
 	_camera_movement.front_marker = _front_marker
 	_camera_movement.machine_marker = _machine_marker
-	_coffee_machine.cup_slot_anchor = _cup_slot_anchor
+	#_coffee_machine.cup_slot_anchor = _cup_slot_anchor
 	_camera_movement.snap_to_angle(CameraMovement.Angle.FRONT)
 
 	_camera_movement.angle_changed.connect(_on_camera_angle_changed)
