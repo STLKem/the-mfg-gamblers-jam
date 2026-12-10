@@ -84,6 +84,7 @@ static func gen_random_recipe() -> CoffeeRecipe:
 static func is_valid(recipe: CoffeeRecipe) -> bool:
 	return (recipe._temp in TEMP) and (recipe._base in BASE) and (recipe._topping in TOPPING)
 
+
 # takes a CoffeeRecipe object and converts it to a string for normal speech
 static func to_speech(recipe: CoffeeRecipe) -> String:
 	var recipe_dict: Dictionary = {
@@ -167,11 +168,26 @@ static func to_speech(recipe: CoffeeRecipe) -> String:
 				recipe_dict["other"].append("ing2")
 			"other_ing3":
 				recipe_dict["other"].append("ing3")
-			
-
-	ret_str = "%s %s " % [recipe_dict["temp"], recipe_dict["base"]]
-	if not recipe_dict["milk"].is_empty():
-		ret_str += recipe_dict["milk"]
+	
+	#complete str
+	
+	# Has everything except 'topping' AND 'other ingredients
+	if recipe_dict["other"].is_empty() and recipe_dict["topping"].is_empty():
+		ret_str = "%s %s with %s" % [recipe_dict["temp"], recipe_dict["base"], recipe_dict["milk"]]
+		
+	# Has everything except 'other ingredients'
+	elif recipe_dict["other"].is_empty() and not recipe_dict["topping"].is_empty():
+		ret_str = "%s %s with %s, topped with %s" % [recipe_dict["temp"], recipe_dict["base"], recipe_dict["milk"], recipe_dict["topping"]]
+	
+	# Has everything except 'topping'
+	elif not recipe_dict["other"].is_empty() and recipe_dict["topping"].is_empty():
+		ret_str = "%s %s with %s and %s" % [recipe_dict["temp"], recipe_dict["base"], recipe_dict["milk"], " ".join(recipe_dict["other"])]
+	
+	# Has everything
+	else:
+		ret_str = "%s %s with %s and %s, topped with %s" % [recipe_dict["temp"], recipe_dict["base"], recipe_dict["milk"], " ".join(recipe_dict["other"]), recipe_dict["topping"]]
+	
+	#finally return after that monster
 	return ret_str
 
 
