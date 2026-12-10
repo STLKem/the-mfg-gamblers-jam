@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ky801xq23eay"]
+
+[ext_resource type="Script" uid="uid://cv3pryxuqltyn" path="res://code/entities/ingredients_shelf/ingredients_shelf.gd" id="1_n5o0t"]
+
+[sub_resource type="BoxMesh" id="MeshShelf"]
+size = Vector3(1.4, 0.08, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="MatShelf"]
+albedo_color = Color(0.4, 0.28, 0.16, 1)
+
+[node name="IngredientShelf" type="Node3D" unique_id=1952454210]
+script = ExtResource("1_n5o0t")
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1994121933]
+mesh = SubResource("MeshShelf")
+surface_material_override/0 = SubResource("MatShelf")

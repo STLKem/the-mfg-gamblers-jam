@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://br4s5ac4qvqyw"]
+
+[ext_resource type="Script" uid="uid://bhvi6xkw03t3q" path="res://code/entities/items/shelf_ingredient.gd" id="1_ji2my"]
+
+[sub_resource type="StandardMaterial3D" id="MatTop"]
+albedo_color = Color(0.9, 0.35, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="MeshTop"]
+size = Vector3(0.18, 0.12, 0.18)
+
+[sub_resource type="BoxShape3D" id="ShapeTop"]
+size = Vector3(0.18, 0.12, 0.18)
+
+[node name="ShelfTopping" type="RigidBody3D" unique_id=1200863292]
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_ji2my")
+id = &"caramel"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=591720641]
+material_override = SubResource("MatTop")
+mesh = SubResource("MeshTop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1701565560]
+shape = SubResource("ShapeTop")
