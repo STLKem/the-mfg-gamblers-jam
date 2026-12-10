@@ -9,16 +9,6 @@ const TOO_SLOW_CUE := "too_slow"
 const START_CUE := "start"
 
 @export var dialogue_resource: DialogueResource
-@export var drink_menu: PackedStringArray = PackedStringArray([
-	"hot-espresso",
-	"room-latte",
-	"hot-cappuccino-caramel",
-	"cold-americano",
-	"hot-mocha",
-	"room-latte-caramel",
-	"hot-macchiato",
-	"cold-espresso-vanilla",
-])
 @export var patience_seconds: float = 45.0
 
 @onready var _click_body: StaticBody3D = $ClickBody
@@ -58,10 +48,9 @@ func _process(delta: float) -> void:
 
 
 func place_order(recipe_str: String = "") -> void:
-	if drink_menu.is_empty():
-		ordered_drink = OrderManager.place_order(recipe_str)
-		_has_ordered = true
-		_start_patience()
+	ordered_drink = OrderManager.place_order(recipe_str)
+	_has_ordered = true
+	_start_patience()
 	
 	print("LOGGING customer_npc: place_order order_drink: ", ordered_drink)
 
