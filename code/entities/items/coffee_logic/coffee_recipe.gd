@@ -19,9 +19,9 @@ const SEPERATOR: String = "-"
 const TEMP: Array[String] = ["cold", "room_temp", "hot"]
 const BASE: Array[String] = ["espresso", "latte", "cappuccino", "americano", "mocha"] 
 const MILK: Array[String] = ["cow", "oat", "soy", "eggnog", "glimglam", "fleeble", "snarfbeast", "future_eggnog"] #note: subject to change
-const TOPPING: Array[String] = ["no_topping", "caramel", "chocolate", "vanilla", "cinnamon", "nutmeg"]
+const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon", "nutmeg"]
 # TODO: add other ingredients
-const OTHER: Array[String] = ["no_other_ing", "other_ing1", "other_ing2", "other_ing3"]
+const OTHER: Array[String] = ["other_ing1", "other_ing2", "other_ing3"]
 
 ## Spoken forms for ids that don't read naturally. Anything else uses its id.
 const SPOKEN_NAMES: Dictionary[String, String] = {
