@@ -9,16 +9,16 @@ const TOO_SLOW_CUE := "too_slow"
 const START_CUE := "start"
 
 @export var dialogue_resource: DialogueResource
-@export var drink_menu: PackedStringArray = PackedStringArray([
-	"hot-espresso",
-	"room-latte",
-	"hot-cappuccino-caramel",
-	"cold-americano",
-	"hot-mocha",
-	"room-latte-caramel",
-	"hot-macchiato",
-	"cold-espresso-vanilla",
-])
+# @export var drink_menu: PackedStringArray = PackedStringArray([
+# 	"hot-espresso",
+# 	"room-latte",
+# 	"hot-cappuccino-caramel",
+# 	"cold-americano",
+# 	"hot-mocha",
+# 	"room-latte-caramel",
+# 	"hot-macchiato",
+# 	"cold-espresso-vanilla",
+# ])
 @export var patience_seconds: float = 45.0
 
 @onready var _click_body: StaticBody3D = $ClickBody
@@ -57,32 +57,27 @@ func _process(delta: float) -> void:
 		_on_patience_expired()
 
 
-func place_order() -> void:
+func place_order(recipe_str: String = "") -> void:
 	if drink_menu.is_empty():
-		ordered_drink = "hot-espresso"
-	else:
-		ordered_drink = drink_menu[randi() % drink_menu.size()]
+		ordered_drink = OrderManager.place_order(recipe_str)
+		_has_ordered = true
+		_start_patience()
 	
 	print("LOGGING customer_npc: place_order order_drink: ", ordered_drink)
-	
-	_has_ordered = true
-	CoffeeManager.set_coffee_needed(ordered_drink)
-	_start_patience()
-	GlobalSignals.order_placed.emit(ordered_drink)
 
 
 func get_ordered_drink() -> String:
 	return ordered_drink
 
 
-func is_order_correct() -> bool:
-	return CoffeeManager.is_order_correct()
+# func is_order_correct() -> bool:
+# 	return CoffeeManager.is_order_correct()
 
 
 func on_leave() -> void:
 	_patience_running = false
 	_is_resolving = true
-	CoffeeManager.clear_order()
+	OrderManager.clear_order()
 	GlobalSignals.patience_updated.emit(0.0)
 
 
@@ -106,8 +101,7 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 	_is_resolving = true
 	
 	# we have self.is_oder_complete, why then calling it from CoffeeManager?
-	var success := CoffeeManager.is_order_correct()
-	GlobalSignals.order_resolved.emit(success)
+	var success := OrderManager.resolve_order(recipe)
 	CoffeeManager.clear_coffee_current()
 	GlobalSignals.cup_consumed.emit()
 	print("LOGGING customer_npc: cup_consumed emitted")
