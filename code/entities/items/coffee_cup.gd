@@ -2,8 +2,6 @@ extends PickableItem
 
 class_name CoffeeCup
 
-const TEMPS: Array[String] = ["cold", "room", "hot"]
-
 var brew_temp: String = ""
 var brew_base: String = ""
 var brew_topping: String = ""
