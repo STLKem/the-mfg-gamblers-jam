@@ -3,8 +3,8 @@ extends Node3D
 
 signal left_counter
 
-const SERVE_CORRECT_CUE := "serve_correct"
-const SERVE_WRONG_CUE := "serve_wrong"
+const SERVE_CORRECT_CUE := "order_correct"
+const SERVE_WRONG_CUE := "order_incorrect"
 const TOO_SLOW_CUE := "too_slow"
 const START_CUE := "start"
 
@@ -35,7 +35,8 @@ var _patience_running: bool = false
 func _ready() -> void:
 	add_to_group("trial_npc")
 	if dialogue_resource == null:
-		dialogue_resource = load("res://resources/dialogue_resources/trial_npc_order.dialogue") as DialogueResource
+		# dialogue_resource = load("res://resources/dialogue_resources/trial_npc_order.dialogue") as DialogueResource
+		dialogue_resource = load("res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue") as DialogueResource
 	_click_body.input_event.connect(_on_click_body_input_event)
 	if DialogueManager != null:
 		DialogueManager.dialogue_started.connect(_on_dialogue_started)
@@ -61,7 +62,9 @@ func place_order() -> void:
 		ordered_drink = "hot-espresso"
 	else:
 		ordered_drink = drink_menu[randi() % drink_menu.size()]
-
+	
+	print("LOGGING trial_npc: place_order order_drink: ", ordered_drink)
+	
 	_has_ordered = true
 	CoffeeManager.set_coffee_needed(ordered_drink)
 	_start_patience()
@@ -84,8 +87,11 @@ func on_leave() -> void:
 
 
 func try_serve_cup(cup: CoffeeCup) -> bool:
+	print("LOGGING trial_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping])
+	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
 	if cup == null or not _has_ordered or _is_resolving or _is_in_dialogue:
 		return false
+	
 	var recipe := cup.get_recipe()
 	if recipe.is_empty():
 		return false
@@ -94,12 +100,13 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 
 	_patience_running = false
 	_is_resolving = true
-
+	
+	# we have self.is_oder_complete, why then calling it from CoffeeManager?
 	var success := CoffeeManager.is_order_correct()
 	GlobalSignals.order_resolved.emit(success)
 	CoffeeManager.clear_coffee_current()
 	GlobalSignals.cup_consumed.emit()
-
+	print("LOGGING trial_npc: cup_consumed emitted")
 	cup.queue_free()
 
 	if success:

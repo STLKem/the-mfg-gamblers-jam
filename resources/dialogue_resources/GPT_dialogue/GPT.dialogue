@@ -1,0 +1,110 @@
+~ start
+Georgia: Oh! Hello, there, lovely! You look SO good, dear. Where did you get those glasses? Never mind, I need my coffee.
+Georgia: Oat milk with three vanilla pumps with whip and sprinkles, but don't forget the nutmeg and make it hot.
+Georgia: You got all that? Good.
+Get it right, darling, my followers need to know that I only get the best coffee in town! Chop-chop!.
+=> END
+
+~ order_incorrect
+Georgia: Ew, what is this? This is NOT what I had in mind. 
+I'll have to tell all my followers this little coffee shop is stupid.
+Georgia: Who drinks coffee, anyways?
+=> END
+
+~ order_correct
+Georgia: Oh yes, darling! YASSSS. This is totally post-worthy.
+Georgia: I've never seen such a magnificent creation before! Hash-tag FAB.
+ - Hash-tag fab is right! I know taste when I see it.\nDo you come get coffee often? => branch_1A
+ - So glad you like it!! That was my intention. \nPost-worthy? Are you an influencer => branch_1B
+ - Got you, girlie pop! \nSo, um... any love interests in your life? => branch_1C
+
+
+
+~ branch_1A
+- 2A => branch_2A
+- 2B => branch_2B
+
+~ branch_1B
+- 2C => branch_2C
+- 2D => branch_2D
+
+~ branch_1C
+- 2E => branch_2E
+- 2F => branch_2F
+
+
+~ branch_2A
+- 3A => branch_3A
+- 3B => branch_3B
+
+~ branch_2B
+- 3C => branch_3C
+- 3D => branch_3D
+
+~ branch_2C
+- 3E => branch_3E
+- 3F => branch_3F
+
+~ branch_2D
+- 3G => branch_3G
+- 3H => branch_3H
+
+~ branch_2E
+- 3I => branch_3I
+- 3J => branch_3J
+
+~ branch_2F
+- 3K => branch_3K
+- 3L => branch_3L
+
+
+
+~ branch_3A
+rev1 => branch_final_rev_1
+
+~ branch_3B
+rev1 => branch_final_rev_1
+
+~ branch_3C
+rev2 => branch_final_rev_2
+
+~ branch_3D
+rev2 => branch_final_rev_2
+
+~ branch_3E
+rev3 => branch_final_rev_3
+
+~ branch_3F
+rev3 => branch_final_rev_3
+
+~ branch_3G
+rev4 => branch_final_rev_4
+
+~ branch_3H
+rev4 => branch_final_rev_4
+
+~ branch_3I
+rev3 => branch_final_rev_3
+
+~ branch_3J
+rev3 => branch_final_rev_3
+
+~ branch_3K
+rev4 => branch_final_rev_4
+
+~ branch_3L
+rev4 => branch_final_rev_4
+
+
+
+~ branch_final_rev_1
+Gloria: I love eggnog => END
+
+~ branch_final_rev_2
+Gloria: I love eggnog => END
+
+~ branch_final_rev_3
+Gloria: I love eggnog => END
+
+~ branch_final_rev_4
+Gloria: I love eggnog => END

@@ -16,6 +16,7 @@ This document describes how the project is structured: the main classes, how the
 | `GameTree` | Node | Entry point. Loads levels, updates UI. |
 | `CameraMovement` | Node3D | FRONT/MACHINE angles, LMB drag items, LMB click machine buttons, auto cup transfer to ServeSpot. `code/entities/camera_movement/`. |
 | `TrialNpc` | Node3D | Customer orders + DropZone serve. Recipes use `temp-base[-topping]`. `code/entities/trial_npc/`. |
+| `CoffeeRecipe` RefCounted | "Class" that provides standard funcs and defs for coffee recipe. `code/entities/items/coffee_logic/`. |
 | `OrderBoard` | Node3D | Front-counter 3D order ticket showing full recipe. `code/entities/order_board/`. |
 | `PatienceMeter` | CanvasLayer | Always-on patience HUD.`code/ui/patience_meter/`. |
 | `CoffeeMachine` | Node3D | 3D machine: temp button, base select, brew into CupSlot, screen label. `code/entities/coffee_machine/`. |
@@ -47,7 +48,8 @@ Scripts/scenes live under `code/globals` (for example `code/globals/audio_manage
 | `GlobalSignals` | Global signals (including order/patience). |
 | `AudioManager` | Plays and switches music/SFX via named `AudioStreamPlayer` nodes. |
 | `DialogueManager` | Dialogue addon autoload (balloon + dialogue flow). |
-| `CoffeeManager` | Active coffee order + currently brewed cup (`needed` / `current` recipe strings). |
+| `CoffeeManager` | Currently brewing cup. |
+| `OrderManager` | Owns active coffee order, handles recipes and recipe board. |
 
 # Components
 

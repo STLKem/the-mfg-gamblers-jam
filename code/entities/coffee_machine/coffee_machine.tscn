@@ -615,3 +615,6 @@ shape = SubResource("BoxShape3D_body")
 [node name="CupCollision" type="CollisionShape3D" parent="." unique_id=73398838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.086586, 0.024597168, 0.099853516)
 shape = SubResource("BoxShape3D_2dd1r")
+
+[node name="CupSlotAnchor" type="Marker3D" parent="." unique_id=404391199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11075373, -0.090698294, 0.111884)
