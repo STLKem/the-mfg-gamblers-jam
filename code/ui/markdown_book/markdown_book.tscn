@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://k0xh8yiii1b3"]
 
-[ext_resource type="PackedScene" uid="uid://4no8tehh1u0l" path="res://code/ui/markdown_button/markdown_button.tscn" id="1_28sy0"]
+[ext_resource type="PackedScene" uid="uid://36cfflv51bs3" path="res://code/ui/markdown_panel/markdown_panel.tscn" id="1_28sy0"]
+[ext_resource type="Script" uid="uid://db0x1b7os1ul7" path="res://code/ui/markdown_book/markdown_book.gd" id="1_chxij"]
 
 [node name="MarkdownBook" type="Control" unique_id=1579294521]
 layout_mode = 3
@@ -9,122 +10,36 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_chxij")
+current_day = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1771604689]
+[node name="PanelContainer" type="VBoxContainer" parent="." unique_id=219576248]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -34.0
-offset_top = -38.5
-offset_right = 34.0
-offset_bottom = 38.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
-
-[node name="NameContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1669438963]
-layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="Label" type="Label" parent="HBoxContainer/NameContainer" unique_id=468833016]
-custom_minimum_size = Vector2(0, 65)
+[node name="MarkdownPanel" parent="PanelContainer" unique_id=1846983564 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 1"
 
-[node name="Label2" type="Label" parent="HBoxContainer/NameContainer" unique_id=286635637]
-custom_minimum_size = Vector2(0, 65)
+[node name="MarkdownPanel2" parent="PanelContainer" unique_id=971507132 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 2"
 
-[node name="Label3" type="Label" parent="HBoxContainer/NameContainer" unique_id=1845809106]
-custom_minimum_size = Vector2(0, 65)
+[node name="MarkdownPanel3" parent="PanelContainer" unique_id=1883965744 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 3"
 
-[node name="Label4" type="Label" parent="HBoxContainer/NameContainer" unique_id=1851518442]
-custom_minimum_size = Vector2(0, 65)
+[node name="MarkdownPanel4" parent="PanelContainer" unique_id=335106722 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 4"
-
-[node name="SelectionContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1569457696]
-layout_mode = 2
-theme_override_constants/separation = 25
-
-[node name="GridContainer" type="GridContainer" parent="HBoxContainer/SelectionContainer" unique_id=1139473403]
-layout_mode = 2
-columns = 2
-
-[node name="MarkdownButton" parent="HBoxContainer/SelectionContainer/GridContainer" unique_id=214112838 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-
-[node name="MarkdownButton2" parent="HBoxContainer/SelectionContainer/GridContainer" unique_id=489622377 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "B"
-
-[node name="MarkdownButton3" parent="HBoxContainer/SelectionContainer/GridContainer" unique_id=951317710 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "C"
-
-[node name="MarkdownButton4" parent="HBoxContainer/SelectionContainer/GridContainer" unique_id=2004975786 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "D"
-
-[node name="GridContainer2" type="GridContainer" parent="HBoxContainer/SelectionContainer" unique_id=1346129620]
-layout_mode = 2
-columns = 2
-
-[node name="MarkdownButton" parent="HBoxContainer/SelectionContainer/GridContainer2" unique_id=1150001191 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-
-[node name="MarkdownButton2" parent="HBoxContainer/SelectionContainer/GridContainer2" unique_id=800664874 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "B"
-
-[node name="MarkdownButton3" parent="HBoxContainer/SelectionContainer/GridContainer2" unique_id=877069596 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "C"
-
-[node name="MarkdownButton4" parent="HBoxContainer/SelectionContainer/GridContainer2" unique_id=839228133 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "D"
-
-[node name="GridContainer3" type="GridContainer" parent="HBoxContainer/SelectionContainer" unique_id=1592337079]
-layout_mode = 2
-columns = 2
-
-[node name="MarkdownButton" parent="HBoxContainer/SelectionContainer/GridContainer3" unique_id=2062288070 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-
-[node name="MarkdownButton2" parent="HBoxContainer/SelectionContainer/GridContainer3" unique_id=1046242019 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "B"
-
-[node name="MarkdownButton3" parent="HBoxContainer/SelectionContainer/GridContainer3" unique_id=58224874 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "C"
-
-[node name="MarkdownButton4" parent="HBoxContainer/SelectionContainer/GridContainer3" unique_id=1837660741 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "D"
-
-[node name="GridContainer4" type="GridContainer" parent="HBoxContainer/SelectionContainer" unique_id=1748955228]
-layout_mode = 2
-columns = 2
-
-[node name="MarkdownButton" parent="HBoxContainer/SelectionContainer/GridContainer4" unique_id=1648175802 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-
-[node name="MarkdownButton2" parent="HBoxContainer/SelectionContainer/GridContainer4" unique_id=1411420398 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "B"
-
-[node name="MarkdownButton3" parent="HBoxContainer/SelectionContainer/GridContainer4" unique_id=1211541396 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "C"
-
-[node name="MarkdownButton4" parent="HBoxContainer/SelectionContainer/GridContainer4" unique_id=1649764847 instance=ExtResource("1_28sy0")]
-layout_mode = 2
-text = "D"
