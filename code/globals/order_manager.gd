@@ -47,8 +47,15 @@ func has_active_order() -> bool:
 func get_order_key() -> String:
 	return _order.to_key() if _order != null else ""
 
+
 func get_order_speech_dialogue() -> String:
 	return _order.to_speech() if _order != null else ""
+
+#returns true if created order matches expected order, false otherwise
+func resolve_order(served_key: String) -> bool:
+	var success: bool = _order != null and _order.matches(CoffeeRecipe.recipe_from_key(served_key))
+	GlobalSignals.order_resolved.emit(success)
+	return success
 
 
 # self-explanatory
