@@ -41,12 +41,13 @@ func _connect_buttons() -> void:
 			continue
 		if item.has_signal("button_pressed") and not item.button_pressed.is_connected(_on_button_pressed):
 			item.button_pressed.connect(_on_button_pressed)
+	
 
 
 func _on_button_pressed(button_number: int) -> void:
 	match button_number:
 		0:
-			pass # time travel noop
+			_time_travel()
 		1:
 			_cycle_temp()
 		2:
@@ -60,6 +61,8 @@ func _on_button_pressed(button_number: int) -> void:
 func get_slot_transform() -> Transform3D:
 	return _cup_slot_marker.global_transform
 
+func _time_travel() -> void:
+	GlobalSignals.timeloop_initiated.emit()
 
 func try_snap_cup(cup: CoffeeCup) -> bool:
 	if cup == null:
