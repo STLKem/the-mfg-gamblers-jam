@@ -14,14 +14,14 @@ PLEASE ENSURE THAT IT IS PASSED AROUND THAT WAY BETWEEN MODULES
 const PLAIN_CHANCE := 0.4
 const SEPERATOR: String = "-"
 
-const TEMP: Array[String] = ["cold", "room_temp", "hot"]
+const TEMP: Array[String] = ["cold", "room", "hot"]
 const BASE: Array[String] = ["espresso", "latte", "cappuccino", "americano", "mocha", "macchiato"] 
 const MILK: Array[String] = ["cow", "oat", "soy", "eggnog", "glimglam", "fleeble", "snarfbeast", "future_eggnog"] #note: subject to change
-const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon", "nutmeg"]
+const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon", ]# "nutmeg"]
 
 ## Spoken forms for ids that don't read naturally. Anything else uses its id.
 const SPOKEN_NAMES: Dictionary[String, String] = {
-	"room_temp": "room temperature",
+	"room": "room temperature",
 	"cow": "regular milk",
 	"oat": "oat milk",
 	"soy": "soy milk",
@@ -120,7 +120,11 @@ static func recipe_from_key(key: String) -> CoffeeRecipe:
 
 # generate a random coffee recipe
 static func gen_random_recipe() -> CoffeeRecipe:
-	var recipe := CoffeeRecipe.new(TEMP.pick_random(), BASE.pick_random(), MILK.pick_random(), "")
+	var recipe := CoffeeRecipe.new(TEMP.pick_random(), BASE.pick_random(), "", "")
+	if randf() >= PLAIN_CHANCE:
+		MILK.pick_random()
+	else:
+		recipe._milk = "cow"
 	if randf() >= PLAIN_CHANCE:
 		recipe._topping = TOPPING.pick_random()
 	return recipe
