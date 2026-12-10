@@ -19,18 +19,27 @@ var _order: CoffeeRecipe
 ## FUNCS
 ############################################################################
 # creates order
-func place_order(recipe: String) -> String:
+func place_order(recipe_string: String) -> String:
 
-	# If no recipe is passed, make one randomly
-	if recipe.is_empty():
-		pass
-	
-	# For when we need specific recipes
+	var recipe: CoffeeRecipe
+
+	#empty key indicated a random drink
+	if recipe_string.is_empty():
+		recipe = CoffeeRecipe.gen_random_recipe()
 	else:
-		pass
+		recipe = CoffeeRecipe.recipe_from_key(recipe_string)
+		if not recipe.is_valid():
+			push_warning("OrderManager: %s is not a valid recipe key" % recipe_string)
+			recipe = CoffeeRecipe.gen_random_recipe()
 	
+	_order = recipe
+	var key := recipe.to_key()
+	CoffeeManager.set_coffee_needed(key)
+	order_changed.emit(key)
+	GlobalSignals.order_placed.emit(key)
+	return key
 
-	return recipe
+
 
 # self-explanatory
 func clear_order() -> void:
