@@ -26,6 +26,9 @@ const CUP_SLOT_SNAP_DISTANCE: float = 0.8
 
 @export var cup_slot_anchor: Marker3D
 
+
+
+
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
 @onready var screen: MeshInstance3D = $Main_body/Screen
 
@@ -141,9 +144,9 @@ func _set_coffee_screen(base_number: int):
 func _make_coffee() -> void:
 	if not has_cup():
 		return
-	var cup := _slotted_cup
-	var temp_name := TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
-	var base_name := BASES[clampi(base_index, 0, BASES.size() - 1)]
+	var cup : CoffeeCup= _slotted_cup
+	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
+	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
 	# Re-brew replaces whatever was in the cup (including topping).
 	cup.apply_brew(temp_name, base_name)
 
