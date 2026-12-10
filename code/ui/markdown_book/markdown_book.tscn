@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_chxij")
-current_day = 2
+current_day = 4
 
 [node name="PanelContainer" type="VBoxContainer" parent="." unique_id=219576248]
 layout_mode = 1
@@ -28,18 +28,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 25
 
-[node name="MarkdownPanel" parent="PanelContainer" unique_id=1846983564 instance=ExtResource("1_28sy0")]
+[node name="Panel1" parent="PanelContainer" unique_id=1846983564 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 1"
 
-[node name="MarkdownPanel2" parent="PanelContainer" unique_id=971507132 instance=ExtResource("1_28sy0")]
+[node name="Panel2" parent="PanelContainer" unique_id=971507132 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 2"
 
-[node name="MarkdownPanel3" parent="PanelContainer" unique_id=1883965744 instance=ExtResource("1_28sy0")]
+[node name="Panel3" parent="PanelContainer" unique_id=1883965744 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 3"
 
-[node name="MarkdownPanel4" parent="PanelContainer" unique_id=335106722 instance=ExtResource("1_28sy0")]
+[node name="Panel4" parent="PanelContainer" unique_id=335106722 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 4"
