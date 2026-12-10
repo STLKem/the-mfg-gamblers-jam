@@ -45,7 +45,7 @@ func reset_states() -> void:
 
 ## compares the given key to the answers that are currently selected.
 ## index 0 is the top panel
-func compare_to_key(key: Array) -> bool:
+func compare_to_key(key: Array[Array]) -> bool:
 	if len(key) != len(self.panel_array):
 		return false
 	

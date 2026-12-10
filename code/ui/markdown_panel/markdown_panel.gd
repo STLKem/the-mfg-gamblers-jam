@@ -66,7 +66,7 @@ func reset_states() -> void:
 		button.set_state(-1)
 
 ## compares given array of size 4 to state of each button.
-## indexes [0, 1] are top, indexes [3, 4] are bottom
+## indexes [0, 1] are top, indexes [2, 3] are bottom
 func compare_to_key(key: Array) -> bool:
 	if len(key) != len(self.button_array):
 		return false
