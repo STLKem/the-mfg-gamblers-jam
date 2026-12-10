@@ -40,6 +40,16 @@ func place_order(recipe_string: String) -> String:
 	return key
 
 
+func has_active_order() -> bool:
+	return _order != null
+
+
+func get_order_key() -> String:
+	return _order.to_key() if _order != null else ""
+
+func get_order_speech_dialogue() -> String:
+	return _order.to_speech() if _order != null else ""
+
 
 # self-explanatory
 func clear_order() -> void:
