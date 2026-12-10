@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="EnterTeamName"
-run/main_scene="res://code/worlds/shynor/shynor_test.tscn"
+run/main_scene="uid://bkgmhoy6tqc76"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
