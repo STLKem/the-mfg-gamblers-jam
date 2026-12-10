@@ -19,7 +19,7 @@ var _order: CoffeeRecipe
 ## FUNCS
 ############################################################################
 # creates order
-func place_order(recipe_string: String) -> String:
+func place_order(recipe_string: String = "") -> String:
 
 	var recipe: CoffeeRecipe
 
