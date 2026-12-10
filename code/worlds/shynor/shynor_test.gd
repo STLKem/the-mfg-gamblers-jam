@@ -17,7 +17,7 @@ const CUP_SCENE := preload("res://code/entities/items/pickable_items/coffee_test
 var _cup: CoffeeCup = null
 var _machine_park_pose: Transform3D
 var _park_pose_valid: bool = false
-
+var _npc_served: int = 0
 
 func _ready() -> void:
 	_camera_movement.front_marker = _front_marker
@@ -29,14 +29,18 @@ func _ready() -> void:
 	_camera_movement.item_dropped.connect(_on_item_dropped)
 	GlobalSignals.request_next_npc.connect(_on_request_next_npc)
 	GlobalSignals.cup_consumed.connect(_on_cup_consumed)
+	#GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
 
 	_spawn_cup()
 	_spawn_npc()
 
 
 func _on_request_next_npc() -> void:
+	if _npc_served >= GlobalConstants.MAX_NPCS_IN_WORLD:
+		return
+	
+	print("LOGGING shynor_test.gd: _on_request_next_npc called")
 	call_deferred("_spawn_npc")
-
 
 func _on_cup_consumed() -> void:
 	_cup = null
@@ -46,10 +50,22 @@ func _on_cup_consumed() -> void:
 func _spawn_npc() -> void:
 	if _find_active_npc() != null:
 		return
+	 
+	_npc_served += 1
 	var npc := TRIAL_NPC_SCENE.instantiate() as TrialNpc
 	add_child(npc)
 	npc.global_transform = _npc_spawn.global_transform
+	npc.place_order()
+	print("LOGGING shynor_test.gd: _spawn_npc npc added")
 
+#func _on_timeloop_initiated() -> void:
+	#_npc_served = 0
+	#var npc: TrialNpc = _find_active_npc()
+	#if npc != null:
+		#npc.queue_free()
+	#
+	#_spawn_npc() ## TODO: change to have a better logic, possibly reporting to some node that timeloop was initiated
+	#print("LOGGING shynor_test.gd: _on_timeloop_initiated timelooping back")
 
 func _spawn_cup() -> void:
 	if _cup != null and is_instance_valid(_cup):

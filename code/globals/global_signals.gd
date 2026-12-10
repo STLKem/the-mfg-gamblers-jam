@@ -24,3 +24,6 @@ signal request_next_npc
 
 ## cup was served / consumed and should respawn empty
 signal cup_consumed
+
+## timeloops back in time (restarts level or smth)
+signal timeloop_initiated
