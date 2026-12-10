@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dfgettjvsdqlb"]
+
+[ext_resource type="Script" uid="uid://buknb4tvducrv" path="res://code/components/npc_manager/npc_manager.gd" id="1_gaqnf"]
+
+[node name="npc manager" type="Node3D" unique_id=1482185055]
+script = ExtResource("1_gaqnf")

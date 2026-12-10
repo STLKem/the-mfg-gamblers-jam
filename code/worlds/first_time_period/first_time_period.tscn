@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://blr4d4dyv4m3y" path="res://code/entities/order_board/order_board.tscn" id="1_ji37i"]
 [ext_resource type="Script" uid="uid://cq1wsierqsjrl" path="res://code/worlds/first_time_period/first_time_period.gd" id="1_jke05"]
+[ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="2_1532g"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_jke05"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="3_1532g"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="4_tnxuk"]
@@ -91,7 +92,10 @@ surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
 shape = SubResource("BoxShape3D_ibpeh")
 
-[node name="NpcSpawnPoint" type="Marker3D" parent="." unique_id=946040735]
+[node name="npc manager" parent="." unique_id=1482185055 node_paths=PackedStringArray("_npc_spawn") instance=ExtResource("2_1532g")]
+_npc_spawn = NodePath("NpcSpawnPoint")
+
+[node name="NpcSpawnPoint" type="Marker3D" parent="npc manager" unique_id=946040735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -1.4483805)
 gizmo_extents = 0.4
 

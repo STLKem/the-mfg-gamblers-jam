@@ -1,8 +1,10 @@
 ~ start
-Georgia: Oh! Hello, there, lovely! You look SO good, dear. Where did you get those glasses? Never mind, I need my coffee.
-Georgia: Oat milk with three vanilla pumps with whip and sprinkles, but don't forget the nutmeg and make it hot.
-Georgia: You got all that? Good.
-Get it right, darling, my followers need to know that I only get the best coffee in town! Chop-chop!.
+#Georgia: Oh! Hello, there, lovely! You look SO good, dear. Where did you get those glasses? Never mind, I need my coffee.
+#Georgia: Oat milk with three vanilla pumps with whip and sprinkles, but don't forget the nutmeg and make it hot.
+#Georgia: You got all that? Good.
+#Georgia: Get it right, darling, my followers need to know that I only get the best coffee in town! Chop-chop!.
+do place_order()
+Georgia: I'll take a {{get_ordered_drink()}}. Don't keep me waiting too long.
 => END
 
 ~ order_incorrect

@@ -35,24 +35,19 @@ var _patience_running: bool = false
 func _ready() -> void:
 	add_to_group("trial_npc")
 	if dialogue_resource == null:
-		# dialogue_resource = load("res://resources/dialogue_resources/trial_npc_order.dialogue") as DialogueResource
 		dialogue_resource = load("res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue") as DialogueResource
 	_click_body.input_event.connect(_on_click_body_input_event)
-	if DialogueManager != null:
-		DialogueManager.dialogue_started.connect(_on_dialogue_started)
-		DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
-
 
 func _process(delta: float) -> void:
 	if not _patience_running or _is_in_dialogue or _is_resolving:
 		return
 	if _patience_remaining <= 0.0:
 		return
-
+	
 	_patience_remaining = maxf(_patience_remaining - delta, 0.0)
 	var ratio := _patience_remaining / patience_seconds if patience_seconds > 0.0 else 0.0
 	GlobalSignals.patience_updated.emit(ratio)
-
+	
 	if _patience_remaining <= 0.0:
 		_on_patience_expired()
 
@@ -115,22 +110,18 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 		_start_dialogue(SERVE_WRONG_CUE)
 	return true
 
-
 func receive_dropped_coffee(_recipe: String) -> void:
 	pass
-
 
 func is_drop_near(cup: CoffeeCup, max_distance: float = 1.0) -> bool:
 	if cup == null or _drop_zone == null:
 		return false
 	return cup.global_position.distance_to(_drop_zone.global_position) <= max_distance
 
-
 func _start_patience() -> void:
 	_patience_remaining = patience_seconds
 	_patience_running = true
 	GlobalSignals.patience_updated.emit(1.0)
-
 
 func _on_patience_expired() -> void:
 	if _is_resolving or not _has_ordered:
@@ -165,18 +156,18 @@ func _start_dialogue(cue: String) -> void:
 	DialogueManager.show_dialogue_balloon(dialogue_resource, cue, [self])
 
 
-func _on_dialogue_started(_resource: DialogueResource) -> void:
-	_is_in_dialogue = true
-
-
-func _on_dialogue_ended(resource: DialogueResource) -> void:
-	_is_in_dialogue = false
-	if resource != dialogue_resource or not _is_resolving:
-		return
-
-	left_counter.emit()
-	GlobalSignals.request_next_npc.emit()
-	queue_free()
+#func _on_dialogue_started(_resource: DialogueResource) -> void:
+	#_is_in_dialogue = true
+#
+#
+#func _on_dialogue_ended(resource: DialogueResource) -> void:
+	#_is_in_dialogue = false
+	#if resource != dialogue_resource or not _is_resolving:
+		#return
+#
+	#left_counter.emit()
+	#GlobalSignals.request_next_npc.emit()
+	#queue_free()
 
 
 func _find_camera_movement() -> CameraMovement:

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://clkfuvixfwa42"]
+
+[ext_resource type="Resource" uid="uid://bj038oyer5lai" path="res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue" id="1_asp0o"]
+[ext_resource type="Script" uid="uid://bnf8y5ii15syu" path="res://resources/npc_resource/npc_resource.gd" id="1_qdcqa"]
+
+[resource]
+script = ExtResource("1_qdcqa")
+npc_name = "test"
+dialogue_resource = ExtResource("1_asp0o")
+metadata/_custom_type_script = "uid://bnf8y5ii15syu"
