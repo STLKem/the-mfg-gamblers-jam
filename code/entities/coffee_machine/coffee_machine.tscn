@@ -211,8 +211,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_p6h3r")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6xint"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r4yww"]
 resource_name = "Material.001"
 vertex_color_use_as_albedo = true
@@ -523,7 +521,6 @@ mesh = SubResource("ArrayMesh_r277i")
 [node name="Screen" type="MeshInstance3D" parent="Main_body" unique_id=129668869]
 transform = Transform3D(1.0000005, 0, 0, 0, -1.1920936e-07, 1.0000007, 0, -1.0000007, -1.1920936e-07, 0.0020794412, -0.0011714058, 0.0017140739)
 mesh = SubResource("ArrayMesh_kcc28")
-surface_material_override/1 = SubResource("StandardMaterial3D_6xint")
 script = ExtResource("2_lsasg")
 
 [node name="Button_temp" type="MeshInstance3D" parent="Main_body" unique_id=971363547]

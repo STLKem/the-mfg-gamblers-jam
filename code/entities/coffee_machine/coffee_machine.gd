@@ -3,22 +3,14 @@ extends StaticBody3D
 
 const TEMP_NAMES: Array[String] = ["cold", "room", "hot"]
 const BASES: Array[String] = [
-	"espresso",
-	"latte",
-	"cappuccino",
+	"lungo",
 	"americano",
-	"mocha",
+	"doppio",
+	"espresso",
 	"macchiato",
+	"ristretto",
 ]
-# should change color type for ImageTexture
-const BASES_SCREEN_SPRITE: Array[Color] = [ 
-	Color(1.0, 0.0, 0.0, 1.0),
-	Color(0.0, 1.0, 0.0, 1.0),
-	Color(0.0, 0.0, 1.0, 1.0),
-	Color(1.0, 1.0, 0.0, 1.0),
-	Color(1.0, 0.0, 1.0, 1.0),
-	Color(0.0, 1.0, 1.0, 1.0)
-]
+
 
 
 ## How close the cup must be to CupSlot to snap in.
@@ -51,7 +43,7 @@ func _ready() -> void:
 	call_deferred("_connect_buttons")
 	
 	if screen != null and screen.has_method("_change_screen"):
-		screen._change_screen(BASES_SCREEN_SPRITE[0])
+		screen._change_screen(base_index)
 
 
 func _connect_buttons() -> void:
@@ -139,7 +131,7 @@ func _next_coffee() -> void:
 	_set_coffee_screen(base_index)
 
 func _set_coffee_screen(base_number: int):
-	screen._change_screen(BASES_SCREEN_SPRITE[base_number])
+	screen._change_screen(base_number)
 
 func _make_coffee() -> void:
 	if not has_cup():
