@@ -61,7 +61,7 @@ func _init(p_temp: String = "",
 	_base = p_base
 	_milk = p_milk
 	_topping = p_topping
-	_other = p_other
+	_other = p_other.duplicate()
 
 # check if passed in coffee is valid recipe
 func is_valid() -> bool:
@@ -115,25 +115,23 @@ func to_speech() -> String:
 
 # builds recipe from key
 static func recipe_from_key(key: String) -> CoffeeRecipe:
-	var recipe_array := key.split(SEPERATOR, false)
-
 	var recipe := CoffeeRecipe.new()
-	recipe._temp = ''
-	recipe._base = ''
-	recipe._topping = ''
-	for ingredient in recipe_array:
-		if ingredient.to_lower() in TEMP:
+	for part in key.split(SEPERATOR, false):
+		var ingredient := part.strip_edges().to_lower()
+		if ingredient in TEMP:
 			recipe._temp = ingredient
-		elif ingredient.to_lower() in BASE:
+		elif ingredient in BASE:
 			recipe._base = ingredient
-		elif ingredient.to_lower() in TOPPING:
+		elif ingredient in MILK:
+			recipe._milk = ingredient
+		elif ingredient in TOPPING:
 			recipe._topping = ingredient
+		elif ingredient in OTHER:
+			if ingredient not in recipe._other:
+				recipe._other.append(ingredient)
 		else:
 			push_warning("CoffeeRecipe: unknown ingredient passed when trying to create recipe in recipe_from_key function\n%s in %s" 
 			% [ingredient, key]) 
-	
-	if recipe._topping == '':
-		recipe._topping = "no_topping"
 	return recipe
 
 
@@ -143,7 +141,7 @@ static func gen_random_recipe() -> CoffeeRecipe:
 	if randf() >= PLAIN_CHANCE:
 		recipe._topping = TOPPING.pick_random()
 	if randf() >= PLAIN_CHANCE:
-		recipe._other = OTHER.pick_random()
+		recipe._other = [OTHER.pick_random()]
 	return recipe
 
 
