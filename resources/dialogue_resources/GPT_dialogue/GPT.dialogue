@@ -14,7 +14,7 @@ Georgia: Who drinks coffee, anyways?
 ~ order_correct
 Georgia: Oh yes, darling! YASSSS. This is totally post-worthy.
 Georgia: I've never seen such a magnificent creation before! Hash-tag FAB.
- - Hash-tag fab is right! I know taste when I see it. \nDo you come get coffee often? => branch_1A
+ - Hash-tag fab is right! I know taste when I see it.\nDo you come get coffee often? => branch_1A
  - So glad you like it!! That was my intention. \nPost-worthy? Are you an influencer => branch_1B
  - Got you, girlie pop! \nSo, um... any love interests in your life? => branch_1C
 
