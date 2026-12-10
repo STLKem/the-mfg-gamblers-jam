@@ -63,6 +63,8 @@ func _handle_ungrab_item() -> void:
 		return
 	if picked_item is ShelfTopping:
 		(picked_item as ShelfTopping).snap_home()
+	if picked_item is ShelfIngredient:
+		(picked_item as ShelfIngredient).snap_home()
 	else:
 		picked_item.set_physics_enabled(true)
 		picked_item.freeze = false

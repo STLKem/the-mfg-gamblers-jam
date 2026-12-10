@@ -496,6 +496,11 @@ func _handle_ungrab_item() -> void:
 		topping.snap_home()
 		topping.call_deferred("snap_home")
 
+	if item is ShelfIngredient and is_instance_valid(item):
+		var topping := item as ShelfIngredient
+		topping.snap_home()
+		topping.call_deferred("snap_home")
+
 
 func _get_mouse_point_on_plane(height: float) -> Variant:
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()

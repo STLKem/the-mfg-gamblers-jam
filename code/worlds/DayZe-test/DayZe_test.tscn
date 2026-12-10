@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="4_r630k"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="5_4t1dc"]
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="6_misao"]
-[ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="7_3rsp4"]
-[ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/ingredients_shelf/ingredients_shelf.tscn" id="8_rrjja"]
+[ext_resource type="Script" uid="uid://cv3pryxuqltyn" path="res://code/entities/ingredients_shelf/ingredients_shelf.gd" id="8_rrjja"]
+[ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="8_x7386"]
 
 [sub_resource type="BoxMesh" id="MeshFloor"]
 size = Vector3(14, 0.1, 10)
@@ -54,7 +54,7 @@ size = Vector3(2.9, 0.8, 0.12)
 [sub_resource type="BoxShape3D" id="BoxShapeFrontWallZRight"]
 size = Vector3(2.6, 0.8, 0.12)
 
-[node name="ShynorTest" type="Node3D" unique_id=754383659]
+[node name="DayZe-Test" type="Node3D" unique_id=754383659]
 script = ExtResource("1_mfplb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=945481464]
@@ -127,7 +127,7 @@ gizmo_extents = 0.2
 [node name="ServeSpot" type="Marker3D" parent="." unique_id=879712289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36528778, 1.2, 0.15)
 
-[node name="ToppingShelf" parent="." unique_id=462246524 instance=ExtResource("7_3rsp4")]
+[node name="ToppingShelf" parent="." unique_id=462246524 instance=ExtResource("8_x7386")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6320202, 1.28, 2.9472997)
 
 [node name="TableBounds" type="StaticBody3D" parent="." unique_id=2070455360]
@@ -174,5 +174,6 @@ shape = SubResource("BoxShapeFrontWallZLeft")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
 shape = SubResource("BoxShapeFrontWallZRight")
 
-[node name="IngredientShelf" parent="." unique_id=1952454210 instance=ExtResource("8_rrjja")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.7010272, 1.6458857, 2.9424427)
+[node name="IngredientShelf" parent="." unique_id=1952454210 instance=ExtResource("8_x7386")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 3.6303682, 1.6742553, 2.9408283)
+script = ExtResource("8_rrjja")

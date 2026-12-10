@@ -9,7 +9,7 @@ var _home_set: bool = false
 
 func _ready() -> void:
 	super._ready()
-	add_to_group("shelf_ingredient")
+	add_to_group("shelf_toppings")
 	freeze = true
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	collision_layer = 1

@@ -2,12 +2,12 @@ class_name IngredientShelf
 extends Node3D
 
 const INGREDIENT_SCENE 					:= preload("res://code/entities/items/pickable_items/shelf_ingredient.tscn")
-const INGREDIENT_IDS: Array[StringName] = [&"caramel", &"chocolate", &"vanilla", &"cinnamon"]
+const INGREDIENT_IDS: Array[StringName] = [&"milk", &"honey", &"chocolate", &"sugar"]
 const INGREDIENT_COLORS: Array[Color] 	= [
-	Color(0.78, 0.48, 0.16),
-	Color(0.35, 0.18, 0.08),
-	Color(0.95, 0.9, 0.7),    
-	Color(0.65, 0.3, 0.15),
+	Color(1, 1, 1),
+	Color(1, 1, 1),
+	Color(1, 1, 1),    
+	Color(1, 1, 1),
 ]
 
 
