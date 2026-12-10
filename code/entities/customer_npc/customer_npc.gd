@@ -9,16 +9,16 @@ const TOO_SLOW_CUE := "too_slow"
 const START_CUE := "start"
 
 @export var dialogue_resource: DialogueResource
-# @export var drink_menu: PackedStringArray = PackedStringArray([
-# 	"hot-espresso",
-# 	"room-latte",
-# 	"hot-cappuccino-caramel",
-# 	"cold-americano",
-# 	"hot-mocha",
-# 	"room-latte-caramel",
-# 	"hot-macchiato",
-# 	"cold-espresso-vanilla",
-# ])
+@export var drink_menu: PackedStringArray = PackedStringArray([
+	"hot-espresso",
+	"room-latte",
+	"hot-cappuccino-caramel",
+	"cold-americano",
+	"hot-mocha",
+	"room-latte-caramel",
+	"hot-macchiato",
+	"cold-espresso-vanilla",
+])
 @export var patience_seconds: float = 45.0
 
 @onready var _click_body: StaticBody3D = $ClickBody
