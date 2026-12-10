@@ -4,12 +4,12 @@ importer="dialogue_manager"
 importer_version=18
 type="Resource"
 uid="uid://bj038oyer5lai"
-path="res://.godot/imported/GPT.dialogue-f37b3ad0598eae74cc0349dbc95bbb03.tres"
+path="res://.godot/imported/gpt.dialogue-fa26bf54cec849bdc450b03a9ed3b123.tres"
 
 [deps]
 
-source_file="res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue"
-dest_files=["res://.godot/imported/GPT.dialogue-f37b3ad0598eae74cc0349dbc95bbb03.tres"]
+source_file="res://resources/dialogue_resources/gpt_dialogue/gpt.dialogue"
+dest_files=["res://.godot/imported/gpt.dialogue-fa26bf54cec849bdc450b03a9ed3b123.tres"]
 
 [params]
 

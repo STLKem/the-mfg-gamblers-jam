@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c6nd8j5i145ab"]
+
+[ext_resource type="PackedScene" uid="uid://cqi4mfhslkrc7" path="res://code/entities/trial_npc/trial_npc.tscn" id="1_6ymds"]
+[ext_resource type="Resource" uid="uid://bj038oyer5lai" path="res://resources/dialogue_resources/gpt_dialogue/gpt.dialogue" id="2_vx062"]
+[ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="3_vx062"]
+
+[node name="JuiceTest" type="Node3D" unique_id=1371725608]
+
+[node name="TrialNpc" parent="." unique_id=542983487 instance=ExtResource("1_6ymds")]
+dialogue_resource = ExtResource("2_vx062")
+
+[node name="CameraMovement" parent="." unique_id=1784598892 instance=ExtResource("3_vx062")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
