@@ -87,6 +87,10 @@ func on_leave() -> void:
 
 
 func try_serve_cup(cup: CoffeeCup) -> bool:
+
+	if cup == null:
+		return false
+
 	print("LOGGING trial_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping])
 	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
 	if cup == null or not _has_ordered or _is_resolving or _is_in_dialogue:
