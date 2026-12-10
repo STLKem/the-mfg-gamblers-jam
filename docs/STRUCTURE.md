@@ -17,6 +17,7 @@
     - `coffee_machine`
     - `items`
       - `pickable_items`
+      - `coffee_logic`
     - `topping_shelf`
   - `ui`
     - `dialogue_baloon`
@@ -90,6 +91,7 @@ Every new entity must have a new directory for it. For example `Player` will hav
 | `Player` | `code/entities/player/` | Legacy FPS controller (plusplus_test machine raycast) |
 | `CameraMovement` | `code/entities/camera_movement/` | Barista camera: angles + LMB drag/click |
 | `TrialNpc` | `code/entities/trial_npc/` | Customer order + drop serve |
+| `CoffeeRecipe` | `code/entities/items/coffee_logic/` | Data "class" for one drink and its recipe |
 | `OrderBoard` | `code/entities/order_board/` | 3D order ticket on the front counter |
 | `CoffeeMachine` | `code/entities/coffee_machine/` | Brew UI (temp/base/brew) + CupSlot |
 | `ToppingShelf` | `code/entities/topping_shelf/` | Placeholder 3D toppings beside machine |
@@ -133,7 +135,8 @@ Script-only autoloads live as flat files here; autoloads that need a scene get t
 |--------|------|------|
 | `GlobalConstants` | `code/globals/global_constants.gd` | Shared constants |
 | `GlobalSignals` | `code/globals/global_signals.gd` | Signal bus (clues, dialogue, orders, patience) |
-| `CoffeeManager` | `code/globals/coffee_manager.gd` | Needed/current coffee recipe state |
+| `CoffeeManager` | `code/globals/coffee_manager.gd` | Current coffee recipe state |
+| `OrderManager` | `code/globals/order_manager.gd` | Needed coffee recipe info and funcs |
 | `AudioManager` | `code/globals/audio_manager/` | Music/SFX players (scene autoload) |
 
 ### code/worlds
