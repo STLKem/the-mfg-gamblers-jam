@@ -1,21 +1,22 @@
 extends Node
 
-## signals
+## SIGNALS
 signal new_order(recipe: String)
 
 
-## consts
+## CONSTS
 const TEMP: Array[String] = ["cold", "room", "hot"]
 const BASE_COFFEE: Array[String] = ["espresso", "latte", "cappuccino", "americano", "mocha"] #eggnog?
 const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon"] #nutmeg?
 
 
-## globals
+## GLOBALS
 var _order_temp: String = ""
 var _order_base: String = ""
 var _order_topping: String = ""
 var _order_str: String = ""
 
+## FUNCS
 func place_order(recipe: String) -> String:
 	# If no recipe is passed, make one randomly
 	if recipe.is_empty():
