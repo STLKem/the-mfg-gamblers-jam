@@ -12,7 +12,7 @@
   - `entities`
     - `player`
     - `camera_movement`
-    - `trial_npc`
+    - `customer_npc`
     - `order_board`
     - `coffee_machine`
     - `items`
@@ -90,7 +90,7 @@ Every new entity must have a new directory for it. For example `Player` will hav
 |--------|------|------|
 | `Player` | `code/entities/player/` | Legacy FPS controller (plusplus_test machine raycast) |
 | `CameraMovement` | `code/entities/camera_movement/` | Barista camera: angles + LMB drag/click |
-| `TrialNpc` | `code/entities/trial_npc/` | Customer order + drop serve |
+| `CustomerNPC` | `code/entities/customer_npc/` | Customer order + drop serve |
 | `CoffeeRecipe` | `code/entities/items/coffee_logic/` | Data "class" for one drink and its recipe |
 | `OrderBoard` | `code/entities/order_board/` | 3D order ticket on the front counter |
 | `CoffeeMachine` | `code/entities/coffee_machine/` | Brew UI (temp/base/brew) + CupSlot |

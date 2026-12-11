@@ -14,6 +14,8 @@ func _ready() -> void:
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	collision_layer = 1
 	collision_mask = 1
+	drag_radius = 0.09
+	base_offset = 0.06
 
 
 func set_home_local(local_pos: Vector3) -> void:

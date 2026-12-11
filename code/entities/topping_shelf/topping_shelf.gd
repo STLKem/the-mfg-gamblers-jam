@@ -2,7 +2,7 @@ class_name ToppingShelf
 extends Node3D
 
 const TOPPING_SCENE := preload("res://code/entities/items/pickable_items/shelf_topping.tscn")
-const TOPPING_IDS: Array[StringName] = [&"caramel", &"chocolate", &"vanilla", &"cinnamon"]
+const TOPPING_IDS: Array[String] = CoffeeRecipe.TOPPING
 const TOPPING_COLORS: Array[Color] = [
 	Color(0.78, 0.48, 0.16),
 	Color(0.35, 0.18, 0.08),

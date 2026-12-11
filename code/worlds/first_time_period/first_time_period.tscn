@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="4_tnxuk"]
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_65p2y"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_7x47x"]
+[ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_fvmmn"]
 size = Vector3(14, 0.1, 10)
@@ -91,9 +92,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
 shape = SubResource("BoxShape3D_ibpeh")
 
-[node name="NpcSpawnPoint" type="Marker3D" parent="." unique_id=946040735]
+[node name="NpcManager" parent="." unique_id=946040735 instance=ExtResource("7_npcmgr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -1.4483805)
-gizmo_extents = 0.4
 
 [node name="OrderBoard" parent="." unique_id=1083365936 instance=ExtResource("1_ji37i")]
 transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.6769378, -1.6429776, 2.042224, -0.60653466)
@@ -111,6 +111,16 @@ gizmo_extents = 0.35
 [node name="CameraMovement" parent="." unique_id=1784598892 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_jke05")]
 front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
+switch_duration = null
+enable_side_click_switch = null
+side_click_zone_ratio = null
+edge_margin = null
+peek_yaw_degrees = null
+peek_pitch_degrees = null
+lift_height = null
+follow_speed = null
+height_follow_speed = null
+topping_lift_height = null
 
 [node name="PatienceMeter" parent="." unique_id=145563503 instance=ExtResource("3_1532g")]
 

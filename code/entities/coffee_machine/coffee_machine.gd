@@ -1,15 +1,8 @@
 class_name CoffeeMachine
 extends StaticBody3D
 
-const TEMP_NAMES: Array[String] = ["cold", "room", "hot"]
-const BASES: Array[String] = [
-	"espresso",
-	"latte",
-	"cappuccino",
-	"americano",
-	"mocha",
-	"macchiato",
-]
+const TEMP_NAMES: Array[String] = CoffeeRecipe.TEMP
+const BASES: Array[String] = CoffeeRecipe.BASE
 ## How close the cup must be to CupSlot to snap in.
 const CUP_SLOT_SNAP_DISTANCE: float = 0.8
 

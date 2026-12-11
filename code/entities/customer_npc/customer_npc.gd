@@ -1,4 +1,4 @@
-class_name TrialNpc
+class_name CustomerNPC
 extends Node3D
 
 signal left_counter
@@ -9,20 +9,12 @@ const TOO_SLOW_CUE := "too_slow"
 const START_CUE := "start"
 
 @export var dialogue_resource: DialogueResource
-@export var drink_menu: PackedStringArray = PackedStringArray([
-	"hot-espresso",
-	"room-latte",
-	"hot-cappuccino-caramel",
-	"cold-americano",
-	"hot-mocha",
-	"room-latte-caramel",
-	"hot-macchiato",
-	"cold-espresso-vanilla",
-])
 @export var patience_seconds: float = 45.0
+@export var allowed_coffees: Array[String] = []
 
 @onready var _click_body: StaticBody3D = $ClickBody
 @onready var _drop_zone: Area3D = $DropZone
+@onready var _sprite: Sprite3D = $Sprite3D
 
 var ordered_drink: String = ""
 var _has_ordered: bool = false
@@ -30,21 +22,45 @@ var _is_resolving: bool = false
 var _is_in_dialogue: bool = false
 var _patience_remaining: float = 0.0
 var _patience_running: bool = false
+var _queue_active: bool = true
 
 
 func _ready() -> void:
-	add_to_group("trial_npc")
-	if dialogue_resource == null:
-		# dialogue_resource = load("res://resources/dialogue_resources/trial_npc_order.dialogue") as DialogueResource
-		dialogue_resource = load("res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue") as DialogueResource
+	add_to_group("customer_npc")
 	_click_body.input_event.connect(_on_click_body_input_event)
 	if DialogueManager != null:
 		DialogueManager.dialogue_started.connect(_on_dialogue_started)
 		DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
 
+func apply_npc_resource(npc_resource: NPCResource) -> void:
+	if npc_resource == null:
+		push_warning("CustomerNPC.apply_npc_resource: resource is null")
+		return
+
+	dialogue_resource = npc_resource.dialogue_resource
+	patience_seconds = npc_resource.patience_seconds
+	allowed_coffees = npc_resource.coffee_options.duplicate()
+	if npc_resource.sprite != null and _sprite != null:
+		_sprite.texture = npc_resource.sprite
+
+
+
+
+func set_queue_active(active: bool) -> void:
+	_queue_active = active
+	if _click_body != null:
+		_click_body.input_ray_pickable = active
+	if _sprite != null:
+		_sprite.modulate.a = 1.0 if active else 0.65
+
+
+func is_queue_active() -> bool:
+	return _queue_active
+
+
 func _process(delta: float) -> void:
-	if not _patience_running or _is_in_dialogue or _is_resolving:
+	if not _queue_active or not _patience_running or _is_in_dialogue or _is_resolving:
 		return
 	if _patience_remaining <= 0.0:
 		return
@@ -57,41 +73,37 @@ func _process(delta: float) -> void:
 		_on_patience_expired()
 
 
-func place_order() -> void:
-	if drink_menu.is_empty():
-		ordered_drink = "hot-espresso"
-	else:
-		ordered_drink = drink_menu[randi() % drink_menu.size()]
-	
-	print("LOGGING trial_npc: place_order order_drink: ", ordered_drink)
-	
+func place_order(recipe_str: String = "") -> void:
+	if not allowed_coffees.is_empty():
+		recipe_str = allowed_coffees.pick_random()
+
+	ordered_drink = OrderManager.place_order(recipe_str)
 	_has_ordered = true
-	CoffeeManager.set_coffee_needed(ordered_drink)
 	_start_patience()
-	GlobalSignals.order_placed.emit(ordered_drink)
+
+	print("LOGGING customer_npc: place_order order_drink: ", ordered_drink)
 
 
 func get_ordered_drink() -> String:
 	return ordered_drink
 
 
-func is_order_correct() -> bool:
-	return CoffeeManager.is_order_correct()
-
-
 func on_leave() -> void:
 	_patience_running = false
 	_is_resolving = true
-	CoffeeManager.clear_order()
+	OrderManager.clear_order()
 	GlobalSignals.patience_updated.emit(0.0)
 
 
 func try_serve_cup(cup: CoffeeCup) -> bool:
-	print("LOGGING trial_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping])
-	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
-	if cup == null or not _has_ordered or _is_resolving or _is_in_dialogue:
+	if cup == null:
 		return false
-	
+
+	print("LOGGING customer_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping])
+	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
+	if not _queue_active or not _has_ordered or _is_resolving or _is_in_dialogue:
+		return false
+
 	var recipe := cup.get_recipe()
 	if recipe.is_empty():
 		return false
@@ -100,13 +112,11 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 
 	_patience_running = false
 	_is_resolving = true
-	
-	# we have self.is_oder_complete, why then calling it from CoffeeManager?
-	var success := CoffeeManager.is_order_correct()
-	GlobalSignals.order_resolved.emit(success)
+
+	var success := OrderManager.resolve_order(recipe)
 	CoffeeManager.clear_coffee_current()
 	GlobalSignals.cup_consumed.emit()
-	print("LOGGING trial_npc: cup_consumed emitted")
+	print("LOGGING customer_npc: cup_consumed emitted")
 	cup.queue_free()
 
 	if success:
@@ -149,7 +159,7 @@ func _on_patience_expired() -> void:
 
 
 func _on_click_body_input_event(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if _is_resolving or _is_in_dialogue or _has_ordered:
+	if not _queue_active or _is_resolving or _is_in_dialogue or _has_ordered:
 		return
 	if event is InputEventMouseButton:
 		var mouse := event as InputEventMouseButton
@@ -160,7 +170,7 @@ func _on_click_body_input_event(_camera: Node, event: InputEvent, _position: Vec
 
 func _start_dialogue(cue: String) -> void:
 	if dialogue_resource == null:
-		push_warning("TrialNpc has no dialogue_resource")
+		push_warning("CustomerNPC has no dialogue_resource")
 		return
 	DialogueManager.show_dialogue_balloon(dialogue_resource, cue, [self])
 
@@ -175,7 +185,6 @@ func _on_dialogue_ended(resource: DialogueResource) -> void:
 		return
 
 	left_counter.emit()
-	GlobalSignals.request_next_npc.emit()
 	queue_free()
 
 

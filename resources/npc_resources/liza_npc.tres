@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://bocslwwk3vg40"]
+
+[ext_resource type="Script" uid="uid://c5lhxhopujbyj" path="res://resources/npc_resources/npc_resource.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bby7h8wswjt5b" path="res://resources/dialogue_resources/liza_npc_order.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="3_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Liza"
+dialogue_resource = ExtResource("2_dialogue")
+coffee_options = Array[String](["hot-mocha", "hot-latte", "hot-cappuccino"])
+sprite = ExtResource("3_sprite")
+patience_seconds = 55.0
