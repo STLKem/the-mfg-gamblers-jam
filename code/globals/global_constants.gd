@@ -13,4 +13,4 @@ var current_time_period: TimePeriod = TimePeriod.SIXTY_S
 const player_group: String = "player"
 const COFFEE_BUTTONS_GROUP: String = "coffee_machine_buttons"
 
-const MAX_NPCS_IN_WORLD: int = 4
+var current_npc_count: int = 4

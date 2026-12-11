@@ -30,23 +30,24 @@ func _ready() -> void:
 	_start_next_scene()
 
 func _on_timeloop_initiated() -> void:
-	await screen_fade.fade_out()
-	_start_next_scene()
-	await screen_fade.fade_in()
+	if GlobalConstants.current_npc_count <= 0:
+		if current_day >= 4 and markdown_book.compare_to_key(GlobalConstants.markdown_key):
+			#TODO change current_scene
+			current_day = 1
+			markdown_book.reset_states()
+			print("travelling through time")
+			#TODO change to a new func to allow animation or smth
+			_start_next_scene()
+		current_day += 1
+		await screen_fade.fade_out()
+		_start_next_scene()
+		await screen_fade.fade_in()
 
 func _show_markdown_book() -> void:
 	markdown_book.visible = true
 
 func _on_markdown_book_selction_confirmed() -> void:
 	markdown_book.visible = false
-	if current_day >= 4 and markdown_book.compare_to_key(GlobalConstants.markdown_key):
-		#TODO change current_scene
-		current_day = 1
-		markdown_book.reset_states()
-		print("travelling through time")
-		#TODO change to a new func to allow animation or smth
-		_start_next_scene()
-	current_day += 1
 	## here was ending the day after confirming choice
 	#await screen_fade.fade_out()
 	#_start_next_scene()
