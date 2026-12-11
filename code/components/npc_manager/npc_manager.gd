@@ -66,6 +66,7 @@ func _on_npc_left(npc: CustomerNPC) -> void:
 	var idx := _queue.find(npc)
 	if idx >= 0:
 		_queue.remove_at(idx)
+		GlobalConstants.current_npc_count = _queue.size()
 	call_deferred("_advance_queue")
 
 
