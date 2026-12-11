@@ -18,6 +18,26 @@ const SEPERATOR: String = "-"
 const TEMP: Array[String] = ["cold", "room", "hot"]
 const BASE: Array[String] = ["lungo", "americano", "doppio", "espresso", "macchiato", "ristretto"]
 
+
+############################################################################
+## CONST REFERENCE DICTS
+############################################################################
+
+## Spoken forms for ids that don't read naturally. Anything else uses its id.
+const SPOKEN_NAMES: Dictionary[String, String] = {
+	"room": "room temperature",
+	"philippe_hot_water": "Philippe hot water",
+	"sulfuric_acid": "sulfuric acid",
+	"motor_oil": "motor oil",
+	"uranium_powder": "uranium powder",
+	"anti_matter": "anti-matter",
+	"classified_meat": "classified meat",
+	"pure_caffeine": "pure caffeine",
+	"literal_fire": "literal fire",
+	"human_eyes": "human eyes",
+	"space_time_fabric": "space-time fabric",
+}
+
 const INGREDIENT_60S: Array[String] = [
 	"chocolate",
 	"milk",
@@ -25,6 +45,7 @@ const INGREDIENT_60S: Array[String] = [
 	"almond",
 	"nutmeg",
 ]
+
 const INGREDIENT_FUTURE: Array[String] = [
 	"philippe_hot_water",
 	"concrete",
@@ -46,6 +67,7 @@ const TOPPING_60S: Array[String] = [
 	"cookies",
 	"cream",
 ]
+
 const TOPPING_FUTURE: Array[String] = [
 	"gear",
 	"tentacle",
@@ -53,25 +75,6 @@ const TOPPING_FUTURE: Array[String] = [
 	"human_eyes",
 	"space_time_fabric",
 ]
-
-############################################################################
-## CONST REFERENCE DICTS
-############################################################################
-
-## Spoken forms for ids that don't read naturally. Anything else uses its id.
-const SPOKEN_NAMES: Dictionary[String, String] = {
-	"room": "room temperature",
-	"philippe_hot_water": "Philippe hot water",
-	"sulfuric_acid": "sulfuric acid",
-	"motor_oil": "motor oil",
-	"uranium_powder": "uranium powder",
-	"anti_matter": "anti-matter",
-	"classified_meat": "classified meat",
-	"pure_caffeine": "pure caffeine",
-	"literal_fire": "literal fire",
-	"human_eyes": "human eyes",
-	"space_time_fabric": "space-time fabric",
-}
 
 const COLORS: Dictionary[String, Color] = {
 	"caramel": Color(0.78, 0.48, 0.16),
@@ -166,7 +169,7 @@ func matches(other_recipe: CoffeeRecipe) -> bool:
 		return false
 	return _ingredients_match(other_recipe._ingredients)
 
-
+# TODO it seems this isn't necessary, might want to remove
 func to_speech() -> String:
 	var text := "%s %s" % [_spoken(_temp), _spoken(_base)]
 	if not _ingredients.is_empty():
