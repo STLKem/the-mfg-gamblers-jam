@@ -5,6 +5,7 @@ extends Node
 @onready var spider_song: AudioStreamPlayer = $SpiderSong
 @onready var uke_song: AudioStreamPlayer = $UkeSong
 
+@onready var main_menu : AudioStreamPlayer = $MainMenu
 @onready var gpt: AudioStreamPlayer = $"60sGpt"
 @onready var virgil: AudioStreamPlayer = $"60sVirgil"
 #@onready var gpt: AudioStreamPlayer = $"60sGpt"
@@ -23,8 +24,8 @@ extends Node
 @onready var crowd: AudioStreamPlayer = $CrowdNoise
 @onready var footsteps: AudioStreamPlayer = $Footsteps
 
-@onready var tableware: AudioStreamPlayer = $Tableware.select_random_var()
-@onready var coffee_bag: AudioStreamPlayer = $CoffeeBag.select_random_var()
+@onready var tableware: AudioStreamPlayer = $Tableware
+@onready var coffee_bag: AudioStreamPlayer = $CoffeeBag
 
 
 var _players: Dictionary[String, AudioStreamPlayer] = {}
@@ -44,7 +45,9 @@ enum Sounds {pencil_writing,
 		vivi,
 		leonard,
 		gromuthar,
-		katrina}
+		katrina,
+		main_menu
+		}
 
 
 func _ready() -> void:
@@ -53,8 +56,8 @@ func _ready() -> void:
 		"spider_song": spider_song,
 		"uke_song": uke_song,
 		"pencil_writing": pencil_writing,
-		"tableware": tableware,
-		"coffee_bag": coffee_bag,
+		"tableware": tableware.select_random_var(),
+		"coffee_bag": coffee_bag.select_random_var(),
 		"coffee_machine": coffee_machine,
 		"coffee_select_large": coffee_select_large,
 		"coffee_select_medium": coffee_select_medium,
@@ -66,7 +69,8 @@ func _ready() -> void:
 		"vivi": vivi,
 		"leonard": leonard,
 		"gromuthar": gromuthar,
-		"katrina": katrina
+		"katrina": katrina,
+		"main_menu": main_menu,
 	}
 	
 
