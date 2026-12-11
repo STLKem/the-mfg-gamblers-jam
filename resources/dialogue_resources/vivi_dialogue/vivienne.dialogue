@@ -1,110 +1,170 @@
 ~ start
-Vivienne: placeholder greeting
+Vivienne: Hey there, sunshine~
+Vivienne: Guess you're new here, 'cause I'd remember eyes like yours.
+do place_order()
+Vivienne: I’ll have {{get_ordered_drink()}}. 
+Vivienne: Oh, and sweetie, make it snappy. I don't do waiting.
+Vivienne: That's an ugly person hobby.
 => END
 
 ~ order_incorrect
-Vivienne: placeholder incorrect order
+Vivienne: Wrong. Dead wrong.
+Vivienne: I get that you were busy gawking at me while I was ordering, but even someone like you should know how to use your eyes and ears at the same time.
+Vivienne: Ugh, it really is tough living life this gorgeous.
+do on_leave()
+=> END
+
+~ too_slow
+Vivienne: Hah! You're going to ghost me...ME?
+Vivienne: Yeah, right, I'm ghosting YOU.
+do on_leave()
 => END
 
 ~ order_correct
-Vivienne: placeholder correct order
- - Option 1
+Vivienne: Mmmm, oh, that's the stuff!
+Vivienne: Don't tell my usual place, but I'm never going back.
+Vivienne: I wish I could have you on call every morning! You'd be my personal baristaaaa~
+ - High praise coming from a lady with such refined taste~
 	=> branch_1A
- - Option 2
+ - Personal barista?
 	=> branch_1B
- - Option 3
+ - Oh, hush, you're gonna make me blush.
 	=> branch_1C
 
 ~ branch_1A
-Player: placeholder dialogue 1A
-Vivienne: placeholder response 1A
- - Option 1
+Player: Ouu, high praise coming from a lady with such refined taste~
+Player: If your standards are like this across the board, I pity your wallet.
+Player: Probably quakes whenever you leave the house.
+Vivienne: Heh, you're trouble, y'know?
+Vivienne: But I do just fine, sugar. I'm practically a money magnet.
+Vivienne: I can afford to spoil myself whenever I like, so don't go worrying your pretty little head about me.
+ - Before you had my curiosity...now you've got my attention.
 	=> branch_2A
- - Option 2
+ - My, my, a lady after my own heart~
 	=> branch_2B
 
 ~ branch_1B
-Player: placeholder dialogue 1B
-Vivienne: placeholder response 1B
- - Option 1
+Player: Personal barista? I didn't even know those were a thing.
+Player: I can't begin to imagine how busy your life must be if you need coffee on demand that badly.
+Vivienne: I'm a trendsetter, what can I say~
+Vivienne: But don't worry, I've got time aplenty for you and whatever else I've got going on in life.
+ - Oh yeah? And what else do you got going on?
 	=> branch_2C
- - Option 2
+ - I might develop your taste for the high life.
 	=> branch_2D
 
 ~ branch_1C
-Player: placeholder dialogue 1C
-Vivienne: placeholder response 1C
- - Option 1
+Player: Oh, hush, you're gonna make me blush.
+Player: You know your coffee, and you know how to make a girl's heart flutter...
+Player: What other surprises are you full of, I wonder~?
+Vivienne: You can tell I'm holding out on you? Am I that transparent?
+Vivienne: Well, I do like to wear my heart on my sleeve...right next to the broken ones of all my exes.
+Vivienne: But you're right, I'm as multifaceted as it gets.
+ - Not gonna tell me outright, huh?
 	=> branch_2E
- - Option 2
+ - Something tells me a corpo job is too small-fry for you.
 	=> branch_2F
 
 
 
 ~ branch_2A
-Player: placeholder dialogue 2A
-Vivienne: placeholder response 2A
- - Option 1
-	Player: placeholder dialogue 3A (rev 1)
- - Option 2
-	Player: placeholder dialogue 3B (rev 1)
+Player: Before you had my curiosity...now you've got my attention.
+Player: If I were to guess...other than the whole corp shtick you've got going on...you make your money modeling.
+Vivienne: Oh, princess, I could see the gears turning in that pretty little head of yours while you were trying to figure me out.
+Vivienne: [color=green][b]You were right about the corporate part, but angel, modeling, seriously?[/b][/color]
+Vivienne: [color=green][b]I choose what goes on the runway, because I own the label![/b][/color]
+ - My bad, miss...
+	Player: My bad, miss... I shoulda known better the second I saw you coming in [i](why the hell am I still flirting with her, I got the information!)[/i] (rev 1)
+ - That...actually explains a lot.
+	Player: That...actually explains a lot. (rev 1)
+# They work two jobs
 => branch_final_rev_1
 
 ~ branch_2B
-Player: placeholder dialogue 2B
-Vivienne: placeholder response 2B
- - Option 1
-	Player: placeholder dialogue 3C (rev 2)
- - Option 2
-	Player: placeholder dialogue 3D (rev 2)
+Player: My, my, a lady after my own heart~
+Player: Have you always had the money to match your taste, or did that come later with age?
+Vivienne: Scoffs By "age", I hope you mean I'm like fine wine.
+Vivienne: Oh, but if you must know, [color=green][b]I cashed in a few shares last week that I’d been holding on to.[/b][/color]
+Vivienne: Turns out those got better with age, too~
+ - You're quite the clever fox, aren't you?
+	Player: You're quite the clever fox, aren't you? (rev 2)
+ - Ohohoho, miss money bags over here, huh~?
+	Player: Ohohoho, miss money bags over here, huh~? (rev 2)
+# They recently have come into a lot of money
 => branch_final_rev_2
 
 ~ branch_2C
-Player: placeholder dialogue 2C
-Vivienne: placeholder response 2C
- - Option 1
-	Player: placeholder dialogue 3E (rev 3)
- - Option 2
-	Player: placeholder dialogue 3F (rev 3)
+Player: Oh yeah? And what else do you got going on?
+Player: I wouldn't have to defeat your seven evil exes or something now would i?
+Vivienne: Pumpkin, you're adorable~
+Vivienne: I have no bitter exes. I love them, and I leave them, and they thank me for it!
+Vivienne: But if  you really wanna know...[color=green][b]I have no...commitments to anyone right now.[/b][/color]
+ - Y'know what, I might stay in this timeline...
+	Player: Y'know what, I might stay in this timeline... (rev 3)
+ - Oh, good to know...!
+	Player: Oh, good to know...! [i](Sorry lady, but I've got a commitment to the future)[/i]. (rev 3)
+# They are single
 => branch_final_rev_3
 
 ~ branch_2D
-Player: placeholder dialogue 2D
-Vivienne: placeholder response 2D
- - Option 1
-	Player: placeholder dialogue 3G (rev 2)
- - Option 2
-	Player: placeholder dialogue 3H (rev 2)
+Player: Though I'll warn you from now, I might develop your taste for the high life.
+Player: Think you can afford to spoil us both?
+Vivienne: Normally, I find that kind of confidence off-putting in other people. 
+Vivienne: But I'll admit, it suits you, trouble.
+Vivienne: And don't worry about money, [color=green][b]I just sold some shares...let me tell you, I've never seen so many zeroes.[/b][/color]
+ - Zeroes, you say?
+	Player: Zeroes, you say? (rev 2)
+ - Looks like it's my lucky day.
+	Player: Looks like it's my lucky day. (rev 2)
+# They recently have come into a lot of money
 => branch_final_rev_2
 
 ~ branch_2E
-Player: placeholder dialogue 2E
-Vivienne: placeholder response 2E
- - Option 1
-	Player: placeholder dialogue 3I (rev denied)
- - Option 2
-	Player: placeholder dialogue 3J (rev denied)
+Player: Not gonna tell me outright, huh?
+Player: Lemme take a swing then~
+Player: You look all prim and proper...but you've got a sporty side to you too, amirite?
+Vivienne: A swing...
+Vivienne: And a miss!
+Vivienne: [color=green][b]Sports are a big no for me.[/b][/color]
+Vivienne: I don't get sweaty unless I need to.
+ - Unless you need to?!?
+	Player: Unless you need to?!? (rev denied)
+ - I guess sometimes you can judge a book by its cover.
+	Player: I guess sometimes you can judge a book by its cover. (rev denied)
+# They don't do any LOCAL sports.
 => branch_deny_rev
 
 ~ branch_2F
-Player: placeholder dialogue 2F
-Vivienne: placeholder response 2F
- - Option 1
-	Player: placeholder dialogue 3K (rev 1)
- - Option 2
-	Player: placeholder dialogue 3L (rev 1)
+Player: You've got the whole office look down, but something tells me a corpo job is too small-fry for you.
+Player: I think you've got another kinda gig to keep you satisfied.
+Vivienne: Guilty as charged, officer.
+Vivienne: The corporate life is great for networking, but [color=green][b]that’s just my day job, darling.[/b][/color]
+Vivienne: [color=green][b]I also own and run my own fashion label.[/b][/color]
+ - The greed of (wo)man.
+	Player: The greed of (wo)man. (rev 1)
+ - What doesn't this woman do?
+	Player: What doesn't this woman do? (rev 1)
+# They work two jobs
 => branch_final_rev_1
 
 
 
 ~ branch_final_rev_1
+# They work two jobs
+do on_leave()
 => END
 
 ~ branch_final_rev_2
+# They recently have come into a lot of money
+do on_leave()
 => END
 
 ~ branch_final_rev_3
+# They are single
+do on_leave()
 => END
 
 ~ branch_deny_rev
+# They don't do any LOCAL sports.
+do on_leave()
 => END
