@@ -25,10 +25,7 @@ func apply_brew(temp: String = "", base: String = "", ingredients: Array[String]
 	if temp.is_empty() or base.is_empty():
 		return false
 	# Re-brew replaces previous coffee + topping + ingredients.
-	brew_recipe._temp = temp
-	brew_recipe._base = base
-	brew_recipe._topping = ""
-	brew_recipe._ingredients = ingredients.duplicate()
+	brew_recipe = CoffeeRecipe.new(temp, base, "", ingredients)
 	tags.clear()
 	if _topping_visual != null:
 		_topping_visual.queue_free()
@@ -41,7 +38,12 @@ func apply_topping(topping_id: StringName) -> bool:
 	if not can_accept_topping(topping_id):
 		return false
 	# Replace existing topping if present.
-	brew_recipe._topping = String(topping_id)
+	brew_recipe = CoffeeRecipe.new(
+		brew_recipe.get_temp(),
+		brew_recipe.get_base(),
+		String(topping_id),
+		brew_recipe.get_ingredients()
+	)
 	tags.clear()
 	tags.append(topping_id)
 	_spawn_topping_visual()
@@ -50,12 +52,7 @@ func apply_topping(topping_id: StringName) -> bool:
 
 
 func get_recipe() -> CoffeeRecipe:
-	return CoffeeRecipe.recipe_from_parts(
-		brew_recipe._temp,
-		brew_recipe._base,
-		brew_recipe._topping,
-		brew_recipe._ingredients
-	)
+	return brew_recipe
 
 
 ##debug delete later
