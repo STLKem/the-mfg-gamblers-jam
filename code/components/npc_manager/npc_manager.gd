@@ -1,0 +1,92 @@
+class_name NPCManager
+extends Node3D
+
+const QUEUE_SIZE := 4
+
+@export var npc_resources: Array[NPCResource] = []
+@export var npc_scene: PackedScene = preload("res://code/entities/customer_npc/customer_npc.tscn")
+
+@onready var _marker_1: Marker3D = $NpcMarker1
+@onready var _marker_2: Marker3D = $NpcMarker2
+@onready var _marker_3: Marker3D = $NpcMarker3
+@onready var _marker_4: Marker3D = $NpcMarker4
+
+var _queue: Array[CustomerNPC] = []
+var _markers: Array[Marker3D] = []
+
+
+func _ready() -> void:
+	_markers = [_marker_1, _marker_2, _marker_3, _marker_4]
+
+## Used for making sure only first npc gets the coffee order.
+func get_front_npc() -> CustomerNPC:
+	if _queue.is_empty():
+		return null
+	return _queue[0]
+
+
+## Spawns up to 4 NPCs from npc_resources onto NpcMarker1..4 in shuffled order.
+func spawn_all_npcs() -> void:
+	clear_npcs()
+	
+	var picks: Array[NPCResource] = npc_resources.duplicate(true)
+	picks.shuffle()
+	
+	if picks.is_empty():
+		push_warning("NPCManager.spawn_all_npcs: no npc_resources assigned")
+		return
+		
+	if npc_scene == null:
+		push_warning("NPCManager: npc_scene is null")
+		
+	for i in picks.size():
+		var npc: CustomerNPC = npc_scene.instantiate()
+		if npc == null:
+			continue
+		add_child(npc)
+		npc.apply_npc_resource(picks[i])
+		_place_at_marker(npc, i)
+		npc.set_queue_active(false)
+		npc.left_counter.connect(_on_npc_left.bind(npc))
+		_queue.append(npc)
+
+	_activate_front()
+
+
+func clear_npcs() -> void:
+	for npc in _queue:
+		if is_instance_valid(npc) and not npc.is_queued_for_deletion():
+			npc.queue_free()
+	_queue.clear()
+	OrderManager.clear_order()
+	GlobalSignals.patience_updated.emit(0.0)
+
+
+func _on_npc_left(npc: CustomerNPC) -> void:
+	var idx := _queue.find(npc)
+	if idx >= 0:
+		_queue.remove_at(idx)
+	call_deferred("_advance_queue")
+
+
+func _advance_queue() -> void:
+	for i in _queue.size():
+		_place_at_marker(_queue[i], i)
+		_queue[i].set_queue_active(false)
+	_activate_front()
+
+
+func _activate_front() -> void:
+	if _queue.is_empty():
+		return
+	_queue[0].set_queue_active(true)
+
+
+##TODO: make smoother transition instead of snap
+func _place_at_marker(npc: CustomerNPC, marker_index: int) -> void:
+	if marker_index < 0 or marker_index >= _markers.size():
+		return
+	var marker := _markers[marker_index]
+	if marker == null:
+		return
+	npc.global_transform = marker.global_transform
