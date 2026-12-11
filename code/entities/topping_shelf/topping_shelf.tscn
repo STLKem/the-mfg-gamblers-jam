@@ -8,9 +8,19 @@ size = Vector3(1.4, 0.08, 0.4)
 [sub_resource type="StandardMaterial3D" id="MatShelf"]
 albedo_color = Color(0.4, 0.28, 0.16, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_olcii"]
+size = Vector3(1.3963623, 0.072387695, 0.40142822)
+
 [node name="ToppingShelf" type="Node3D" unique_id=1952454210]
 script = ExtResource("1_shelf")
 
 [node name="Board" type="MeshInstance3D" parent="." unique_id=1994121933]
 mesh = SubResource("MeshShelf")
 surface_material_override/0 = SubResource("MatShelf")
+
+[node name="CollisionArea" type="StaticBody3D" parent="." unique_id=1207206665]
+collision_layer = 4
+
+[node name="ColBox" type="CollisionShape3D" parent="CollisionArea" unique_id=503303854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00091552734, -0.0010375977, 0.002532959)
+shape = SubResource("BoxShape3D_olcii")

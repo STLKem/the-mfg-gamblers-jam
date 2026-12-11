@@ -4,7 +4,7 @@ do place_order()
 Customer: I'll take a {{get_ordered_drink()}}. Don't keep me waiting too long.
 => END
 
-~ serve_correct
+~ order_correct
 Customer: Oh! This is exactly what I ordered. Perfect.
 Customer: You know what, I've got a minute. Mind if we chat?
 - Ask about the town
@@ -38,7 +38,7 @@ Customer: You know what, I've got a minute. Mind if we chat?
 		do on_leave()
 		=> END
 
-~ serve_wrong
+~ order_incorrect
 Customer: This isn't what I ordered.
 Customer: Seriously? I'm not paying for that. I'm leaving.
 do on_leave()

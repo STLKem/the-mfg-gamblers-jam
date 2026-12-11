@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+class_name ScreenFade
+
 @onready var screen_fade = $ScreenFade
 
 signal fade_out_finished

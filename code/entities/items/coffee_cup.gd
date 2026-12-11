@@ -2,8 +2,6 @@ extends PickableItem
 
 class_name CoffeeCup
 
-const TEMPS: Array[String] = ["cold", "room", "hot"]
-
 var brew_temp: String = ""
 var brew_base: String = ""
 var brew_topping: String = ""
@@ -67,12 +65,8 @@ func apply_topping(topping_id: StringName) -> bool:
 	return true
 
 
-func get_recipe() -> String:
-	if not has_coffee():
-		return ""
-	if brew_topping.is_empty():
-		return "%s-%s" % [brew_temp, brew_base]
-	return "%s-%s-%s" % [brew_temp, brew_base, brew_topping]
+func get_recipe() -> String: #TODO: add milk here when milk is implemented
+	return CoffeeRecipe.new(brew_temp, brew_base, "", brew_topping).to_key()
 
 
 func get_signature() -> Array[StringName]:
