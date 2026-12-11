@@ -3,38 +3,25 @@ extends Node
 ############################################################################
 ## SIGNALS
 ############################################################################
-signal order_changed(recipe: String)
-
-############################################################################
-## CONSTS...?
-############################################################################
-
+signal order_changed(display_key: String)
+signal current_changed(display_key: String)
 
 ############################################################################
 ## GLOBALS
 ############################################################################
 var _order: CoffeeRecipe
+## current is only for debuging, can be deleted later(every function with current)
+var _current: CoffeeRecipe
 
 ############################################################################
 ## FUNCS
 ############################################################################
-# creates order
-func place_order(recipe_string: String = "") -> String:
 
-	var recipe: CoffeeRecipe
-
-	#empty key indicated a random drink
-	if recipe_string.is_empty():
-		recipe = CoffeeRecipe.gen_random_recipe()
-	else:
-		recipe = CoffeeRecipe.recipe_from_key(recipe_string)
-		if not recipe.is_valid():
-			push_warning("OrderManager: %s is not a valid recipe key" % recipe_string)
-			recipe = CoffeeRecipe.gen_random_recipe()
-	
+# Creates order from structured parts. Empty temp/base means generate random (60s = 2 ingredients).
+func place_order(recipe: CoffeeRecipe) -> String:
 	_order = recipe
+	clear_current()
 	var key := recipe.to_key()
-	CoffeeManager.set_coffee_needed(key)
 	order_changed.emit(key)
 	GlobalSignals.order_placed.emit(key)
 	return key
@@ -48,19 +35,37 @@ func get_order_key() -> String:
 	return _order.to_key() if _order != null else ""
 
 
-func get_order_speech_dialogue() -> String:
-	return _order.to_speech() if _order != null else ""
+func get_current_key() -> String:
+	return _current.to_key() if _current != null else ""
 
-#returns true if created order matches expected order, false otherwise
-func resolve_order(served_key: String) -> bool:
-	var success: bool = _order != null and _order.matches(CoffeeRecipe.recipe_from_key(served_key))
+##debug delete later
+func set_from_cup(
+		temp: String,
+		base: String,
+		topping: String = "",
+		ingredients: Array[String] = []
+) -> void:
+	_current = CoffeeRecipe.recipe_from_parts(temp, base, topping, ingredients)
+	current_changed.emit(get_current_key())
+
+##debug delete later
+func clear_current() -> void:
+	if _current == null:
+		current_changed.emit("")
+		return
+	_current = null
+	current_changed.emit("")
+
+
+# Returns true if served recipe matches the active order.
+func resolve_order(served: CoffeeRecipe) -> bool:
+	var success: bool = _order != null and _order.matches(served)
 	GlobalSignals.order_resolved.emit(success)
 	return success
 
 
-# self-explanatory
 func clear_order() -> void:
 	_order = null
-	# clears current cup too, unsure if right choice but it feels right rn
-	CoffeeManager.clear_order()  
+	_current = null
 	order_changed.emit("")
+	current_changed.emit("")

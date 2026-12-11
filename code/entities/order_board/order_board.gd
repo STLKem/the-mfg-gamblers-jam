@@ -5,11 +5,11 @@ extends Node3D
 
 
 func _ready() -> void:
-	CoffeeManager.coffee_changed.connect(_on_coffee_changed)
-	_update_label(CoffeeManager.coffee_needed)
+	OrderManager.order_changed.connect(_on_order_changed)
+	_update_label(OrderManager.get_order_key())
 
 
-func _on_coffee_changed(new_coffee: String) -> void:
+func _on_order_changed(new_coffee: String) -> void:
 	print("LOGGING order_board.gd: new_coffee ", new_coffee)
 	_update_label(new_coffee)
 

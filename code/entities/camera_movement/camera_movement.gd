@@ -543,10 +543,8 @@ func _get_mouse_point_on_plane(height: float) -> Variant:
 	var dir: Vector3 = _camera.project_ray_normal(mouse_pos)
 	return Plane(Vector3.UP, height).intersects_ray(from, dir)
 
-'''
-umidh contributions (please feel free to move location if this spot is not appropriate)
-'''
-func _cup_blocked_at(pos: Vector3) -> bool: 
+# umidh contributions (please feel free to move location if this spot is not appropriate)
+func _cup_blocked_at(pos: Vector3) -> bool:
 	if _xz_hits_drag_blocker(pos, true):
 		return true
 	var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine

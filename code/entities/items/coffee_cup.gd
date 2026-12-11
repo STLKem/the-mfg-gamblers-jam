@@ -5,6 +5,7 @@ class_name CoffeeCup
 var brew_temp: String = ""
 var brew_base: String = ""
 var brew_topping: String = ""
+var brew_ingredients: Array[String] = []
 
 var _topping_visual: MeshInstance3D = null
 
@@ -18,38 +19,24 @@ func has_coffee() -> bool:
 	return not brew_base.is_empty() and not brew_temp.is_empty()
 
 
-func has_topping() -> bool:
-	return not brew_topping.is_empty()
-
-
 func can_accept_topping(topping_id: StringName) -> bool:
 	# Allow replace: any filled cup can take a topping (swaps if one exists).
 	return has_coffee() and not String(topping_id).is_empty()
 
 
-func can_add(item: Item) -> bool:
-	return can_accept_topping(item.id)
-
-
-func add(item: Item) -> bool:
-	if not can_add(item):
-		return false
-	apply_topping(item.id)
-	return true
-
-
-func apply_brew(temp: String, base: String) -> bool:
+func apply_brew(temp: String, base: String, ingredients: Array[String] = []) -> bool:
 	if temp.is_empty() or base.is_empty():
 		return false
-	# Re-brew replaces previous coffee + topping.
+	# Re-brew replaces previous coffee + topping + ingredients.
 	brew_temp = temp
 	brew_base = base
 	brew_topping = ""
+	brew_ingredients = ingredients.duplicate()
 	tags.clear()
 	if _topping_visual != null:
 		_topping_visual.queue_free()
 		_topping_visual = null
-	_sync_coffee_manager()
+	_sync_order_manager()
 	return true
 
 
@@ -61,37 +48,22 @@ func apply_topping(topping_id: StringName) -> bool:
 	tags.clear()
 	tags.append(topping_id)
 	_spawn_topping_visual()
-	_sync_coffee_manager()
+	_sync_order_manager()
 	return true
 
 
-func get_recipe() -> String: #TODO: add milk here when milk is implemented
-	return CoffeeRecipe.new(brew_temp, brew_base, "", brew_topping).to_key()
+func get_recipe() -> CoffeeRecipe:
+	return CoffeeRecipe.recipe_from_parts(
+		brew_temp,
+		brew_base,
+		brew_topping,
+		brew_ingredients
+	)
 
 
-func get_signature() -> Array[StringName]:
-	var sig: Array[StringName] = [&"cup"]
-	if has_coffee():
-		sig.append(StringName(brew_temp))
-		sig.append(StringName(brew_base))
-	if has_topping():
-		sig.append(StringName(brew_topping))
-	return sig
-
-
-func clear_brew() -> void:
-	brew_temp = ""
-	brew_base = ""
-	brew_topping = ""
-	tags.clear()
-	if _topping_visual != null:
-		_topping_visual.queue_free()
-		_topping_visual = null
-	CoffeeManager.clear_coffee_current()
-
-
-func _sync_coffee_manager() -> void:
-	CoffeeManager.set_from_cup(brew_temp, brew_base, brew_topping)
+##debug delete later
+func _sync_order_manager() -> void:
+	OrderManager.set_from_cup(brew_temp, brew_base, brew_topping, brew_ingredients)
 
 
 func _spawn_topping_visual() -> void:

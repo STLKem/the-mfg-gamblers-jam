@@ -182,3 +182,5 @@ shape = SubResource("BoxShape3D_m8gyt")
 [node name="WallMinZRight" type="CollisionShape3D" parent="FrontTableBounds" unique_id=363654273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
 shape = SubResource("BoxShape3D_m6ex5")
+
+[editable path="NpcManager"]
