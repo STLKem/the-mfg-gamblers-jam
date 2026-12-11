@@ -146,11 +146,12 @@ func _cycle_temp() -> void:
 func _prev_coffee() -> void:
 	base_index = (base_index - 1 + BASES.size()) % BASES.size()
 	_set_coffee_screen(base_index)
+	AudioManager.play(AudioManager.Sounds.main_menu)
 
 func _next_coffee() -> void:
 	base_index = (base_index + 1) % BASES.size()
 	_set_coffee_screen(base_index)
-
+	AudioManager.play(AudioManager.Sounds.virgil)
 func _set_coffee_screen(base_number: int):
 	screen._change_screen(base_number)
 
