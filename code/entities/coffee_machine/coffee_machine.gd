@@ -7,6 +7,8 @@ const BASES: Array[String] = CoffeeRecipe.BASE
 const CUP_SLOT_SNAP_DISTANCE: float = 0.8
 
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
+@onready var screen: MeshInstance3D = $Main_body/Screen
+
 @onready var _body_collision: CollisionShape3D = $BodyCollision
 @onready var _cup_collision: CollisionShape3D = $CupCollision
 @onready var _cup_slot_marker: Marker3D = $CupSlotAnchor
@@ -26,6 +28,9 @@ func _ready() -> void:
 		temp_gauge.set_temp(0)
 	# Defer so button components have joined the group.
 	call_deferred("_connect_buttons")
+	
+	if screen != null and screen.has_method("_change_screen"):
+		screen._change_screen(base_index)
 
 
 func _connect_buttons() -> void:
@@ -140,17 +145,20 @@ func _cycle_temp() -> void:
 
 func _prev_coffee() -> void:
 	base_index = (base_index - 1 + BASES.size()) % BASES.size()
-
+	_set_coffee_screen(base_index)
 
 func _next_coffee() -> void:
 	base_index = (base_index + 1) % BASES.size()
+	_set_coffee_screen(base_index)
 
+func _set_coffee_screen(base_number: int):
+	screen._change_screen(base_number)
 
 func _make_coffee() -> void:
 	if not has_cup():
 		return
-	var cup := _slotted_cup
-	var temp_name := TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
-	var base_name := BASES[clampi(base_index, 0, BASES.size() - 1)]
+	var cup : CoffeeCup= _slotted_cup
+	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
+	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
 	# Re-brew replaces whatever was in the cup (including topping).
 	cup.apply_brew(temp_name, base_name)
