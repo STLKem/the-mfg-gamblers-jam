@@ -24,12 +24,14 @@ extends Node
 @onready var crowd: AudioStreamPlayer = $CrowdNoise
 @onready var footsteps: AudioStreamPlayer = $Footsteps
 
-@onready var tableware: AudioStreamPlayer = $Tableware
-@onready var coffee_bag: AudioStreamPlayer = $CoffeeBag
+@onready var tableware: Node = $Tableware
+@onready var coffee_bag: Node = $CoffeeBag
 
 
 var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
+@export var fade_time: float = .5
+
 
 enum Sounds {pencil_writing,
 		tableware,
@@ -83,15 +85,24 @@ func play(sound_name_enum: Sounds) -> void:
 		change(sound_name_enum)
 		return
 	player.play()
+	_current_music = player
 
 ## Stops the current music (if any) and starts another music player by name.
 func change(music_name_enum: Sounds) -> void:
 	var music_name = Sounds.find_key(music_name_enum)
 	var next_music : AudioStreamPlayer = _get_player(music_name)
+
 	assert(next_music.bus == &"Music", "change() expects a Music bus player: %s" % music_name)
 	if _current_music != null and _current_music.playing and _current_music != next_music:
+		
+		create_tween().tween_property(_current_music,"volume_db",-50,fade_time)
+		await get_tree().create_timer(fade_time).timeout
 		_current_music.stop()
+		
+	next_music.volume_db = 0
+	
 	next_music.play()
+	
 	_current_music = next_music
 
 
@@ -100,11 +111,12 @@ func stop(sound_name_enum: Sounds) -> void:
 	var sound_name = Sounds.find_key(sound_name_enum)
 	var player : AudioStreamPlayer= _get_player(sound_name)
 	player.stop()
+	print("stopstop")
 	if player == _current_music:
 		_current_music = null
 
 
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	assert(_players.has(sound_name), "Unknown sound: %s" % sound_name)
-	
+	print("playerplayer")
 	return _players[sound_name]
