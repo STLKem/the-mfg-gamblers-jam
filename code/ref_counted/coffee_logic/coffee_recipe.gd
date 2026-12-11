@@ -42,7 +42,8 @@ const COLORS: Dictionary[String, Color] = {
 	"cinnamon": Color(0.65, 0.3, 0.15),
 	"cow": Color(1.0, 1.0, 1.0),
 	"oat": Color(0.85, 0.75, 0.55),
-	# add more later once we actually have the ingredietns in
+	# TODO: add more later once we actually have the ingredietns in. I believe 
+	# There's also color stuff in a bunch of other files, so try and cut those down and put them in here if u see them
 }
 
 
