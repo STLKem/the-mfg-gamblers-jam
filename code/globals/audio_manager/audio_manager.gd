@@ -5,6 +5,28 @@ extends Node
 @onready var spider_song: AudioStreamPlayer = $SpiderSong
 @onready var uke_song: AudioStreamPlayer = $UkeSong
 
+@onready var gpt: AudioStreamPlayer = $"60sGpt"
+@onready var virgil: AudioStreamPlayer = $"60sVirgil"
+#@onready var gpt: AudioStreamPlayer = $"60sGpt"
+@onready var vivi: AudioStreamPlayer = $"60sVivi"
+@onready var leonard: AudioStreamPlayer = $"RaypunkLeonard"
+@onready var gromuthar: AudioStreamPlayer = $"RaypunkGromuthar"
+@onready var katrina: AudioStreamPlayer = $"RaypunkKatrina"
+#@onready var gpt: AudioStreamPlayer = $"60sGpt"
+
+
+@onready var pencil_writing: AudioStreamPlayer = $PencilWriting
+@onready var coffee_machine: AudioStreamPlayer = $CoffeeMachine
+@onready var coffee_select_large: AudioStreamPlayer = $CoffeeSelectLargeDrink
+@onready var coffee_select_medium: AudioStreamPlayer = $CoffeeSelectMediumDrinkDrink
+@onready var coffee_select_small: AudioStreamPlayer = $CoffeeSelectSmallDrink
+@onready var crowd: AudioStreamPlayer = $CrowdNoise
+@onready var footsteps: AudioStreamPlayer = $Footsteps
+
+@onready var tableware: AudioStreamPlayer = $Tableware.select_random_var()
+@onready var coffee_bag: AudioStreamPlayer = $CoffeeBag.select_random_var()
+
+
 var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
 
@@ -14,13 +36,28 @@ func _ready() -> void:
 		"hit": hit,
 		"spider_song": spider_song,
 		"uke_song": uke_song,
+		"pencil_writing": pencil_writing,
+		"tableware": tableware,
+		"coffee_bag": coffee_bag,
+		"coffee_machine": coffee_machine,
+		"coffee_select_large": coffee_select_large,
+		"coffee_select_medium": coffee_select_medium,
+		"coffee_select_small": coffee_select_small,
+		"crowd": crowd,
+		"footsteps": footsteps,
+		"gpt": gpt,
+		"virgil": virgil,
+		"vivi": vivi,
+		"leonard": leonard,
+		"gromuthar": gromuthar,
+		"katrina": katrina
 	}
 
 
 ## Plays a sound/music player by its @onready name, e.g. AudioManager.play("hit").
 ## Music names reuse `change()` so only one music track plays at a time.
 func play(sound_name: String) -> void:
-	var player := _get_player(sound_name)
+	var player : AudioStreamPlayer= _get_player(sound_name)
 	if player.bus == &"Music":
 		change(sound_name)
 		return
@@ -29,7 +66,7 @@ func play(sound_name: String) -> void:
 
 ## Stops the current music (if any) and starts another music player by name.
 func change(music_name: String) -> void:
-	var next_music := _get_player(music_name)
+	var next_music : AudioStreamPlayer = _get_player(music_name)
 	assert(next_music.bus == &"Music", "change() expects a Music bus player: %s" % music_name)
 	if _current_music != null and _current_music.playing and _current_music != next_music:
 		_current_music.stop()
@@ -39,7 +76,7 @@ func change(music_name: String) -> void:
 
 ## Stops a player by its @onready name.
 func stop(sound_name: String) -> void:
-	var player := _get_player(sound_name)
+	var player : AudioStreamPlayer= _get_player(sound_name)
 	player.stop()
 	if player == _current_music:
 		_current_music = null
