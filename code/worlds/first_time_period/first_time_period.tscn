@@ -2,12 +2,37 @@
 
 [ext_resource type="PackedScene" uid="uid://blr4d4dyv4m3y" path="res://code/entities/order_board/order_board.tscn" id="1_ji37i"]
 [ext_resource type="Script" uid="uid://cq1wsierqsjrl" path="res://code/worlds/first_time_period/first_time_period.gd" id="1_jke05"]
+[ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Shader/docklands_01_4k.hdr" id="2_65p2y"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_jke05"]
+[ext_resource type="PackedScene" uid="uid://cueg271s3cbuh" path="res://assets/models/Scene60.glb" id="2_tnxuk"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="3_1532g"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="4_tnxuk"]
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_65p2y"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_7x47x"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
+panorama = ExtResource("2_65p2y")
+energy_multiplier = 3.0
+
+[sub_resource type="Sky" id="Sky_7x47x"]
+sky_material = SubResource("PanoramaSkyMaterial_65p2y")
+
+[sub_resource type="Environment" id="Environment_7x47x"]
+background_mode = 2
+background_energy_multiplier = 1.5
+sky = SubResource("Sky_7x47x")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_agx_contrast = 1.33
+glow_enabled = true
+glow_hdr_luminance_cap = 14.0
+volumetric_fog_density = 0.74
+adjustment_enabled = true
+adjustment_brightness = 0.84
+adjustment_contrast = 1.13
+adjustment_saturation = 1.24
 
 [sub_resource type="BoxMesh" id="BoxMesh_fvmmn"]
 size = Vector3(14, 0.1, 10)
@@ -57,12 +82,77 @@ size = Vector3(2.6, 0.8, 0.12)
 [node name="first time period" type="Node3D" unique_id=736213609]
 script = ExtResource("1_jke05")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=910874633]
+environment = SubResource("Environment_7x47x")
+
+[node name="Light" type="Node3D" parent="." unique_id=86664299]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=1483416121]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.7057458, 2.2095487, -2.7088513)
+visible = false
+light_energy = 2.0
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_attenuation = 1.45
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="Light" unique_id=1491520395]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.2030038, 3.7594898, 0.37769425)
+visible = false
+light_energy = 2.0
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_range = 6.356
+spot_attenuation = 1.45
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=1448177742]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2381276, 2.2095487, -2.7088513)
+visible = false
+light_energy = 2.0
+light_size = 1.0
+shadow_enabled = true
+spot_attenuation = 1.45
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="Light" unique_id=380943884]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.6105466, 2.2095487, -2.7088513)
+visible = false
+light_energy = 2.0
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_attenuation = 1.45
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="Light" unique_id=1436381469]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -4.534884, 2.2095487, -2.7088513)
+visible = false
+light_energy = 2.0
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_attenuation = 1.45
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Light" unique_id=697966644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.6596217)
+update_mode = 1
+size = Vector3(30, 20, 20)
+interior = true
+enable_shadows = true
+ambient_mode = 2
+ambient_color = Color(0.18046448, 0.16400707, 0.14388195, 1)
+
+[node name="Scene60" parent="." unique_id=226303112 instance=ExtResource("2_tnxuk")]
+
+[node name="3D_Ceiling60" parent="Scene60" index="20" unique_id=587407974]
+transform = Transform3D(10.056044, 0, 0, 0, 9.129837, 0, 0, 0, 10.056044, -3.7327676, 3.1457846, -3.3185844)
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1603063468]
 transform = Transform3D(-0.15031557, 0.69907224, -0.69907314, -4.775841e-09, 0.70710725, 0.70710635, 0.9886381, 0.10628908, -0.10628922, 0.14516187, 6, -1.9639325)
+visible = false
 shadow_enabled = true
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=203367443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+visible = false
 mesh = SubResource("BoxMesh_fvmmn")
 surface_material_override/0 = SubResource("StandardMaterial3D_netv3")
 
@@ -73,16 +163,20 @@ shape = SubResource("BoxShape3D_24kb3")
 
 [node name="FrontCounter" type="MeshInstance3D" parent="." unique_id=645382437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.55, 0)
+visible = false
 mesh = SubResource("BoxMesh_yae3l")
 surface_material_override/0 = SubResource("StandardMaterial3D_amdvt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="FrontCounter" unique_id=2146235681]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FrontCounter/StaticBody3D" unique_id=1171509172]
+visible = false
 shape = SubResource("BoxShape3D_j1gsw")
 
 [node name="MachineCounter" type="MeshInstance3D" parent="." unique_id=75219405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.6, 2.1010253)
+visible = false
 mesh = SubResource("BoxMesh_w77yh")
 surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
 
@@ -93,7 +187,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0
 shape = SubResource("BoxShape3D_ibpeh")
 
 [node name="NpcManager" parent="." unique_id=946040735 instance=ExtResource("7_npcmgr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -1.4483805)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -3.2159016)
 
 [node name="OrderBoard" parent="." unique_id=1083365936 instance=ExtResource("1_ji37i")]
 transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.6769378, -1.6429776, 2.042224, -0.60653466)
@@ -101,7 +195,7 @@ transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.676
 [node name="CameraAngles" type="Node3D" parent="." unique_id=308657821]
 
 [node name="FrontMarker" type="Marker3D" parent="CameraAngles" unique_id=1401285543]
-transform = Transform3D(1, 0, 0, 0, 0.8927211, 0.45060974, 0, -0.45060974, 0.8927211, -0.35671642, 1.8856454, 1.5466579)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=1533264689]
@@ -128,6 +222,7 @@ topping_lift_height = null
 
 [node name="CoffeeMachine" parent="." unique_id=967153821 instance=ExtResource("5_65p2y")]
 transform = Transform3D(-2, 0, 1.7484555e-07, 0, 2, 0, -1.7484555e-07, 0, -2, 3.6305997, 1.55, 1.35)
+visible = false
 
 [node name="CupPark" type="Marker3D" parent="." unique_id=1714628486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0978138, 1.348338, 2.0813034)
@@ -138,6 +233,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36528778, 1.2, 0.15)
 
 [node name="ToppingShelf" parent="." unique_id=1952454210 instance=ExtResource("6_7x47x")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6320202, 1.28, 2.9472997)
+visible = false
 
 [node name="TableBounds" type="StaticBody3D" parent="." unique_id=1116620126]
 collision_layer = 2
@@ -182,3 +278,18 @@ shape = SubResource("BoxShape3D_m8gyt")
 [node name="WallMinZRight" type="CollisionShape3D" parent="FrontTableBounds" unique_id=363654273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
 shape = SubResource("BoxShape3D_m6ex5")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=913086603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4, 2.3475351)
+light_color = Color(0.57762915, 0.53930205, 0.4884597, 1)
+light_energy = 30.595
+area_range = 70.015
+
+[node name="AreaLight3D" type="AreaLight3D" parent="AreaLight3D" unique_id=522037929]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -13, -3, -4.552465)
+light_color = Color(0.57762915, 0.53930205, 0.4884597, 1)
+light_energy = 30.595
+area_range = 190.551
+
+[editable path="Scene60"]
+[editable path="NpcManager"]
