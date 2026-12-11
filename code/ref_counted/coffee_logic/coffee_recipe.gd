@@ -15,7 +15,7 @@ const PLAIN_CHANCE := 0.4
 const SEPERATOR: String = "-"
 
 const TEMP: Array[String] = ["cold", "room", "hot"]
-const BASE: Array[String] = ["espresso", "latte", "cappuccino", "americano", "mocha", "macchiato"] 
+const BASE: Array[String] = ["lungo", "americano", "doppio", "espresso", "macchiato", "ristretto"] 
 const MILK: Array[String] = ["cow", "oat", "soy", "eggnog", "glimglam", "fleeble", "snarfbeast", "future_eggnog"] #note: subject to change
 const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon", ]# "nutmeg"]
 
