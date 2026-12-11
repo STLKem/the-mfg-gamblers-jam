@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bx5lwlkv62rxw"
+path="res://.godot/imported/GPT.dialogue-78785b1412730e5d54d4cfa5f8c580b9.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/georgia_dialogue/GPT.dialogue"
+dest_files=["res://.godot/imported/GPT.dialogue-78785b1412730e5d54d4cfa5f8c580b9.tres"]
+
+[params]
+
+defaults=true
