@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_machine"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_shelf"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="7_craft"]
+[ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="8_npcmgr"]
 
 [sub_resource type="BoxMesh" id="MeshFloor"]
 size = Vector3(14, 0.1, 10)
@@ -91,9 +92,8 @@ surface_material_override/0 = SubResource("MatMachine")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
 shape = SubResource("BoxShapeMachineCounter")
 
-[node name="NpcSpawnPoint" type="Marker3D" parent="." unique_id=1871071143]
+[node name="NpcManager" parent="." unique_id=1871071143 instance=ExtResource("8_npcmgr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -1.4483805)
-gizmo_extents = 0.4
 
 [node name="OrderBoard" parent="." unique_id=1029032456 instance=ExtResource("3_order_board")]
 transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.6769378, -1.6429776, 2.042224, -0.60653466)
