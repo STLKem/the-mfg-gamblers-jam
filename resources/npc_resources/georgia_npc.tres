@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="NPCResource" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://dc00d21o5d44p"]
 
-[ext_resource type="Script" path="res://resources/npc_resources/npc_resource.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c5lhxhopujbyj" path="res://resources/npc_resources/npc_resource.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://cwvhjmrnpvq02" path="res://resources/dialogue_resources/gpt_npc_order.dialogue" id="2_dialogue"]
 [ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="3_sprite"]
 
@@ -8,6 +8,5 @@
 script = ExtResource("1_script")
 display_name = "Georgia"
 dialogue_resource = ExtResource("2_dialogue")
-time_period = 0
 sprite = ExtResource("3_sprite")
 patience_seconds = 50.0

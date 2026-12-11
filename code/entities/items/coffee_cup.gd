@@ -82,13 +82,23 @@ func _spawn_topping_visual() -> void:
 
 func _color_for_topping(topping: String) -> Color:
 	match topping:
-		"caramel":
-			return Color(0.78, 0.48, 0.16)
-		"chocolate":
-			return Color(0.35, 0.18, 0.08)
-		"vanilla":
-			return Color(0.95, 0.9, 0.7)
 		"cinnamon":
 			return Color(0.65, 0.3, 0.15)
+		"marshmallow":
+			return Color(0.95, 0.85, 0.75)
+		"cookies":
+			return Color(0.72, 0.45, 0.22)
+		"cream":
+			return Color(0.98, 0.96, 0.9)
+		"gear":
+			return Color(0.55, 0.55, 0.58)
+		"tentacle":
+			return Color(0.35, 0.55, 0.28)
+		"literal_fire":
+			return Color(1.0, 0.35, 0.05)
+		"human_eyes":
+			return Color(0.85, 0.2, 0.25)
+		"space_time_fabric":
+			return Color(0.45, 0.35, 0.85)
 		_:
 			return Color(0.9, 0.3, 0.5)

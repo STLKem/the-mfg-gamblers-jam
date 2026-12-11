@@ -10,7 +10,6 @@ const START_CUE := "start"
 
 @export var dialogue_resource: DialogueResource
 @export var patience_seconds: float = 45.0
-@export var time_period: NPCResource.TimePeriod = NPCResource.TimePeriod.SIXTY_S
 
 @onready var _click_body: StaticBody3D = $ClickBody
 @onready var _drop_zone: Area3D = $DropZone
@@ -40,7 +39,6 @@ func apply_npc_resource(npc_resource: NPCResource) -> void:
 
 	dialogue_resource = npc_resource.dialogue_resource
 	patience_seconds = npc_resource.patience_seconds
-	time_period = npc_resource.time_period
 	if npc_resource.sprite != null and _sprite != null:
 		_sprite.texture = npc_resource.sprite
 
@@ -72,8 +70,7 @@ func _process(delta: float) -> void:
 
 
 func place_order(_legacy_arg: String = "") -> void:
-	var ingredient_count := 3 if time_period == NPCResource.TimePeriod.FUTURE else 2
-	var recipe := CoffeeRecipe.gen_random_recipe(ingredient_count)
+	var recipe := CoffeeRecipe.gen_random_recipe()
 	ordered_drink = OrderManager.place_order(recipe)
 	_has_ordered = true
 	_start_patience()
