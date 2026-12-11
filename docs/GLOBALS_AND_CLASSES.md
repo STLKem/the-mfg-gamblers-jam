@@ -64,7 +64,7 @@ I don't really know how this works, so someone who knows more please fill this i
 
 ## CoffeeManager
 
-`code/globals/coffee_manager.gd`,  the older coffee state that the UI reads (order board, patience meter, craft screen). It keeps two recipe keys: what is needed and what is currently in the cup.
+`code/globals/coffee_manager.gd`,  the older coffee state that the UI reads (order board, patience meter, craft screen). It keeps two recipe keys: what is needed and what is currently in the cup. Lowkey looks like shynor might've removed this, so idk if it needs to be here.
 
 `OrderManager` now owns the order and copies it in here. To place or clear an order, call `OrderManager`, not this.
 
