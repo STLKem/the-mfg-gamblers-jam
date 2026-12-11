@@ -112,10 +112,10 @@ func get_ingredients() -> Array[String]:
 
 
 func is_valid() -> bool:
-	if _topping.is_empty():
-		return false
-	if _ingredients.is_empty():
-		return false
+	#if _topping.is_empty():
+	#	return false
+	#if _ingredients.is_empty():
+	#	return false
 	var seen: Dictionary = {}
 	for item in _ingredients:
 		if seen.has(item):

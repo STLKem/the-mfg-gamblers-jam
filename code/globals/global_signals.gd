@@ -24,3 +24,6 @@ signal cup_consumed
 
 ## initiates the day to restart
 signal timeloop_initiated
+
+##shows markdown book
+signal show_markdown_book
