@@ -1,5 +1,7 @@
 extends Control
 
+signal selction_confirmed
+
 var panel_array: Array[HBoxContainer] = []
 
 @export var current_day: int = 1:
@@ -8,7 +10,7 @@ var panel_array: Array[HBoxContainer] = []
 			panel.set_day(value)
 		current_day = value
 
-@onready var panel_container: VBoxContainer = $PanelContainer
+@onready var panel_container: VBoxContainer = $VBoxContainer/PanelContainer
 
 func _ready() -> void:
 	for panel in self.panel_container.get_children():
@@ -53,3 +55,6 @@ func compare_to_key(key: Array[Array]) -> bool:
 		if not self.panel_array.get(i).compare_to_key(key.get(i)):
 			return false
 	return true
+
+func _on_confirm_button_pressed() -> void:
+	self.selction_confirmed.emit()
