@@ -16,6 +16,7 @@ var _markers: Array[Marker3D] = []
 
 
 func _ready() -> void:
+	GlobalConstants.current_npc_count = QUEUE_SIZE
 	_markers = [_marker_1, _marker_2, _marker_3, _marker_4]
 
 ## Used for making sure only first npc gets the coffee order.
