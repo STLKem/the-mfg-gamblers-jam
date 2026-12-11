@@ -7,6 +7,7 @@ NOTE: Display key format (to_key) is:
 	with ingredients sorted for stability.
 
 Matching uses structured fields, not the key string.
+TEMP/BASE are shared; toppings and ingredients are era-specific.
 """
 
 ############################################################################
@@ -16,8 +17,42 @@ const SEPERATOR: String = "-"
 
 const TEMP: Array[String] = ["cold", "room", "hot"]
 const BASE: Array[String] = ["lungo", "americano", "doppio", "espresso", "macchiato", "ristretto"]
-const INGREDIENT: Array[String] = ["cow", "oat", "soy", "eggnog", "glimglam", "fleeble", "snarfbeast", "future_eggnog"] #note: subject to change
-const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon"] # "nutmeg"]
+
+const INGREDIENT_60S: Array[String] = [
+	"chocolate",
+	"milk",
+	"sugar",
+	"almond",
+	"nutmeg",
+]
+const INGREDIENT_FUTURE: Array[String] = [
+	"philippe_hot_water",
+	"concrete",
+	"sulfuric_acid",
+	"gunpowder",
+	"motor_oil",
+	"uranium_powder",
+	"anti_matter",
+	"classified_meat",
+	"diesel",
+	"matcha",
+	"pure_caffeine",
+	"blood",
+]
+
+const TOPPING_60S: Array[String] = [
+	"cinnamon",
+	"marshmallow",
+	"cookies",
+	"cream",
+]
+const TOPPING_FUTURE: Array[String] = [
+	"gear",
+	"tentacle",
+	"literal_fire",
+	"human_eyes",
+	"space_time_fabric",
+]
 
 ############################################################################
 ## CONST REFERENCE DICTS
@@ -26,13 +61,16 @@ const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon"] #
 ## Spoken forms for ids that don't read naturally. Anything else uses its id.
 const SPOKEN_NAMES: Dictionary[String, String] = {
 	"room": "room temperature",
-	"cow": "regular milk",
-	"oat": "oat milk",
-	"soy": "soy milk",
-	"glimglam": "glimglam milk",
-	"fleeble": "fleeble milk",
-	"snarfbeast": "snarfbeast milk",
-	"future_eggnog": "future eggnog",
+	"philippe_hot_water": "Philippe hot water",
+	"sulfuric_acid": "sulfuric acid",
+	"motor_oil": "motor oil",
+	"uranium_powder": "uranium powder",
+	"anti_matter": "anti-matter",
+	"classified_meat": "classified meat",
+	"pure_caffeine": "pure caffeine",
+	"literal_fire": "literal fire",
+	"human_eyes": "human eyes",
+	"space_time_fabric": "space-time fabric",
 }
 
 const COLORS: Dictionary[String, Color] = {
@@ -90,16 +128,12 @@ func get_ingredients() -> Array[String]:
 
 
 func is_valid() -> bool:
-	if _temp not in TEMP or _base not in BASE:
-		return false
-	if _topping.is_empty() or _topping not in TOPPING:
-		return false
-	if _ingredients.is_empty():
-		return false
+	#if _topping.is_empty():
+	#	return false
+	#if _ingredients.is_empty():
+	#	return false
 	var seen: Dictionary = {}
 	for item in _ingredients:
-		if item not in INGREDIENT:
-			return false
 		if seen.has(item):
 			return false
 		seen[item] = true
@@ -158,14 +192,29 @@ static func recipe_from_parts(
 	return CoffeeRecipe.new(temp, base, topping, ingredients)
 
 
-# generate a random coffee recipe with exactly ingredient_count unique ingredients
-static func gen_random_recipe(ingredient_count: int) -> CoffeeRecipe:
-	var picked := _pick_unique(INGREDIENT, ingredient_count)
+static func ingredients_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
+	if time_period == GlobalConstants.TimePeriod.FUTURE:
+		return INGREDIENT_FUTURE.duplicate()
+	return INGREDIENT_60S.duplicate()
+
+
+static func toppings_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
+	if time_period == GlobalConstants.TimePeriod.FUTURE:
+		return TOPPING_FUTURE.duplicate()
+	return TOPPING_60S.duplicate()
+
+
+# Random recipe from shared TEMP/BASE + era-specific topping/ingredients.
+static func gen_random_recipe() -> CoffeeRecipe:
+	var time_period := GlobalConstants.current_time_period
+	var toppings := toppings_for(time_period)
+	var ingredients := ingredients_for(time_period)
+	var count := 3 if time_period == GlobalConstants.TimePeriod.FUTURE else 2
 	return CoffeeRecipe.new(
 		TEMP.pick_random(),
 		BASE.pick_random(),
-		TOPPING.pick_random(),
-		picked
+		toppings.pick_random(),
+		_pick_unique(ingredients, count)
 	)
 
 
