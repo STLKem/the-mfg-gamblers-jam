@@ -3,12 +3,6 @@ extends Node3D
 
 const TOPPING_SCENE := preload("res://code/entities/items/pickable_items/shelf_topping.tscn")
 const TOPPING_IDS: Array[String] = CoffeeRecipe.TOPPING
-const TOPPING_COLORS: Array[Color] = [
-	Color(0.78, 0.48, 0.16),
-	Color(0.35, 0.18, 0.08),
-	Color(0.95, 0.9, 0.7),
-	Color(0.65, 0.3, 0.15),
-]
 
 
 func _ready() -> void:
@@ -16,21 +10,27 @@ func _ready() -> void:
 
 
 func _spawn_toppings() -> void:
-	for i in TOPPING_IDS.size():
-		var topping := TOPPING_SCENE.instantiate() as ShelfTopping
-		topping.id = TOPPING_IDS[i]
-		add_child(topping)
-		var local_pos := Vector3(float(i) * 0.28 - 0.42, 0.08, 0.0)
-		topping.position = local_pos
-		topping.set_home_local(local_pos)
-		var mesh := topping.get_node_or_null("MeshInstance3D") as MeshInstance3D
+	const SPACING := 0.28
+	# x of the first piece, so the whole row is centred on the board
+	var start_x := -SPACING * (TOPPING_IDS.size() - 1) * 0.5
+
+	var slot := 0
+	for topping in TOPPING_IDS:
+		var curr_topping := TOPPING_SCENE.instantiate() as ShelfTopping
+		curr_topping.id = topping
+		add_child(curr_topping)
+		var local_pos := Vector3(start_x + SPACING * slot, 0.08, 0.0)
+		curr_topping.position = local_pos
+		curr_topping.set_home_local(local_pos)
+		var mesh := curr_topping.get_node_or_null("MeshInstance3D") as MeshInstance3D
 		if mesh != null:
 			var mat := StandardMaterial3D.new()
-			mat.albedo_color = TOPPING_COLORS[i]
+			mat.albedo_color = CoffeeRecipe.color_of(topping)
 			mesh.material_override = mat
-		topping.snap_home()
+		curr_topping.snap_home()
 		# Re-assert after the first physics frame in case the parent transform settled late.
-		call_deferred("_reassert_home", topping, local_pos)
+		call_deferred("_reassert_home", curr_topping, local_pos)
+		slot += 1
 
 
 func _reassert_home(topping: ShelfTopping, local_pos: Vector3) -> void:
