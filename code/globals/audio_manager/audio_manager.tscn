@@ -153,3 +153,4 @@ bus = &"Music"
 
 [node name="MainMenu" type="AudioStreamPlayer" parent="." unique_id=667045665]
 stream = ExtResource("29_rxp8w")
+bus = &"Music"
