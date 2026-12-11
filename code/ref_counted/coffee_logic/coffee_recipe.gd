@@ -31,6 +31,9 @@ const SPOKEN_NAMES: Dictionary[String, String] = {
 	"future_eggnog": "future eggnog",
 }
 
+#Debug since milk doesn't exist on main yet
+#TODO: set milk enabled when that's added
+const MILK_ENABLED: bool = false
 
 ############################################################################
 ## GLOBALS
@@ -61,7 +64,7 @@ func _init(p_temp: String = "",
 func is_valid() -> bool:
 	if _temp not in TEMP or _base not in BASE:
 		return false
-	if not _milk.is_empty() and _milk not in MILK:
+	if not _milk.is_empty() and (not MILK_ENABLED and _milk not in MILK):
 		return false
 	if not _topping.is_empty() and _topping not in TOPPING:
 		return false
@@ -121,7 +124,7 @@ static func recipe_from_key(key: String) -> CoffeeRecipe:
 # generate a random coffee recipe
 static func gen_random_recipe() -> CoffeeRecipe:
 	var recipe := CoffeeRecipe.new(TEMP.pick_random(), BASE.pick_random(), "", "")
-	if randf() >= PLAIN_CHANCE:
+	if  MILK_ENABLED and (randf() >= PLAIN_CHANCE):
 		recipe._milk = MILK.pick_random()
 	if randf() >= PLAIN_CHANCE:
 		recipe._topping = TOPPING.pick_random()
