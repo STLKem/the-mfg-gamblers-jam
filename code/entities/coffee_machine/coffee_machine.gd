@@ -101,9 +101,7 @@ func is_cup_near_slot(cup: CoffeeCup, max_distance: float = CUP_SLOT_SNAP_DISTAN
 		return false
 	return is_near_slot(cup.global_position, max_distance)
 
-'''
-umidh contributions (please feel free to move location if this spot is not appropriate)
-'''
+# umidh contributions (please feel free to move location if this spot is not appropriate)
 ## Func to ensure cup does not go through CupCollision
 func blocks_cup(world_pos: Vector3, rad: float) -> bool:
 	return _circle_overlaps_box_xz(_cup_collision, world_pos, rad)
@@ -131,9 +129,7 @@ func _circle_overlaps_box_xz(shape_node: CollisionShape3D, world_pos: Vector3, r
 	return dx * dx + dz * dz <= local_radius * local_radius
 
 
-'''
-end of umidh new funcs
-'''
+# end of umidh new funcs
 
 
 func _cycle_temp() -> void:
@@ -161,4 +157,5 @@ func _make_coffee() -> void:
 	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
 	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
 	# Re-brew replaces whatever was in the cup (including topping).
+	#TODO: add 3rd argument(milk/ingredients Array[String])
 	cup.apply_brew(temp_name, base_name)

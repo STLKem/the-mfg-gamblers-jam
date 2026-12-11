@@ -8,6 +8,6 @@
 script = ExtResource("1_script")
 display_name = "Georgia"
 dialogue_resource = ExtResource("2_dialogue")
-coffee_options = Array[String](["hot-latte-vanilla", "hot-mocha-vanilla", "hot-latte-caramel"])
+time_period = 0
 sprite = ExtResource("3_sprite")
 patience_seconds = 50.0
