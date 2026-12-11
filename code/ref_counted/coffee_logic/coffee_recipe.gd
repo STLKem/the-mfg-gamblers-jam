@@ -3,11 +3,9 @@ extends RefCounted
 
 '''
 NOTE: THE STRING FORMAT OF CoffeeRecipe IS:
-	TEMP-BASE-MILK-TOPPING-OTHER1-OTHER2-...
-	THERE CAN ONLY BE 1 OF ALL THINGS EXCEPT 'OTHER', WHICH CAN HAVE ANY QUANTITY
+	TEMP-BASE-MILK-TOPPING
 
 PLEASE ENSURE THAT IT IS PASSED AROUND THAT WAY BETWEEN MODULES
-I DO KNOW THAT IT CAN ACCEPT IT ANY ORDER HERE, THAT IS FOR SAFETY, I CANNOT GUARANTEE ALL MODULES WILL BE AS ROBUST
 '''
 
 ############################################################################
@@ -16,16 +14,14 @@ I DO KNOW THAT IT CAN ACCEPT IT ANY ORDER HERE, THAT IS FOR SAFETY, I CANNOT GUA
 const PLAIN_CHANCE := 0.4
 const SEPERATOR: String = "-"
 
-const TEMP: Array[String] = ["cold", "room_temp", "hot"]
-const BASE: Array[String] = ["espresso", "latte", "cappuccino", "americano", "mocha"] 
+const TEMP: Array[String] = ["cold", "room", "hot"]
+const BASE: Array[String] = ["espresso", "latte", "cappuccino", "americano", "mocha", "macchiato"] 
 const MILK: Array[String] = ["cow", "oat", "soy", "eggnog", "glimglam", "fleeble", "snarfbeast", "future_eggnog"] #note: subject to change
-const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon", "nutmeg"]
-# TODO: add other ingredients
-const OTHER: Array[String] = ["other_ing1", "other_ing2", "other_ing3"]
+const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon", ]# "nutmeg"]
 
 ## Spoken forms for ids that don't read naturally. Anything else uses its id.
 const SPOKEN_NAMES: Dictionary[String, String] = {
-	"room_temp": "room temperature",
+	"room": "room temperature",
 	"cow": "regular milk",
 	"oat": "oat milk",
 	"soy": "soy milk",
@@ -35,6 +31,9 @@ const SPOKEN_NAMES: Dictionary[String, String] = {
 	"future_eggnog": "future eggnog",
 }
 
+#Debug since milk doesn't exist on main yet
+#TODO: set milk enabled when that's added
+const MILK_ENABLED: bool = false
 
 ############################################################################
 ## GLOBALS
@@ -45,7 +44,6 @@ var _temp: String = ""
 var _base: String = ""
 var _milk: String = ""
 var _topping: String = ""
-var _other: Array[String] = []
 
 ############################################################################
 ## REGULAR FUNCS
@@ -55,26 +53,21 @@ var _other: Array[String] = []
 func _init(p_temp: String = "", 
 		   p_base: String = "", 
 		   p_milk: String = "", 
-		   p_topping: String = "", 
-		   p_other:Array[String] = []) -> void:
+		   p_topping: String = "") -> void:
 	
 	_temp = p_temp
 	_base = p_base
 	_milk = p_milk
 	_topping = p_topping
-	_other = p_other.duplicate()
 
 # check if passed in coffee is valid recipe
 func is_valid() -> bool:
 	if _temp not in TEMP or _base not in BASE:
 		return false
-	if not _milk.is_empty() and _milk not in MILK:
+	if not _milk.is_empty() and (not MILK_ENABLED and _milk not in MILK):
 		return false
 	if not _topping.is_empty() and _topping not in TOPPING:
 		return false
-	for ingredient in _other:
-		if ingredient not in OTHER:
-			return false
 	return true
 
 # converts current CoffeeRecipe object into its string counterpart, what is used for passing between signals and modules
@@ -87,9 +80,6 @@ func to_key() -> String:
 		parts.append(_milk)
 	if not _topping.is_empty():
 		parts.append(_topping)
-	var others := _other.duplicate()
-	others.sort()
-	parts.append_array(PackedStringArray(others))
 	return SEPERATOR.join(parts)
 
 func matches(other_recipe: CoffeeRecipe) -> bool:
@@ -101,8 +91,6 @@ func to_speech() -> String:
 	var extras: PackedStringArray = []
 	if not _milk.is_empty():
 		extras.append(_spoken(_milk))
-	for ingredient in _other:
-		extras.append(_spoken(ingredient))
 	if not extras.is_empty():
 		text += " with " + " and ".join(extras)
 	if not _topping.is_empty():
@@ -127,9 +115,6 @@ static func recipe_from_key(key: String) -> CoffeeRecipe:
 			recipe._milk = ingredient
 		elif ingredient in TOPPING:
 			recipe._topping = ingredient
-		elif ingredient in OTHER:
-			if ingredient not in recipe._other:
-				recipe._other.append(ingredient)
 		else:
 			push_warning("CoffeeRecipe: unknown ingredient passed when trying to create recipe in recipe_from_key function\n%s in %s" 
 			% [ingredient, key]) 
@@ -138,11 +123,11 @@ static func recipe_from_key(key: String) -> CoffeeRecipe:
 
 # generate a random coffee recipe
 static func gen_random_recipe() -> CoffeeRecipe:
-	var recipe := CoffeeRecipe.new(TEMP.pick_random(), BASE.pick_random(), MILK.pick_random(), "", [])
+	var recipe := CoffeeRecipe.new(TEMP.pick_random(), BASE.pick_random(), "", "")
+	if  MILK_ENABLED and (randf() >= PLAIN_CHANCE):
+		recipe._milk = MILK.pick_random()
 	if randf() >= PLAIN_CHANCE:
 		recipe._topping = TOPPING.pick_random()
-	if randf() >= PLAIN_CHANCE:
-		recipe._other = [OTHER.pick_random()]
 	return recipe
 
 
