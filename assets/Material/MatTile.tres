@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0p7xkbk30klc"]
+
+[ext_resource type="Shader" uid="uid://cyt1exr7xcgn7" path="res://assets/Shader/Shader_Tile.tres" id="1_1g0qx"]
+[ext_resource type="Texture2D" uid="uid://3ebpk7oc8hxh" path="res://assets/Texture/TexTile60.png" id="2_eksk5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_1g0qx")
+shader_parameter/Tilling = 8.0
+shader_parameter/Main_Texture = ExtResource("2_eksk5")
