@@ -154,3 +154,11 @@ func _make_coffee() -> void:
 	var base_name := BASES[clampi(base_index, 0, BASES.size() - 1)]
 	# Re-brew replaces whatever was in the cup (including topping).
 	cup.apply_brew(temp_name, base_name)
+
+
+# When Ingredient enters detectiona area
+func _on_ingredient_detection_body_entered(body: Node3D) -> void:
+	if body is ShelfIngredient:
+		var ing: ShelfIngredient = body as ShelfIngredient
+		print(ing.id)
+	
