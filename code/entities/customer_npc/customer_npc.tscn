@@ -11,8 +11,6 @@ size = Vector3(1.1, 1.8, 0.6)
 
 [node name="TrialNpc" type="Node3D" unique_id=542983487]
 script = ExtResource("1_pwk1f")
-patience_seconds = null
-allowed_coffees = null
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1146093935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

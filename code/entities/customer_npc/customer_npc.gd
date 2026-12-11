@@ -10,7 +10,7 @@ const START_CUE := "start"
 
 @export var dialogue_resource: DialogueResource
 @export var patience_seconds: float = 45.0
-@export var allowed_coffees: Array[String] = []
+@export var time_period: NPCResource.TimePeriod = NPCResource.TimePeriod.SIXTY_S
 
 @onready var _click_body: StaticBody3D = $ClickBody
 @onready var _drop_zone: Area3D = $DropZone
@@ -40,11 +40,9 @@ func apply_npc_resource(npc_resource: NPCResource) -> void:
 
 	dialogue_resource = npc_resource.dialogue_resource
 	patience_seconds = npc_resource.patience_seconds
-	allowed_coffees = npc_resource.coffee_options.duplicate()
+	time_period = npc_resource.time_period
 	if npc_resource.sprite != null and _sprite != null:
 		_sprite.texture = npc_resource.sprite
-
-
 
 
 func set_queue_active(active: bool) -> void:
@@ -73,11 +71,10 @@ func _process(delta: float) -> void:
 		_on_patience_expired()
 
 
-func place_order(recipe_str: String = "") -> void:
-	if not allowed_coffees.is_empty():
-		recipe_str = allowed_coffees.pick_random()
-
-	ordered_drink = OrderManager.place_order(recipe_str)
+func place_order(_legacy_arg: String = "") -> void:
+	var ingredient_count := 3 if time_period == NPCResource.TimePeriod.FUTURE else 2
+	var recipe := CoffeeRecipe.gen_random_recipe(ingredient_count)
+	ordered_drink = OrderManager.place_order(recipe)
 	_has_ordered = true
 	_start_patience()
 
@@ -99,22 +96,28 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 	if cup == null:
 		return false
 
-	print("LOGGING customer_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping])
+	print("LOGGING customer_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping, cup.brew_ingredients])
 	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
 	if not _queue_active or not _has_ordered or _is_resolving or _is_in_dialogue:
 		return false
 
 	var recipe := cup.get_recipe()
-	if recipe.is_empty():
+	if recipe == null or not recipe.is_valid():
 		return false
 
-	CoffeeManager.set_from_cup(cup.brew_temp, cup.brew_base, cup.brew_topping)
+	## debug only delete later
+	OrderManager.set_from_cup(
+		cup.brew_temp,
+		cup.brew_base,
+		cup.brew_topping,
+		cup.brew_ingredients
+	)
 
 	_patience_running = false
 	_is_resolving = true
 
 	var success := OrderManager.resolve_order(recipe)
-	CoffeeManager.clear_coffee_current()
+	OrderManager.clear_current()
 	GlobalSignals.cup_consumed.emit()
 	print("LOGGING customer_npc: cup_consumed emitted")
 	cup.queue_free()
