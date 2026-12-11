@@ -22,5 +22,5 @@ signal patience_updated(ratio: float)
 ## cup was served / consumed and should respawn empty
 signal cup_consumed
 
-## timeloops back in time (restarts level or smth)
+## restarts level once queue is emptied
 signal timeloop_initiated

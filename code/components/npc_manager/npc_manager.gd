@@ -78,6 +78,7 @@ func _advance_queue() -> void:
 
 func _activate_front() -> void:
 	if _queue.is_empty():
+		GlobalSignals.timeloop_initiated.emit()
 		return
 	_queue[0].set_queue_active(true)
 

@@ -17,7 +17,11 @@ var buttons_selected: int = 0:
 
 var button_array: Array[Button] = []
 
-@export var current_day: int = 1
+@export var current_day: int = 1:
+	set(value):
+		for button in self.button_array:
+			button.disabled = false
+		current_day = value
 @export var text: String = 'Person'
 
 @onready var name_label: Label = $NameLabel
