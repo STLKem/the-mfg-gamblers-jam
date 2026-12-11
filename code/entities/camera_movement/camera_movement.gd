@@ -26,7 +26,7 @@ enum Angle {
 ## Extra height while dragging. Cups use 0 so they stay on the table.
 @export var lift_height: float = 0.0
 ## Higher = snappier, lower = floatier.
-@export var follow_speed: float = 40.0
+@export var follow_speed: float = 70.0
 ## How fast a dragged item rises or drops to a new surface height.
 @export var height_follow_speed: float = 18.0
 ## Optional fixed table Y fallback. If >= 0 and no ray hit, use this.
@@ -83,18 +83,27 @@ func _update_drag(delta: float) -> void:
 	
 	var from: Vector3 = _picked_item.global_position
 	var to: Vector3 = (point as Vector3) + _grab_offset
-	var target := from.lerp(to, 1.0 - exp(-height_follow_speed * delta))
+
+	#these lerps were shamelessly stolen, I'm not this clever for the exp(-follow...)
+	var target := from.lerp(to, 1.0 - exp(-follow_speed * delta))
 	target = _clamp_drag_through_obstacles(from, target, _picked_item)
 
-	var surface_y := _sample_surface_y(target, _picked_item)
+	# Sample from the item's current height so the step-up limit is measured from where it is.
+	var surface_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 	if _picked_item is CoffeeCup:
 		var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
 		if machine != null and machine.is_in_coffee_machine(target):
 			surface_y = maxf(surface_y, machine.get_body_lift_y())
+
 	var lift := topping_lift_height if _picked_item is ShelfTopping else lift_height
-	var next_y := lerpf(from.y, surface_y + lift, 1.0 - exp(-height_follow_speed * delta))
+	var goal_y := surface_y + _picked_item.base_offset + lift
+	# Rise instantly (never inside a surface), ease down.
+	var next_y: float = goal_y
+	if goal_y < from.y:
+		next_y = lerpf(from.y, goal_y, 1.0 - exp(-height_follow_speed * delta))
 
 	_picked_item.global_transform = Transform3D(Basis.IDENTITY, Vector3(target.x, next_y, target.z))
+
 
 # func _physics_process(delta: float) -> void:
 # 	# Always release if LMB is up (avoids lost unhandled mouse-up / edge cases).
@@ -379,10 +388,14 @@ func _resolve_table_drag_height(item: PickableItem) -> float:
 
 
 func _sample_surface_y(around: Vector3, exclude_item: PickableItem) -> float:
-	var from := Vector3(around.x, around.y + 1.5, around.z)
+	const LAYER_WORLD := 1    # layer 1: floor, counters
+	# const LAYER_BLOCKER := 2  # layer 2: table walls, machine body
+	const LAYER_SHELF := 4    # layer 3: shelf surfaces
+	const MAX_STEP_UP: float = 0.15
+	var from := Vector3(around.x, around.y + MAX_STEP_UP, around.z)
 	var to := Vector3(around.x, around.y - 3.0, around.z)
 	var query := PhysicsRayQueryParameters3D.create(from, to)
-	# Never sit on cups/toppings/machine body — that traps items on the collider.
+	query.collision_mask = LAYER_WORLD | LAYER_SHELF
 	var exclude := _pickable_exclude_rids(exclude_item)
 	for node in get_tree().get_nodes_in_group("coffee_machine"):
 		if node is CollisionObject3D and is_instance_valid(node):
@@ -394,6 +407,23 @@ func _sample_surface_y(around: Vector3, exclude_item: PickableItem) -> float:
 	if table_drag_y >= 0.0:
 		return table_drag_y
 	return around.y
+
+
+#checks the 4 corners of the 4-gons, doesn't scale at all, but I don't rly care rn, it's a solution and im tired
+func _sample_footprint_y(around: Vector3, item: PickableItem) -> float:
+	var r := item.drag_radius
+	var highest := _sample_surface_y(around, item)
+
+	#heinously ugly
+	var corners: Array[Vector3] = [
+	Vector3(r, 0, r),
+	Vector3(r, 0, -r),
+	Vector3(-r, 0, r),
+	Vector3(-r, 0, -r),
+	]
+	for corner in corners:
+		highest = maxf(highest, _sample_surface_y(around + corner, item))
+	return highest
 
 
 func _pickable_exclude_rids(extra: PickableItem) -> Array[RID]:
