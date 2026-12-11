@@ -4,18 +4,148 @@
 [ext_resource type="AudioStream" uid="uid://yv318h4bv7hs" path="res://assets/audio/sfx/open_pokeball.wav" id="2_hit"]
 [ext_resource type="AudioStream" uid="uid://20r3muhe5axq" path="res://assets/audio/music/spider_dance.mp3" id="3_spider"]
 [ext_resource type="AudioStream" uid="uid://blb6ia24on76x" path="res://assets/audio/music/uke_toxic.mp3" id="4_uke"]
+[ext_resource type="AudioStream" uid="uid://bhew0kr1l6sib" path="res://assets/audio/sfx/SFX_Pencil_Writing.wav" id="5_acmrh"]
+[ext_resource type="Script" uid="uid://cslcbwuk1ikmp" path="res://code/globals/audio_manager/random_audio_selector.gd" id="6_s11qo"]
+[ext_resource type="AudioStream" uid="uid://bjma4rj5ycvt" path="res://assets/audio/sfx/sfx_tableware/sfx_tableware1.wav" id="7_3txvp"]
+[ext_resource type="AudioStream" uid="uid://bgd7icqjnunct" path="res://assets/audio/sfx/sfx_tableware/sfx_tableware2.wav" id="8_rdmq8"]
+[ext_resource type="AudioStream" uid="uid://dx0dnr70i1cel" path="res://assets/audio/sfx/sfx_tableware/sfx_tableware3.wav" id="9_obnsu"]
+[ext_resource type="AudioStream" uid="uid://doo57duh3me85" path="res://assets/audio/sfx/sfx_tableware/sfx_tableware4.wav" id="10_gutst"]
+[ext_resource type="AudioStream" uid="uid://ba8qffif3wypn" path="res://assets/audio/sfx/sfx_tableware/sfx_tableware5.wav" id="11_3vm18"]
+[ext_resource type="AudioStream" uid="uid://bcnjipcrgddfn" path="res://assets/audio/sfx/sfx_tableware/sfx_tableware6.wav" id="12_2rfvm"]
+[ext_resource type="AudioStream" uid="uid://c6g7lps4f6ig7" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag1.wav" id="13_mapu1"]
+[ext_resource type="AudioStream" uid="uid://cgxmcniwyki43" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag2.wav" id="14_t0j43"]
+[ext_resource type="AudioStream" uid="uid://edwxotg6ckwf" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag3.wav" id="15_sfhg3"]
+[ext_resource type="AudioStream" uid="uid://d0bfg4shmyifg" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag4.wav" id="16_u4li5"]
+[ext_resource type="AudioStream" uid="uid://cvgrw1v8lsrbj" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag5.wav" id="17_s6ety"]
+[ext_resource type="AudioStream" uid="uid://dfyxc7ab2rck5" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag6.wav" id="18_rxp8w"]
+[ext_resource type="AudioStream" uid="uid://bs6xxa4c6fodo" path="res://assets/audio/sfx/SFX_CoffeeMachine.wav" id="19_0iyr3"]
+[ext_resource type="AudioStream" uid="uid://d3q8npmm8b1ep" path="res://assets/audio/sfx/sfx_CoffeeSelect_LargeDrink.wav" id="20_hv4lk"]
+[ext_resource type="AudioStream" uid="uid://ckypig7apa6mx" path="res://assets/audio/sfx/sfx_CoffeeSelect_MediumDrink.wav" id="21_7d2hb"]
+[ext_resource type="AudioStream" uid="uid://cakoys8rs62oy" path="res://assets/audio/sfx/sfx_CoffeeSelect_SmallDrink.wav" id="22_b7h2c"]
+[ext_resource type="AudioStream" uid="uid://dedyiep414hch" path="res://assets/audio/sfx/sfx_crowdNoise.wav" id="23_rvbt0"]
+[ext_resource type="AudioStream" uid="uid://ft2h1p1ivatd" path="res://assets/audio/sfx/sfx_footsteps.wav" id="24_hipii"]
+[ext_resource type="AudioStream" uid="uid://xh2gcvfvkqj8" path="res://assets/audio/music/Character 01 - GPT/mus_60s_character1_gpt_MAIN-FULLTRACK.wav" id="25_s6ety"]
+[ext_resource type="AudioStream" uid="uid://d0074pp255fb4" path="res://assets/audio/music/Character 04 - Vivi/mus_60s_character4_Vivi_MAIN-FULLTRACK.wav" id="26_rxp8w"]
+[ext_resource type="AudioStream" uid="uid://dw5ehv8mej33g" path="res://assets/audio/music/Character 05 - Leonard/mus_raypunk_character5_leonard_MAIN-FULLTRACK.wav" id="27_0iyr3"]
+[ext_resource type="AudioStream" uid="uid://danhlalj8q4ab" path="res://assets/audio/music/Character 07 - Katrina/mus_raypunk_character7_Katrina_MAIN-FULLTRACK.wav" id="28_hv4lk"]
 
-[node name="AudioManager" type="Node"]
+[node name="AudioManager" type="Node" unique_id=483955386]
 script = ExtResource("1_script")
 
-[node name="Hit" type="AudioStreamPlayer" parent="."]
+[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=129120793]
 stream = ExtResource("2_hit")
 bus = &"SFX"
 
-[node name="SpiderSong" type="AudioStreamPlayer" parent="."]
+[node name="SpiderSong" type="AudioStreamPlayer" parent="." unique_id=1151410428]
 stream = ExtResource("3_spider")
 bus = &"Music"
 
-[node name="UkeSong" type="AudioStreamPlayer" parent="."]
+[node name="UkeSong" type="AudioStreamPlayer" parent="." unique_id=1837614083]
 stream = ExtResource("4_uke")
+bus = &"Music"
+
+[node name="PencilWriting" type="AudioStreamPlayer" parent="." unique_id=1271066698]
+stream = ExtResource("5_acmrh")
+bus = &"SFX"
+
+[node name="Tableware" type="Node" parent="." unique_id=1826812376]
+script = ExtResource("6_s11qo")
+
+[node name="Tableware_1" type="AudioStreamPlayer" parent="Tableware" unique_id=1667325669]
+stream = ExtResource("7_3txvp")
+bus = &"SFX"
+
+[node name="Tableware_2" type="AudioStreamPlayer" parent="Tableware" unique_id=1778696308]
+stream = ExtResource("8_rdmq8")
+bus = &"SFX"
+
+[node name="Tableware_3" type="AudioStreamPlayer" parent="Tableware" unique_id=1105694779]
+stream = ExtResource("9_obnsu")
+bus = &"SFX"
+
+[node name="Tableware_4" type="AudioStreamPlayer" parent="Tableware" unique_id=1368089876]
+stream = ExtResource("10_gutst")
+bus = &"SFX"
+
+[node name="Tableware_5" type="AudioStreamPlayer" parent="Tableware" unique_id=1883440445]
+stream = ExtResource("11_3vm18")
+bus = &"SFX"
+
+[node name="Tableware_6" type="AudioStreamPlayer" parent="Tableware" unique_id=1592779942]
+stream = ExtResource("12_2rfvm")
+bus = &"SFX"
+
+[node name="CoffeeBag" type="Node" parent="." unique_id=1179843252]
+script = ExtResource("6_s11qo")
+
+[node name="CoffeeBag_1" type="AudioStreamPlayer" parent="CoffeeBag" unique_id=602721113]
+stream = ExtResource("13_mapu1")
+bus = &"SFX"
+
+[node name="CoffeeBag_2" type="AudioStreamPlayer" parent="CoffeeBag" unique_id=524657364]
+stream = ExtResource("14_t0j43")
+bus = &"SFX"
+
+[node name="CoffeeBag_3" type="AudioStreamPlayer" parent="CoffeeBag" unique_id=1893608594]
+stream = ExtResource("15_sfhg3")
+bus = &"SFX"
+
+[node name="CoffeeBag_4" type="AudioStreamPlayer" parent="CoffeeBag" unique_id=241323458]
+stream = ExtResource("16_u4li5")
+bus = &"SFX"
+
+[node name="CoffeeBag_5" type="AudioStreamPlayer" parent="CoffeeBag" unique_id=282169258]
+stream = ExtResource("17_s6ety")
+bus = &"SFX"
+
+[node name="CoffeeBag_6" type="AudioStreamPlayer" parent="CoffeeBag" unique_id=1691106909]
+stream = ExtResource("18_rxp8w")
+bus = &"SFX"
+
+[node name="CoffeeMachine" type="AudioStreamPlayer" parent="." unique_id=1245261978]
+stream = ExtResource("19_0iyr3")
+bus = &"SFX"
+
+[node name="CoffeeSelectLargeDrink" type="AudioStreamPlayer" parent="." unique_id=1266968102]
+stream = ExtResource("20_hv4lk")
+bus = &"SFX"
+
+[node name="CoffeeSelectMediumDrink" type="AudioStreamPlayer" parent="." unique_id=1986641102]
+stream = ExtResource("21_7d2hb")
+bus = &"SFX"
+
+[node name="CoffeeSelectSmallDrink" type="AudioStreamPlayer" parent="." unique_id=970994994]
+stream = ExtResource("22_b7h2c")
+bus = &"SFX"
+
+[node name="CrowdNoise" type="AudioStreamPlayer" parent="." unique_id=639870091]
+stream = ExtResource("23_rvbt0")
+bus = &"SFX"
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=1144299023]
+stream = ExtResource("24_hipii")
+bus = &"SFX"
+
+[node name="60sGpt" type="AudioStreamPlayer" parent="." unique_id=1960319799]
+stream = ExtResource("25_s6ety")
+bus = &"Music"
+
+[node name="60sVirgil" type="AudioStreamPlayer" parent="." unique_id=1366699101]
+stream = ExtResource("26_rxp8w")
+bus = &"Music"
+
+[node name="60sVivi" type="AudioStreamPlayer" parent="." unique_id=763473443]
+stream = ExtResource("26_rxp8w")
+bus = &"Music"
+
+[node name="RaypunkLeonard" type="AudioStreamPlayer" parent="." unique_id=513205437]
+stream = ExtResource("27_0iyr3")
+bus = &"Music"
+
+[node name="RaypunkGromuthar" type="AudioStreamPlayer" parent="." unique_id=1493148006]
+stream = ExtResource("28_hv4lk")
+bus = &"Music"
+
+[node name="RaypunkKatrina" type="AudioStreamPlayer" parent="." unique_id=2113093451]
+stream = ExtResource("28_hv4lk")
 bus = &"Music"
