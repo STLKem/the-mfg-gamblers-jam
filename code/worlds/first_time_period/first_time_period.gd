@@ -2,7 +2,7 @@ extends Node3D
 
 # Cafe barista loop: machine brew, toppings, FRONT serve spot, NPC orders.
 
-const TRIAL_NPC_SCENE := preload("res://code/entities/trial_npc/trial_npc.tscn")
+const CUSTOMER_NPC_SCENE := preload("res://code/entities/customer_npc/customer_npc.tscn")
 const CUP_SCENE := preload("res://code/entities/items/pickable_items/coffee_test.tscn")
 
 @onready var _camera_movement: CameraMovement = $CameraMovement
@@ -52,7 +52,7 @@ func _spawn_npc() -> void:
 		return
 	 
 	_npc_served += 1
-	var npc := TRIAL_NPC_SCENE.instantiate() as TrialNpc
+	var npc := CUSTOMER_NPC_SCENE.instantiate() as CustomerNPC
 	add_child(npc)
 	npc.global_transform = _npc_spawn.global_transform
 	npc.place_order()
@@ -130,7 +130,7 @@ func _resolve_cup_drop(cup: CoffeeCup) -> void:
 		_place_cup_at(_serve_spot.global_transform, true)
 		return
 
-	if _coffee_machine.is_cup_near_slot(cup) and _coffee_machine.try_snap_cup(cup):
+	if _coffee_machine.is_in_coffee_machine(cup.global_position) and _coffee_machine.try_snap_cup(cup):
 		_machine_park_pose = cup.global_transform
 		_park_pose_valid = true
 		return
@@ -170,8 +170,8 @@ func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 	return null
 
 
-func _find_active_npc() -> TrialNpc:
-	for node in get_tree().get_nodes_in_group("trial_npc"):
-		if node is TrialNpc and is_instance_valid(node) and not node.is_queued_for_deletion():
-			return node as TrialNpc
+func _find_active_npc() -> CustomerNPC:
+	for node in get_tree().get_nodes_in_group("customer_npc"):
+		if node is CustomerNPC and is_instance_valid(node) and not node.is_queued_for_deletion():
+			return node as CustomerNPC
 	return null
