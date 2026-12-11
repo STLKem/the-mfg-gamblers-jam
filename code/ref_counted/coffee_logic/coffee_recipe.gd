@@ -19,6 +19,10 @@ const BASE: Array[String] = ["lungo", "americano", "doppio", "espresso", "macchi
 const INGREDIENT: Array[String] = ["cow", "oat", "soy", "eggnog", "glimglam", "fleeble", "snarfbeast", "future_eggnog"] #note: subject to change
 const TOPPING: Array[String] = ["caramel", "chocolate", "vanilla", "cinnamon"] # "nutmeg"]
 
+############################################################################
+## CONST REFERENCE DICTS
+############################################################################
+
 ## Spoken forms for ids that don't read naturally. Anything else uses its id.
 const SPOKEN_NAMES: Dictionary[String, String] = {
 	"room": "room temperature",
@@ -30,6 +34,17 @@ const SPOKEN_NAMES: Dictionary[String, String] = {
 	"snarfbeast": "snarfbeast milk",
 	"future_eggnog": "future eggnog",
 }
+
+const COLORS: Dictionary[String, Color] = {
+	"caramel": Color(0.78, 0.48, 0.16),
+	"chocolate": Color(0.35, 0.18, 0.08),
+	"vanilla": Color(0.95, 0.9, 0.7),
+	"cinnamon": Color(0.65, 0.3, 0.15),
+	"cow": Color(1.0, 1.0, 1.0),
+	"oat": Color(0.85, 0.75, 0.55),
+	# add more later once we actually have the ingredietns in
+}
+
 
 ############################################################################
 ## GLOBALS
@@ -179,3 +194,6 @@ func _ingredients_match(other: Array[String]) -> bool:
 
 static func _spoken(id: String) -> String:
 	return SPOKEN_NAMES.get(id, id.replace("_", " "))
+
+static func color_of(id: String) -> Color:
+	return COLORS.get(id, Color(0.5, 0.5, 0.5))
