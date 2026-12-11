@@ -38,6 +38,7 @@ func _on_markdown_book_selction_confirmed() -> void:
 		current_day = 1
 		markdown_book.reset_states()
 		print("travelling through time")
+		#TODO change to a new func to allow animation or smth
 		_start_next_scene()
 	current_day += 1
 	
