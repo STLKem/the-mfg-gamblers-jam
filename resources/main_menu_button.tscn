@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://bf34byt2ael71"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yd1l"]
+[ext_resource type="FontFile" uid="uid://r31h5au36l74" path="res://assets/Comicy.ttf" id="1_y48hm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvehj"]
+bg_color = Color(0.62557703, 0.19777164, 9.62615e-06, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wem23"]
+bg_color = Color(1, 0.6141779, 0.48671353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dvik3"]
 bg_color = Color(1, 0.6141779, 0.48671353, 1)
 
 [node name="Button" type="Button" unique_id=898491294]
@@ -15,7 +23,12 @@ offset_right = 99.5
 offset_bottom = 31.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.47171742, 0, 0.07748165, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.62557703, 0.19777164, 9.62615e-06, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_y48hm")
 theme_override_font_sizes/font_size = 34
-theme_override_styles/normal = SubResource("StyleBoxFlat_0yd1l")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uvehj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wem23")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dvik3")
 text = "Start"
