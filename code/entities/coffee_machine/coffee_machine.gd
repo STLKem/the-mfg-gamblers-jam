@@ -158,4 +158,4 @@ func _make_coffee() -> void:
 	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
 	# Re-brew replaces whatever was in the cup (including topping).
 	#TODO: add 3rd argument(milk/ingredients Array[String])
-	cup.apply_brew(temp_name, base_name)
+	cup.apply_brew(temp_name, base_name, [""])

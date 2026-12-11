@@ -24,7 +24,7 @@ func can_accept_topping(topping_id: StringName) -> bool:
 	return has_coffee() and not String(topping_id).is_empty()
 
 
-func apply_brew(temp: String, base: String, ingredients: Array[String] = []) -> bool:
+func apply_brew(temp: String, base: String, ingredients: Array[String]) -> bool:
 	if temp.is_empty() or base.is_empty():
 		return false
 	# Re-brew replaces previous coffee + topping + ingredients.
