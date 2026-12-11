@@ -1,0 +1,100 @@
+~ start
+Virgil: Greetings. A double espresso. That's two shots, not one large one. Yes, there is a difference.
+Virgil: Make sure to warm the cup first, too, and it better be ceramic, not glass. Yes, there's a difference.
+Virgil: Also, make sure we're using freshly ground beans, none of that pre-packed pod crap. Again. Difference.
+Virgil: Oh! And you better use filtered water. I'll know if you didn't.
+do place_order()
+=> END
+
+~ order_incorrect
+Virgil: Snort. HAH! You call that coffee?!?!?
+Virgil: Oh, I shoulda known the second I didn't recognize that machine that I'd be getting nothing but flavored water.
+Virgil: I bet you don't even know the difference between arabica and robusta. GEGEGEGE.
+do on_leave()
+=> END
+
+~ too_slow
+Virgil: Statistically speaking, this wait time is an outlier in the worst direction.
+Virgil: I'm leaving. Efficiency is clearly not a local specialty.
+do on_leave()
+=> END
+
+~ order_correct
+Virgil: Passable... Hm, no, actually, it's quite good. Scratch that, this is brilliant! What a statistical anomaly!
+Virgil: Hah, color me impressed...
+- I can safely say I've never met someone with such refined taste.\nMust cost you a fortune to get your hands on the good stuff. => branch_1A
+- I passed the test! That's a relief...\nYou look like you needed a good, proper cup. Busy day at work? => branch_1B
+- I guess you really shouldn't judge a book by its cover.\nWhat about you? I feel there's more to you than meets the eye. => branch_1C
+
+~ branch_1A
+Virgil: Hah, money's no issue. At thirteen, I patented a self-levelling coffee tamper. Can you believe that?
+- Thirteen? So you've been rich since you were just a kid? => branch_2A
+- Whoa, impressive, seriously.\nSo do you get to just relax and enjoy the royalties now, or are you still working? => branch_2B
+
+~ branch_1B
+Virgil: Ugh, sorry for being so prickly before. Yeah, busy day in general, actually. I've got a lot going on at the moment.
+Virgil: But, to be fair, this is statistically always the most chaotic month in my year.
+- Oh, well, I'm real sorry to hear that.\nDon't you have some way to unwind? Some kind of hobby? Maybe a sport or something? => branch_2C
+- A man of your... appearance and demeanor, I bet you're also pretty busy with the ladies or the men, am I right? => branch_2D
+
+~ branch_1C
+Virgil: Heh, well, I've been told that I'm a man of many talents...
+Virgil: They're correct in saying that, of course, but I'm far too modest to list them all.
+- Oh no, please, don't hold back on my account.\nLet me guess, you're some local undefeated something or other? You a secret boxer? Lemme see those knuckles! => branch_2E
+- Come onnnn, you know you wanna spill the beans.\nI bet you got some fancy job where you need to be real precise. Like uh... a rocket scientist or something. => branch_2F
+
+~ branch_2A
+Virgil: Um, actually, no, my idiot parents put it in a trust. Said I had to wait until I was 'mature enough'.
+Virgil: Tsk, they thought I was mature enough to handle their taxes at nine. I only recently got my hands on the dough.
+- That's some well-deserved cash, I'll say. => branch_final_rev_2
+- Hey, hey, I'm not judging, you're fine. These things take time, you just gotta let life happen to you. => branch_final_rev_2
+
+~ branch_2B
+Virgil: Of course I'm still working! Idle body, idle mind.
+Virgil: My regular nine-to-five is as a statistician, but on weekends I'm a Q Grader. Coffee sommelier, to the uneducated.
+- Well, consider me educated, thank you! => branch_final_rev_3
+- Two jobs... I can relate to that in a sense. => branch_final_rev_3
+
+~ branch_2C
+Virgil: Um, actually, to toot my own horn, I am the highest-rated ELO blitz player in our chess club.
+- Hm... well that's technically a sport. => branch_final_rev_1
+- Wow! That... is impressive. Quite, uh, a mental sport, very fitting. => branch_final_rev_1
+
+~ branch_2D
+Virgil: Oh gosh no, I've been married three years now!
+Virgil: We were at a coffee cupping. That's like wine tasting, but for people with standards.
+Virgil: Anyway, I got down on one knee and told her, 'I hypothesise that we're perfect for each other. Care to help me test it?'
+- Woah, that's actually kind of romantic. Props man. => branch_final_deny
+- To take your own words, 'color me surprised'. => branch_final_deny
+
+~ branch_2E
+Virgil: Boxing? Tsk... uncouth rabble-rousing. But you're right, I do compete.
+Virgil: I'm the founder of this town's chess club! HoHoHo.
+- Uncouth, couth, a sport is a sport, nonetheless. => branch_final_rev_1
+- I knew there was something special about you. => branch_final_rev_1
+
+~ branch_2F
+Virgil: Rocket science is for babies and the baby-minded. What I do is much more useful.
+Virgil: I have two jobs for my two loves: I'm a statistician, and I'm a Q Grader.
+- Oh, how multi-talented of you! => branch_final_rev_3
+- Pfft, yeah, totally, baby-minded, agreed. => branch_final_rev_3
+
+~ branch_final_rev_1
+# Revelation: They participate in a local sports group
+do on_leave()
+=> END
+
+~ branch_final_rev_2
+# Revelation: They recently have come into a lot of money
+do on_leave()
+=> END
+
+~ branch_final_rev_3
+# Revelation: They work two jobs
+do on_leave()
+=> END
+
+~ branch_final_deny
+# Deny: NOT SINGLE (married)
+do on_leave()
+=> END
