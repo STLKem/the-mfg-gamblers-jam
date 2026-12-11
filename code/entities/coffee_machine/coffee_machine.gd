@@ -155,8 +155,11 @@ func _set_coffee_screen(base_number: int):
 	screen._change_screen(base_number)
 
 func _make_coffee() -> void:
+	
 	if not has_cup():
 		return
+
+	AudioManager.play(AudioManager.Sounds.coffee_machine)
 	var cup : CoffeeCup= _slotted_cup
 	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
 	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
