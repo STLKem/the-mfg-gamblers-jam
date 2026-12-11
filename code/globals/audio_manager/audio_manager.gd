@@ -18,7 +18,7 @@ extends Node
 @onready var pencil_writing: AudioStreamPlayer = $PencilWriting
 @onready var coffee_machine: AudioStreamPlayer = $CoffeeMachine
 @onready var coffee_select_large: AudioStreamPlayer = $CoffeeSelectLargeDrink
-@onready var coffee_select_medium: AudioStreamPlayer = $CoffeeSelectMediumDrinkDrink
+@onready var coffee_select_medium: AudioStreamPlayer = $CoffeeSelectMediumDrink
 @onready var coffee_select_small: AudioStreamPlayer = $CoffeeSelectSmallDrink
 @onready var crowd: AudioStreamPlayer = $CrowdNoise
 @onready var footsteps: AudioStreamPlayer = $Footsteps
@@ -29,6 +29,22 @@ extends Node
 
 var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
+
+enum Sounds {pencil_writing,
+		tableware,
+		coffee_bag,
+		coffee_machine,
+		coffee_select_large,
+		coffee_select_medium,
+		coffee_select_small,
+		crowd,
+		 footsteps,
+		gpt,
+		virgil,
+		vivi,
+		leonard,
+		gromuthar,
+		katrina}
 
 
 func _ready() -> void:
@@ -52,20 +68,21 @@ func _ready() -> void:
 		"gromuthar": gromuthar,
 		"katrina": katrina
 	}
-
+	
 
 ## Plays a sound/music player by its @onready name, e.g. AudioManager.play("hit").
 ## Music names reuse `change()` so only one music track plays at a time.
-func play(sound_name: String) -> void:
+func play(sound_name_enum: Sounds) -> void:
+	var sound_name= Sounds.find_key(sound_name_enum)
 	var player : AudioStreamPlayer= _get_player(sound_name)
 	if player.bus == &"Music":
-		change(sound_name)
+		change(sound_name_enum)
 		return
 	player.play()
 
-
 ## Stops the current music (if any) and starts another music player by name.
-func change(music_name: String) -> void:
+func change(music_name_enum: Sounds) -> void:
+	var music_name = Sounds.find_key(music_name_enum)
 	var next_music : AudioStreamPlayer = _get_player(music_name)
 	assert(next_music.bus == &"Music", "change() expects a Music bus player: %s" % music_name)
 	if _current_music != null and _current_music.playing and _current_music != next_music:
@@ -75,7 +92,8 @@ func change(music_name: String) -> void:
 
 
 ## Stops a player by its @onready name.
-func stop(sound_name: String) -> void:
+func stop(sound_name_enum: Sounds) -> void:
+	var sound_name = Sounds.find_key(sound_name_enum)
 	var player : AudioStreamPlayer= _get_player(sound_name)
 	player.stop()
 	if player == _current_music:
@@ -84,4 +102,5 @@ func stop(sound_name: String) -> void:
 
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	assert(_players.has(sound_name), "Unknown sound: %s" % sound_name)
+	
 	return _players[sound_name]
