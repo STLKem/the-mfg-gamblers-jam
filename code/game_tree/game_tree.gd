@@ -23,12 +23,18 @@ var current_day: int:
 
 func _ready() -> void:
 	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
+	GlobalSignals.show_markdown_book.connect(_show_markdown_book)
 	markdown_book.visible = false
 	self.current_day = self.starting_day
 	
 	_start_next_scene()
 
 func _on_timeloop_initiated() -> void:
+	await screen_fade.fade_out()
+	_start_next_scene()
+	await screen_fade.fade_in()
+
+func _show_markdown_book() -> void:
 	markdown_book.visible = true
 
 func _on_markdown_book_selction_confirmed() -> void:
@@ -41,10 +47,10 @@ func _on_markdown_book_selction_confirmed() -> void:
 		#TODO change to a new func to allow animation or smth
 		_start_next_scene()
 	current_day += 1
-	
-	await screen_fade.fade_out()
-	_start_next_scene()
-	await screen_fade.fade_in()
+	## here was ending the day after confirming choice
+	#await screen_fade.fade_out()
+	#_start_next_scene()
+	#await screen_fade.fade_in()
 
 func _start_next_scene() -> void:
 	if current_scene:

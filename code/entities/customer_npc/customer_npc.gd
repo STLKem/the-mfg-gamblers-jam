@@ -97,7 +97,7 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 		return false
 
 	print("LOGGING customer_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping, cup.brew_ingredients])
-	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
+	print(_queue_active, " ", _has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
 	if not _queue_active or not _has_ordered or _is_resolving or _is_in_dialogue:
 		return false
 
