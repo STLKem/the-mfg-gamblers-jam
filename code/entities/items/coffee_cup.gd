@@ -2,10 +2,7 @@ extends PickableItem
 
 class_name CoffeeCup
 
-var brew_temp: String = ""
-var brew_base: String = ""
-var brew_topping: String = ""
-var brew_ingredients: Array[String] = []
+var brew_recipe: CoffeeRecipe = CoffeeRecipe.new()
 
 var _topping_visual: MeshInstance3D = null
 
@@ -16,7 +13,7 @@ func _ready() -> void:
 
 
 func has_coffee() -> bool:
-	return not brew_base.is_empty() and not brew_temp.is_empty()
+	return not brew_recipe._base.is_empty() and not brew_recipe._temp.is_empty()
 
 
 func can_accept_topping(topping_id: StringName) -> bool:
@@ -24,14 +21,14 @@ func can_accept_topping(topping_id: StringName) -> bool:
 	return has_coffee() and not String(topping_id).is_empty()
 
 
-func apply_brew(temp: String, base: String, ingredients: Array[String] = []) -> bool:
+func apply_brew(temp: String = "", base: String = "", ingredients: Array[String] = []) -> bool:
 	if temp.is_empty() or base.is_empty():
 		return false
 	# Re-brew replaces previous coffee + topping + ingredients.
-	brew_temp = temp
-	brew_base = base
-	brew_topping = ""
-	brew_ingredients = ingredients.duplicate()
+	brew_recipe._temp = temp
+	brew_recipe._base = base
+	brew_recipe._topping = ""
+	brew_recipe._ingredients = ingredients.duplicate()
 	tags.clear()
 	if _topping_visual != null:
 		_topping_visual.queue_free()
@@ -44,7 +41,7 @@ func apply_topping(topping_id: StringName) -> bool:
 	if not can_accept_topping(topping_id):
 		return false
 	# Replace existing topping if present.
-	brew_topping = String(topping_id)
+	brew_recipe._topping = String(topping_id)
 	tags.clear()
 	tags.append(topping_id)
 	_spawn_topping_visual()
@@ -54,16 +51,16 @@ func apply_topping(topping_id: StringName) -> bool:
 
 func get_recipe() -> CoffeeRecipe:
 	return CoffeeRecipe.recipe_from_parts(
-		brew_temp,
-		brew_base,
-		brew_topping,
-		brew_ingredients
+		brew_recipe._temp,
+		brew_recipe._base,
+		brew_recipe._topping,
+		brew_recipe._ingredients
 	)
 
 
 ##debug delete later
 func _sync_order_manager() -> void:
-	OrderManager.set_from_cup(brew_temp, brew_base, brew_topping, brew_ingredients)
+	OrderManager.set_from_cup(brew_recipe._temp, brew_recipe._base, brew_recipe._topping, brew_recipe._ingredients)
 
 
 func _spawn_topping_visual() -> void:
@@ -74,7 +71,7 @@ func _spawn_topping_visual() -> void:
 	mesh.size = Vector3(0.07, 0.05, 0.07)
 	_topping_visual.mesh = mesh
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = _color_for_topping(brew_topping)
+	mat.albedo_color = _color_for_topping(brew_recipe._topping)
 	_topping_visual.material_override = mat
 	_topping_visual.position = Vector3(0.0, 0.24, 0.0)
 	add_child(_topping_visual)
