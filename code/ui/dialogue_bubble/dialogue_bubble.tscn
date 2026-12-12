@@ -131,6 +131,48 @@ dialogue_resource = ExtResource("2_8ur6v")
 start_from_cue = "order_correct"
 auto_start = true
 
+[node name="Control" type="Control" parent="." unique_id=1192658772]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=769497618]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -648.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 2
+alignment = 1
+script = ExtResource("3_8ur6v")
+response_template = NodePath("ResponseExample")
+auto_focus_first_item = false
+
+[node name="ResponseExample" type="Button" parent="Control/MarginContainer/ResponsesMenu" unique_id=1446810977]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Response example"
+
 [node name="Balloon" type="Control" parent="." unique_id=154399927]
 unique_name_in_owner = true
 layout_mode = 3
@@ -214,47 +256,5 @@ autoplay = &"progress"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
 unique_name_in_owner = true
 
-[node name="Control" type="Control" parent="." unique_id=1192658772]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=769497618]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -576.0
-offset_top = -648.0
-offset_right = 576.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="ResponsesMenu" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 8
-theme_override_constants/separation = 2
-alignment = 1
-script = ExtResource("3_8ur6v")
-response_template = NodePath("ResponseExample")
-auto_focus_first_item = false
-
-[node name="ResponseExample" type="Button" parent="Control/MarginContainer/ResponsesMenu" unique_id=1446810977]
-layout_mode = 2
-size_flags_vertical = 4
-text = "Response example"
-
-[connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Control/MarginContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]
+[connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]

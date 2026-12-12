@@ -192,11 +192,11 @@ static func recipe_from_parts(
 
 
 static func ingredients_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
-	return INGREDIENTS.get(time_period)
+	return INGREDIENTS.get(time_period, INGREDIENT_60S)
 
 
 static func toppings_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
-	return TOPPINGS.get(time_period)
+	return TOPPINGS.get(time_period, TOPPING_60S)
 
 
 # Random recipe from shared TEMP/BASE + era-specific topping/ingredients.
