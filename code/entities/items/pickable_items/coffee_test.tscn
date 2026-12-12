@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://bob4si7idueoq"]
 
-[ext_resource type="Script" uid="uid://bq8coffee0cup01" path="res://code/entities/items/coffee_cup.gd" id="1_cup"]
-[ext_resource type="PackedScene" uid="uid://dh2c6tpl334jd" path="res://assets/models/3D_Coffee_Cup.fbx" id="2_x2eb4"]
+[ext_resource type="Script" uid="uid://btwi43l5camjg" path="res://code/entities/items/coffee_cup.gd" id="1_cup"]
+[ext_resource type="PackedScene" uid="uid://dxhwjj7ce2jsc" path="res://assets/models/Cup.glb" id="2_x2eb4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vnctb"]
 size = Vector3(0.14, 0.22, 0.14)
 
-[node name="CoffeeCup" type="RigidBody3D"]
-script = ExtResource("1_cup")
-id = &"cup"
+[node name="CoffeeCup" type="RigidBody3D" unique_id=285827491]
 freeze = true
 freeze_mode = 1
+script = ExtResource("1_cup")
+id = &"cup"
 
-[node name="3D_Coffee_Cup" parent="." instance=ExtResource("2_x2eb4")]
+[node name="3D_Coffee_Cup" parent="." unique_id=482637091 instance=ExtResource("2_x2eb4")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1006200719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 shape = SubResource("BoxShape3D_vnctb")

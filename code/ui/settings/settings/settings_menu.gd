@@ -3,8 +3,10 @@ extends Control
 
 signal exit_pressed
 
+@onready var exit_button: Button = %exitButton
+
 func _ready():
-	$exitButton.pressed.connect(_on_exit_button_pressed)
+	exit_button.pressed.connect(_on_exit_button_pressed)
 
 func _on_exit_button_pressed():
 	exit_pressed.emit()

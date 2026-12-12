@@ -66,18 +66,15 @@ Virgil: They're correct in saying that, of course, but I'm far too modest to lis
  - Come onnnn, you know you wanna spill the beans.
 	=> branch_2F
 
-
-
 ~ branch_2A
 Player: Thirteen? So you've been rich since you were just a kid?
 Virgil: Um, actually, no, my idiot parents put it in a trust.
 Virgil: Said I had to wait until I was 'mature enough'. Tsk, they thought I was mature enough to handle their taxes at nine.
 Virgil: [color=green][b]I only recently got my hands on the dough.[/b][/color]
  - Taxes at nine...
-	Player: Taxes at nine...what kind of whiz kid were you...? (rev 2)
+	Player: Taxes at nine...what kind of whiz kid were you...?
  - That's some well-deserved cash, I'll say.
-	Player: That's some well-deserved cash, I'll say. (rev 2)
-# They recently have come into a lot of money
+	Player: That's some well-deserved cash, I'll say.
 => branch_final_rev_2
 
 ~ branch_2B
@@ -86,10 +83,9 @@ Player: So do you get to just relax and enjoy the royalties now, or are you stil
 Virgil: Of course I'm still working! Idle body, idle mind.
 Virgil: [color=green][b]My regular nine-to-five is as a statistician, but on weekends I'm a Q Grader.[/b][/color] Coffee sommelier, to the uneducated.
  - Well, consider me educated, thank you!
-	Player: Well, consider me educated, thank you! (rev 3)
+	Player: Well, consider me educated, thank you!
  - Two jobs...I can relate to that in a sense.
-	Player: Two jobs...I can relate to that in a sense. (rev 3)
-# They work two jobs
+	Player: Two jobs...I can relate to that in a sense.
 => branch_final_rev_3
 
 ~ branch_2C
@@ -97,10 +93,9 @@ Player: Oh, well, I'm real sorry to hear that.
 Player: Don't you have some way to unwind? Some kind of hobby? Maybe a sport or something?
 Virgil: Um, actually, to toot my own horn, [color=green][b]I am the highest-rated ELO blitz player in our chess club.[/b][/color]
  - Hm...well that's technically a sport.
-	Player: Hm...well that's technically a sport. (rev 1)
+	Player: Hm...well that's technically a sport.
  - Wow! That...is impressive.
-	Player: Wow! That...is impressive. Quite, uh, a mental sport, very fitting. (rev 1)
-# They participate in a local sports group
+	Player: Wow! That...is impressive. Quite, uh, a mental sport, very fitting.
 => branch_final_rev_1
 
 ~ branch_2D
@@ -109,24 +104,22 @@ Virgil: Oh gosh no, [color=green][b]I've been married three years now![/b][/colo
 Virgil: We were at a coffee cupping. That's like wine tasting, but for people with standards.
 Virgil: Anyway, I got down on one knee and told her, 'I hypothesise that we're perfect for eachother. Care to help me test it?'
  - Woah, that's actually kind of romantic.
-	Player: Woah, that's actually kind of romantic. Props man. (rev denied)
+	Player: Woah, that's actually kind of romantic. Props man.
  - To take your own words, 'color me surprised'.
-	Player: To take your own words, 'color me surprised'. (rev denied)
-# NOT SINGLE
+	Player: To take your own words, 'color me surprised'.
 => branch_deny_rev
 
 ~ branch_2E
-Player: Oh no, please, don't hold back on my account. 
+Player: Oh no, please, don't hold back on my account.
 Player: Let me guess, you're some local undefeated something or other?
 Player: You a secret boxer? Lemme see those knuckles!
 Virgil: Boxing? Tsk...uncouth rabble-rousing. 
 Virgil: But you're right, [color=green][b]I do compete.[/b][/color]
-Virgil: I'm the founder of this town's chess club! HoHoHo
+Virgil: [color=green][b]I'm the founder of this town's chess club![/b][/color] HoHoHo
  - Uncouthed, couthed, a sport is a sport, nontheless.
-	Player: Uncouthed, couthed, a sport is a sport, nontheless. (rev 1)
+	Player: Uncouthed, couthed, a sport is a sport, nontheless.
  - I knew there was something special about you.
-	Player: I knew there was something special about you. (rev 1)
-# They participate in a local sports group
+	Player: I knew there was something special about you.
 => branch_final_rev_1
 
 ~ branch_2F
@@ -136,30 +129,27 @@ Virgil: Rocket science is for babies and the baby-minded.
 Virgil: What I do is much more useful. I have two jobs for my two loves:
 Virgil: [color=green][b]I'm a statistician, and I'm a Q Grader.[/b][/color]
  - Oh, how multi-talented of you!
-	Player: Oh, how multi-talented of you! [i](How do people like this actually exist?)[/i] (rev 3)
+	Player: Oh, how multi-talented of you! [i](How do people like this actually exist?)[/i]
  - Pfft, yeah, totally, baby-minded, agreed.
-	Player: Pfft, yeah, totally, baby-minded, agreed. (rev 3)
-# They work two jobs
+	Player: Pfft, yeah, totally, baby-minded, agreed.
 => branch_final_rev_3
 
-
-
 ~ branch_final_rev_1
-# They participate in a local sports group
+: [color=green][b]They participate in a local sports group[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-# They recently have come into a lot of money
+: [color=green][b]They recently have come into a lot of money[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-# They work two jobs
+: [color=green][b]They work two jobs[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-# NOT SINGLE
+: [color=green][b]NOT SINGLE[/b][/color]
 do on_leave()
 => END
