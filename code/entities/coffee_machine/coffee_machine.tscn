@@ -517,7 +517,7 @@ size = Vector3(0.41688538, 0.44214478, 0.60008025)
 size = Vector3(0.22679138, 0.44099426, 0.6040039)
 
 [sub_resource type="BoxShape3D" id="BoxShapeIngredientDrop"]
-size = Vector3(0.2705353, 0.079473875, 0.124780275)
+size = Vector3(0.2705353, 0.14053497, 0.124780275)
 
 [node name="Coffee_machine" type="StaticBody3D" unique_id=967153821]
 script = ExtResource("1_460vi")
@@ -633,8 +633,9 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IngredientDropZone" unique_id=447679935]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060580716, 0.28989592, 0.11348882)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060580716, 0.32042646, 0.11348882)
 shape = SubResource("BoxShapeIngredientDrop")
+debug_color = Color(1, 1, 1, 0.41960785)
 
 [node name="IngredientSlots" type="Node3D" parent="." unique_id=477497305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11713076, 0.26140493, -0.0063742325)
