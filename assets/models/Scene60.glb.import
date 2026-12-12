@@ -44,7 +44,7 @@ _subresources={
 "materials": {
 "EmissiveYellow": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/Mat_Emissive.tres",
+"use_external/fallback_path": "res://assets/Material/MatYellowEmi.tres",
 "use_external/path": "uid://d1au6obmhatk2"
 },
 "Material60": {
