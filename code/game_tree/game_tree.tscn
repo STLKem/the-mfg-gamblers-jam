@@ -72,4 +72,3 @@ visible = false
 [connection signal="pressed" from="Menus/PauseMenu/VBoxContainer/Button" to="Menus/PauseMenu" method="_on_button_pressed"]
 [connection signal="pressed" from="Menus/PauseMenu/VBoxContainer/Button2" to="Menus/PauseMenu" method="_on_button_2_pressed"]
 [connection signal="pressed" from="Menus/PauseMenu/VBoxContainer/Button3" to="Menus/PauseMenu" method="_on_button_3_pressed"]
-[connection signal="selction_confirmed" from="UI/MarkdownBook" to="." method="_on_markdown_book_selction_confirmed"]

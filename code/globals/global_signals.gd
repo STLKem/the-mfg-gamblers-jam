@@ -34,10 +34,6 @@ signal cup_consumed
 @warning_ignore("unused_signal")
 signal timeloop_initiated
 
-## shows markdown book
-@warning_ignore("unused_signal")
-signal show_markdown_book
-
 ## updates markdown book with names and options
 @warning_ignore("unused_signal")
 signal update_markdown_book
