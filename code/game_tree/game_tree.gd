@@ -9,21 +9,123 @@ var current_scene: Node3D
 
 ############## UI #############
 
+@onready var markdown_book: MarkDownBook = $UI/MarkdownBook
 @onready var screen_fade: ScreenFade = $"Menus/screen fade"
 @onready var worlds_container: Node3D = $world
+@onready var settings_menu: SettingsMenu = $Menus/SettingsMenu
+@onready var main_menu: MainMenu = $Menus/mainMenu
+@onready var credits_menu: CreditsMenu = $Menus/Credits
+
+#TODO good for debugging/testing, but should likely be removed eventually
+@export var starting_day: int = 1
+var current_day: int:
+	set(value):
+		markdown_book.set_day(value)
+		current_day = value
+
+############# LOCAL VARIABLES #############
+
+var _served_all_npcs: bool = false
+
+############# FUNCTIONS #############
 
 func _ready() -> void:
-	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
+	###### MENUS SIGNALS ######
+	main_menu.start_button_pressed.connect(_on_main_menu_start_button_pressed)
+	main_menu.settings_button_pressed.connect(_on_main_menu_settings_button_pressed)
+	main_menu.credits_button_pressed.connect(_on_main_menu_credits_button_pressed)
+	credits_menu.exit_pressed.connect(_on_menu_exit_pressed)
+	settings_menu.exit_pressed.connect(_on_menu_exit_pressed)
 	
+	###### OTHER UI SIGNALS ######
+	markdown_book.selction_confirmed.connect(_on_markdown_book_selction_confirmed)
+
+	##### OTHER SIGNALS #####
+	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
+	GlobalSignals.all_npcs_served.connect(_on_all_npcs_served)
+	
+	markdown_book.visible = false
+	self.current_day = self.starting_day
+
+########################################
+## SIGNALS HANDLERS
+########################################
+
+############# BUTTONS HANDLERS #############
+
+# use this function for every menu except the main_menu
+# because when the main_menu exit pressed, the game must be closed
+func _on_menu_exit_pressed() -> void:
+	screen_fade.fade_out(.2)
+	await screen_fade.fade_out_finished
+	_hide_uis()
+	main_menu.show()
+	screen_fade.fade_in(.2)
+	await screen_fade.fade_in_finished
+
+func _on_main_menu_start_button_pressed() -> void:
+	screen_fade.fade_out(.2)
+	await screen_fade.fade_out_finished
+	_hide_uis()
 	_start_next_scene()
+	screen_fade.fade_in(.2)
+	await screen_fade.fade_in_finished
+
+func _on_main_menu_settings_button_pressed() -> void:
+	screen_fade.fade_out(.2)
+	await screen_fade.fade_out_finished
+	_hide_uis()
+	settings_menu.show()
+	screen_fade.fade_in(.2)
+	await screen_fade.fade_in_finished
+
+func _on_main_menu_credits_button_pressed() -> void:
+	screen_fade.fade_out(.2)
+	await screen_fade.fade_out_finished
+	_hide_uis()
+	credits_menu.show()
+	screen_fade.fade_in(.2)
+	await screen_fade.fade_in_finished
+
+############# GLOBAL SIGNALS HANDLERS #############
+
+func _on_all_npcs_served() -> void:
+	_served_all_npcs = true
+	
+	_hide_uis()
+	markdown_book.show()
 
 func _on_timeloop_initiated() -> void:
-	await screen_fade.fade_out()
-	_start_next_scene()
-	await screen_fade.fade_in()
+	if _served_all_npcs:
+		if current_day >= 4 and markdown_book.compare_to_key(GlobalConstants.MARKDOWN_KEY):
+			#TODO change current_scene
+			current_day = 1
+			markdown_book.reset_states()
+			#TODO change to a new func to allow animation or smth
+			GlobalConstants.URRENT_TIME_PERIOD = GlobalConstants.TimePeriod.FUTURE
+			_start_next_scene()
+		current_day += 1
+		await screen_fade.fade_out()
+		_start_next_scene()
+		await screen_fade.fade_in()
 
+
+# what is this for?
+func _on_markdown_book_selction_confirmed() -> void:
+	markdown_book.hide()
+
+########################################
+## HELPERS
+########################################
+
+func _hide_uis() -> void:
+	main_menu.hide()
+	credits_menu.hide()
+	settings_menu.hide()
+	markdown_book.hide()
 
 func _start_next_scene() -> void:
+	_served_all_npcs = false
 	if current_scene:
 		current_scene.queue_free()
 	

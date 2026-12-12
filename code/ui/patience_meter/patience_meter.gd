@@ -39,5 +39,5 @@ func _on_order_timed_out() -> void:
 
 
 func _update_visibility() -> void:
-	var has_order := CoffeeManager.has_active_order()
+	var has_order := OrderManager.has_active_order()
 	_root.visible = has_order and _bar.value > 0.0

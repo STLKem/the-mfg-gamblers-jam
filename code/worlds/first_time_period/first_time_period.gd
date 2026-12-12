@@ -18,6 +18,7 @@ var _park_pose_valid: bool = false
 
 
 func _ready() -> void:
+	GlobalSignals.update_markdown_book.emit()
 	_camera_movement.front_marker = _front_marker
 	_camera_movement.machine_marker = _machine_marker
 	_camera_movement.snap_to_angle(CameraMovement.Angle.FRONT)
@@ -76,27 +77,24 @@ func _on_item_dropped(item: PickableItem) -> void:
 
 
 func _resolve_topping_drop(topping: ShelfTopping) -> void:
-	var drop_pos := topping.global_position
-	var cup := _find_nearest_filled_cup(drop_pos)
-	if cup != null:
-		topping.try_apply_to_cup(cup)
+	if topping.is_ingredient:
+		if _coffee_machine.is_ingredient_drop(topping.global_position):
+			_coffee_machine.try_add_ingredient(String(topping.id))
+	else:
+		var cup := _find_nearest_filled_cup(topping.global_position)
+		if cup != null:
+			topping.try_apply_to_cup(cup)
 	topping.snap_home()
 	topping.call_deferred("snap_home")
-	var shelf := get_node_or_null("ToppingShelf") as ToppingShelf
-	if shelf != null:
-		shelf.force_all_home()
 
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
+	# FRONT serve happens on zone touch during drag; release just parks the cup.
 	if _camera_movement.get_current_angle() == CameraMovement.Angle.FRONT:
-		var npc := _npc_manager.get_front_npc()
-		if npc != null and npc.is_drop_near(cup) and npc.try_serve_cup(cup):
-			_cup = null
-			return
 		_place_cup_at(_serve_spot.global_transform, true)
 		return
 
-	if _coffee_machine.is_cup_near_slot(cup) and _coffee_machine.try_snap_cup(cup):
+	if _coffee_machine.is_in_coffee_machine(cup.global_position) and _coffee_machine.try_snap_cup(cup):
 		_machine_park_pose = cup.global_transform
 		_park_pose_valid = true
 		return
