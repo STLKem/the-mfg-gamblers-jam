@@ -12,13 +12,21 @@ var tween: Tween
 func _ready() -> void:
 	layer = 100 # can be changed
 
-func fade_out(duration: float = 0.5) -> void:
+# TODO: change this to not retun signal
+# fix every piece of code that awaits for this function
+func fade_out(duration: float = 0.5) -> Signal:
 	var sig = fade(1.0, duration)
 	sig.connect(fade_out_finished.emit)
+	
+	return sig
 
-func fade_in(duration: float = 0.5) -> void:
+# TODO: change this to not return signal
+# fix whatever
+func fade_in(duration: float = 0.5) -> Signal:
 	var sig = fade(0.0, duration)
 	sig.connect(fade_in_finished.emit)
+	
+	return sig
 
 func fade(alpha: float, duration: float) -> Signal:
 	# stop tween if the screen is fading
