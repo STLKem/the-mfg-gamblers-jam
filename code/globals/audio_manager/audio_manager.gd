@@ -92,11 +92,13 @@ func play(sound_name_enum: Sounds) -> void:
 	var player : AudioStreamPlayer= _get_player(sound_name)
 	if _current_music == player:
 		return
-	if player.bus == &"Music" and _current_music.bus == &"Music":
-		change(sound_name_enum)
-		return
+	if player.bus == &"Music" and _current_music != null:
+		if _current_music.bus == &"Music":
+			change(sound_name_enum)
+			return
 	player.play()
-	_current_music = player
+	if player.bus == &"Music":
+		_current_music = player
 
 func play_in_pos(sound_name_enum:Sounds,sound_marker:Marker3D):
 	var sound_name= Sounds.find_key(sound_name_enum)
