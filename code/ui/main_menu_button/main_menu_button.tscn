@@ -13,7 +13,5 @@ offset_right = 99.5
 offset_bottom = 31.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.47171742, 0, 0.07748165, 1)
 theme_override_font_sizes/font_size = 34
 text = "Start"
