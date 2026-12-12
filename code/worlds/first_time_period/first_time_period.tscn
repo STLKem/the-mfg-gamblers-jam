@@ -95,6 +95,9 @@ shape = SubResource("BoxShape3D_ibpeh")
 [node name="NpcManager" parent="." unique_id=946040735 instance=ExtResource("7_npcmgr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -1.4483805)
 
+[node name="CollisionShape3D" parent="NpcManager/CupServeZone" parent_id_path=PackedInt32Array(946040735, 11441985) index="0" unique_id=869190005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.7885253)
+
 [node name="OrderBoard" parent="." unique_id=1083365936 instance=ExtResource("1_ji37i")]
 transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.6769378, -1.6429776, 2.042224, -0.60653466)
 
@@ -128,6 +131,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36528778, 1.2, 0.15)
 
 [node name="ToppingShelf" parent="." unique_id=1952454210 instance=ExtResource("6_7x47x")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5699852, 1.3176537, 2.9472997)
+
+[node name="ToppingShelf2" parent="." unique_id=672681412 instance=ExtResource("6_7x47x")]
+transform = Transform3D(-6.7683125e-08, 0, 1, 0, 1, 0, -1.5484095, 0, -4.371139e-08, 3.5699852, 2.4276843, 2.4479818)
+kind = 1
+board_width = 2.5
 
 [node name="TableBounds" type="StaticBody3D" parent="." unique_id=1116620126]
 collision_layer = 2

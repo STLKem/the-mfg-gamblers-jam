@@ -15,7 +15,7 @@ This document describes how the project is structured: the main classes, how the
 |-------|------|----------------|
 | `GameTree` | Node | Entry point. Loads levels, updates UI. |
 | `CameraMovement` | Node3D | FRONT/MACHINE angles, LMB drag items, LMB click machine buttons, auto cup transfer to ServeSpot. `code/entities/camera_movement/`. |
-| `CustomerNPC` | Node3D | Customer orders + DropZone serve. Recipes use `temp-base[-topping]`. `code/entities/customer_npc/`. |
+| `CustomerNPC` | Node3D | Customer orders; serve via NPCManager CupServeZone on cup touch. Recipes use `temp-base[-topping]`. `code/entities/customer_npc/`. |
 | `CoffeeRecipe` RefCounted | "Class" that provides standard funcs and defs for coffee recipe. `code/entities/items/coffee_logic/`. |
 | `OrderBoard` | Node3D | Front-counter 3D order ticket showing full recipe. `code/entities/order_board/`. |
 | `PatienceMeter` | CanvasLayer | Always-on patience HUD.`code/ui/patience_meter/`. |

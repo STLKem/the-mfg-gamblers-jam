@@ -89,11 +89,8 @@ func _resolve_topping_drop(topping: ShelfTopping) -> void:
 
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
+	# FRONT serve happens on zone touch during drag; release just parks the cup.
 	if _camera_movement.get_current_angle() == CameraMovement.Angle.FRONT:
-		var npc := _npc_manager.get_front_npc()
-		if npc != null and npc.is_drop_near(cup) and npc.try_serve_cup(cup):
-			_cup = null
-			return
 		_place_cup_at(_serve_spot.global_transform, true)
 		return
 
