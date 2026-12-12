@@ -1,0 +1,165 @@
+~ start
+Gemma: Good morning, sunshine!!!
+Gemma: Nile, Nile, do you wanna try ordering today!?
+Nile: No. Not one bit.
+Gemma: Ouuu, fine, okay, I'll do it for the two of us!
+do place_order()
+Gemma: Can we get {{get_ordered_drink()}}.
+Gemma: And don't keep us waiting. I hate waiting.
+=> END
+
+~ order_incorrect
+Gemma: I just love love love love love surprises! OH! You put your own twist on our order, how fun!!!
+Nile: No, Gemma, this imbecile just got it wrong.
+Gemma: I'd say I'm disappointed, but that would insinuate I was "pointed" to begin with.
+Nile: I wasn't.
+do on_leave()
+=> END
+
+~ too_slow
+Nile: Let's go Gemma, this person's clearly in over their head.
+Gemma: Tsk, Nile, be patient!
+Nile: No. She's taking advantage of your good nature. We're going.
+do on_leave()
+=> END
+
+~ order_correct
+Gemma: Hah! No way! We like the same splendiddlyumptious order! Oh my days, barista lady, you're the bestest!
+Nile: Bestest.
+Gemma: Bestest, that's my middle name!
+Gemma: Mmm, mmm, mmm, Nile, you've gotta try my side, it's so DELISH, even you'd love it.
+Nile: In a minute...I'm soaking my side all in...I haven't felt this awake in years.
+ - Life's gotta be a little difficult when you can't agree on stuff more important than coffee.
+	=> branch_1A
+ - I'm guessing the two of you have no choice but to do everything together, what's that like?
+	=> branch_1B
+ - Wow, you guys are one of a kind (two of a kind?).
+	=> branch_1C
+
+~ branch_1A
+Player: I'll say, this is a first for me, never tried to accomodate to tastes at once.
+Player: Life's gotta be a little difficult when you can't agree on stuff more important than coffee.
+Nile: At a certain point, you just accept how much things suck all the time, every time.
+Gemma: Don't be a silly klorbooluz, Nile! Things suck someeeeee of the time, but that just means the good stuff's right around the corner!
+ - This is exactly what I mean: you can't agree on anything but disagreeing.
+	=> branch_2A
+ - Jeez, the two of you are at eachother's throats like siblings...
+	=> branch_2B
+
+~ branch_1B
+Player: You're more than welcome, it's not every day you get tested to make one coffee for two palates.
+Player: I'm guessing the two of you have no choice but to do everything together, what's that like?
+Gemma: Oh, I'm sooo glad you asked! It's amazing! I get to spend every minute of every day with my favorite person in the whole wide galaxy!
+Nile: Awful. Absolutely awful. This one doesn't stop talkin' and always wants to go out and do something 'fun'.
+ - I see... well, does that something fun ever entail.... I don't know, travelling?
+	=> branch_2C
+ - Sounds like you two could use a little help finding common ground.
+	=> branch_2D
+
+~ branch_1C
+Player: Wow, you guys are one of a kind (two of a kind?).
+Player: What I mean is, you've both got such a strong sense of who you are despite the proximity.
+Player: Were you two always so yin and yang?
+Nile: Hmm, dunno who Yin or Yang are, but no, we looked like carbon copies of each other before.
+Gemma: I wouldn't go that far... but some people found it hard to distinguish between us... at least we started talking.
+ - Don't know what I would've done in either of your places back then.
+	=> branch_2E
+ - I find it hard to believe that you two looked that much alike.
+	=> branch_2F
+
+~ branch_2A
+Player: This is exactly what I mean: you can't agree on anything but disagreeing.
+Player: I'd recommend you get a pet of some kind to teach you to compromise a little...
+Player: But I doubt the two of you could even agree on what kind of pet to get in the first place.
+Gemma: You’d think that, but we totally picked the same adorable, itty-bitty wittle baby!
+Nile: [color=green][b]We did… we settled on a teacup proto-chimera.[/b][/color]
+Gemma: Although, we haven't named him yet... couldn't find a name we both liked.
+ - And I thought I was indecisive...
+	Player: And I thought I was indecisive...
+ - A proto-chimera, how fitting.
+	Player: A proto-chimera, how fitting.
+=> branch_final_rev_2
+
+~ branch_2B
+Player: Jeez, the two of you are at eachother's throats like siblings...
+Player: Uh, um, figuratively at each other's throats... I... damn, sorry.
+Nile: [color=green][b]We are siblings, doofus.[/b][/color] Do you think acquaintances get attached to hip like this?
+Gemma: Hey! Don't be rude to the nice lady!
+Nile: Sorry, about that, [color=green][b]my little brother[/b][/color] forgets his manners sometimes, especially when he's around so many people.
+ - Oh, don't worry! I've been called worse...
+	Player: Oh, don't worry! I've been called worse...
+ - It's all good, you have manners enough for the two of you.
+	Player: It's all good, you have manners enough for the two of you.
+=> branch_final_rev_1
+
+~ branch_2C
+Player: I see... well, does that something fun ever entail.... I don't know, travelling?
+Player: I mean, I'm sure with two minds you've got two huge lists of sights you're itching to tick off.
+Nile: I wonder what it'd be like to take an orbit ferry...
+Gemma: Oh, don't be dramatic, he means the hoverbuses, and plasma trains, and orbit ferries charge us for two tickets.
+Nile: [color=green][b]We've never travelled out of town.[/b][/color] They hate us.
+Gemma: It makes no sense, we take up one seat. Scammers everywhere you go, no matter the reality.
+ - Hm, quite practical actually.
+	Player: Hm, quite practical actually.
+ - Ouuu, yes, yes, yes, we are abso-tootly-lootly doing that.
+	Player: Ouuu, yes, yes, yes, we are abso-tootly-lootly doing that.
+ - No we are abso-tootly-lootly not.
+	Player: No we are abso-tootly-lootly not.
+=> branch_deny_rev
+
+~ branch_2D
+Player: Sounds like you two could use a little help finding common ground.
+Player: They say the strongest bonds are forged in fire, right?
+Player: How about throwing caution to the wind and picking a tattoo for one another?
+Nile: [color=green][b]We've already got a dotted line tattooed down our back so we can tell whose side is whose.[/b][/color]
+Gemma: Aw, how... sweet?
+Nile: Oh, I'd love to get more tats, but Gemma isn't a fan, even if she's too much of a people-pleaser to say otherwise.
+Gemma: Tsk, I am not! It was my idea to get the one on our back, remember?
+ - Oops, I didn't mean to have you fight again... my bad.
+	Player: Oops, I didn't mean to have you fight again... my bad.
+ - Oh, damn, they've both got fangs...
+	Player: Oh, damn, they've both got fangs...
+=> branch_final_rev_3
+
+~ branch_2E
+Player: Don't know what I would've done in either of your places back then.
+Player: Might've grabbed a tattoo gun and made it obvious who's who.
+Nile: [color=green][b]We've already got a dotted line tattooed down our back so we can tell whose side is whose.[/b][/color]
+Gemma: Tsk, I am not against it! It was my idea to get the one on our back, remember?
+ - Oops, I didn't mean to have you fight again... my bad.
+	Player: Oops, I didn't mean to have you fight again... my bad.
+ - Aw, how... sweet?
+	Player: Aw, how... sweet?
+=> branch_final_rev_3
+
+~ branch_2F
+Player: Hah! You gotta show me a picture of the two of you as kids later!
+Player: I find it hard to believe that you two looked that much alike.
+Player: There's no way anyone or anything'll get you two confused.
+Gemma: Oh, you'd be surprised! [color=green][b]Our adopted rescue proto-chimera[/b][/color] spent his first month running to the wrong one of us every single time!
+Nile: The little furball is a lot wiser now... he actually prefers me over Gemma.
+ - They say animals are a good judge of character.
+	Player: They say animals are a good judge of character.
+ - Oh, how lovely (I wonder what a creature like that even looks like).
+	Player: Oh, how lovely (I wonder what a creature like that even looks like).
+=> branch_final_rev_2
+
+~ branch_final_rev_1
+: [color=green][b]They have one younger brother[/b][/color]
+do on_leave()
+=> END
+
+~ branch_final_rev_2
+: [color=green][b]They currently own a pet[/b][/color]
+do on_leave()
+=> END
+
+~ branch_final_rev_3
+: [color=green][b]They have a hidden tattoo[/b][/color]
+do on_leave()
+=> END
+
+~ branch_deny_rev
+: [color=green][b]THEY HAVE NEVER LIVED ABROAD[/b][/color]
+do on_leave()
+=> END
