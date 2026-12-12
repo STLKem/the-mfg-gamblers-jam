@@ -55,7 +55,7 @@ size = Vector3(2.9, 0.8, 0.12)
 size = Vector3(2.6, 0.8, 0.12)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_1532g"]
-height = 0.0590446
+height = 0.3
 radius = 0.16601563
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tnxuk"]
@@ -198,7 +198,7 @@ shape = SubResource("BoxShape3D_m6ex5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8700318, 1.2797599, 3.471133)
 
 [node name="BinCollision" type="CollisionShape3D" parent="TrashBin" unique_id=2078274164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20082998, 0.08510494)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.085)
 shape = SubResource("CylinderShape3D_1532g")
 debug_color = Color(0.9948794, 0, 0.22241142, 0.41960785)
 
