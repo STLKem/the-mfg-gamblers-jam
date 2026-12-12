@@ -24,6 +24,30 @@
 [ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/CoffeMachine.glb" id="14_gy341"]
 [ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/Tv60.glb" id="16_sp4tp"]
 
+[sub_resource type="Curve" id="Curve_afidk"]
+_data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_afwph"]
+curve = SubResource("Curve_afidk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_netv3"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, 5, 0)
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_afwph")
+color = Color(4.122557, 1.2715228, 1.2715228, 1)
+hue_variation_min = -0.04000002
+hue_variation_max = 0.21999997
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_24kb3"]
+
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
 panorama = ExtResource("2_65p2y")
 energy_multiplier = 2.0
@@ -49,30 +73,6 @@ glow_bloom = 0.1
 glow_hdr_luminance_cap = 14.0
 volumetric_fog_density = 0.74
 adjustment_enabled = true
-
-[sub_resource type="Curve" id="Curve_afidk"]
-_data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_afwph"]
-curve = SubResource("Curve_afidk")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_netv3"]
-emission_shape = 1
-emission_sphere_radius = 0.2
-angle_min = -360.0
-angle_max = 360.00003
-gravity = Vector3(0, 5, 0)
-scale_min = 0.75
-scale_max = 1.5
-scale_curve = SubResource("CurveTexture_afwph")
-color = Color(4.122557, 1.2715228, 1.2715228, 1)
-hue_variation_min = -0.04000002
-hue_variation_max = 0.21999997
-turbulence_noise_strength = 0.1
-turbulence_noise_scale = 0.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_24kb3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_fvmmn"]
 size = Vector3(14, 0.1, 10)
@@ -122,9 +122,6 @@ size = Vector3(2.6, 0.8, 0.12)
 [node name="first time period" type="Node3D" unique_id=736213609]
 script = ExtResource("1_jke05")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=910874633]
-environment = SubResource("Environment_7x47x")
-
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1172284881]
 quality = 3
 supersampling = true
@@ -136,6 +133,7 @@ environment_custom_energy = 5.0
 light_data = ExtResource("4_vvyf7")
 
 [node name="VFX Fire" type="Node3D" parent="." unique_id=762478753]
+visible = false
 
 [node name="Flame" type="GPUParticles3D" parent="VFX Fire" unique_id=210197235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
@@ -147,6 +145,7 @@ process_material = SubResource("ParticleProcessMaterial_netv3")
 draw_pass_1 = SubResource("QuadMesh_24kb3")
 
 [node name="Light" type="Node3D" parent="." unique_id=86664299]
+visible = false
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=1483416121]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.7057458, 2.2095487, -2.7088513)
@@ -217,6 +216,9 @@ light_energy = 11.0
 shadow_enabled = true
 area_attenuation = 0.808
 area_size = Vector2(22.731087, 4)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Light" unique_id=910874633]
+environment = SubResource("Environment_7x47x")
 
 [node name="3D_Asset" type="Node3D" parent="." unique_id=1790164231]
 
