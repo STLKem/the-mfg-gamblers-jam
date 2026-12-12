@@ -76,15 +76,17 @@ func _on_item_dropped(item: PickableItem) -> void:
 
 
 func _resolve_topping_drop(topping: ShelfTopping) -> void:
-	var drop_pos := topping.global_position
-	var cup := _find_nearest_filled_cup(drop_pos)
-	if cup != null:
-		topping.try_apply_to_cup(cup)
+	var id := String(topping.id)
+	if id in CoffeeRecipe.ingredients_for(GlobalConstants.current_time_period):
+		if _coffee_machine.is_ingredient_drop(topping.global_position):
+			_coffee_machine.try_add_ingredient(id)
+	else:
+		var cup := _find_nearest_filled_cup(topping.global_position)
+		if cup != null:
+			topping.try_apply_to_cup(cup)
 	topping.snap_home()
 	topping.call_deferred("snap_home")
-	var shelf := get_node_or_null("ToppingShelf") as ToppingShelf
-	if shelf != null:
-		shelf.force_all_home()
+
 
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
