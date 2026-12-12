@@ -3,7 +3,8 @@ extends Node3D
 
 const QUEUE_SIZE := 4
 
-@export var npc_resources: Array[NPCResource] = []
+@export var npc_resources_sixty_s: Array[NPCResource] = []
+@export var npc_resources_future: Array[NPCResource] = []
 @export var npc_scene: PackedScene = preload("res://code/entities/customer_npc/customer_npc.tscn")
 
 @onready var _marker_1: Marker3D = $NpcMarker1
@@ -30,7 +31,7 @@ func get_front_npc() -> CustomerNPC:
 func spawn_all_npcs() -> void:
 	clear_npcs()
 	
-	var picks: Array[NPCResource] = npc_resources.duplicate(true)
+	var picks: Array[NPCResource] = npc_resources_sixty_s.duplicate(true) if GlobalConstants.current_time_period == GlobalConstants.TimePeriod.SIXTY_S else npc_resources_future.duplicate(true)
 	picks.shuffle()
 	
 	if picks.is_empty():
