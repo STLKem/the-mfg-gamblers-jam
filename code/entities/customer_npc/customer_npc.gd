@@ -12,7 +12,6 @@ const START_CUE := "start"
 @export var patience_seconds: float = 45.0
 
 @onready var _click_body: StaticBody3D = $ClickBody
-@onready var _drop_zone: Area3D = $DropZone
 @onready var _sprite: Sprite3D = $Sprite3D
 
 var ordered_drink: String = ""
@@ -118,16 +117,6 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 	else:
 		_start_dialogue(SERVE_WRONG_CUE)
 	return true
-
-
-func receive_dropped_coffee(_recipe: String) -> void:
-	pass
-
-
-func is_drop_near(cup: CoffeeCup, max_distance: float = 1.0) -> bool:
-	if cup == null or _drop_zone == null:
-		return false
-	return cup.global_position.distance_to(_drop_zone.global_position) <= max_distance
 
 
 func _start_patience() -> void:
