@@ -20,6 +20,7 @@ var current_scene: Node3D
 @onready var markdown_book: MarkDownBook = $UI/MarkdownBook
 @onready var monologue_ui: LinkedImages = $UI/Monologue
 @onready var tutorial_ui: LinkedImages = $UI/Tuorial
+@onready var reopen_booklet_button: Button = $UI/ReopenBookletButton
 
 #TODO good for debugging/testing, but should likely be removed eventually
 @export var starting_day: int = 1
@@ -52,12 +53,14 @@ func _ready() -> void:
 	
 	###### OTHER UI SIGNALS ######
 	markdown_book.selction_confirmed.connect(_on_markdown_book_selction_confirmed)
+	reopen_booklet_button.pressed.connect(_on_reopen_booklet_button_pressed)
 
 	##### OTHER SIGNALS #####
 	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
 	GlobalSignals.all_npcs_served.connect(_on_all_npcs_served)
 	
 	markdown_book.visible = false
+	reopen_booklet_button.hide()
 	_linked_images = [monologue_ui, tutorial_ui]
 	self.current_day = self.starting_day
 
@@ -133,6 +136,12 @@ func _on_timeloop_initiated() -> void:
 # what is this for?
 func _on_markdown_book_selction_confirmed() -> void:
 	markdown_book.hide()
+	if _served_all_npcs:
+		reopen_booklet_button.show()
+
+func _on_reopen_booklet_button_pressed() -> void:
+	reopen_booklet_button.hide()
+	markdown_book.show()
 
 ########################################
 ## HELPERS
@@ -143,9 +152,11 @@ func _hide_uis() -> void:
 	credits_menu.hide()
 	settings_menu.hide()
 	markdown_book.hide()
+	reopen_booklet_button.hide()
 
 func _start_next_scene() -> void:
 	_served_all_npcs = false
+	reopen_booklet_button.hide()
 	if current_scene:
 		current_scene.queue_free()
 	
