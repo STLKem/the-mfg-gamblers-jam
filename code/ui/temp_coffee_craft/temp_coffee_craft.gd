@@ -1,0 +1,30 @@
+extends CanvasLayer
+
+# Debug HUD: shows ordered + currently brewed recipe while testing the 3D machine.
+
+
+@onready var _root: Control = $BrewRoot
+@onready var _current_label: Label = $BrewRoot/Panel/VBox/CurrentLabel
+@onready var _needed_label: Label = $BrewRoot/Panel/VBox/NeededLabel
+
+
+func _ready() -> void:
+	_root.visible = true
+	OrderManager.current_changed.connect(_on_current_updated)
+	OrderManager.order_changed.connect(_on_needed_updated)
+	_refresh_labels()
+
+
+func _on_current_updated(_value: String) -> void:
+	_refresh_labels()
+
+
+func _on_needed_updated(_value: String) -> void:
+	_refresh_labels()
+
+
+func _refresh_labels() -> void:
+	var current := OrderManager.get_current_key()
+	var needed := OrderManager.get_order_key()
+	_current_label.text = "Brewed: %s" % (current if not current.is_empty() else "-")
+	_needed_label.text = "Ordered: %s" % (needed if not needed.is_empty() else "-")

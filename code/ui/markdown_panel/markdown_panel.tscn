@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://36cfflv51bs3"]
+
+[ext_resource type="Script" uid="uid://ddt52irw8iajo" path="res://code/ui/markdown_panel/markdown_panel.gd" id="1_68tr8"]
+[ext_resource type="PackedScene" uid="uid://4no8tehh1u0l" path="res://code/ui/markdown_button/markdown_button.tscn" id="1_ba3tu"]
+
+[node name="MarkdownPanel" type="HBoxContainer" unique_id=1846983564]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 50
+script = ExtResource("1_68tr8")
+
+[node name="NameLabel" type="Label" parent="." unique_id=205461262]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Person"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ButtonContainer" type="GridContainer" parent="." unique_id=792543285]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ButtonContainer" unique_id=622126546]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ButtonContainer/HBoxContainer" unique_id=1068722205]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "They have one younger brother "
+
+[node name="ButtonA" parent="ButtonContainer/HBoxContainer" unique_id=214112838 instance=ExtResource("1_ba3tu")]
+layout_mode = 2
+size_flags_horizontal = 0
+text = ""
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ButtonContainer" unique_id=844553145]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ButtonContainer/HBoxContainer2" unique_id=745155209]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "They currently own a pet"
+
+[node name="ButtonB" parent="ButtonContainer/HBoxContainer2" unique_id=67265998 instance=ExtResource("1_ba3tu")]
+layout_mode = 2
+size_flags_horizontal = 0
+text = ""
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="ButtonContainer" unique_id=844553146]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ButtonContainer/HBoxContainer3" unique_id=745155210]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "They have a hidden tattoo"
+
+[node name="ButtonC" parent="ButtonContainer/HBoxContainer3" unique_id=740138368 instance=ExtResource("1_ba3tu")]
+layout_mode = 2
+size_flags_horizontal = 0
+text = ""
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="ButtonContainer" unique_id=844553147]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ButtonContainer/HBoxContainer4" unique_id=745155211]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "They have lived “abroad”"
+
+[node name="ButtonD" parent="ButtonContainer/HBoxContainer4" unique_id=839375006 instance=ExtResource("1_ba3tu")]
+layout_mode = 2
+size_flags_horizontal = 0
+text = ""
+
+[connection signal="state_changed" from="." to="." method="_on_state_changed"]

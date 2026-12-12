@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://yksfoxv3weas"]
+
+[ext_resource type="Script" uid="uid://by11vfpr818fb" path="res://code/worlds/des-test/des_test_scene.gd" id="1_2ghi5"]
+[ext_resource type="PackedScene" uid="uid://bob4si7idueoq" path="res://code/entities/items/pickable_items/coffee_test.tscn" id="2_2ghi5"]
+[ext_resource type="Script" uid="uid://cxmf5igomqe1t" path="res://code/worlds/des-test/camera_3d_tmp_script.gd" id="2_iqdwj"]
+[ext_resource type="PackedScene" uid="uid://bcvf74y301ayb" path="res://code/entities/items/pickable_items/topping_test.tscn" id="3_iqdwj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ghi5"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iqdwj"]
+size = Vector3(20, 0.1, 20)
+
+[node name="des-test-scene" type="Node3D" unique_id=938841440]
+script = ExtResource("1_2ghi5")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1313001761]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=488009705]
+mesh = SubResource("BoxMesh_2ghi5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1574231538]
+visible = false
+shape = SubResource("BoxShape3D_iqdwj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1747155218]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1048855063 node_paths=PackedStringArray("ray")]
+transform = Transform3D(1, 0, 0, 0, 0.2645042, 0.96438456, 0, -0.96438456, 0.2645042, 0, 3.9693432, 0)
+script = ExtResource("2_iqdwj")
+ray = NodePath("RayCast3D")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=896261028]
+
+[node name="coffee test" parent="." unique_id=1857475295 instance=ExtResource("2_2ghi5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.468091, 0.5702912, -1.5193937)
+
+[node name="topping test" parent="." unique_id=104091528 instance=ExtResource("3_iqdwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9035058, 0.35368705, -2.5195026)

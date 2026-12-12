@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://swubjhs08x2u"]
+
+[ext_resource type="PackedScene" uid="uid://bnkvuevv6x0ud" path="res://code/entities/player/player.tscn" id="1_yuu5u"]
+[ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="2_w0omd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xepy2"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xepy2"]
+size = Vector3(20, 0.1, 20)
+
+[node name="PlayerTest" type="Node3D" unique_id=228064941]
+
+[node name="Player" parent="." unique_id=637094758 instance=ExtResource("1_yuu5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1189497778]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=655038898]
+mesh = SubResource("BoxMesh_xepy2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1119846185]
+shape = SubResource("BoxShape3D_xepy2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=445607373]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.8660254, 0, -0.8660254, 0.49999997, 0, 5, 0)
+
+[node name="Coffee_machine" parent="." unique_id=637180587 instance=ExtResource("2_w0omd")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 0.85737085, 1.6166407, -1.9243675)

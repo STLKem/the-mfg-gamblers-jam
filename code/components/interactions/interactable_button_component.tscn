@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://rloo0424p6xp"]
+
+[ext_resource type="Script" uid="uid://df31r4tqcum1r" path="res://code/components/interactions/interactable_button_component.gd" id="1_w6ld0"]
+
+[node name="InteractableButtonComponent" type="Area3D" unique_id=567780]
+script = ExtResource("1_w6ld0")
+metadata/_custom_type_script = "uid://df31r4tqcum1r"
