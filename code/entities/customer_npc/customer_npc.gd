@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 
 	_patience_remaining = maxf(_patience_remaining - delta, 0.0)
 	var ratio := _patience_remaining / patience_seconds if patience_seconds > 0.0 else 0.0
-	GlobalSignals.patience_updated.emit(ratio)
+	GlobalSignals.patience_updated.emit(ratio, _patience_remaining, delta)
 
 	if _patience_remaining <= 0.0:
 		_on_patience_expired()
