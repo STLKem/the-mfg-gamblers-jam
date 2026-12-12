@@ -4,12 +4,25 @@
 [ext_resource type="Script" uid="uid://cq1wsierqsjrl" path="res://code/worlds/first_time_period/first_time_period.gd" id="1_jke05"]
 [ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Shader/docklands_01_4k.hdr" id="2_65p2y"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_jke05"]
-[ext_resource type="PackedScene" uid="uid://cueg271s3cbuh" path="res://assets/models/Scene60.glb" id="2_tnxuk"]
+[ext_resource type="PackedScene" uid="uid://gaho5dop1kb4" path="res://assets/models/Scene60.glb" id="2_tnxuk"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="3_1532g"]
+[ext_resource type="Material" uid="uid://b5v6oi28drmt3" path="res://assets/Material/MatFire.tres" id="3_fvmmn"]
+[ext_resource type="PackedScene" uid="uid://dxhwjj7ce2jsc" path="res://assets/models/Cup.glb" id="4_ibpeh"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="4_tnxuk"]
+[ext_resource type="LightmapGIData" uid="uid://bmu0fg17octip" path="res://assets/Lightmaps/Lightmaps.lmbake" id="4_vvyf7"]
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_65p2y"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_7x47x"]
+[ext_resource type="PackedScene" uid="uid://bl1533dfa1ptm" path="res://assets/models/TopMarshmallows.glb" id="6_gy341"]
+[ext_resource type="PackedScene" uid="uid://d1s1bo2b084su" path="res://assets/models/TopCinnamon.glb" id="7_57b5d"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
+[ext_resource type="PackedScene" uid="uid://gak2k6ltj1ag" path="res://assets/models/TopCookie.glb" id="8_vvyf7"]
+[ext_resource type="PackedScene" uid="uid://ebxv08ptsk12" path="res://assets/models/TopCream.glb" id="9_sp4tp"]
+[ext_resource type="PackedScene" uid="uid://b1slr6ji7cxwj" path="res://assets/models/TrayCookie.glb" id="10_m8gyt"]
+[ext_resource type="PackedScene" uid="uid://b5oys7kd3jtfj" path="res://assets/models/TrayCream.glb" id="11_m6ex5"]
+[ext_resource type="PackedScene" uid="uid://ctxg2xljhw5b" path="res://assets/models/TrayMarshmallows.glb" id="12_tanfi"]
+[ext_resource type="PackedScene" uid="uid://d3ydleowugeni" path="res://assets/models/TrayCinnamon.glb" id="13_rhojo"]
+[ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/CoffeMachine.glb" id="14_gy341"]
+[ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/Tv60.glb" id="16_sp4tp"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
 panorama = ExtResource("2_65p2y")
@@ -17,21 +30,49 @@ energy_multiplier = 2.0
 
 [sub_resource type="Sky" id="Sky_7x47x"]
 sky_material = SubResource("PanoramaSkyMaterial_65p2y")
+radiance_size = 6
 
 [sub_resource type="Environment" id="Environment_7x47x"]
 background_mode = 2
-background_energy_multiplier = 1.5
+background_energy_multiplier = 1.3
 sky = SubResource("Sky_7x47x")
 ambient_light_source = 2
-ambient_light_color = Color(0.35723612, 0.2527259, 0.1634601, 1)
+ambient_light_color = Color(0.8784314, 0.61960787, 0.47058824, 1)
 reflected_light_source = 2
-tonemap_mode = 4
-tonemap_agx_contrast = 1.14
-glow_bloom = 1.0
+tonemap_mode = 3
+tonemap_agx_contrast = 1.0
+ssr_fade_in = 0.012370363
+ssao_radius = 2.6
+ssao_intensity = 2.32
+glow_enabled = true
+glow_bloom = 0.1
 glow_hdr_luminance_cap = 14.0
 volumetric_fog_density = 0.74
 adjustment_enabled = true
-adjustment_brightness = 1.06
+
+[sub_resource type="Curve" id="Curve_afidk"]
+_data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_afwph"]
+curve = SubResource("Curve_afidk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_netv3"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, 5, 0)
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_afwph")
+color = Color(4.122557, 1.2715228, 1.2715228, 1)
+hue_variation_min = -0.04000002
+hue_variation_max = 0.21999997
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_24kb3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_fvmmn"]
 size = Vector3(14, 0.1, 10)
@@ -84,27 +125,36 @@ script = ExtResource("1_jke05")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=910874633]
 environment = SubResource("Environment_7x47x")
 
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1172284881]
+quality = 3
+supersampling = true
+bounces = 8
+texel_scale = 2.0
+environment_mode = 3
+environment_custom_color = Color(1.0065997, 0.486549, 1.1758243e-05, 1)
+environment_custom_energy = 5.0
+light_data = ExtResource("4_vvyf7")
+
+[node name="VFX Fire" type="Node3D" parent="." unique_id=762478753]
+
+[node name="Flame" type="GPUParticles3D" parent="VFX Fire" unique_id=210197235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+material_override = ExtResource("3_fvmmn")
+cast_shadow = 0
+amount = 20
+lifetime = 1.2
+process_material = SubResource("ParticleProcessMaterial_netv3")
+draw_pass_1 = SubResource("QuadMesh_24kb3")
+
 [node name="Light" type="Node3D" parent="." unique_id=86664299]
-
-[node name="AreaLight3D2" type="AreaLight3D" parent="Light" unique_id=913086603]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999905, 5.5603676, 2.3475347)
-light_color = Color(0.61960787, 0.5254902, 0.41960785, 1)
-light_energy = 3.0
-area_range = 70.015
-
-[node name="AreaLight3D" type="AreaLight3D" parent="Light" unique_id=522037929]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -14.15696, 5.337352, -2.2049298)
-light_color = Color(0.57762915, 0.53930205, 0.4884597, 1)
-light_energy = 3.0
-area_range = 30.01
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=1483416121]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.7057458, 2.2095487, -2.7088513)
-light_energy = 2.0
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
-spot_attenuation = 1.45
+spot_range = 1.768
+spot_attenuation = 0.87
 
 [node name="SpotLight3D5" type="SpotLight3D" parent="Light" unique_id=1491520395]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.2030038, 3.7594898, 0.37769425)
@@ -112,46 +162,88 @@ light_energy = 2.0
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
-spot_range = 6.356
 spot_attenuation = 1.45
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=1448177742]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2381276, 2.2095487, -2.7088513)
-light_energy = 2.0
 light_size = 1.0
 shadow_enabled = true
+spot_range = 1.8
 spot_attenuation = 1.45
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="Light" unique_id=380943884]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.6105466, 2.2095487, -2.7088513)
-light_energy = 2.0
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
+spot_range = 1.6
 spot_attenuation = 1.45
 
 [node name="SpotLight3D4" type="SpotLight3D" parent="Light" unique_id=1436381469]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -4.534884, 2.2095487, -2.7088513)
-light_energy = 2.0
+light_energy = 0.6
 light_size = 1.0
 light_bake_mode = 1
 shadow_enabled = true
 spot_attenuation = 1.45
 
-[node name="ReflectionProbe" type="ReflectionProbe" parent="Light" unique_id=697966644]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.6596217)
-visible = false
-update_mode = 1
-size = Vector3(30, 20, 20)
-interior = true
-enable_shadows = true
-ambient_mode = 2
-ambient_color = Color(0.18046448, 0.16400707, 0.14388195, 1)
+[node name="OmniLight3D3" type="OmniLight3D" parent="Light" unique_id=960939235]
+transform = Transform3D(0.9999646, 0.008423795, 0, -0.008423795, 0.9999646, 0, 0, 0, 1, -9.153825, 1.4287653, -2.3443334)
+omni_range = 7.254
 
-[node name="Scene60" parent="." unique_id=226303112 instance=ExtResource("2_tnxuk")]
+[node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=2097760599]
+transform = Transform3D(0.9999911, 0.0042119315, 0, -0.0042119315, 0.9999911, 0, 0, 0, 1, 4.0753484, 1.4612536, -4.0298734)
 
-[node name="3D_Ceiling60" parent="Scene60" index="20" unique_id=587407974]
-transform = Transform3D(10.056044, 0, 0, 0, 9.129837, 0, 0, 0, 10.056044, -3.7327676, 3.1457846, -3.3185844)
+[node name="AreaLight3D3" type="AreaLight3D" parent="Light" unique_id=1839418490]
+transform = Transform3D(1.1920929e-07, 0, -1, 0, 1, 0, 1, 0, 1.1920929e-07, 4.716, 3.746, -6.105)
+light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
+light_energy = 6.0
+light_specular = 4.308
+shadow_enabled = true
+area_size = Vector2(22.731087, 4)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Light" unique_id=1180172661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.625, 3.746, -5.069)
+light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
+light_energy = 7.0
+light_specular = 6.0
+shadow_enabled = true
+area_size = Vector2(22.731087, 4)
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="Light" unique_id=963278749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.625, 3.746, 2.403)
+light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
+light_energy = 11.0
+shadow_enabled = true
+area_attenuation = 0.808
+area_size = Vector2(22.731087, 4)
+
+[node name="3D_Asset" type="Node3D" parent="." unique_id=1790164231]
+
+[node name="Cup" parent="3D_Asset" unique_id=1416360201 instance=ExtResource("4_ibpeh")]
+
+[node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0037128925)
+
+[node name="TopMarshmallows" parent="3D_Asset" unique_id=1837690973 instance=ExtResource("6_gy341")]
+
+[node name="TopCinnamon" parent="3D_Asset" unique_id=1970758378 instance=ExtResource("7_57b5d")]
+
+[node name="TopCookie" parent="3D_Asset" unique_id=1732417669 instance=ExtResource("8_vvyf7")]
+
+[node name="TopCream" parent="3D_Asset" unique_id=614901753 instance=ExtResource("9_sp4tp")]
+
+[node name="TrayCookie" parent="3D_Asset" unique_id=2005912698 instance=ExtResource("10_m8gyt")]
+
+[node name="TrayCream" parent="3D_Asset" unique_id=1271561050 instance=ExtResource("11_m6ex5")]
+
+[node name="TrayMarshmallows" parent="3D_Asset" unique_id=1510400402 instance=ExtResource("12_tanfi")]
+
+[node name="TrayCinnamon" parent="3D_Asset" unique_id=1545784140 instance=ExtResource("13_rhojo")]
+
+[node name="CoffeMachine" parent="3D_Asset" unique_id=1356853209 instance=ExtResource("14_gy341")]
+
+[node name="Tv60" parent="3D_Asset/CoffeMachine" unique_id=1344533639 instance=ExtResource("16_sp4tp")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1603063468]
 transform = Transform3D(-0.15031557, 0.69907224, -0.69907314, -4.775841e-09, 0.70710725, 0.70710635, 0.9886381, 0.10628908, -0.10628922, 0.14516187, 6, -1.9639325)
@@ -286,5 +378,7 @@ shape = SubResource("BoxShape3D_m8gyt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
 shape = SubResource("BoxShape3D_m6ex5")
 
-[editable path="Scene60"]
+[editable path="3D_Asset/Cup"]
+[editable path="3D_Asset/Scene60"]
+[editable path="3D_Asset/CoffeMachine"]
 [editable path="NpcManager"]
