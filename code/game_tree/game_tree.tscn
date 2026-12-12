@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://bkgmhoy6tqc76"]
 
-[ext_resource type="Script" uid="uid://bsm4g56h8jer0" path="res://code/game_tree/game_tree.gd" id="1_4dfya"]
-[ext_resource type="PackedScene" uid="uid://d3cbwwmo4aihf" path="res://code/ui/settings/settings/settings.tscn" id="2_s8qf3"]
-[ext_resource type="Script" uid="uid://2soc4x1xc2hu" path="res://code/ui/pause/pause.gd" id="3_0jrtf"]
 [ext_resource type="Script" uid="uid://bsm4g56h8jer0" path="res://code/game_tree/game_tree.gd" id="1_syjts"]
 [ext_resource type="PackedScene" uid="uid://2cf5j4dd5erd" path="res://code/ui/screen_fade/screen_fade.tscn" id="2_0jrtf"]
+[ext_resource type="PackedScene" uid="uid://d3cbwwmo4aihf" path="res://code/ui/settings/settings/settings.tscn" id="2_s8qf3"]
 [ext_resource type="PackedScene" uid="uid://k0xh8yiii1b3" path="res://code/ui/markdown_book/markdown_book.tscn" id="3_0jrtf"]
 
 [node name="game tree" type="Node" unique_id=95169724]
@@ -33,7 +31,6 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("3_0jrtf")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu" unique_id=341313951]
 layout_mode = 1
@@ -61,13 +58,11 @@ text = "Settings"
 layout_mode = 2
 text = "Quit"
 
+[node name="MarkdownBook" parent="UI" unique_id=1579294521 instance=ExtResource("3_0jrtf")]
+
 [node name="world" type="Node3D" parent="." unique_id=1736624771]
 
 [connection signal="pressed" from="UI/PauseMenu/VBoxContainer/Button" to="UI/PauseMenu" method="_on_button_pressed"]
 [connection signal="pressed" from="UI/PauseMenu/VBoxContainer/Button2" to="UI/PauseMenu" method="_on_button_2_pressed"]
 [connection signal="pressed" from="UI/PauseMenu/VBoxContainer/Button3" to="UI/PauseMenu" method="_on_button_3_pressed"]
-[node name="MarkdownBook" parent="UI" unique_id=1579294521 instance=ExtResource("3_0jrtf")]
-
-[node name="world" type="Node3D" parent="." unique_id=1736624771]
-
 [connection signal="selction_confirmed" from="UI/MarkdownBook" to="." method="_on_markdown_book_selction_confirmed"]
