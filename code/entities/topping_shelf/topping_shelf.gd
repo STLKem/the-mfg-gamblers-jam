@@ -50,7 +50,7 @@ func _reassert_home(topping: ShelfTopping, local_pos: Vector3) -> void:
 	topping.snap_home()
 
 func _item_ids() -> Array[String]:
-	var period := GlobalConstants.current_time_period
+	var period := GlobalConstants.CURRENT_TIME_PERIOD
 	if kind == Kind.INGREDIENT:
 		return CoffeeRecipe.ingredients_for(period)
 	return CoffeeRecipe.toppings_for(period)
