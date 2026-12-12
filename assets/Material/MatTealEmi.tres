@@ -2,4 +2,4 @@
 
 [resource]
 emission_enabled = true
-emission = Color(0.28582904, 1.1638972, 1.0321867, 1)
+emission = Color(0.24576394, 1.0206134, 0.9043859, 1)

@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chcspa6d574qw"
-path.s3tc="res://.godot/imported/TexPaletteMain.png-a6d523e28874b7907dd4661be07afc3b.s3tc.ctex"
+path="res://.godot/imported/TexPaletteMain.png-a6d523e28874b7907dd4661be07afc3b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/Texture/TexPaletteMain.png"
-dest_files=["res://.godot/imported/TexPaletteMain.png-a6d523e28874b7907dd4661be07afc3b.s3tc.ctex"]
+dest_files=["res://.godot/imported/TexPaletteMain.png-a6d523e28874b7907dd4661be07afc3b.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -35,6 +35,7 @@ source = 5
 constant = Vector2(1, 1)
 
 [resource]
+modes/depth_draw = 1
 nodes/fragment/0/position = Vector2(400, 160)
 nodes/fragment/2/node = SubResource("VisualShaderNodeTexture2DParameter_b7ub4")
 nodes/fragment/2/position = Vector2(-1060, 300)
