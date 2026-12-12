@@ -29,6 +29,9 @@ var _loaded_ingredients: Array[String] = []
 ## FUNCS
 ############################################################################
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		AudioManager.stop(AudioManager._current_music)
 
 func _ready() -> void:
 	add_to_group("coffee_machine")
@@ -185,17 +188,22 @@ func _cycle_temp() -> void:
 func _prev_coffee() -> void:
 	base_index = (base_index - 1 + BASES.size()) % BASES.size()
 	_set_coffee_screen(base_index)
-
+	AudioManager.play(AudioManager.Sounds.coffee_select_medium)
+	
 func _next_coffee() -> void:
 	base_index = (base_index + 1) % BASES.size()
 	_set_coffee_screen(base_index)
-
+	AudioManager.play(AudioManager.Sounds.coffee_select_medium)
+	
 func _set_coffee_screen(base_number: int):
 	screen._change_screen(base_number)
 
 func _make_coffee() -> void:
+	
 	if not has_cup():
 		return
+
+	AudioManager.play(AudioManager.Sounds.coffee_machine)
 	var cup : CoffeeCup= _slotted_cup
 	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
 	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
