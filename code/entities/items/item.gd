@@ -72,6 +72,9 @@ func snap_to_surface(xz_hint: Vector3 = Vector3.ZERO, max_drop: float = 3.0) -> 
 		for node in get_tree().get_nodes_in_group("shelf_toppings"):
 			if node is CollisionObject3D and node != self and is_instance_valid(node):
 				exclude.append((node as CollisionObject3D).get_rid())
+		for node in get_tree().get_nodes_in_group("dragable_toppings"):
+			if node is CollisionObject3D and node != self and is_instance_valid(node):
+				exclude.append((node as CollisionObject3D).get_rid())
 	query.exclude = exclude
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
