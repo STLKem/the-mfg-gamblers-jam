@@ -93,23 +93,17 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 	if cup == null:
 		return false
 
-	print("LOGGING customer_npc.gd: cup ", [cup.brew_base, cup.brew_temp, cup.brew_topping, cup.brew_ingredients])
-	print(_queue_active, " ", _has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
+	print("LOGGING customer_npc.gd: cup ", cup.get_recipe().to_key())
+	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
 	if not _queue_active or not _has_ordered or _is_resolving or _is_in_dialogue:
 		return false
 
-	var recipe := cup.get_recipe()
-	if recipe == null or not recipe.is_valid():
+	if not cup.has_coffee():
 		return false
+	var recipe := cup.get_recipe()
 
 	## debug only delete later
-	OrderManager.set_from_cup(
-		cup.brew_temp,
-		cup.brew_base,
-		cup.brew_topping,
-		cup.brew_ingredients
-	)
-
+	OrderManager.set_from_cup(recipe.get_temp(), recipe.get_base(), recipe.get_topping(), recipe.get_ingredients())
 	_patience_running = false
 	_is_resolving = true
 
