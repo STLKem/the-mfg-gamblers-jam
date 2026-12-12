@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_script")
-display_name = "Georgia"
+display_name = "Georgia Petunia Tay-Tay"
 dialogue_resource = ExtResource("2_dialogue")
 sprite = ExtResource("3_sprite")
 patience_seconds = 50.0
