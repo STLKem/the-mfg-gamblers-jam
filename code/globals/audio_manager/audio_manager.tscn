@@ -164,6 +164,8 @@ bus = &"Music"
 
 [node name="SfxVirgil" type="AudioStreamPlayer" parent="." unique_id=156284848]
 stream = ExtResource("30_hv4lk")
+bus = &"SFX"
 
 [node name="SfxVivi" type="AudioStreamPlayer" parent="." unique_id=2019683060]
 stream = ExtResource("31_7d2hb")
+bus = &"SFX"
