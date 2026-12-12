@@ -58,6 +58,8 @@ func _ready() -> void:
 	if DialogueManager != null:
 		DialogueManager.dialogue_started.connect(_on_dialogue_started)
 		DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	if GlobalSignals != null and not GlobalSignals.cup_consumed.is_connected(_on_cup_consumed_clear_pick):
+		GlobalSignals.cup_consumed.connect(_on_cup_consumed_clear_pick)
 	if front_marker != null:
 		snap_to_angle(Angle.FRONT)
 
@@ -125,6 +127,18 @@ func _update_drag(delta: float) -> void:
 		next_y = lerpf(from.y, goal_y, 1.0 - exp(-height_follow_speed * delta))
 
 	_picked_item.global_transform = Transform3D(Basis.IDENTITY, Vector3(target.x, next_y, target.z))
+	# Keep physics body in sync so Area3D (CupServeZone) can see the dragged cup.
+	if _picked_item is CoffeeCup:
+		PhysicsServer3D.body_set_state(
+			_picked_item.get_rid(),
+			PhysicsServer3D.BODY_STATE_TRANSFORM,
+			_picked_item.global_transform
+		)
+
+
+func _on_cup_consumed_clear_pick() -> void:
+	if _picked_item is CoffeeCup:
+		clear_pick()
 
 
 # func _physics_process(delta: float) -> void:
@@ -242,6 +256,12 @@ func get_current_angle() -> Angle:
 func force_drop() -> void:
 	if _picked_item != null:
 		_handle_ungrab_item()
+
+
+## Drop the pick without emitting item_dropped (e.g. cup already consumed on touch-serve).
+func clear_pick() -> void:
+	_picked_item = null
+	_drag_from_cup_slot = false
 
 
 func get_picked_item() -> PickableItem:

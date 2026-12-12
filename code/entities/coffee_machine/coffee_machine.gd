@@ -30,10 +30,6 @@ var _loaded_ingredients: Array[String] = []
 ## FUNCS
 ############################################################################
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		AudioManager.stop(AudioManager._current_music)
-
 func _ready() -> void:
 	add_to_group("coffee_machine")
 	# Layer 2 = drag obstacle only. Stay off layer 1 so mouse can still pick the cup in the slot.

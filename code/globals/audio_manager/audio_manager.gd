@@ -110,12 +110,12 @@ func change(music_name_enum: Sounds) -> void:
 
 ## Stops a player by its @onready name.
 func stop(player: AudioStreamPlayer) -> void:
-	#var player : AudioStreamPlayer= _get_player(sound_name)
-	#
-	create_tween().tween_property(player,"volume_db",-50,fade_time)
+	if player == null:
+		return
+	create_tween().tween_property(player, "volume_db", -50, fade_time)
 	await get_tree().create_timer(fade_time).timeout
-	
-	player.stop()
+	if is_instance_valid(player):
+		player.stop()
 	if player == _current_music:
 		_current_music = null
 
