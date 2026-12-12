@@ -77,17 +77,15 @@ func _on_item_dropped(item: PickableItem) -> void:
 
 
 func _resolve_topping_drop(topping: ShelfTopping) -> void:
-	var id := String(topping.id)
-	if id in CoffeeRecipe.ingredients_for(GlobalConstants.CURRENT_TIME_PERIOD):
+	if topping.is_ingredient:
 		if _coffee_machine.is_ingredient_drop(topping.global_position):
-			_coffee_machine.try_add_ingredient(id)
+			_coffee_machine.try_add_ingredient(String(topping.id))
 	else:
 		var cup := _find_nearest_filled_cup(topping.global_position)
 		if cup != null:
 			topping.try_apply_to_cup(cup)
 	topping.snap_home()
 	topping.call_deferred("snap_home")
-
 
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
@@ -109,10 +107,6 @@ func _resolve_cup_drop(cup: CoffeeCup) -> void:
 	cup.snap_to_surface(cup.global_position)
 	_machine_park_pose = cup.global_transform
 	_park_pose_valid = true
-
-
-func _refresh_ingredients_display() -> void:
-	_coffee_machine._refresh_ingredient_display()
 
 
 func _place_cup_at(xform: Transform3D, stick_to_surface: bool = true) -> void:

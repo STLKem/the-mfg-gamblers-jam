@@ -101,26 +101,16 @@ transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.676
 [node name="CameraAngles" type="Node3D" parent="." unique_id=308657821]
 
 [node name="FrontMarker" type="Marker3D" parent="CameraAngles" unique_id=1401285543]
-transform = Transform3D(1, 0, 0, 0, 0.8927211, 0.45060974, 0, -0.45060974, 0.8927211, -0.35671642, 1.8856454, 1.5466579)
+transform = Transform3D(1, 0, 0, 0, 0.97892874, 0.20420237, 0, -0.20420237, 0.97892874, -0.35671642, 1.8856454, 1.5466579)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=1533264689]
-transform = Transform3D(-3.2689844e-08, 0.66386074, -0.7478563, 2.9018281e-08, 0.7478562, 0.6638608, 1.0000001, -8.6217456e-16, -4.3711395e-08, 2.0441284, 2.1232, 1.3672372)
+transform = Transform3D(-4.3686022e-08, 0.034071386, -0.99941957, 1.4893069e-09, 0.99941945, 0.034071356, 1.0000001, 4.662849e-16, -4.3711395e-08, 2.0441284, 2.1232, 1.8640591)
 gizmo_extents = 0.35
 
 [node name="CameraMovement" parent="." unique_id=1784598892 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_jke05")]
 front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
-switch_duration = null
-enable_side_click_switch = null
-side_click_zone_ratio = null
-edge_margin = null
-peek_yaw_degrees = null
-peek_pitch_degrees = null
-lift_height = null
-follow_speed = null
-height_follow_speed = null
-topping_lift_height = null
 
 [node name="PatienceMeter" parent="." unique_id=145563503 instance=ExtResource("3_1532g")]
 
@@ -137,7 +127,7 @@ gizmo_extents = 0.2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36528778, 1.2, 0.15)
 
 [node name="ToppingShelf" parent="." unique_id=1952454210 instance=ExtResource("6_7x47x")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6320202, 1.28, 2.9472997)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5699852, 1.3176537, 2.9472997)
 
 [node name="TableBounds" type="StaticBody3D" parent="." unique_id=1116620126]
 collision_layer = 2
