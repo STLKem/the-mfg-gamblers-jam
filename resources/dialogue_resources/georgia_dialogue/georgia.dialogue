@@ -1,0 +1,150 @@
+~ start
+Georgia Petunia Tay-Tay: Oh! Hello, there, lovely! You look [i]SO[/i] good, dear. Where did you get those glasses? Never mind, I need my coffee.
+do place_order()
+Georgia Petunia Tay-Tay: I want {{get_ordered_drink()}}. You got all that? Good.
+Georgia Petunia Tay-Tay: Get it right, darling, my followers need to know that I only get the best coffee in town! Chop-chop!
+=> END
+
+~ order_incorrect
+Georgia Petunia Tay-Tay: Ew, what is this? This is [i]NOT[/i] what I had in mind. I'll have to tell all my followers this little coffee shop is lame.
+Georgia Petunia Tay-Tay: Who drinks coffee, anyways?
+do on_leave()
+=> END
+
+~ too_slow
+Georgia Petunia Tay-Tay: [i]OH![/i] So it's going to be like that, huh?
+Georgia Petunia Tay-Tay: Well you didn't deserve the clout anyway, toodles!
+do on_leave()
+=> END
+
+~ order_correct
+Georgia Petunia Tay-Tay: Oh yes, darling! [i]YASSSS[/i]. This is totally post-worthy.
+Georgia Petunia Tay-Tay: I've never seen such a magnificent creation before! Hash-tag [i]FAB[/i].
+ - Hash-tag fab is right!
+	=> branch_1A
+ - So glad you like it!! That was my intention.
+	=> branch_1B
+ - Got you, girlie pop!
+	=> branch_1C
+
+~ branch_1A
+Player: Hash-tag fab is right! I know taste when I see it.
+Player: Do you come to get coffee often?
+Georgia Petunia Tay-Tay: Whenever I can, really! Gotta try all the new flavours. You know, pumpkin spice, sugar cookie lattes...
+Georgia Petunia Tay-Tay: [i]OH MY DAYS[/i]. Have you tried the vanilla oat matcha nutmeg mocha latte?! Literally. Like. [i]THE[/i]. [i]BEST[/i].
+ - I... Have not tried that! But it sounds AMAZING?!
+	=> branch_2A
+ - That sounds... certainly like a choice, haha!
+	=> branch_2B
+
+~ branch_1B
+Player: So glad you like it!! That was my intention.
+Player: Post-worthy? Are you an influencer?
+Georgia Petunia Tay-Tay: Hashtag [i]TRYING[/i]. Trying to be one, my honey bee. Struggling, yes, but here we are.
+Georgia Petunia Tay-Tay: I mean, I just can't seem to get enough followers! How else can I validate my worth?! This is a nightmare!
+ - That does sound like a nightmare!
+	=> branch_2C
+ - I'm sorry, that must be really hard.
+	=> branch_2D
+
+~ branch_1C
+Player: Got you, girlie pop!
+Player: So, um... any love interests in your life?
+Georgia Petunia Tay-Tay: What?! Oh, [i]GURLLLL[/i]. Pa-lease!
+Georgia Petunia Tay-Tay: At least give me something about you first before I spill this kind of tea!
+ - Okay, you can't tell anyone, but...
+	=> branch_2E
+ - Oh, er... sure.
+	=> branch_2F
+
+
+
+~ branch_2A
+Player: I... Have not tried that! But it sounds [i]AMAZING[/i]?!
+Player: You probably have multiple jobs to afford all those fun drinks, yeah?
+Georgia Petunia Tay-Tay: Oh yes, of course, hun! [color=green][b]Gotta work as an influencer, gotta work as a makeup artist...[/b][/color] You know the grind, too?
+ - Oh, do I ever...
+	Player: Oh, do I ever... (rev 1)
+ - Haha, yeah defintely!
+	Player: Haha, yeah defintely! (rev 1)
+# They work two jobs
+=> branch_final_rev_1
+
+~ branch_2B
+Player: That sounds... certainly like a choice, haha!
+Player: You must have lots of money to afford those, I'm jealous! I have to work hard just to pay rent...
+Georgia Petunia Tay-Tay: Oh I work hard, too! I just have some cushion.
+Georgia Petunia Tay-Tay: [color=green][b]My old man sat on some rusty coins and then hit the dust[/b][/color], you catch my meaning?
+ - Not too sure what you mean *wink*
+	Player: Not too sure what you mean *wink* (rev 2)
+ - I do, I do...
+	Player: I do, I do... That's nice! (rev 2)
+# They recently have come into a lot of money
+=> branch_final_rev_2
+
+~ branch_2C
+Player: That does sound like a nightmare! You know that you're worth more than a few followers, though, right?
+Georgia Petunia Tay-Tay: Oh, sure, sure, whatever. I mean [color=green][b]without any partner[/b][/color], how else am I to get other people to validate my worth? Oh well...
+ - You don't need anyone to validate your worth!!
+	Player: You don't need anyone to validate your worth!! (rev 3)
+ - Awh, but you're so sweet and cool!
+	Player: Awh, but you're so sweet and cool! Don't worry about anything else. [i](She's single!)[/i] (rev 3)
+# They are single
+=> branch_final_rev_3
+
+~ branch_2D
+Player: I'm sorry, that must be really hard.
+Player: Have you tried anything else besides social media to connect with people?
+Georgia Petunia Tay-Tay: Well, [color=green][b]I have been trying this local pickleball team[/b][/color]. It's pretty neat.
+Georgia Petunia Tay-Tay: Have you heard of pickleball?
+ - I... have not.
+	Player: I... have not. But it's good to hear you've found something to try! (rev 4)
+ - I LOVE PICKLEBALL! 
+	Player: I LOVE PICKLEBALL!  (rev 4)
+# They participate in a local sports group
+=> branch_final_rev_4
+
+~ branch_2E
+Player: Okay, you can't tell anyone, but...
+Player: I've been dating this guy for a year now!
+Georgia Petunia Tay-Tay: [i]STAWPPP GIRLIE YEESSSSS[/i]. Hashtag [i]SO PROUD[/i]. What's he like?
+Georgia Petunia Tay-Tay: Low key, [i]SO[/i] jealous, right now. Like, [color=green][b]I wish I had a partner![/b][/color]
+ - He's super kind!
+	Player: He's super kind! (rev 3)
+ - He's... okay, I guess.
+	Player: He's... okay, I guess. (rev 3)
+# They are single
+=> branch_final_rev_3
+
+~ branch_2F
+Player: Oh, er... sure. I'm not too sure what I can tell you about my love life.
+Player: What I can tell you, is that I'm a [i]HUGE[/i] fan of volleyball. Do you like sports?
+Georgia Petunia Tay-Tay: Yes! I think sports are like, so cool. [color=green][b]I play in a pickleball league[/b][/color], actually!
+ - Hashtag winning, girlie pop.
+	Player: Hashtag winning, girlie pop. (rev 4)
+ - Nice stuff girlie!!
+	Player: Nice stuff girlie!! (rev 4)
+# They participate in a local sports group
+=> branch_final_rev_4
+
+
+
+~ branch_final_rev_1
+# They work two jobs
+do on_leave()
+=> END
+
+~ branch_final_rev_2
+# They recently have come into a lot of money
+do on_leave()
+=> END
+
+~ branch_final_rev_3
+# They are single
+do on_leave()
+=> END
+
+~ branch_final_rev_4
+# They participate in a local sports group
+do on_leave()
+=> END

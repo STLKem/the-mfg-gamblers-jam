@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3m5x6vt4ama1"]
+
+[ext_resource type="Script" uid="uid://cexectj5ixj0p" path="res://code/ui/credits/credits.gd" id="1_38iup"]
+
+[node name="Credits" type="Control" unique_id=2078776408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_38iup")
+
+[node name="exitButton" type="Button" parent="." unique_id=187576427]
+layout_mode = 0
+offset_left = 1021.0
+offset_top = 60.0
+offset_right = 1062.0
+offset_bottom = 91.0
+text = "EXIT"
