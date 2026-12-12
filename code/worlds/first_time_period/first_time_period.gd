@@ -109,8 +109,10 @@ func _resolve_cup_drop(cup: CoffeeCup) -> void:
 	_machine_park_pose = cup.global_transform
 	_park_pose_valid = true
 
+
 func _refresh_ingredients_display() -> void:
 	_coffee_machine._refresh_ingredient_display()
+
 
 func _place_cup_at(xform: Transform3D, stick_to_surface: bool = true) -> void:
 	if _cup == null or not is_instance_valid(_cup):
