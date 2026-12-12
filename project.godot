@@ -28,6 +28,8 @@ DialogueManager="*uid://c3rodes2l3gxb"
 <<<<<<< Updated upstream
 OrderManager="*uid://bg7fp5n8lpr1j"
 =======
+CursorManager="*uid://dra4v1bfkiu55"
+>>>>>>> Stashed changes
 
 [dialogue_manager]
 
