@@ -204,6 +204,7 @@ func _make_coffee() -> void:
 		return
 
 	AudioManager.play_in_pos(AudioManager.Sounds.coffee_machine, $CupSlotAnchor)
+	
 	var cup : CoffeeCup= _slotted_cup
 	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
 	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
