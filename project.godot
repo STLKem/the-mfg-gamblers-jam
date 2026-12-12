@@ -26,6 +26,7 @@ GlobalSignals="*uid://v5q5mmcd6q7i"
 AudioManager="*uid://dikkqup258oya"
 DialogueManager="*uid://c3rodes2l3gxb"
 OrderManager="*uid://bg7fp5n8lpr1j"
+CursorManager="*uid://dra4v1bfkiu55"
 
 [dialogue_manager]
 
