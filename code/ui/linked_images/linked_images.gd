@@ -1,0 +1,31 @@
+extends Control
+
+class_name LinkedImages
+
+signal all_images_shown
+
+@export var image_textures: Array[Texture2D] = []
+
+@onready var center_container: CenterContainer = $CenterContainer
+@onready var texture_button: TextureButton = $CenterContainer/TextureButton
+
+var _current_image_index: int = 0
+
+func _ready() -> void:
+	texture_button.pressed.connect(_on_button_pressed)
+	
+	_show_next_texture()
+
+func _on_button_pressed() -> void:
+	print("button pressed")
+	_show_next_texture()
+
+func _show_next_texture() -> void:
+	if _current_image_index >= image_textures.size():
+		all_images_shown.emit()
+		texture_button.texture_normal = null
+		return
+	
+	var texture: Texture2D = image_textures.get(_current_image_index)
+	texture_button.texture_normal = texture
+	_current_image_index += 1

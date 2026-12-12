@@ -2,5 +2,4 @@
 
 [resource]
 emission_enabled = true
-emission = Color(2.3239381, 1.9032284, 0, 1)
-emission_energy_multiplier = 3.0
+emission = Color(1.353256, 1.1085354, 0, 1)

@@ -5,12 +5,12 @@ extends HBoxContainer
 @onready var h_slider: HSlider = $HSlider
 
 @export var setting_name: String
-@export var min_value : int
-@export var max_value : int
-@export var step : int
-@export var value : int
+@export var min_value : int = 0
+@export var max_value : int = 100
+@export var step : int = 1
+@export var value : int = 100
 
-signal value_change(v: int)
+signal value_change(v: int, bus: StringName)
 
 func update() -> void:
 	label.text = setting_name
@@ -23,4 +23,7 @@ func _ready() -> void:
 	update()
 
 func _on_h_slider_drag_ended(value_changed: bool) -> void:
-	emit_signal("value_change", value_changed)
+	if not value_changed:
+		return
+	var bus = StringName(setting_name.split(" ")[0])
+	emit_signal("value_change", h_slider.value, bus)

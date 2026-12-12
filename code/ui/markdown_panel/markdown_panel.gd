@@ -37,10 +37,6 @@ func _ready() -> void:
 				child.state_changed = state_changed
 				self.button_array.append(child)
 
-## returns the text of given label
-func get_label() -> String:
-	return self.text
-
 ## sets the text on given label
 func set_label(value: String):
 	self.name_label.text = value

@@ -2,6 +2,7 @@ class_name CustomerNPC
 extends Node3D
 
 signal left_counter
+signal order_speech_requested(recipe: CoffeeRecipe)
 
 const SERVE_CORRECT_CUE := "order_correct"
 const SERVE_WRONG_CUE := "order_incorrect"
@@ -50,10 +51,6 @@ func set_queue_active(active: bool) -> void:
 		_sprite.modulate.a = 1.0 if active else 0.65
 
 
-func is_queue_active() -> bool:
-	return _queue_active
-
-
 func _process(delta: float) -> void:
 	if not _queue_active or not _patience_running or _is_in_dialogue or _is_resolving:
 		return
@@ -70,11 +67,16 @@ func _process(delta: float) -> void:
 
 func place_order(_legacy_arg: String = "") -> void:
 	var recipe: CoffeeRecipe = CoffeeRecipe.gen_random_recipe(cute_npc_resouce.time_period)
-	ordered_drink = OrderManager.place_order(recipe)
+	OrderManager.place_order(recipe)
+	order_speech_requested.emit(recipe)
 	_has_ordered = true
 	_start_patience()
 
 	print("LOGGING customer_npc: place_order order_drink: ", ordered_drink)
+
+
+func set_ordered_drink_speech(speech: String) -> void:
+	ordered_drink = speech
 
 
 func get_ordered_drink() -> String:

@@ -1,15 +1,82 @@
 [gd_scene format=3 uid="uid://bkgmhoy6tqc76"]
 
-[ext_resource type="Script" uid="uid://bsm4g56h8jer0" path="res://code/game_tree/game_tree.gd" id="1_syjts"]
+[ext_resource type="Script" uid="uid://bsm4g56h8jer0" path="res://code/game_tree/game_tree.gd" id="1_r18w7"]
 [ext_resource type="PackedScene" uid="uid://2cf5j4dd5erd" path="res://code/ui/screen_fade/screen_fade.tscn" id="2_0jrtf"]
+[ext_resource type="PackedScene" uid="uid://b3m5x6vt4ama1" path="res://code/ui/credits/credits.tscn" id="2_g2djj"]
+[ext_resource type="PackedScene" uid="uid://3yo66af31lf8" path="res://code/ui/main_menu/main_menu.tscn" id="2_oyjd2"]
+[ext_resource type="PackedScene" uid="uid://d3cbwwmo4aihf" path="res://code/ui/settings/settings/settings_menu.tscn" id="2_r18w7"]
+[ext_resource type="PackedScene" uid="uid://k0xh8yiii1b3" path="res://code/ui/markdown_book/markdown_book.tscn" id="3_0jrtf"]
+[ext_resource type="PackedScene" uid="uid://bde6gd1dxhj4i" path="res://code/ui/linked_images/linked_images.tscn" id="7_vy1hy"]
 
 [node name="game tree" type="Node" unique_id=95169724]
-script = ExtResource("1_syjts")
+script = ExtResource("1_r18w7")
 
 [node name="Menus" type="CanvasLayer" parent="." unique_id=1955085313]
 
+[node name="Credits" parent="Menus" unique_id=2078776408 instance=ExtResource("2_g2djj")]
+visible = false
+
+[node name="mainMenu" parent="Menus" unique_id=573270619 instance=ExtResource("2_oyjd2")]
+
 [node name="screen fade" parent="Menus" unique_id=1715242778 instance=ExtResource("2_0jrtf")]
+
+[node name="PauseMenu" type="Control" parent="Menus" unique_id=1912005066]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menus/PauseMenu" unique_id=341313951]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -50.5
+offset_right = 35.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Menus/PauseMenu/VBoxContainer" unique_id=552754553]
+layout_mode = 2
+text = "Resume"
+
+[node name="Button2" type="Button" parent="Menus/PauseMenu/VBoxContainer" unique_id=2011718729]
+layout_mode = 2
+text = "Settings"
+
+[node name="Button3" type="Button" parent="Menus/PauseMenu/VBoxContainer" unique_id=593817052]
+layout_mode = 2
+text = "Quit"
+
+[node name="SettingsMenu" parent="Menus" unique_id=1801627303 instance=ExtResource("2_r18w7")]
+visible = false
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1247611537]
 
+[node name="MarkdownBook" parent="UI" unique_id=1579294521 instance=ExtResource("3_0jrtf")]
+visible = false
+
+[node name="Monologue" parent="UI" unique_id=2023715324 instance=ExtResource("7_vy1hy")]
+visible = false
+
+[node name="Tuorial" parent="UI" unique_id=835175061 instance=ExtResource("7_vy1hy")]
+visible = false
+
 [node name="world" type="Node3D" parent="." unique_id=1736624771]
+
+[connection signal="pressed" from="Menus/PauseMenu/VBoxContainer/Button" to="Menus/PauseMenu" method="_on_button_pressed"]
+[connection signal="pressed" from="Menus/PauseMenu/VBoxContainer/Button2" to="Menus/PauseMenu" method="_on_button_2_pressed"]
+[connection signal="pressed" from="Menus/PauseMenu/VBoxContainer/Button3" to="Menus/PauseMenu" method="_on_button_3_pressed"]

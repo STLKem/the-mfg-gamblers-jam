@@ -4,17 +4,22 @@ class_name GameTree
 
 ############ WORLDS #############
 
+@onready var worlds_container: Node3D = $world
 var first_time_period_packed_scene: PackedScene = preload("res://code/worlds/first_time_period/first_time_period.tscn")
 var current_scene: Node3D
+
+############# MENUS ##############
+
+@onready var screen_fade: ScreenFade = $"Menus/screen fade"
+@onready var settings_menu: SettingsMenu = $Menus/SettingsMenu
+@onready var main_menu: MainMenu = $Menus/mainMenu
+@onready var credits_menu: CreditsMenu = $Menus/Credits
 
 ############## UI #############
 
 @onready var markdown_book: MarkDownBook = $UI/MarkdownBook
-@onready var screen_fade: ScreenFade = $"Menus/screen fade"
-@onready var worlds_container: Node3D = $world
-@onready var settings_menu: SettingsMenu = $Menus/SettingsMenu
-@onready var main_menu: MainMenu = $Menus/mainMenu
-@onready var credits_menu: CreditsMenu = $Menus/Credits
+@onready var monologue_ui: LinkedImages = $UI/Monologue
+@onready var tutorial_ui: LinkedImages = $UI/Tuorial
 
 #TODO good for debugging/testing, but should likely be removed eventually
 @export var starting_day: int = 1
@@ -27,6 +32,9 @@ var current_day: int:
 
 var _served_all_npcs: bool = false
 
+var _current_linked_images_ui_index: int = 0
+var _linked_images: Array[LinkedImages]
+
 ############# FUNCTIONS #############
 
 func _ready() -> void:
@@ -37,6 +45,11 @@ func _ready() -> void:
 	credits_menu.exit_pressed.connect(_on_menu_exit_pressed)
 	settings_menu.exit_pressed.connect(_on_menu_exit_pressed)
 	
+	###### UI SIGNALS ######
+	
+	monologue_ui.all_images_shown.connect(_on_all_images_shown)
+	tutorial_ui.all_images_shown.connect(_on_all_images_shown)
+	
 	###### OTHER UI SIGNALS ######
 	markdown_book.selction_confirmed.connect(_on_markdown_book_selction_confirmed)
 
@@ -45,11 +58,18 @@ func _ready() -> void:
 	GlobalSignals.all_npcs_served.connect(_on_all_npcs_served)
 	
 	markdown_book.visible = false
+	_linked_images = [monologue_ui, tutorial_ui]
 	self.current_day = self.starting_day
 
 ########################################
 ## SIGNALS HANDLERS
 ########################################
+
+############# UI SIGNALS ##############
+# those that aren't buttons i guess
+
+func _on_all_images_shown() -> void:
+	_try_show_next_linked_images()
 
 ############# BUTTONS HANDLERS #############
 
@@ -102,7 +122,7 @@ func _on_timeloop_initiated() -> void:
 			current_day = 1
 			markdown_book.reset_states()
 			#TODO change to a new func to allow animation or smth
-			GlobalConstants.URRENT_TIME_PERIOD = GlobalConstants.TimePeriod.FUTURE
+			GlobalConstants.CURRENT_TIME_PERIOD = GlobalConstants.TimePeriod.FUTURE
 			_start_next_scene()
 		current_day += 1
 		await screen_fade.fade_out()
@@ -131,3 +151,13 @@ func _start_next_scene() -> void:
 	
 	current_scene = first_time_period_packed_scene.instantiate()
 	worlds_container.add_child(current_scene)
+
+func _try_show_next_linked_images() -> void:
+	for i in _linked_images:
+		i.hide()
+	
+	if _current_linked_images_ui_index >= _linked_images.size():
+		return
+	
+	_linked_images[_current_linked_images_ui_index].show()
+	_current_linked_images_ui_index += 1
