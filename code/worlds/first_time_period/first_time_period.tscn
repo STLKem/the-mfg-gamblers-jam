@@ -101,7 +101,7 @@ transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.676
 [node name="CameraAngles" type="Node3D" parent="." unique_id=308657821]
 
 [node name="FrontMarker" type="Marker3D" parent="CameraAngles" unique_id=1401285543]
-transform = Transform3D(1, 0, 0, 0, 0.8927211, 0.45060974, 0, -0.45060974, 0.8927211, -0.35671642, 1.8856454, 1.5466579)
+transform = Transform3D(1, 0, 0, 0, 0.97892874, 0.20420237, 0, -0.20420237, 0.97892874, -0.35671642, 1.8856454, 1.5466579)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=1533264689]

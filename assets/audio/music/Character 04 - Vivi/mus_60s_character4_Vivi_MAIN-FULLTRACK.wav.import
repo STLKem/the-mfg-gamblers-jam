@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d0074pp255fb4"
+path="res://.godot/imported/mus_60s_character4_Vivi_MAIN-FULLTRACK.wav-4f6a2b86aa054b87b071138af614dc1d.sample"
+
+[deps]
+
+source_file="res://assets/audio/music/Character 04 - Vivi/mus_60s_character4_Vivi_MAIN-FULLTRACK.wav"
+dest_files=["res://.godot/imported/mus_60s_character4_Vivi_MAIN-FULLTRACK.wav-4f6a2b86aa054b87b071138af614dc1d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=38352
+edit/loop_end=-1
+compress/mode=2
