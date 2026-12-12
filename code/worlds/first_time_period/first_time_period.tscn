@@ -304,16 +304,6 @@ gizmo_extents = 0.35
 [node name="CameraMovement" parent="." unique_id=1784598892 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_jke05")]
 front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
-switch_duration = null
-enable_side_click_switch = null
-side_click_zone_ratio = null
-edge_margin = null
-peek_yaw_degrees = null
-peek_pitch_degrees = null
-lift_height = null
-follow_speed = null
-height_follow_speed = null
-topping_lift_height = null
 
 [node name="PatienceMeter" parent="." unique_id=145563503 instance=ExtResource("3_1532g")]
 
