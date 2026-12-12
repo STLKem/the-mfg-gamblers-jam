@@ -30,14 +30,18 @@ var _served_all_npcs: bool = false
 ############# FUNCTIONS #############
 
 func _ready() -> void:
+	###### MENUS SIGNALS ######
 	main_menu.start_button_pressed.connect(_on_main_menu_start_button_pressed)
 	main_menu.settings_button_pressed.connect(_on_main_menu_settings_button_pressed)
 	main_menu.credits_button_pressed.connect(_on_main_menu_credits_button_pressed)
 	credits_menu.exit_pressed.connect(_on_menu_exit_pressed)
 	settings_menu.exit_pressed.connect(_on_menu_exit_pressed)
+	
+	###### OTHER UI SIGNALS ######
+	markdown_book.selction_confirmed.connect(_on_markdown_book_selction_confirmed)
 
+	##### OTHER SIGNALS #####
 	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
-	GlobalSignals.show_markdown_book.connect(_on_show_markdown_book)
 	GlobalSignals.all_npcs_served.connect(_on_all_npcs_served)
 	
 	markdown_book.visible = false
@@ -54,7 +58,7 @@ func _ready() -> void:
 func _on_menu_exit_pressed() -> void:
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
-	_hide_menus()
+	_hide_uis()
 	main_menu.show()
 	screen_fade.fade_in(.2)
 	await screen_fade.fade_in_finished
@@ -62,8 +66,7 @@ func _on_menu_exit_pressed() -> void:
 func _on_main_menu_start_button_pressed() -> void:
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
-	_hide_menus()
-	
+	_hide_uis()
 	_start_next_scene()
 	screen_fade.fade_in(.2)
 	await screen_fade.fade_in_finished
@@ -71,7 +74,7 @@ func _on_main_menu_start_button_pressed() -> void:
 func _on_main_menu_settings_button_pressed() -> void:
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
-	_hide_menus()
+	_hide_uis()
 	settings_menu.show()
 	screen_fade.fade_in(.2)
 	await screen_fade.fade_in_finished
@@ -79,7 +82,7 @@ func _on_main_menu_settings_button_pressed() -> void:
 func _on_main_menu_credits_button_pressed() -> void:
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
-	_hide_menus()
+	_hide_uis()
 	credits_menu.show()
 	screen_fade.fade_in(.2)
 	await screen_fade.fade_in_finished
@@ -87,11 +90,12 @@ func _on_main_menu_credits_button_pressed() -> void:
 ############# GLOBAL SIGNALS HANDLERS #############
 
 func _on_all_npcs_served() -> void:
-	print("LOGGINGS game_tree.gd: _on_all_npcs_served called")
 	_served_all_npcs = true
+	
+	_hide_uis()
+	markdown_book.show()
 
 func _on_timeloop_initiated() -> void:
-	print("LOGGING game_tree.gd: _on_timeloop_initiated called")
 	if _served_all_npcs:
 		if current_day >= 4 and markdown_book.compare_to_key(GlobalConstants.MARKDOWN_KEY):
 			#TODO change current_scene
@@ -104,25 +108,20 @@ func _on_timeloop_initiated() -> void:
 		_start_next_scene()
 		await screen_fade.fade_in()
 
-func _on_show_markdown_book() -> void:
-	markdown_book.visible = true
 
 # what is this for?
 func _on_markdown_book_selction_confirmed() -> void:
-	markdown_book.visible = false
-	## here was ending the day after confirming choice
-	#await screen_fade.fade_out()
-	#_start_next_scene()
-	#await screen_fade.fade_in()
+	markdown_book.hide()
 
 ########################################
 ## HELPERS
 ########################################
 
-func _hide_menus() -> void:
+func _hide_uis() -> void:
 	main_menu.hide()
 	credits_menu.hide()
 	settings_menu.hide()
+	markdown_book.hide()
 
 func _start_next_scene() -> void:
 	_served_all_npcs = false
