@@ -7,6 +7,8 @@ extends Node
 @onready var uke_song: AudioStreamPlayer = $UkeSong
 
 @onready var main_menu : AudioStreamPlayer = $MainMenu
+@onready var background: AudioStreamPlayer = $BackgroundMusic
+
 @onready var gpt: AudioStreamPlayer = $"60sGpt"
 @onready var virgil: AudioStreamPlayer = $"60sVirgil"
 #@onready var gpt: AudioStreamPlayer = $"60sGpt"
@@ -15,6 +17,7 @@ extends Node
 @onready var gromuthar: AudioStreamPlayer = $"RaypunkGromuthar"
 @onready var katrina: AudioStreamPlayer = $"RaypunkKatrina"
 #@onready var gpt: AudioStreamPlayer = $"60sGpt"
+
 
 
 @onready var virgil_voice: AudioStreamPlayer = $SfxVirgil
@@ -32,7 +35,7 @@ extends Node
 @onready var tableware: Node = $Tableware
 @onready var coffee_bag: Node = $CoffeeBag
 
-
+var time: float = 0.0
 var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
 @export var fade_time: float = .5
@@ -56,6 +59,7 @@ enum Sounds {pencil_writing,
 		main_menu,
 		virgil_voice,
 		vivi_voice,
+		background
 		}
 
 
@@ -82,6 +86,7 @@ func _ready() -> void:
 		"main_menu": main_menu,
 		"vivi_voice": vivi_voice,
 		"virgil_voice": virgil_voice,
+		"background": background
 	}
 	
 
@@ -99,6 +104,7 @@ func play(sound_name_enum: Sounds) -> void:
 	player.play()
 	if player.bus == &"Music":
 		_current_music = player
+
 
 func play_in_pos(sound_name_enum:Sounds,sound_marker:Marker3D):
 	var sound_name= Sounds.find_key(sound_name_enum)
@@ -148,3 +154,10 @@ func stop(player: AudioStreamPlayer) -> void:
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	assert(_players.has(sound_name), "Unknown sound: %s" % sound_name)
 	return _players[sound_name]
+
+
+func pause(music_name_enum: Sounds):
+		var music_name = Sounds.find_key(music_name_enum)
+		time = music_name.get_playback_position()
+		music_name.stop()
+		
