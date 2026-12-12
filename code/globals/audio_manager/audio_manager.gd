@@ -17,6 +17,10 @@ extends Node
 #@onready var gpt: AudioStreamPlayer = $"60sGpt"
 
 
+@onready var virgil_voice: AudioStreamPlayer = $SfxVirgil
+@onready var vivi_voice: AudioStreamPlayer = $SfxVivi
+
+
 @onready var pencil_writing: AudioStreamPlayer = $PencilWriting
 @onready var coffee_machine: AudioStreamPlayer = $CoffeeMachine
 @onready var coffee_select_large: AudioStreamPlayer = $CoffeeSelectLargeDrink
@@ -49,7 +53,9 @@ enum Sounds {pencil_writing,
 		leonard,
 		gromuthar,
 		katrina,
-		main_menu
+		main_menu,
+		virgil_voice,
+		vivi_voice,
 		}
 
 
@@ -74,6 +80,8 @@ func _ready() -> void:
 		"gromuthar": gromuthar,
 		"katrina": katrina,
 		"main_menu": main_menu,
+		"vivi_voice": vivi_voice,
+		"virgil_voice": virgil_voice,
 	}
 	
 
@@ -89,6 +97,16 @@ func play(sound_name_enum: Sounds) -> void:
 		return
 	player.play()
 	_current_music = player
+
+func play_in_pos(sound_name_enum:Sounds,sound_marker:Marker3D):
+	var sound_name= Sounds.find_key(sound_name_enum)
+	var player : AudioStreamPlayer= _get_player(sound_name)
+	var player_3d = AudioStreamPlayer3D.new()
+	add_child(player_3d)
+	player_3d.global_position = sound_marker.global_position
+	player_3d.stream = player.stream
+	player_3d.play()
+	player_3d.connect("finished", func(): player_3d.queue_free())
 
 ## Stops the current music (if any) and starts another music player by name.
 func change(music_name_enum: Sounds) -> void:
