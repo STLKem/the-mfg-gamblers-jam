@@ -30,6 +30,11 @@
 [ext_resource type="AudioStream" uid="uid://danhlalj8q4ab" path="res://assets/audio/music/Character 07 - Katrina/mus_raypunk_character7_Katrina_MAIN-FULLTRACK.wav" id="28_hv4lk"]
 [ext_resource type="AudioStream" uid="uid://7uq0a8tf6cwd" path="res://assets/audio/music/mus_menu_MainTheme_MAIN-FULLTRACK.wav" id="29_rxp8w"]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yu0yo"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("21_7d2hb")
+
 [node name="AudioManager" type="Node" unique_id=483955386]
 script = ExtResource("1_script")
 
@@ -112,7 +117,7 @@ stream = ExtResource("20_hv4lk")
 bus = &"SFX"
 
 [node name="CoffeeSelectMediumDrink" type="AudioStreamPlayer" parent="." unique_id=1986641102]
-stream = ExtResource("21_7d2hb")
+stream = SubResource("AudioStreamRandomizer_yu0yo")
 bus = &"SFX"
 
 [node name="CoffeeSelectSmallDrink" type="AudioStreamPlayer" parent="." unique_id=970994994]
