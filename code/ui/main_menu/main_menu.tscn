@@ -19,10 +19,10 @@ script = ExtResource("1_3y6js")
 
 [node name="parallaxBG" type="TextureRect" parent="." unique_id=901516636]
 layout_mode = 0
-offset_left = -56.0
-offset_top = -38.0
-offset_right = 1864.0
-offset_bottom = 1042.0
+offset_left = -138.0
+offset_top = -68.0
+offset_right = 3094.252
+offset_bottom = 1750.1417
 scale = Vector2(0.6748648, 0.6748648)
 texture = ExtResource("2_3y6js")
 
@@ -56,9 +56,9 @@ text = "Credits"
 [node name="aGameBy" type="RichTextLabel" parent="." unique_id=2091404741]
 layout_mode = 0
 offset_left = 30.000002
-offset_top = 467.0
+offset_top = 873.0
 offset_right = 152.94913
-offset_bottom = 617.0
+offset_bottom = 1023.0
 scale = Vector2(1.0292323, 1.0292323)
 theme_override_fonts/normal_font = ExtResource("5_3y6js")
 theme_override_font_sizes/normal_font_size = 36
@@ -89,9 +89,9 @@ expand_mode = 5
 [node name="teamLogo" type="TextureRect" parent="." unique_id=250440540]
 layout_mode = 0
 offset_left = 176.0
-offset_top = 474.0
+offset_top = 880.00006
 offset_right = 1456.0
-offset_bottom = 1589.0
+offset_bottom = 1995.0
 scale = Vector2(0.1262369, 0.1262369)
 texture = ExtResource("7_v67s2")
 

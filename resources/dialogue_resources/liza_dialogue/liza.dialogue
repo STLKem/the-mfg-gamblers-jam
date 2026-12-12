@@ -61,8 +61,6 @@ Liza: What you see is kinda what you get...
  - Everybody's special in their own little way.
 	=> branch_2F
 
-
-
 ~ branch_2A
 Player: Oof, yeah, I get that.
 Player: It feels like everybody I know is off getting married while I'm stuck here making coffee.
@@ -71,10 +69,9 @@ Liza: Mhm, it's a little embarrassing to admit, but, ye...yeah.
 Liza: I mean, I've dated, of course; it's just been a while, that's all!
 Liza: I...sorry, I didn't mean to get defensive, [color=green][b]I just haven't found "the one" yet...[/b][/color]
  - Hey, hey, I'm not judging, you're fine.
-	Player: Hey, hey, I'm not judging, you're fine. These things take time, you just gotta let life happen to you. (rev 3)
+	Player: Hey, hey, I'm not judging, you're fine. These things take time, you just gotta let life happen to you.
  - Well, I, for one, think you're very sweet.
-	Player: Well, I, for one, think you're very sweet. So you've got nothing to worry about. (rev 3)
-# Single
+	Player: Well, I, for one, think you're very sweet. So you've got nothing to worry about.
 => branch_final_rev_3
 
 ~ branch_2B
@@ -86,10 +83,9 @@ Liza: [color=green][b]I joined the girls' volleyball team[/b][/color] because I 
 Liza: But if I don't pull my weight, I'll be benched...would you wanna come see one of my games next Saturday?
 Liza: We play at the indoor gym by the park.
  - Volleyball? I would have never guessed that...
-	Player: Volleyball? I would have never guessed that...nice, I'll be there. (rev 1)
+	Player: Volleyball? I would have never guessed that...nice, I'll be there.
  - I'll try to see if I can swap around my shift with someone.
-	Player: I'll try to see if I can swap around my shift with someone. (rev 1)
-# They participate in a local sports group
+	Player: I'll try to see if I can swap around my shift with someone.
 => branch_final_rev_1
 
 ~ branch_2C
@@ -99,10 +95,9 @@ Liza: [color=green][b]Oh jeez, no, no, nothing like that, that'd kill me![/b][/c
 Liza: I meant I'm lucky because I get to work from home...it's a lot better for me that way.
 Liza: At least until I build up the confidence to start coming to the office in person.
  - A journey of a thousand miles and all that...
-	Player: Well, you know what they say: a journey of a thousand miles and all that... (rev denied)
+	Player: Well, you know what they say: a journey of a thousand miles and all that...
  - Maybe one day there'll be remote barista jobs.
-	Player: Maybe one day there'll be remote barista jobs. (rev denied)
-# HAS ONLY ONE JOB
+	Player: Maybe one day there'll be remote barista jobs.
 => branch_deny_rev
 
 ~ branch_2D
@@ -113,10 +108,9 @@ Liza: You sound like me, huhuhuh!
 Liza: It's not a big deal, really. I just...um...I write fan fiction [i](under a fake name, obviously)[/i].
 Liza: And somebody sort of...bought the rights. [color=green][b]For a lot. Like a lot a lot.[/b][/color]
  - I'm a little scared to ask about the genre.
-	Player: I'm a little scared to ask about the genre, but, who knows, I might give it a read. (rev 2)
+	Player: I'm a little scared to ask about the genre, but, who knows, I might give it a read.
  - No way, a secret author?
-	Player: No way, a secret author? I might have to get your autograph as a personal memento. (rev 2)
-# They recently have come into a lot of money
+	Player: No way, a secret author? I might have to get your autograph as a personal memento.
 => branch_final_rev_2
 
 ~ branch_2E
@@ -127,10 +121,9 @@ Liza: Hah, yeah, I wish...
 Liza: But you're not completely wrong. I've been feeling a little larger than life recently.
 Liza: I scored big with one of my fics. [color=green][b]Like… a whole year’s pay, and then some.[/b][/color]
  - Woo! Lucky you, well done.
-	Player: Woo! Lucky you, well done. That's cause for celebration. (rev 2)
+	Player: Woo! Lucky you, well done. That's cause for celebration.
  - Look at you!
-	Player: Look at you! I knew you were something special! (rev 2)
-# They recently have come into a lot of money
+	Player: Look at you! I knew you were something special!
 => branch_final_rev_2
 
 ~ branch_2F
@@ -139,30 +132,27 @@ Player: What does your partner like most in you?
 Liza: Oof, [color=green][b]I...um, don't actually have anybody like that in my life.[/b][/color]
 Liza: But...my ex always said she liked how thoughtful I am.
  - I am so sorry, I didn't mean to pry into your personal life like that
-	Player: I am so sorry, I didn't mean to pry into your personal life like that [i](actually, I totally did)[/i]. (rev 3)
+	Player: I am so sorry, I didn't mean to pry into your personal life like that [i](actually, I totally did)[/i].
  - Oh, honey, you’ll find someone.
-	Player: Oh, honey, you’ll find someone. And whoever they are, they’ll be lucky to have you. (rev 3)
-# Single
+	Player: Oh, honey, you’ll find someone. And whoever they are, they’ll be lucky to have you.
 => branch_final_rev_3
 
-
-
 ~ branch_final_rev_1
-# They participate in a local sports group
+: [color=green][b]They participate in a local sports group[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-# They recently have come into a lot of money
+: [color=green][b]They recently have come into a lot of money[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-# Single
+: [color=green][b]Single[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-# HAS ONLY ONE JOB
+: [color=green][b]HAS ONLY ONE JOB[/b][/color]
 do on_leave()
 => END

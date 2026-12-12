@@ -5,6 +5,10 @@ class_name ShelfTopping
 ## Local pose on the topping shelf (parent space). Prefer this over world pose.
 var home_local: Vector3 = Vector3.ZERO
 var _home_set: bool = false
+## True when spawned from an ingredient shelf (goes into machine, not onto cup).
+var is_ingredient: bool = false
+## When true, drag keeps world X fixed at grab time.
+var lock_drag_axis_x: bool = false
 
 
 func _ready() -> void:
@@ -20,15 +24,6 @@ func _ready() -> void:
 
 func set_home_local(local_pos: Vector3) -> void:
 	home_local = local_pos
-	_home_set = true
-
-
-func set_home(transform: Transform3D) -> void:
-	# Kept for callers; store as local if parented.
-	if get_parent() is Node3D:
-		home_local = (get_parent() as Node3D).to_local(transform.origin)
-	else:
-		home_local = transform.origin
 	_home_set = true
 
 

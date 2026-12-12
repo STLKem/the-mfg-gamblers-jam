@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func has_coffee() -> bool:
-	return not brew_recipe._base.is_empty() and not brew_recipe._temp.is_empty()
+	return not brew_recipe._base.is_empty()
 
 
 func can_accept_topping(topping_id: StringName) -> bool:
