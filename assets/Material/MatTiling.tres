@@ -1,4 +1,9 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://c46aqnwjnpl33"]
 
+[ext_resource type="Texture2D" uid="uid://23c3vmnmlhsl" path="res://assets/Texture/TexTile60-export.png" id="1_rpqlt"]
+
 [resource]
-uv1_scale = Vector3(2, 2, 2)
+albedo_texture = ExtResource("1_rpqlt")
+roughness = 0.4
+uv1_scale = Vector3(8, 8, 8)
+texture_filter = 0
