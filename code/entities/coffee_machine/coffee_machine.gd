@@ -208,16 +208,10 @@ func _make_coffee() -> void:
 	
 	if not has_cup():
 		return
+	AudioManager.play(AudioManager.Sounds.coffee_machine)
 	var cup: CoffeeCup = _slotted_cup
 	var temp_name: String = TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
 	var base_name: String = BASES[clampi(base_index, 0, BASES.size() - 1)]
 	cup.apply_brew(temp_name, base_name, _loaded_ingredients.duplicate())
 
-	AudioManager.play(AudioManager.Sounds.coffee_machine)
-	var cup : CoffeeCup= _slotted_cup
-	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
-	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
-	# Re-brew replaces whatever was in the cup (including topping).
-	#TODO: add 3rd argument(milk/ingredients Array[String])
-	cup.apply_brew(temp_name, base_name)
 	_clear_ingredients()
