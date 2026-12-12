@@ -128,7 +128,7 @@ supersampling = true
 bounces = 8
 texel_scale = 2.0
 environment_mode = 3
-environment_custom_color = Color(1.0065997, 0.486549, 1.1758243e-05, 1)
+environment_custom_color = Color(1.0067247, 0.8923335, 0.7853223, 1)
 environment_custom_energy = 5.0
 light_data = ExtResource("4_vvyf7")
 
@@ -242,6 +242,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0
 [node name="TrayMarshmallows" parent="3D_Asset" unique_id=1510400402 instance=ExtResource("12_tanfi")]
 
 [node name="TrayCinnamon" parent="3D_Asset" unique_id=1545784140 instance=ExtResource("13_rhojo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6345253e-05, 0.0017113686, -0.0020629168)
 
 [node name="CoffeMachine" parent="3D_Asset" unique_id=1356853209 instance=ExtResource("14_gy341")]
 

@@ -24,8 +24,9 @@ buses/default_bus_layout="uid://dxvpecpmckcb8"
 GlobalConstants="*uid://b0x5bjp0ujwsd"
 GlobalSignals="*uid://v5q5mmcd6q7i"
 AudioManager="*uid://dikkqup258oya"
-OrderManager="*uid://bg7fp5n8lpr1j"
 DialogueManager="*uid://c3rodes2l3gxb"
+CoffeeManager="*uid://cvvoh5iergynl"
+OrderManager="*uid://bg7fp5n8lpr1j"
 
 [dialogue_manager]
 
@@ -350,7 +351,7 @@ skip_dialogue={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue", "res://resources/dialogue_resources/trial_npc_order.dialogue", "res://resources/dialogue_resources/gpt_npc_order.dialogue", "res://resources/dialogue_resources/virgil_npc_order.dialogue", "res://resources/dialogue_resources/liza_npc_order.dialogue", "res://resources/dialogue_resources/vivienne_npc_order.dialogue", "res://resources/dialogue_resources/georgia_dialogue/georgia.dialogue", "res://resources/dialogue_resources/liza_dialogue/liza.dialogue", "res://resources/dialogue_resources/virgil_dialogue/virgil.dialogue", "res://resources/dialogue_resources/vivi_dialogue/vivienne.dialogue", "res://resources/dialogue_resources/gemma_nile_dialogue/gemma_nile.dialogue", "res://resources/dialogue_resources/gromuthar_dialogue/gromuthar.dialogue", "res://resources/dialogue_resources/lady_diva_dialogue/lady_diva.dialogue", "res://resources/dialogue_resources/philippe_dialogue/philippe.dialogue")
+locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue", "res://resources/dialogue_resources/trial_npc_order.dialogue", "res://resources/dialogue_resources/gpt_npc_order.dialogue", "res://resources/dialogue_resources/virgil_npc_order.dialogue", "res://resources/dialogue_resources/liza_npc_order.dialogue", "res://resources/dialogue_resources/vivienne_npc_order.dialogue", "res://resources/dialogue_resources/georgia_dialogue/georgia.dialogue", "res://resources/dialogue_resources/liza_dialogue/liza.dialogue", "res://resources/dialogue_resources/virgil_dialogue/virgil.dialogue", "res://resources/dialogue_resources/vivi_dialogue/vivienne.dialogue", "res://resources/dialogue_resources/gemma_nile_dialogue/gemma_nile.dialogue", "res://resources/dialogue_resources/gromuthar_dialogue/gromuthar.dialogue", "res://resources/dialogue_resources/lady_diva_dialogue/lady_diva.dialogue", "res://resources/dialogue_resources/philippe_dialogue/philippe.dialogue", "res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue")
 
 [layer_names]
 
