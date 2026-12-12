@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://6q0117yimv1m" path="res://resources/npc_resources/virgil_npc.tres" id="3_virgil"]
 [ext_resource type="Resource" uid="uid://bocslwwk3vg40" path="res://resources/npc_resources/liza_npc.tres" id="4_liza"]
 [ext_resource type="Resource" uid="uid://dicxc4tij62a1" path="res://resources/npc_resources/vivienne_npc.tres" id="5_vivi"]
+[ext_resource type="PackedScene" uid="uid://cqi4mfhslkrc7" path="res://code/entities/customer_npc/customer_npc.tscn" id="6_npc_scene"]
 
 [sub_resource type="BoxShape3D" id="BoxShapeCupServe"]
 size = Vector3(1.513182, 1.2, 0.4213623)
@@ -13,6 +14,7 @@ size = Vector3(1.513182, 1.2, 0.4213623)
 [node name="NpcManager" type="Node3D" unique_id=336070475]
 script = ExtResource("1_gaqnf")
 npc_resources = Array[ExtResource("2_f8vpg")]([ExtResource("4_liza"), ExtResource("3_virgil"), ExtResource("2_georgia"), ExtResource("5_vivi")])
+npc_scene = ExtResource("6_npc_scene")
 
 [node name="NpcMarker1" type="Marker3D" parent="." unique_id=683964534]
 gizmo_extents = 0.35
@@ -31,10 +33,8 @@ gizmo_extents = 0.35
 
 [node name="CupServeZone" type="Area3D" parent="." unique_id=11441985]
 collision_layer = 0
-collision_mask = 1
-monitoring = true
-monitorable = false
 input_ray_pickable = false
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CupServeZone" unique_id=869190005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10617143, 0.9, 0.11068116)

@@ -55,10 +55,6 @@ func place_upright_at(world_pos: Vector3) -> void:
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 
 
-func place_upright_transform(xform: Transform3D) -> void:
-	place_upright_at(xform.origin)
-
-
 ## Raycast down and sit upright on the first surface (table/counter).
 func snap_to_surface(xz_hint: Vector3 = Vector3.ZERO, max_drop: float = 3.0) -> void:
 	var probe := xz_hint

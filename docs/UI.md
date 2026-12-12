@@ -42,3 +42,14 @@ Signals for menus managment:
 	- `open_settings_button_pressed()` it will activate after pressing settings button in pause menu'
 	- `quit_game_button_pressed()` it will activate after pressing quit button in pause menu'
 	All of those signals are in `PauseMenu` node inside main game tree
+
+# Linked Images
+
+LinkedImages signals:
+	- `all images shown()`, is is emitted when all the images are shown
+Is created to be used inside the GameTree.
+
+How to use?
+- Add a node from the editor (add a scene)
+- Inside the node you can add images that will be shown. The images added will be shown in that order
+- After you did that, the only thing left to make it work is to show it

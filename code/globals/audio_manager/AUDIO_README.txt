@@ -7,3 +7,5 @@ To anyone who needs to use the audio manager:
 		AudioManager.stop(AudioManager._current_music)
 	
 did it this way to autocomplete names
+
+The characters' themes are their names and their sfx, sfx_name

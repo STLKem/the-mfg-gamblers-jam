@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://d3cbwwmo4aihf"]
 
-[ext_resource type="Script" uid="uid://mjejvqd8ox7q" path="res://code/ui/settings/settings/settings_menu.gd" id="1_aabyg"]
+[ext_resource type="Script" uid="uid://mjejvqd8ox7q" path="res://code/ui/settings/settings/settings_menu.gd" id="1_afuh6"]
 [ext_resource type="Script" uid="uid://lsght2jbqbu6" path="res://code/ui/settings/categories/categories_expand.gd" id="2_afuh6"]
+[ext_resource type="Script" uid="uid://d3dlt3n7d58f5" path="res://code/ui/settings/categories/sound_category.gd" id="3_pugs3"]
 [ext_resource type="PackedScene" uid="uid://d07fm7x8bmhhr" path="res://code/ui/settings/slider/slider.tscn" id="3_rgx85"]
 [ext_resource type="Script" uid="uid://c28itxcrakgq7" path="res://code/ui/settings/categories/graphics_category.gd" id="4_pugs3"]
 [ext_resource type="PackedScene" uid="uid://ml41eq4efucp" path="res://code/ui/settings/check_box/check_box.tscn" id="5_on0gk"]
@@ -16,7 +17,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_aabyg")
+script = ExtResource("1_afuh6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=536980998]
 layout_mode = 1
@@ -40,13 +41,10 @@ theme_override_constants/separation = 50
 layout_mode = 2
 text = "Gameplay"
 
-[node name="Accessebillity" type="Button" parent="HBoxContainer/Categories" unique_id=2058919879]
-layout_mode = 2
-text = "Accessibillity"
-
 [node name="Sound" type="Button" parent="HBoxContainer/Categories" unique_id=1375407987]
 layout_mode = 2
 text = "Sound"
+script = ExtResource("1_afuh6")
 
 [node name="Graphics" type="Button" parent="HBoxContainer/Categories" unique_id=1286210857]
 layout_mode = 2
@@ -82,27 +80,20 @@ offset_top = -20.0
 offset_right = 40.0
 offset_bottom = 20.0
 grow_vertical = 2
+script = ExtResource("3_pugs3")
 
 [node name="Slider" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=867603506 instance=ExtResource("3_rgx85")]
 layout_mode = 2
-setting_name = "master volume"
-max_value = 100
-step = 1
-value = 50
+setting_name = "Master volume"
 
 [node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("3_rgx85")]
 layout_mode = 2
-setting_name = "music volume"
-max_value = 100
-step = 1
-value = 50
+setting_name = "Music volume"
+value = 60
 
 [node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("3_rgx85")]
 layout_mode = 2
-setting_name = "effetcs volume"
-max_value = 100
-step = 1
-value = 50
+setting_name = "SFX volume"
 
 [node name="GraphicsCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1724430107]
 visible = false
@@ -134,6 +125,7 @@ step = 1
 value = 60
 
 [node name="exitButton" type="Button" parent="." unique_id=1807502374]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 460.0
 offset_top = -284.0
@@ -141,11 +133,18 @@ offset_right = 501.0
 offset_bottom = -253.0
 text = "EXIT"
 
+[node name="Accessebillity" type="Button" parent="." unique_id=2058919879]
+layout_mode = 0
+offset_left = -412.0
+offset_top = -56.0
+offset_right = -305.0
+offset_bottom = -25.0
+text = "Accessibillity"
+
 [connection signal="pressed" from="HBoxContainer/Categories/Gameplay" to="HBoxContainer/CategoriesExpand" method="_on_gameplay_pressed"]
-[connection signal="pressed" from="HBoxContainer/Categories/Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Sound" to="HBoxContainer/CategoriesExpand" method="_on_sound_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Graphics" to="HBoxContainer/CategoriesExpand" method="_on_graphics_pressed"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_value_change"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox2" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_2_value_change"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/ValueBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_value_box_value_change"]
-[connection signal="pressed" from="exitButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]
