@@ -33,7 +33,7 @@ var current_day: int:
 var _served_all_npcs: bool = false
 
 var _current_linked_images_ui_index: int = 0
-var _linked_images: Array[LinkedImages] = [monologue_ui, tutorial_ui]
+var _linked_images: Array[LinkedImages]
 
 ############# FUNCTIONS #############
 
@@ -58,6 +58,7 @@ func _ready() -> void:
 	GlobalSignals.all_npcs_served.connect(_on_all_npcs_served)
 	
 	markdown_book.visible = false
+	_linked_images = [monologue_ui, tutorial_ui]
 	self.current_day = self.starting_day
 
 ########################################
