@@ -8,6 +8,7 @@
 script = ExtResource("1_script")
 display_name = "Georgia Petunia Tay-Tay"
 dialogue_resource = ExtResource("2_dialogue")
+coffee_options = Array[String](["hot-latte-vanilla", "hot-mocha-vanilla", "hot-latte-caramel"])
 sprite = ExtResource("3_sprite")
 patience_seconds = 50.0
 order_speech_style = 1
