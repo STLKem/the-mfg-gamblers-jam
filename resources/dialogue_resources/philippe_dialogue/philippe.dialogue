@@ -1,0 +1,154 @@
+~ start
+Phillipe: Greetings, fellow living being. I suppose it is a day to be alive.
+do place_order()
+Phillipe: I would most desire {{get_ordered_drink()}}. My utmost gratitude will be bestowed upon you.
+Phillipe: Make it snazzy! I need to fuel this music of mine.
+Phillipe: Have you heard of tapes before? They are a marvel of historical engineering!
+=> END
+
+~ order_incorrect
+Phillipe: Oh… oh. That’s not quite right, but oh well. Variety is the spice of life! I thank thee regardless.
+Phillipe: I will go cry in the corner now.
+do on_leave()
+=> END
+
+~ too_slow
+Phillipe: Tick-tock, this jam is not matching my tempo.
+Phillipe: I am most profoundly disappointed. I suppose I must go elsewhere for sustenance.
+do on_leave()
+=> END
+
+~ order_correct
+Phillipe: How stupendously tremendous! This is almost as wonderful as mixing up a fresh tape.
+Phillipe: My only solace in this cruel, cruel world.
+Phillipe: Might I tempt you to listen to my music? I must insist, it is only proper recompense.
+ - I'm sure it's amazing! Sorry, I'm just too busy right now! But what got you into tapes?
+	=> branch_1A
+ - I'd love to! Is, uh, after my shift okay?
+	=> branch_1B
+ - Of course, dearest sir. I would be most inclined to accede to your request.
+	=> branch_1C
+
+~ branch_1A
+Player: I'm sure it's amazing! Sorry, I'm just too busy right now! But what got you into tapes?
+Phillipe: You're simply sorry? You do not want to hear my music?! Is it really that boring? I knew it.
+Phillipe: Such profound sadness is consuming me at this present moment.
+Phillipe: It was a childhood obsession. I travelled lots, and an old vintage store owner gave it to me.
+Phillipe: I suppose it is all pointless. Tapes are lame. I'm lame. The world is meaningless.
+ - OH MY GOODNESS I DIDN'T MEAN IT LIKE THAT!!
+	=> branch_2A
+ - Don't be sad!! My most sincerest apologies, friend!
+	=> branch_2B
+
+~ branch_1B
+Player: I'd love to! Is, uh, after my shift okay?
+Player: I'd love to hear more about what inspires your music, though!
+Phillipe: But of course! I cannot hold in my excitement!
+Phillipe: Music to me is only one of the three consolations I've had while growing up.
+Phillipe: The beats flow through you and in you, and you can experience all of the beauty, pain, and wonder there is - just through wavelengths of sound.
+Phillipe: Another consolation is my sibling. They are no longer speaking to me, but I understand. I'm not always the most fun to be around.
+Phillipe: My other consolation... well. Sorry, I'll stop talking. I'm probably annoying you now.
+ - Aww, what makes you say that? You seem so lovely to be around!
+	=> branch_2C
+ - No! You're not annoying! What do you mean by "other consolation"?
+	=> branch_2D
+
+~ branch_1C
+Player: Of course, dearest sir. I would be most inclined to accede to your request.
+Player: Please allow it to be some other time, however. You will excuse me, but I am a busy- er. Living creature.
+Phillipe: I spy another kindred mind!
+Phillipe: I must insist on inviting you to come make some music with me. It would be to my utmost delight.
+Phillipe: You could meet my roommate!
+ - A kindred mind, indeed! I know that anyone who appreciates music must be a cool person. Right?
+	=> branch_2E
+ - Oh, you have a roommate? Who is that?
+	=> branch_2F
+
+~ branch_2A
+Player: OH MY GOODNESS I DIDN'T MEAN IT LIKE THAT!!
+Player: Of course it's not meaningless! Besides, if it brings you happiness, it can't have been for nothing, right?
+Player: You've travelled lots? Where have you lived?
+Phillipe: Oh, I suppose. Thank you for the kind reassurance, then.
+Phillipe: Have you been to [color=green][b]HERO-LKXZ211[/b][/color]? It's my favorite planet. I got to live there as a kid.
+Phillipe: The lava, the bright colours, the peaceful silence of it all, only to be cut through with joyous sounds of music.
+Phillipe: It's where my first tape was from... Sigh.
+ - I'll have to add that... planet to my list!
+	Player: I'll have to add that... planet to my list!
+ - Sounds very... dangerous. Glad you found something you love there.
+	Player: Sounds very... dangerous. Glad you found something you love there.
+=> branch_final_rev_4
+
+~ branch_2B
+Player: Don't be sad!! My most sincerest apologies, friend!
+Player: Do you have any tattoos that make you remember your music?
+Phillipe: No, but now you make me wish I did. I had a love of drawing as a kid, and ended up getting lots of tattoos now because of it.
+Phillipe: Maybe I should get one. YES. I must not be a failure to my very craft. I just wish I had enough tokens to get it enhanced with stardust lava...
+Phillipe: [color=green][b]I only have a silly tattoo with prime uranium ink I got when I turned 160.[/b][/color] The prime of my youth, really.
+ - Stardust... lava?
+	Player: Stardust... lava?
+ - You're older than 160?!
+	Player: You're older than 160?!
+=> branch_final_rev_3
+
+~ branch_2C
+Player: Aww, what makes you say that? You seem so lovely to be around! I hope my music will reach them, too, someday.
+Player: I'm sure your... older? younger? brother will seek you out, one day.
+Phillipe: You really think so? Oh maybe. [color=green][b]He's my younger brother[/b][/color], and I really just want to be there for them.
+ - I really think so! He's lucky to have such a cool older brother.
+	Player: I really think so! He's lucky to have such a cool older brother.
+ - I'm sure your music will reach many people!
+	Player: I'm sure your music will reach many people!
+=> branch_final_rev_1
+
+~ branch_2D
+Player: No! You're not annoying! What do you mean by "other consolation"?
+Player: Perhaps you have a pet? You know, at home, I also have a pet cat!
+Phillipe: I've never heard of a "cat" before, is that from the planet 73-RUNE-12X? I've heard they have exotic animals. I know nothing...
+Phillipe: But yes, [color=green][b]I have a six-legged fuzzy trillowhisp[/b][/color], who is such a handful. But I love them.
+ - Yes, they are, in fact, from 73-RUNE-12X.
+	Player: Yes, they are, in fact, from 73-RUNE-12X.
+ - A... trillowhisp? I mean, yes. Totally love those.
+	Player: A... trillowhisp? I mean, yes. Totally love those.
+=> branch_final_rev_2
+
+~ branch_2E
+Player: A kindred mind, indeed! I know that anyone who appreciates music must be a cool person. Right?
+Player: My sister once told me music feeds the soul. Do you have any siblings?
+Phillipe: [color=green][b]I do, in fact, have a kinship that is of the same blood. They are smaller than I[/b][/color], but I love them just the same. Even if they do not talk to me.
+Phillipe: I will persevere.
+ - Awh, I'm sorry to hear that! Relationships can be tricky.
+	Player: Awh, I'm sorry to hear that! Relationships can be tricky.
+ - You will persevere!! I just know it.
+	Player: You will persevere!! I just know it.
+=> branch_final_rev_1
+
+~ branch_2F
+Player: Oh, you have a roommate? Who is that?
+Player: I'd love to make some jams sometime, but I can't abandon my work, you see.
+Phillipe: My roommate! Ah. Not the talking type, but they are my beloved.
+Phillipe: [color=green][b]I have a pet trillowhisp.[/b][/color] Have you seen one before? He bites, but I think it's endearing.
+ - That sounds like quite the handful of a roommate...
+	Player: That sounds like quite the handful of a roommate...
+ - I have totally seen a trillowhisp. Totally!
+	Player: I have totally seen a trillowhisp. Totally!
+=> branch_final_rev_2
+
+~ branch_final_rev_1
+: [color=green][b]They have one younger brother[/b][/color]
+do on_leave()
+=> END
+
+~ branch_final_rev_2
+: [color=green][b]They currently own a pet[/b][/color]
+do on_leave()
+=> END
+
+~ branch_final_rev_3
+: [color=green][b]They have a hidden tattoo[/b][/color]
+do on_leave()
+=> END
+
+~ branch_final_rev_4
+: [color=green][b]They have lived abroad[/b][/color]
+do on_leave()
+=> END

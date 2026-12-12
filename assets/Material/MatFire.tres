@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://b5v6oi28drmt3"]
 
-[ext_resource type="Shader" uid="uid://71o3m2jkxjdo" path="res://code/worlds/first_time_period/ShaderFire.tres" id="1_r4hmv"]
+[ext_resource type="Shader" uid="uid://71o3m2jkxjdo" path="res://assets/Shader/ShaderFire.tres" id="1_r4hmv"]
 [ext_resource type="Texture2D" uid="uid://djdf2ws6m0d1f" path="res://assets/Texture/fire.png" id="2_e4lwp"]
 
 [resource]

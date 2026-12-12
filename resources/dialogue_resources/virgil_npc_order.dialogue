@@ -1,4 +1,6 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.virgil_voice)
+do AudioManager.play(AudioManager.Sounds.virgil)
 Virgil: Greetings. A double espresso. That's two shots, not one large one. Yes, there is a difference.
 Virgil: Make sure to warm the cup first, too, and it better be ceramic, not glass. Yes, there's a difference.
 Virgil: Also, make sure we're using freshly ground beans, none of that pre-packed pod crap. Again. Difference.

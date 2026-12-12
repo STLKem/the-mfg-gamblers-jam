@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func has_coffee() -> bool:
-	return not brew_recipe._base.is_empty() and not brew_recipe._temp.is_empty()
+	return not brew_recipe._base.is_empty()
 
 
 func can_accept_topping(topping_id: StringName) -> bool:
@@ -72,3 +72,11 @@ func _spawn_topping_visual() -> void:
 	_topping_visual.material_override = mat
 	_topping_visual.position = Vector3(0.0, 0.24, 0.0)
 	add_child(_topping_visual)
+
+func empty() -> void:
+	brew_recipe = CoffeeRecipe.new()
+	tags.clear()
+	if _topping_visual != null:
+		_topping_visual.queue_free()
+		_topping_visual = null
+	_sync_order_manager()
