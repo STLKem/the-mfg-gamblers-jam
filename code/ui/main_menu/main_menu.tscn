@@ -1,159 +1,100 @@
 [gd_scene format=3 uid="uid://3yo66af31lf8"]
 
-[ext_resource type="PackedScene" uid="uid://bf34byt2ael71" path="res://code/ui/main_menu_button/main_menu_button.tscn" id="1_t6x7w"]
-[ext_resource type="Texture2D" uid="uid://cn3f6hictxuvb" path="res://assets/placeholder_game_logo.png" id="2_magy4"]
-[ext_resource type="Texture2D" uid="uid://byolqh1q5p1t2" path="res://assets/team_logo_ss.png" id="3_u2iuf"]
+[ext_resource type="Script" uid="uid://t4a032asuxj1" path="res://code/ui/main_menu/main_menu.gd" id="1_3y6js"]
+[ext_resource type="Texture2D" uid="uid://w11d46bubue2" path="res://assets/2D/main_menu_background.png" id="2_3y6js"]
+[ext_resource type="PackedScene" uid="uid://bf34byt2ael71" path="res://code/ui/main_menu_button/main_menu_button.tscn" id="3_v67s2"]
+[ext_resource type="Theme" uid="uid://donyntxtrgvx0" path="res://resources/button_theme.tres" id="4_stqvq"]
+[ext_resource type="FontFile" uid="uid://r31h5au36l74" path="res://assets/fonts/Comicy.ttf" id="5_3y6js"]
+[ext_resource type="Texture2D" uid="uid://ciavxpraljdtj" path="res://assets/2D/game_logo.png" id="6_ifcq6"]
+[ext_resource type="Texture2D" uid="uid://bc5b05sjstxnp" path="res://assets/2D/team_logo.png" id="7_v67s2"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_h48vk"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(0, 0, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3y6js"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(616, 0, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ifcq6"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(1232, 0, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v67s2"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(1848, 0, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stqvq"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(2464, 0, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lojea"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(0, 102, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nu823"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(616, 102, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vw55k"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(1232, 102, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l662p"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(1848, 102, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nwsnn"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(2464, 102, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h3yix"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(0, 204, 616, 102)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uao1b"]
-atlas = ExtResource("3_u2iuf")
-region = Rect2(616, 204, 616, 102)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_kps3k"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h48vk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3y6js")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ifcq6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v67s2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_stqvq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lojea")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nu823")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vw55k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l662p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nwsnn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h3yix")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uao1b")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 12.0
-}]
-
-[node name="Control" type="Control" unique_id=573270619]
+[node name="mainMenu" type="Control" unique_id=573270619]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_3y6js")
 
-[node name="Button" parent="." unique_id=898491294 instance=ExtResource("1_t6x7w")]
+[node name="parallaxBG" type="TextureRect" parent="." unique_id=901516636]
+layout_mode = 0
+offset_left = -56.0
+offset_top = -38.0
+offset_right = 1864.0
+offset_bottom = 1042.0
+scale = Vector2(0.6748648, 0.6748648)
+texture = ExtResource("2_3y6js")
+
+[node name="startButton" parent="." unique_id=898491294 instance=ExtResource("3_v67s2")]
 layout_mode = 1
+offset_top = -15.0
+offset_bottom = 47.0
+theme = ExtResource("4_stqvq")
+theme_override_font_sizes/font_size = 32
 
-[node name="Button2" parent="." unique_id=1909599178 instance=ExtResource("1_t6x7w")]
+[node name="optionsButton" parent="." unique_id=1909599178 instance=ExtResource("3_v67s2")]
 layout_mode = 1
 offset_left = -99.0
-offset_top = 63.0
+offset_top = 71.0
 offset_right = 100.0
-offset_bottom = 125.0
-text = "Settings"
+offset_bottom = 133.0
+theme = ExtResource("4_stqvq")
+theme_override_font_sizes/font_size = 32
+text = "Options"
 
-[node name="Button3" parent="." unique_id=1376813864 instance=ExtResource("1_t6x7w")]
+[node name="creditsButton" parent="." unique_id=1376813864 instance=ExtResource("3_v67s2")]
 layout_mode = 1
 offset_left = -99.0
 offset_top = 157.0
 offset_right = 100.0
 offset_bottom = 219.0
+theme = ExtResource("4_stqvq")
+theme_override_font_sizes/font_size = 32
 text = "Credits"
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1353214967]
+[node name="aGameBy" type="RichTextLabel" parent="." unique_id=2091404741]
 layout_mode = 0
-offset_left = 291.0
-offset_top = 72.0
-offset_right = 3416.4683
-offset_bottom = 951.03796
-scale = Vector2(0.18234643, 0.18234643)
-texture = ExtResource("2_magy4")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2091404741]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 596.0
-offset_right = 149.0
-offset_bottom = 634.0
-theme_override_font_sizes/normal_font_size = 24
-text = "A game by"
+offset_left = 30.000002
+offset_top = 467.0
+offset_right = 152.94913
+offset_bottom = 617.0
+scale = Vector2(1.0292323, 1.0292323)
+theme_override_fonts/normal_font = ExtResource("5_3y6js")
+theme_override_font_sizes/normal_font_size = 36
+text = "A
+game
+by"
 autowrap_mode = 0
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=1156790999]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="gameLogo" type="TextureRect" parent="." unique_id=1888672128]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.24300002
+anchor_right = 0.5
+anchor_bottom = 0.24300002
+offset_left = -315.99997
+offset_top = -119.464005
+offset_right = 638.0
+offset_bottom = 231.24059
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6682827, 0.6682827)
+texture = ExtResource("6_ifcq6")
+expand_mode = 5
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1223184515]
-position = Vector2(283.99997, 612)
-scale = Vector2(0.43137255, 0.43137255)
-sprite_frames = SubResource("SpriteFrames_kps3k")
-autoplay = "default"
-frame = 10
-frame_progress = 0.34157977
-metadata/autoplay = true
+[node name="teamLogo" type="TextureRect" parent="." unique_id=250440540]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 474.0
+offset_right = 1456.0
+offset_bottom = 1589.0
+scale = Vector2(0.1262369, 0.1262369)
+texture = ExtResource("7_v67s2")
+
+[connection signal="pressed" from="startButton" to="." method="_start_button_pressed"]
+[connection signal="pressed" from="optionsButton" to="." method="_options_button_pressed"]
+[connection signal="pressed" from="creditsButton" to="." method="_credits_button_pressed"]

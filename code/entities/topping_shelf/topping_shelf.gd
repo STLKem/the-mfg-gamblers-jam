@@ -1,36 +1,59 @@
 class_name ToppingShelf
 extends Node3D
 
-const TOPPING_SCENE := preload("res://code/entities/items/pickable_items/shelf_topping.tscn")
-const TOPPING_IDS: Array[String] = CoffeeRecipe.TOPPING
-const TOPPING_COLORS: Array[Color] = [
-	Color(0.78, 0.48, 0.16),
-	Color(0.35, 0.18, 0.08),
-	Color(0.95, 0.9, 0.7),
-	Color(0.65, 0.3, 0.15),
-]
+############################################################################
+## CONSTS/GLOBALS/ENUM
+############################################################################
 
+const TOPPING_SCENE := preload("res://code/entities/items/pickable_items/shelf_topping.tscn")
+const MAX_SPACING := 0.28
+
+enum Kind {TOPPING, INGREDIENT }
+
+@export var kind: Kind = Kind.TOPPING
+## Usable board width along local X for fitting the full item row.
+@export var board_width: float = 1.4
+
+############################################################################
+## FUNCS
+############################################################################
 
 func _ready() -> void:
 	_spawn_toppings()
 
-
 func _spawn_toppings() -> void:
-	for i in TOPPING_IDS.size():
-		var topping := TOPPING_SCENE.instantiate() as ShelfTopping
-		topping.id = TOPPING_IDS[i]
-		add_child(topping)
-		var local_pos := Vector3(float(i) * 0.28 - 0.42, 0.08, 0.0)
-		topping.position = local_pos
-		topping.set_home_local(local_pos)
-		var mesh := topping.get_node_or_null("MeshInstance3D") as MeshInstance3D
+	var topping_ids := _item_ids()
+	var count := topping_ids.size()
+	if count <= 0:
+		return
+
+	# Fit the full list on the board; never truncate ingredients/toppings.
+	var spacing := MAX_SPACING
+	if count > 1:
+		var padded_width: float = board_width * 0.9
+		spacing = minf(MAX_SPACING, padded_width / float(count - 1))
+	var start_x: float = -spacing * float(count - 1) * 0.5
+	var as_ingredient: bool = kind == Kind.INGREDIENT
+
+	var slot := 0
+	for topping in topping_ids:
+		var curr_topping := TOPPING_SCENE.instantiate() as ShelfTopping
+		curr_topping.id = topping
+		curr_topping.is_ingredient = as_ingredient
+		curr_topping.lock_drag_axis_x = as_ingredient
+		add_child(curr_topping)
+		var local_pos: Vector3 = Vector3(start_x + spacing * slot, 0.08, 0.0)
+		curr_topping.position = local_pos
+		curr_topping.set_home_local(local_pos)
+		var mesh := curr_topping.get_node_or_null("MeshInstance3D") as MeshInstance3D
 		if mesh != null:
 			var mat := StandardMaterial3D.new()
-			mat.albedo_color = TOPPING_COLORS[i]
+			mat.albedo_color = CoffeeRecipe.color_of(topping)
 			mesh.material_override = mat
-		topping.snap_home()
+		curr_topping.snap_home()
 		# Re-assert after the first physics frame in case the parent transform settled late.
-		call_deferred("_reassert_home", topping, local_pos)
+		call_deferred("_reassert_home", curr_topping, local_pos)
+		slot += 1
 
 
 func _reassert_home(topping: ShelfTopping, local_pos: Vector3) -> void:
@@ -39,8 +62,8 @@ func _reassert_home(topping: ShelfTopping, local_pos: Vector3) -> void:
 	topping.set_home_local(local_pos)
 	topping.snap_home()
 
-
-func force_all_home(except: ShelfTopping = null) -> void:
-	for child in get_children():
-		if child is ShelfTopping and child != except:
-			(child as ShelfTopping).snap_home()
+func _item_ids() -> Array[String]:
+	var period := GlobalConstants.CURRENT_TIME_PERIOD
+	if kind == Kind.INGREDIENT:
+		return CoffeeRecipe.ingredients_for(period)
+	return CoffeeRecipe.toppings_for(period)

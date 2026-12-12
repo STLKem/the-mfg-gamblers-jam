@@ -10,8 +10,8 @@ extends CanvasLayer
 
 func _ready() -> void:
 	_root.visible = true
-	CoffeeManager.current_coffee_updated.connect(_on_current_updated)
-	CoffeeManager.coffee_changed.connect(_on_needed_updated)
+	OrderManager.current_changed.connect(_on_current_updated)
+	OrderManager.order_changed.connect(_on_needed_updated)
 	_refresh_labels()
 
 
@@ -24,7 +24,7 @@ func _on_needed_updated(_value: String) -> void:
 
 
 func _refresh_labels() -> void:
-	var current := CoffeeManager.coffee_current
-	var needed := CoffeeManager.coffee_needed
+	var current := OrderManager.get_current_key()
+	var needed := OrderManager.get_order_key()
 	_current_label.text = "Brewed: %s" % (current if not current.is_empty() else "-")
 	_needed_label.text = "Ordered: %s" % (needed if not needed.is_empty() else "-")
