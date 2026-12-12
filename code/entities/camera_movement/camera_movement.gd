@@ -44,6 +44,8 @@ var _grab_offset: Vector3 = Vector3.ZERO
 
 var _picked_item: PickableItem = null
 var _drag_height: float = 0.0
+## World X frozen at grab for ingredients (Y/Z still free).
+var _drag_lock_x: float = 0.0
 var _lmb_held: bool = false
 var _drag_block_shape: SphereShape3D = SphereShape3D.new()
 ## True when this drag started from CupSlot — free to leave the machine body.
@@ -77,7 +79,16 @@ func _update_drag(delta: float) -> void:
 	_picked_item.angular_velocity = Vector3.ZERO
 	_picked_item.linear_velocity = Vector3.ZERO
 
-	var point: Variant = _get_mouse_point_on_plane(_drag_height)
+	var topping := _picked_item as ShelfTopping
+	var is_ingredient := topping != null and topping.is_ingredient
+
+	# Ingredients: mouse ray vs vertical plane (X locked) → free Y/Z, no table trace.
+	# Everything else: horizontal table plane + surface snap.
+	var point: Variant
+	if is_ingredient:
+		point = _get_mouse_point_on_x_plane(_drag_lock_x)
+	else:
+		point = _get_mouse_point_on_plane(_drag_height)
 	if not (point is Vector3):
 		return
 	
@@ -86,16 +97,27 @@ func _update_drag(delta: float) -> void:
 
 	#these lerps were shamelessly stolen, I'm not this clever for the exp(-follow...)
 	var target := from.lerp(to, 1.0 - exp(-follow_speed * delta))
+	if is_ingredient:
+		target.x = _drag_lock_x
+		# Full 3D against layer-2 boxes (machine body + table walls), including from above.
+		target = _clamp_ingredient_through_blockers(from, target)
+		target.x = _drag_lock_x
+		# Don't sink through the counter/shelf surface.
+		var floor_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
+		var min_y := floor_y + _picked_item.base_offset + topping_lift_height
+		target.y = maxf(target.y, min_y)
+		_picked_item.global_transform = Transform3D(Basis.IDENTITY, target)
+		return
+
 	target = _clamp_drag_through_obstacles(from, target, _picked_item)
 
+	var lift := topping_lift_height if topping != null else lift_height
 	# Sample from the item's current height so the step-up limit is measured from where it is.
 	var surface_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 	if _picked_item is CoffeeCup:
 		var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
 		if machine != null and machine.is_in_coffee_machine(target):
 			surface_y = maxf(surface_y, machine.get_body_lift_y())
-
-	var lift := topping_lift_height if _picked_item is ShelfTopping else lift_height
 	var goal_y := surface_y + _picked_item.base_offset + lift
 	# Rise instantly (never inside a surface), ease down.
 	var next_y: float = goal_y
@@ -374,11 +396,19 @@ func _try_begin_drag() -> bool:
 		if machine != null:
 			machine.release_cup(item as CoffeeCup)
 	_drag_height = _resolve_table_drag_height(_picked_item)
+	_drag_lock_x = _picked_item.global_position.x
 	_grab_offset = Vector3.ZERO
-	var grab_point: Variant = _get_mouse_point_on_plane(_drag_height)
+	var grab_point: Variant
+	if item is ShelfTopping and (item as ShelfTopping).is_ingredient:
+		grab_point = _get_mouse_point_on_x_plane(_drag_lock_x)
+	else:
+		grab_point = _get_mouse_point_on_plane(_drag_height)
 	if grab_point is Vector3:
 		_grab_offset = _picked_item.global_position - (grab_point as Vector3)
-		_grab_offset.y = 0.0
+		if item is ShelfTopping and (item as ShelfTopping).is_ingredient:
+			_grab_offset.x = 0.0
+		else:
+			_grab_offset.y = 0.0
 	return true
 
 
@@ -510,6 +540,38 @@ func _xz_hits_drag_blocker(pos: Vector3, ignore_machine: bool = false) -> bool:
 	return not hits.is_empty()
 
 
+## Ingredient drag: stop against layer-2 boxes in full 3D (blocks machine top, not only sides).
+func _clamp_ingredient_through_blockers(from: Vector3, to: Vector3) -> Vector3:
+	const MAX_STEP := 0.5
+	const PATH_SLICES := 12
+	_drag_block_shape.radius = 0.1
+	var motion := (to - from).limit_length(MAX_STEP)
+	if motion.length_squared() < 0.000001:
+		return to
+	# Already inside — allow escape toward the mouse target.
+	if _ingredient_hits_blocker(from):
+		return Vector3(_drag_lock_x, to.y, to.z)
+	var furthest := from
+	for slice in PATH_SLICES:
+		var test := from + motion * (float(slice + 1) / float(PATH_SLICES))
+		test.x = _drag_lock_x
+		if _ingredient_hits_blocker(test):
+			break
+		furthest = test
+	return furthest
+
+
+func _ingredient_hits_blocker(pos: Vector3) -> bool:
+	var params := PhysicsShapeQueryParameters3D.new()
+	params.shape = _drag_block_shape
+	params.transform = Transform3D(Basis.IDENTITY, pos)
+	params.collision_mask = 2
+	params.collide_with_areas = false
+	params.collide_with_bodies = true
+	var hits := get_world_3d().direct_space_state.intersect_shape(params, 1)
+	return not hits.is_empty()
+
+
 func _try_click_interactable() -> bool:
 	var collider := _raycast_collider()
 	if collider == null:
@@ -542,6 +604,14 @@ func _get_mouse_point_on_plane(height: float) -> Variant:
 	var from: Vector3 = _camera.project_ray_origin(mouse_pos)
 	var dir: Vector3 = _camera.project_ray_normal(mouse_pos)
 	return Plane(Vector3.UP, height).intersects_ray(from, dir)
+
+
+## Mouse ray vs vertical plane at world X (ingredient drag: free Y/Z).
+func _get_mouse_point_on_x_plane(x: float) -> Variant:
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var from: Vector3 = _camera.project_ray_origin(mouse_pos)
+	var dir: Vector3 = _camera.project_ray_normal(mouse_pos)
+	return Plane(Vector3.RIGHT, x).intersects_ray(from, dir)
 
 # umidh contributions (please feel free to move location if this spot is not appropriate)
 func _cup_blocked_at(pos: Vector3) -> bool:
