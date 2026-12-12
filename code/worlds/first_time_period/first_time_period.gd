@@ -60,7 +60,7 @@ func _on_camera_angle_changed(angle: CameraMovement.Angle) -> void:
 		_place_cup_at(_serve_spot.global_transform, true)
 	else:
 		var target := _machine_park_pose if _park_pose_valid else _cup_park.global_transform
-		if _coffee_machine.is_near_slot(target.origin) and _coffee_machine.try_snap_cup(_cup):
+		if _should_snap_to_slot(_cup.global_position):
 			_machine_park_pose = _cup.global_transform
 			_park_pose_valid = true
 		else:
@@ -85,21 +85,20 @@ func _resolve_topping_drop(topping: ShelfTopping) -> void:
 		var cup := _find_nearest_filled_cup(topping.global_position)
 		if cup != null:
 			topping.try_apply_to_cup(cup)
-	topping.snap_home()
-	topping.call_deferred("snap_home")
 
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
-	# FRONT serve happens on zone touch during drag; release just parks the cup.
+	# FRONT serve happens on zone touch during drag; release leaves the cup where it was dropped.
 	if _camera_movement.get_current_angle() == CameraMovement.Angle.FRONT:
-		_place_cup_at(_serve_spot.global_transform, true)
+		cup.place_upright_at(cup.global_position)
+		cup.snap_to_surface(cup.global_position)
 		return
 
-	if _bin.overlaps_body(_cup):
+	if _bin.overlaps_body(cup):
 		_discard_cup(cup)
 		return
 
-	if _coffee_machine.is_in_coffee_machine(cup.global_position) and _coffee_machine.try_snap_cup(cup):
+	if _should_snap_to_slot(cup.global_position) and _coffee_machine.try_snap_cup(cup):
 		_machine_park_pose = cup.global_transform
 		_park_pose_valid = true
 		return
@@ -145,3 +144,7 @@ func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 		if around.distance_to(_cup.global_position) <= 0.85:
 			return _cup
 	return null
+
+
+func _should_snap_to_slot(world_pos: Vector3) -> bool:
+	return _coffee_machine.is_in_coffee_machine(world_pos) or _coffee_machine.is_near_slot(world_pos)
