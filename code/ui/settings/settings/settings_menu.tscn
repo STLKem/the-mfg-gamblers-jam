@@ -38,6 +38,7 @@ theme_override_constants/separation = 50
 
 [node name="Gameplay" type="Button" parent="HBoxContainer/Categories" unique_id=762200474]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Gameplay"
 
 [node name="Accessebillity" type="Button" parent="HBoxContainer/Categories" unique_id=2058919879]
@@ -46,10 +47,12 @@ text = "Accessibillity"
 
 [node name="Sound" type="Button" parent="HBoxContainer/Categories" unique_id=1375407987]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Sound"
 
 [node name="Graphics" type="Button" parent="HBoxContainer/Categories" unique_id=1286210857]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Graphics"
 
 [node name="CategoriesExpand" type="Control" parent="HBoxContainer" unique_id=503662120]
@@ -103,6 +106,21 @@ setting_name = "effetcs volume"
 max_value = 100
 step = 1
 value = 50
+=======
+mouse_default_cursor_shape = 2
+setting_name = "Master volume"
+
+[node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("3_rgx85")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+setting_name = "Music volume"
+value = 60
+
+[node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("3_rgx85")]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+setting_name = "SFX volume"
+>>>>>>> Stashed changes
 
 [node name="GraphicsCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1724430107]
 visible = false
@@ -118,15 +136,18 @@ script = ExtResource("4_pugs3")
 
 [node name="CheckBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=591530378 instance=ExtResource("5_on0gk")]
 layout_mode = 2
+mouse_default_cursor_shape = 1
 setting_name = "Fullscreen"
 
 [node name="CheckBox2" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=1538563035 instance=ExtResource("5_on0gk")]
 layout_mode = 2
+mouse_default_cursor_shape = 1
 setting_name = "V-sync"
 value = true
 
 [node name="ValueBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=492755054 instance=ExtResource("6_pmdge")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 setting_name = "Max FPS"
 min_value = 30
 max_value = 999
@@ -139,8 +160,21 @@ offset_left = 460.0
 offset_top = -284.0
 offset_right = 501.0
 offset_bottom = -253.0
+mouse_default_cursor_shape = 2
 text = "EXIT"
 
+<<<<<<< Updated upstream
+=======
+[node name="Accessebillity" type="Button" parent="." unique_id=2058919879]
+layout_mode = 0
+offset_left = -412.0
+offset_top = -56.0
+offset_right = -305.0
+offset_bottom = -25.0
+mouse_default_cursor_shape = 2
+text = "Accessibillity"
+
+>>>>>>> Stashed changes
 [connection signal="pressed" from="HBoxContainer/Categories/Gameplay" to="HBoxContainer/CategoriesExpand" method="_on_gameplay_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Sound" to="HBoxContainer/CategoriesExpand" method="_on_sound_pressed"]
