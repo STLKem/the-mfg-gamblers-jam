@@ -13,11 +13,16 @@ This document describes how the project is structured: the main classes, how the
 
 | Class | Type | Responsibility |
 |-------|------|----------------|
-| `GameTree` | Scene | Entry point. Loads levels, updates UI. |
-
+| `GameTree` | Node | Entry point. Loads levels, updates UI. |
+| `CameraMovement` | Node3D | FRONT/MACHINE angles, LMB drag items, LMB click machine buttons, auto cup transfer to ServeSpot. `code/entities/camera_movement/`. |
+| `CustomerNPC` | Node3D | Customer orders + DropZone serve. Recipes use `temp-base[-topping]`. `code/entities/customer_npc/`. |
+| `CoffeeRecipe` RefCounted | "Class" that provides standard funcs and defs for coffee recipe. `code/entities/items/coffee_logic/`. |
+| `OrderBoard` | Node3D | Front-counter 3D order ticket showing full recipe. `code/entities/order_board/`. |
+| `PatienceMeter` | CanvasLayer | Always-on patience HUD.`code/ui/patience_meter/`. |
+| `CoffeeMachine` | Node3D | 3D machine: temp button, base select, brew into CupSlot, screen label. `code/entities/coffee_machine/`. |
+| `CoffeeCup` / `ShelfTopping` | RigidBody3D | LMB drag cup; toppings snap back to shelf after attach. |
 
 # Class relationships
-
 
 ```mermaid
 graph TD
@@ -28,29 +33,41 @@ graph TD
 	Entity --> Component
 ```
 
-`World` means what is currently loaded from `scenes/worlds`.
-`Entity` means an interactive object from `scenes/entities`.
-`Component` means 
+`World` means what is currently loaded from `code/worlds`.
+`Entity` means an interactive object from `code/entities`.
+`Component` means a reusable behavior scene from `code/components`.
 
 # Autoloads
 
-Global singletons registered in **Project Settings → Globals → Autoload**. They live in `scripts/globals`.
+Global singletons registered in **Project Settings → Globals → Autoload**.
+Scripts/scenes live under `code/globals` (for example `code/globals/audio_manager/audio_manager.tscn`).
 
 | Name | Responsibility |
 |------|----------------|
-| `global_constants` | Constants that every object can use in the game. |
-| `global_signals` | Global signals. |
+| `GlobalConstants` | Constants that every object can use in the game. |
+| `GlobalSignals` | Global signals (including order/patience). |
+| `AudioManager` | Plays and switches music/SFX via named `AudioStreamPlayer` nodes. |
+| `DialogueManager` | Dialogue addon autoload (balloon + dialogue flow). |
+| `CoffeeManager` | Currently brewing cup. |
+| `OrderManager` | Owns active coffee order, handles recipes and recipe board. |
 
 # Components
 
 A component is a small scene with a script that adds **one** piece of behavior to its parent (for example health, hitbox, or pickup logic).
-The parent owns its components and wires them together.
+The parent owns its components and wires them together. Check COMPONENTS.md to see the detailed explanation for each component.
+
+## The list of component we currently have
+
+| Name | Type | Short description |
+|------|------|------------------|
+| `InteractableComponent` | Area3D | Pair with `InteractiveComponent` to make interactions between objects |
+| `InteractiveComponent` | Area3D | Pair with `InteractableComponent` to make interactions between objects |
 
 ## Creating a new component
 
-1. Create the script in `scripts/components/`, for example `health_component.gd`.
-2. Give it a `class_name` ending with `Component`.
-3. Create a scene in `scenes/components/` with the script attached to the root node.
+1. Create a subdirectory under `code/components/`, for example `health_component/`.
+2. Create the script there, for example `health_component.gd`, with a `class_name` ending with `Component`.
+3. Create the matching `.tscn` in that same subdirectory with the script on the root node.
 4. Expose settings with `@export` and events with `signal`.
 5. Make sure it works alone and does not assume anything about its parent.
 6. Add a description for every public function and signal of the component (use godot's `##`).
@@ -130,7 +147,20 @@ Custom resources hold shared data. See `resources` in `STRUCTURE.md`.
 - A resource is shared by every object that loads it. Use `duplicate()` or **Local to Scene** if each object needs its own copy.
 - Do not store runtime state in a shared resource.
 
+# How to use balloon
+
+the start_balloon uses dialogue_resource which is DialogueResource and a context about the called, which is a callee,
+the callee doesn't have a type, which means we basically guess it may have functions that dialogue can call.
+Use GlobalSignals.start_balloon(dialogue_resouce, self).
+
 # Conventions
+
+- Don't connect signals in editor, only in code.
+- Don't make groups in editor, they must be created in code and a constant that contains this group name must be created in global_constants.gd.
+- When you make a group, the group name MUST have only the objects of the same type and a clear name that explains what objects are there, 
+this group name MUST be saved in global_constants in const with the name of the group in one/two words and a _GROUP at the end 
+(type must be String) (example const BULLETS_GROUP: String = "bullets".
+- No @tool scripts inside scripts that will be used in a game (any script that will be run in a game), also normally if you want to make a @tool script, please explain the reason to me.
 
 | Thing | Style | Example |
 |-------|-------|---------|

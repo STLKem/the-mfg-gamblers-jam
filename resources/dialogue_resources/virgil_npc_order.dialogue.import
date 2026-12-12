@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dr3a5yn5si12o"
+path="res://.godot/imported/virgil_npc_order.dialogue-e94ce2d0339ffe3d2df45627a923cf14.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/virgil_npc_order.dialogue"
+dest_files=["res://.godot/imported/virgil_npc_order.dialogue-e94ce2d0339ffe3d2df45627a923cf14.tres"]
+
+[params]
+
+defaults=true

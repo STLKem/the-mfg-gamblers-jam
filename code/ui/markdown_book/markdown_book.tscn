@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://k0xh8yiii1b3"]
+
+[ext_resource type="PackedScene" uid="uid://36cfflv51bs3" path="res://code/ui/markdown_panel/markdown_panel.tscn" id="1_28sy0"]
+[ext_resource type="Script" uid="uid://db0x1b7os1ul7" path="res://code/ui/markdown_book/markdown_book.gd" id="1_chxij"]
+
+[node name="MarkdownBook" type="Control" unique_id=1579294521]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chxij")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=624918167]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -169.5
+offset_right = 132.0
+offset_bottom = 169.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="PanelContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=219576248]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Panel1" parent="VBoxContainer/PanelContainer" unique_id=1846983564 instance=ExtResource("1_28sy0")]
+layout_mode = 2
+text = "Person 1"
+
+[node name="Panel2" parent="VBoxContainer/PanelContainer" unique_id=971507132 instance=ExtResource("1_28sy0")]
+layout_mode = 2
+text = "Person 2"
+
+[node name="Panel3" parent="VBoxContainer/PanelContainer" unique_id=1883965744 instance=ExtResource("1_28sy0")]
+layout_mode = 2
+text = "Person 3"
+
+[node name="Panel4" parent="VBoxContainer/PanelContainer" unique_id=335106722 instance=ExtResource("1_28sy0")]
+layout_mode = 2
+text = "Person 4"
+
+[node name="ConfirmButton" type="Button" parent="VBoxContainer" unique_id=1436207437]
+layout_mode = 2
+text = "confirm selection"
+
+[connection signal="pressed" from="VBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
