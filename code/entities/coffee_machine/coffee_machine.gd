@@ -73,6 +73,7 @@ func _on_button_pressed(button_number: int) -> void:
 
 
 func _time_travel() -> void:
+	print("LOGGING coffee_machine.gd: _time_travel initiated")
 	GlobalSignals.timeloop_initiated.emit()
 
 func try_snap_cup(cup: CoffeeCup) -> bool:

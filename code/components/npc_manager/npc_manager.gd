@@ -1,8 +1,6 @@
 class_name NPCManager
 extends Node3D
 
-const QUEUE_SIZE := 4
-
 @export var npc_resources_sixty_s: Array[NPCResource] = []
 @export var npc_resources_future: Array[NPCResource] = []
 @export var npc_scene: PackedScene = preload("res://code/entities/customer_npc/customer_npc.tscn")
@@ -17,8 +15,13 @@ var _markers: Array[Marker3D] = []
 
 
 func _ready() -> void:
-	GlobalConstants.current_npc_count = QUEUE_SIZE
+	#GlobalConstants.current_npc_count = QUEUE_SIZE
 	_markers = [_marker_1, _marker_2, _marker_3, _marker_4]
+	assert(_marker_1 != null, "MARKER MUST NOT BE NULL")
+	assert(_marker_2 != null, "MARKER MUST NOT BE NULL")
+	assert(_marker_3 != null, "MARKER MUST NOT BE NULL")
+	assert(_marker_4 != null, "MARKER MUST NOT BE NULL")
+
 
 ## Used for making sure only first npc gets the coffee order.
 func get_front_npc() -> CustomerNPC:
@@ -31,7 +34,7 @@ func get_front_npc() -> CustomerNPC:
 func spawn_all_npcs() -> void:
 	clear_npcs()
 	
-	var picks: Array[NPCResource] = npc_resources_sixty_s.duplicate(true) if GlobalConstants.current_time_period == GlobalConstants.TimePeriod.SIXTY_S else npc_resources_future.duplicate(true)
+	var picks: Array[NPCResource] = npc_resources_sixty_s.duplicate(true) if GlobalConstants.CURRENT_TIME_PERIOD == GlobalConstants.TimePeriod.SIXTY_S else npc_resources_future.duplicate(true)
 	picks.shuffle()
 	
 	if picks.is_empty():
@@ -41,10 +44,8 @@ func spawn_all_npcs() -> void:
 	if npc_scene == null:
 		push_warning("NPCManager: npc_scene is null")
 		
-	for i in picks.size():
+	for i in GlobalConstants.MAX_NPC_AT_QUEUE:
 		var npc: CustomerNPC = npc_scene.instantiate()
-		if npc == null:
-			continue
 		add_child(npc)
 		npc.apply_npc_resource(picks[i])
 		_place_at_marker(npc, i)
@@ -65,10 +66,15 @@ func clear_npcs() -> void:
 
 
 func _on_npc_left(npc: CustomerNPC) -> void:
-	var idx := _queue.find(npc)
+	var idx: int = _queue.find(npc)
 	if idx >= 0:
 		_queue.remove_at(idx)
-		GlobalConstants.current_npc_count = _queue.size()
+	
+	print("LOGGING npc_manager.gd: _queue.size(): ", _queue.size())
+	if _queue.size() <= 0:
+		print("inside wtf")
+		GlobalSignals.all_npcs_served.emit()
+	
 	call_deferred("_advance_queue")
 
 
@@ -81,7 +87,6 @@ func _advance_queue() -> void:
 
 func _activate_front() -> void:
 	if _queue.is_empty():
-		GlobalSignals.show_markdown_book.emit()
 		return
 	_queue[0].set_queue_active(true)
 
@@ -90,7 +95,7 @@ func _activate_front() -> void:
 func _place_at_marker(npc: CustomerNPC, marker_index: int) -> void:
 	if marker_index < 0 or marker_index >= _markers.size():
 		return
-	var marker := _markers[marker_index]
+	var marker: Marker3D = _markers[marker_index]
 	if marker == null:
 		return
 	npc.global_transform = marker.global_transform

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://d3cbwwmo4aihf"]
 
-[ext_resource type="Script" uid="uid://mjejvqd8ox7q" path="res://code/ui/settings/settings/settings.gd" id="1_v6aof"]
-[ext_resource type="Script" uid="uid://lsght2jbqbu6" path="res://code/ui/settings/categories/categories_expand.gd" id="2_ih54q"]
-[ext_resource type="PackedScene" uid="uid://d07fm7x8bmhhr" path="res://code/ui/settings/slider/slider.tscn" id="2_xnrao"]
-[ext_resource type="PackedScene" uid="uid://ml41eq4efucp" path="res://code/ui/settings/check_box/check_box.tscn" id="4_7otjp"]
-[ext_resource type="Script" uid="uid://c28itxcrakgq7" path="res://code/ui/settings/categories/graphics_category.gd" id="4_o7kvl"]
-[ext_resource type="PackedScene" uid="uid://x5bneuxh4x13" path="res://code/ui/settings/value_box/value_box.tscn" id="5_oi0v7"]
+[ext_resource type="Script" uid="uid://mjejvqd8ox7q" path="res://code/ui/settings/settings/settings_menu.gd" id="1_aabyg"]
+[ext_resource type="Script" uid="uid://lsght2jbqbu6" path="res://code/ui/settings/categories/categories_expand.gd" id="2_afuh6"]
+[ext_resource type="PackedScene" uid="uid://d07fm7x8bmhhr" path="res://code/ui/settings/slider/slider.tscn" id="3_rgx85"]
+[ext_resource type="Script" uid="uid://c28itxcrakgq7" path="res://code/ui/settings/categories/graphics_category.gd" id="4_pugs3"]
+[ext_resource type="PackedScene" uid="uid://ml41eq4efucp" path="res://code/ui/settings/check_box/check_box.tscn" id="5_on0gk"]
+[ext_resource type="PackedScene" uid="uid://x5bneuxh4x13" path="res://code/ui/settings/value_box/value_box.tscn" id="6_pmdge"]
 
 [node name="SettingsMenu" type="Control" unique_id=1801627303]
 layout_mode = 3
@@ -16,7 +16,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_v6aof")
+script = ExtResource("1_aabyg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=536980998]
 layout_mode = 1
@@ -54,7 +54,7 @@ text = "Graphics"
 
 [node name="CategoriesExpand" type="Control" parent="HBoxContainer" unique_id=503662120]
 layout_mode = 2
-script = ExtResource("2_ih54q")
+script = ExtResource("2_afuh6")
 
 [node name="GameplayCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1747949642]
 layout_mode = 1
@@ -83,21 +83,21 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_vertical = 2
 
-[node name="Slider" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=867603506 instance=ExtResource("2_xnrao")]
+[node name="Slider" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=867603506 instance=ExtResource("3_rgx85")]
 layout_mode = 2
 setting_name = "master volume"
 max_value = 100
 step = 1
 value = 50
 
-[node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("2_xnrao")]
+[node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("3_rgx85")]
 layout_mode = 2
 setting_name = "music volume"
 max_value = 100
 step = 1
 value = 50
 
-[node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("2_xnrao")]
+[node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("3_rgx85")]
 layout_mode = 2
 setting_name = "effetcs volume"
 max_value = 100
@@ -114,18 +114,18 @@ offset_top = -20.0
 offset_right = 40.0
 offset_bottom = 20.0
 grow_vertical = 2
-script = ExtResource("4_o7kvl")
+script = ExtResource("4_pugs3")
 
-[node name="CheckBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=591530378 instance=ExtResource("4_7otjp")]
+[node name="CheckBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=591530378 instance=ExtResource("5_on0gk")]
 layout_mode = 2
 setting_name = "Fullscreen"
 
-[node name="CheckBox2" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=1538563035 instance=ExtResource("4_7otjp")]
+[node name="CheckBox2" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=1538563035 instance=ExtResource("5_on0gk")]
 layout_mode = 2
 setting_name = "V-sync"
 value = true
 
-[node name="ValueBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=492755054 instance=ExtResource("5_oi0v7")]
+[node name="ValueBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=492755054 instance=ExtResource("6_pmdge")]
 layout_mode = 2
 setting_name = "Max FPS"
 min_value = 30
