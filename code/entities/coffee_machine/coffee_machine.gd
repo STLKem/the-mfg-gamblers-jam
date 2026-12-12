@@ -103,6 +103,10 @@ func try_add_ingredients(ing_id: String) -> void:
 	#if the thing exists, just ignore it
 	if ing_id not in _loaded_ingredients:
 		_loaded_ingredients.append(ing_id)
+
+func _clear_ingredients() -> void:
+	_loaded_ingredients.clear()
+	_refresh_ingredient_display()
 	
 func _refresh_ingredient_display() -> void:
 	const CUBE_SIZE := 0.04
