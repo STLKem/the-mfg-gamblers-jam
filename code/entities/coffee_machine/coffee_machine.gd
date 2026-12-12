@@ -17,6 +17,9 @@ var temp_index: int = 0
 var base_index: int = 0
 var _slotted_cup: CoffeeCup = null
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		AudioManager.stop(AudioManager._current_music)
 
 func _ready() -> void:
 	add_to_group("coffee_machine")
@@ -146,11 +149,11 @@ func _cycle_temp() -> void:
 func _prev_coffee() -> void:
 	base_index = (base_index - 1 + BASES.size()) % BASES.size()
 	_set_coffee_screen(base_index)
-
+	AudioManager.play(AudioManager.Sounds.leonard)
 func _next_coffee() -> void:
 	base_index = (base_index + 1) % BASES.size()
 	_set_coffee_screen(base_index)
-	
+	AudioManager.play(AudioManager.Sounds.gromuthar)
 func _set_coffee_screen(base_number: int):
 	screen._change_screen(base_number)
 
