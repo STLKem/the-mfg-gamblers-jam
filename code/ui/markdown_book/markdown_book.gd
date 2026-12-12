@@ -1,5 +1,7 @@
 extends Control
 
+class_name MarkDownBook
+
 signal selction_confirmed
 
 var panel_array: Array[HBoxContainer] = []
@@ -54,8 +56,8 @@ func compare_to_key(key: Array[Array]) -> bool:
 	return true
 
 func update_markdown_book() -> void:
-	var names: Array[String] = GlobalConstants.npc_names_sixty_s if GlobalConstants.current_time_period == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.npc_names_future
-	var lables: Array[String] = GlobalConstants.npc_features_sixty_s if GlobalConstants.current_time_period == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.npc_features_future 
+	var names: Array[String] = GlobalConstants.NPC_NAMES_SIXTY_S if GlobalConstants.CURRENT_TIME_PERIOD == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_NAMES_FUTURE
+	var lables: Array[String] = GlobalConstants.NPC_FEATURES_SIXTY_S if GlobalConstants.CURRENT_TIME_PERIOD == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_FEATURES_FUTURE 
 	set_labels(names)
 	set_button_labels(lables)
 
