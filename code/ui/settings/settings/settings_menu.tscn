@@ -88,7 +88,6 @@ grow_vertical = 2
 
 [node name="Slider" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=867603506 instance=ExtResource("3_rgx85")]
 layout_mode = 2
-<<<<<<< Updated upstream
 setting_name = "master volume"
 max_value = 100
 step = 1
