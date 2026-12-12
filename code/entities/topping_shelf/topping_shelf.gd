@@ -1,13 +1,22 @@
 class_name ToppingShelf
 extends Node3D
 
+############################################################################
+## CONSTS/GLOBALS/ENUM
+############################################################################
+
 const TOPPING_SCENE := preload("res://code/entities/items/pickable_items/shelf_topping.tscn")
 
+enum Kind {TOPPING, INGREDIENT }
+
+@export var kind: Kind = Kind.TOPPING
+
+############################################################################
+## FUNCS
+############################################################################
 
 func _ready() -> void:
 	_spawn_toppings()
-
-
 
 func _spawn_toppings() -> void:
 	const SPACING := 0.28
@@ -39,6 +48,12 @@ func _reassert_home(topping: ShelfTopping, local_pos: Vector3) -> void:
 		return
 	topping.set_home_local(local_pos)
 	topping.snap_home()
+
+func _item_ids() -> Array[String]:
+	var period := GlobalConstants.current_time_period
+	if kind == Kind.INGREDIENT:
+		return CoffeeRecipe.ingredients_for(period)
+	return CoffeeRecipe.toppings_for(period)
 
 
 func force_all_home(except: ShelfTopping = null) -> void:
