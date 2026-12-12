@@ -206,3 +206,4 @@ func _make_coffee() -> void:
 	# Re-brew replaces whatever was in the cup (including topping).
 	#TODO: add 3rd argument(milk/ingredients Array[String])
 	cup.apply_brew(temp_name, base_name)
+	_clear_ingredients()
