@@ -10,7 +10,7 @@ const TEMP_NAMES: Array[String] = CoffeeRecipe.TEMP
 const BASES: Array[String] = CoffeeRecipe.BASE
 ## How close the cup must be to CupSlot to snap in.
 const CUP_SLOT_SNAP_DISTANCE: float = 0.3
-const INGREDIENT_DROP_MARGIN: float = 0.25
+const MAX_INGREDIENTS: int = 4
 
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
 @onready var screen: MeshInstance3D = $Main_body/Screen
@@ -18,7 +18,8 @@ const INGREDIENT_DROP_MARGIN: float = 0.25
 @onready var _body_collision: CollisionShape3D = $BodyCollision
 @onready var _cup_collision: CollisionShape3D = $CupCollision
 @onready var _cup_slot_marker: Marker3D = $CupSlotAnchor
-@onready var _ingredients_display: Marker3D = $IngredientsDisplay
+@onready var _ingredient_slots: Node3D = $IngredientSlots
+@onready var _ingredient_drop_shape: CollisionShape3D = $IngredientDropZone/CollisionShape3D
 
 var temp_index: int = 0
 var base_index: int = 0
@@ -68,9 +69,6 @@ func _on_button_pressed(button_number: int) -> void:
 			_make_coffee()
 
 
-func get_slot_transform() -> Transform3D:
-	return _cup_slot_marker.global_transform
-
 func _time_travel() -> void:
 	GlobalSignals.timeloop_initiated.emit()
 
@@ -94,45 +92,58 @@ func has_cup() -> bool:
 	return _slotted_cup != null and is_instance_valid(_slotted_cup)
 
 
-func get_cup() -> CoffeeCup:
-	if has_cup():
-		return _slotted_cup
-	return null
+func try_add_ingredient(ing_id: String) -> bool:
+	if ing_id.is_empty():
+		return false
+	if ing_id in _loaded_ingredients:
+		return false
+	if _loaded_ingredients.size() >= MAX_INGREDIENTS:
+		return false
+	_loaded_ingredients.append(ing_id)
+	_refresh_ingredient_display()
+	return true
 
-func try_add_ingredients(ing_id: String) -> void:
-	#if the thing exists, just ignore it
-	if ing_id not in _loaded_ingredients:
-		_loaded_ingredients.append(ing_id)
+
+func is_ingredient_drop(world_pos: Vector3) -> bool:
+	if _ingredient_drop_shape == null:
+		return false
+	var box := _ingredient_drop_shape.shape as BoxShape3D
+	if box == null:
+		return false
+	var local := _ingredient_drop_shape.to_local(world_pos)
+	var half := box.size * 0.5
+	return absf(local.x) <= half.x and absf(local.y) <= half.y and absf(local.z) <= half.z
+
 
 func _clear_ingredients() -> void:
 	_loaded_ingredients.clear()
 	_refresh_ingredient_display()
-	
+
+
 func _refresh_ingredient_display() -> void:
 	const CUBE_SIZE := 0.04
-	const SPACING := 0.6
+	if _ingredient_slots == null:
+		return
 
-	for child in _ingredients_display.get_children():
-		child.queue_free()
-	
-	var start_z := -SPACING * (_loaded_ingredients.size() - 1) * 0.5
+	var markers: Array[Marker3D] = []
+	for child in _ingredient_slots.get_children():
+		if child is Marker3D:
+			markers.append(child as Marker3D)
+			for visual in child.get_children():
+				visual.queue_free()
 
-	#make ze cube
-	for i in _loaded_ingredients.size():
-		var cube: MeshInstance3D= MeshInstance3D.new()
-		var mesh: BoxMesh = BoxMesh.new()
+	var count := mini(_loaded_ingredients.size(), markers.size())
+	for i in count:
+		var cube := MeshInstance3D.new()
+		var mesh := BoxMesh.new()
 		mesh.size = Vector3.ONE * CUBE_SIZE
 		cube.mesh = mesh
-
-		var mat: StandardMaterial3D = StandardMaterial3D.new()
+		var mat := StandardMaterial3D.new()
 		mat.albedo_color = CoffeeRecipe.color_of(_loaded_ingredients[i])
 		cube.material_override = mat
-
-		#the models need to not fucking clip into the thing, the 0.5 on cube_size is cuz the coffee machien is scaled 2x
-		cube.position = Vector3(0.0, CUBE_SIZE * 0.5, start_z + SPACING * i)
-		_ingredients_display.add_child(cube)
-
-
+		# Machine is scaled 2x; keep cubes visually on the marker.
+		cube.position = Vector3(0.0, CUBE_SIZE * 0.5, 0.0)
+		markers[i].add_child(cube)
 
 
 func is_near_slot(world_pos: Vector3, max_distance: float = CUP_SLOT_SNAP_DISTANCE) -> bool:
@@ -142,11 +153,6 @@ func is_near_slot(world_pos: Vector3, max_distance: float = CUP_SLOT_SNAP_DISTAN
 	var dz := world_pos.z - slot.z
 	return dx * dx + dz * dz <= max_distance * max_distance
 
-
-func is_cup_near_slot(cup: CoffeeCup, max_distance: float = CUP_SLOT_SNAP_DISTANCE) -> bool:
-	if cup == null:
-		return false
-	return is_near_slot(cup.global_position, max_distance)
 
 ## Func to ensure cup does not go through CupCollision
 func blocks_cup(world_pos: Vector3, rad: float) -> bool:
@@ -196,10 +202,8 @@ func _set_coffee_screen(base_number: int):
 func _make_coffee() -> void:
 	if not has_cup():
 		return
-	var cup : CoffeeCup= _slotted_cup
-	var temp_name : String= TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
-	var base_name : String= BASES[clampi(base_index, 0, BASES.size() - 1)]
-	# Re-brew replaces whatever was in the cup (including topping).
-	#TODO: add 3rd argument(milk/ingredients Array[String])
-	cup.apply_brew(temp_name, base_name)
+	var cup: CoffeeCup = _slotted_cup
+	var temp_name: String = TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
+	var base_name: String = BASES[clampi(base_index, 0, BASES.size() - 1)]
+	cup.apply_brew(temp_name, base_name, _loaded_ingredients.duplicate())
 	_clear_ingredients()
