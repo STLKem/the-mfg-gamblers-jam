@@ -148,7 +148,6 @@ func is_cup_near_slot(cup: CoffeeCup, max_distance: float = CUP_SLOT_SNAP_DISTAN
 		return false
 	return is_near_slot(cup.global_position, max_distance)
 
-# umidh contributions (please feel free to move location if this spot is not appropriate)
 ## Func to ensure cup does not go through CupCollision
 func blocks_cup(world_pos: Vector3, rad: float) -> bool:
 	return _circle_overlaps_box_xz(_cup_collision, world_pos, rad)
@@ -174,9 +173,6 @@ func _circle_overlaps_box_xz(shape_node: CollisionShape3D, world_pos: Vector3, r
 	var dx := maxf(absf(local_coord.x) - half.x, 0.0)
 	var dz := maxf(absf(local_coord.z) - half.z, 0.0)
 	return dx * dx + dz * dz <= local_radius * local_radius
-
-
-# end of umidh new funcs
 
 
 func _cycle_temp() -> void:
