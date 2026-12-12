@@ -72,6 +72,7 @@ func get_slot_transform() -> Transform3D:
 	return _cup_slot_marker.global_transform
 
 func _time_travel() -> void:
+	print("LOGGING coffee_machine.gd: _time_travel initiated")
 	GlobalSignals.timeloop_initiated.emit()
 
 func try_snap_cup(cup: CoffeeCup) -> bool:

@@ -1,6 +1,7 @@
 class_name CoffeeRecipe
 extends RefCounted
 
+@warning_ignore("standalone_expression")
 """
 NOTE: Display key format (to_key) is:
 	TEMP-BASE-TOPPING-INGREDIENT[-INGREDIENT...]
@@ -168,19 +169,6 @@ func matches(other_recipe: CoffeeRecipe) -> bool:
 		return false
 	return _ingredients_match(other_recipe._ingredients)
 
-# TODO it seems this isn't necessary, might want to remove
-func to_speech() -> String:
-	var text := "%s %s" % [_spoken(_temp), _spoken(_base)]
-	if not _ingredients.is_empty():
-		var spoken_ingredients: PackedStringArray = []
-		for item in _ingredients:
-			spoken_ingredients.append(_spoken(item))
-		text += " with " + " and ".join(spoken_ingredients)
-	if not _topping.is_empty():
-		text += ", topped with " + _spoken(_topping)
-	return text
-
-
 ############################################################################
 ## STATIC FUNCS
 ############################################################################
@@ -208,7 +196,7 @@ static func toppings_for(time_period: GlobalConstants.TimePeriod) -> Array[Strin
 
 # Random recipe from shared TEMP/BASE + era-specific topping/ingredients.
 static func gen_random_recipe() -> CoffeeRecipe:
-	var time_period := GlobalConstants.current_time_period
+	var time_period := GlobalConstants.CURRENT_TIME_PERIOD
 	var toppings := toppings_for(time_period)
 	var ingredients := ingredients_for(time_period)
 	var count := 3 if time_period == GlobalConstants.TimePeriod.FUTURE else 2

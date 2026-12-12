@@ -78,7 +78,7 @@ func _on_item_dropped(item: PickableItem) -> void:
 
 func _resolve_topping_drop(topping: ShelfTopping) -> void:
 	var id := String(topping.id)
-	if id in CoffeeRecipe.ingredients_for(GlobalConstants.current_time_period):
+	if id in CoffeeRecipe.ingredients_for(GlobalConstants.CURRENT_TIME_PERIOD):
 		if _coffee_machine.is_ingredient_drop(topping.global_position):
 			_coffee_machine.try_add_ingredient(id)
 	else:
