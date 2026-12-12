@@ -25,11 +25,12 @@ GlobalConstants="*uid://b0x5bjp0ujwsd"
 GlobalSignals="*uid://v5q5mmcd6q7i"
 AudioManager="*uid://dikkqup258oya"
 DialogueManager="*uid://c3rodes2l3gxb"
+CoffeeManager="*uid://cvvoh5iergynl"
 OrderManager="*uid://bg7fp5n8lpr1j"
 
 [dialogue_manager]
 
-runtime/balloon_path="uid://4sbo1g7pdgq7"
+runtime/balloon_path="uid://b5uwxyv2rc5j2"
 
 [dotnet]
 
@@ -306,7 +307,7 @@ ungrab_item={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue", "res://resources/dialogue_resources/trial_npc_order.dialogue", "res://resources/dialogue_resources/gpt_npc_order.dialogue", "res://resources/dialogue_resources/virgil_npc_order.dialogue", "res://resources/dialogue_resources/liza_npc_order.dialogue", "res://resources/dialogue_resources/vivienne_npc_order.dialogue", "res://resources/dialogue_resources/georgia_dialogue/georgia.dialogue", "res://resources/dialogue_resources/liza_dialogue/liza.dialogue", "res://resources/dialogue_resources/virgil_dialogue/virgil.dialogue", "res://resources/dialogue_resources/vivi_dialogue/vivienne.dialogue")
+locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue", "res://resources/dialogue_resources/trial_npc_order.dialogue", "res://resources/dialogue_resources/GPT_dialogue/GPT.dialogue", "res://resources/dialogue_resources/gpt_npc_order.dialogue", "res://resources/dialogue_resources/virgil_npc_order.dialogue", "res://resources/dialogue_resources/liza_npc_order.dialogue", "res://resources/dialogue_resources/vivienne_npc_order.dialogue", "res://resources/dialogue_resources/vivi_dialogue/vivienne.dialogue", "res://resources/dialogue_resources/virgil_dialogue/virgil.dialogue", "res://resources/dialogue_resources/liza_dialogue/liza.dialogue", "res://resources/dialogue_resources/georgia_dialogue/georgia.dialogue")
 
 [layer_names]
 
