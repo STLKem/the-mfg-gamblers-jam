@@ -92,6 +92,7 @@ setting_name = "Master volume"
 [node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("2_xnrao")]
 layout_mode = 2
 setting_name = "Music volume"
+value = 60
 
 [node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("2_xnrao")]
 layout_mode = 2
