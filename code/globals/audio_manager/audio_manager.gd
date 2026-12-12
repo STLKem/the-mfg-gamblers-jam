@@ -97,8 +97,10 @@ func change(music_name_enum: Sounds) -> void:
 		
 		create_tween().tween_property(_current_music,"volume_db",-50,fade_time)
 		await get_tree().create_timer(fade_time).timeout
+		
 		_current_music.stop()
 		
+
 	next_music.volume_db = 0
 	
 	next_music.play()
@@ -107,16 +109,17 @@ func change(music_name_enum: Sounds) -> void:
 
 
 ## Stops a player by its @onready name.
-func stop(sound_name_enum: Sounds) -> void:
-	var sound_name = Sounds.find_key(sound_name_enum)
-	var player : AudioStreamPlayer= _get_player(sound_name)
+func stop(player: AudioStreamPlayer) -> void:
+	#var player : AudioStreamPlayer= _get_player(sound_name)
+	#
+	create_tween().tween_property(player,"volume_db",-50,fade_time)
+	await get_tree().create_timer(fade_time).timeout
+	
 	player.stop()
-	print("stopstop")
 	if player == _current_music:
 		_current_music = null
 
 
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	assert(_players.has(sound_name), "Unknown sound: %s" % sound_name)
-	print("playerplayer")
 	return _players[sound_name]
