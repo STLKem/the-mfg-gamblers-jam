@@ -171,7 +171,7 @@ func _on_cup_consumed_clear_pick() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_dialogue_active:
+	if _is_dialogue_active: 
 		return
 
 	if event.is_action_pressed("camera_angle_left"):

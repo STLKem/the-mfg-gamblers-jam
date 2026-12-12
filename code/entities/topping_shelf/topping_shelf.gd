@@ -11,6 +11,7 @@ const MAX_SPACING := 0.28
 enum Kind {TOPPING, INGREDIENT }
 
 @export var kind: Kind = Kind.TOPPING
+@export var time_period: GlobalConstants.TimePeriod = GlobalConstants.TimePeriod.SIXTY_S
 ## Usable board width along local X for fitting the full item row.
 @export var board_width: float = 1.4
 
@@ -22,22 +23,22 @@ func _ready() -> void:
 	_spawn_toppings()
 
 func _spawn_toppings() -> void:
-	var topping_ids := _item_ids()
-	var count := topping_ids.size()
+	var topping_ids: Array[String] = _item_ids()
+	var count: int = topping_ids.size()
 	if count <= 0:
 		return
 
 	# Fit the full list on the board; never truncate ingredients/toppings.
-	var spacing := MAX_SPACING
+	var spacing: float = MAX_SPACING
 	if count > 1:
 		var padded_width: float = board_width * 0.9
 		spacing = minf(MAX_SPACING, padded_width / float(count - 1))
 	var start_x: float = -spacing * float(count - 1) * 0.5
 	var as_ingredient: bool = kind == Kind.INGREDIENT
 
-	var slot := 0
+	var slot: int = 0
 	for topping in topping_ids:
-		var curr_topping := TOPPING_SCENE.instantiate() as ShelfTopping
+		var curr_topping: ShelfTopping = TOPPING_SCENE.instantiate()
 		curr_topping.id = topping
 		curr_topping.is_ingredient = as_ingredient
 		curr_topping.lock_drag_axis_x = as_ingredient
@@ -63,7 +64,6 @@ func _reassert_home(topping: ShelfTopping, local_pos: Vector3) -> void:
 	topping.snap_home()
 
 func _item_ids() -> Array[String]:
-	var period := GlobalConstants.CURRENT_TIME_PERIOD
 	if kind == Kind.INGREDIENT:
-		return CoffeeRecipe.ingredients_for(period)
-	return CoffeeRecipe.toppings_for(period)
+		return CoffeeRecipe.ingredients_for(time_period)
+	return CoffeeRecipe.toppings_for(time_period)
