@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func _spawn_toppings() -> void:
 	const SPACING := 0.28
-	var topping_ids := CoffeeRecipe.toppings_for(GlobalConstants.current_time_period)
+	var topping_ids := _item_ids()
 	# x of the first piece, so the whole row is centred on the board
 	var start_x := -SPACING * (topping_ids.size() - 1) * 0.5
 
