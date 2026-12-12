@@ -27,15 +27,6 @@ func set_home_local(local_pos: Vector3) -> void:
 	_home_set = true
 
 
-func set_home(not_transform: Transform3D) -> void:
-	# Kept for callers; store as local if parented.
-	if get_parent() is Node3D:
-		home_local = (get_parent() as Node3D).to_local(not_transform.origin)
-	else:
-		home_local = not_transform.origin
-	_home_set = true
-
-
 func snap_home() -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
