@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cds7pkmbun3v1"
-path="res://.godot/imported/placeholder_markdown_cross.png-dcaa887b6b27d1c67318ab289b86cd9b.ctex"
+uid="uid://bc5b05sjstxnp"
+path="res://.godot/imported/team_logo.png-44fcc972632e1ea53a885067cc33d6d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder_markdown_cross.png"
-dest_files=["res://.godot/imported/placeholder_markdown_cross.png-dcaa887b6b27d1c67318ab289b86cd9b.ctex"]
+source_file="res://assets/2D/team_logo.png"
+dest_files=["res://.godot/imported/team_logo.png-44fcc972632e1ea53a885067cc33d6d7.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
