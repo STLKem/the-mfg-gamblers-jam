@@ -22,7 +22,8 @@ func _ready() -> void:
 	gameLogo.pivot_offset = gameLogo.size / 2
 	gameLogo.position -= gameLogo.size / 2 * (1.0 - baseScale.x)
 	breathing_tween()
-
+	
+	AudioManager.play(AudioManager.Sounds.main_menu)
 
 	$startButton.pressed.connect(_start_pressed)
 	$optionsButton.pressed.connect(_options_pressed)

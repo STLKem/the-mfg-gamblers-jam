@@ -1,11 +1,14 @@
 extends Node
 
+
 ## Named players — add a new @onready + entry in `_players` when you add a sound node.
 @onready var hit: AudioStreamPlayer = $Hit
 @onready var spider_song: AudioStreamPlayer = $SpiderSong
 @onready var uke_song: AudioStreamPlayer = $UkeSong
 
 @onready var main_menu : AudioStreamPlayer = $MainMenu
+@onready var background: AudioStreamPlayer = $BackgroundMusic
+
 @onready var gpt: AudioStreamPlayer = $"60sGpt"
 @onready var virgil: AudioStreamPlayer = $"60sVirgil"
 #@onready var gpt: AudioStreamPlayer = $"60sGpt"
@@ -14,6 +17,11 @@ extends Node
 @onready var gromuthar: AudioStreamPlayer = $"RaypunkGromuthar"
 @onready var katrina: AudioStreamPlayer = $"RaypunkKatrina"
 #@onready var gpt: AudioStreamPlayer = $"60sGpt"
+
+
+
+@onready var virgil_voice: AudioStreamPlayer = $SfxVirgil
+@onready var vivi_voice: AudioStreamPlayer = $SfxVivi
 
 
 @onready var pencil_writing: AudioStreamPlayer = $PencilWriting
@@ -27,7 +35,7 @@ extends Node
 @onready var tableware: Node = $Tableware
 @onready var coffee_bag: Node = $CoffeeBag
 
-
+var time: float = 0.0
 var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
 @export var fade_time: float = .5
@@ -48,7 +56,10 @@ enum Sounds {pencil_writing,
 		leonard,
 		gromuthar,
 		katrina,
-		main_menu
+		main_menu,
+		virgil_voice,
+		vivi_voice,
+		background
 		}
 
 
@@ -73,6 +84,9 @@ func _ready() -> void:
 		"gromuthar": gromuthar,
 		"katrina": katrina,
 		"main_menu": main_menu,
+		"vivi_voice": vivi_voice,
+		"virgil_voice": virgil_voice,
+		"background": background
 	}
 	
 
@@ -81,11 +95,28 @@ func _ready() -> void:
 func play(sound_name_enum: Sounds) -> void:
 	var sound_name= Sounds.find_key(sound_name_enum)
 	var player : AudioStreamPlayer= _get_player(sound_name)
-	if player.bus == &"Music":
-		change(sound_name_enum)
+	if _current_music == player:
 		return
+	if player.bus == &"Music" and _current_music != null:
+		if _current_music.bus == &"Music":
+			change(sound_name_enum)
+			return
 	player.play()
-	_current_music = player
+	if player.bus == &"Music":
+		_current_music = player
+
+
+func play_in_pos(sound_name_enum:Sounds,sound_marker:Marker3D):
+	var sound_name= Sounds.find_key(sound_name_enum)
+	var player : AudioStreamPlayer= _get_player(sound_name)
+	
+	var player_3d = AudioStreamPlayer3D.new()
+	add_child(player_3d)
+	
+	player_3d.global_position = sound_marker.global_position
+	player_3d.stream = player.stream
+	player_3d.play()
+	player_3d.connect("finished", func(): player_3d.queue_free())
 
 ## Stops the current music (if any) and starts another music player by name.
 func change(music_name_enum: Sounds) -> void:
@@ -95,13 +126,13 @@ func change(music_name_enum: Sounds) -> void:
 	assert(next_music.bus == &"Music", "change() expects a Music bus player: %s" % music_name)
 	if _current_music != null and _current_music.playing and _current_music != next_music:
 		
-		create_tween().tween_property(_current_music,"volume_db",-50,fade_time)
+		create_tween().tween_property(_current_music,"volume_linear",0,fade_time)
 		await get_tree().create_timer(fade_time).timeout
 		
 		_current_music.stop()
 		
 
-	next_music.volume_db = 0
+	next_music.volume_linear = 1.0
 	
 	next_music.play()
 	
@@ -123,3 +154,10 @@ func stop(player: AudioStreamPlayer) -> void:
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	assert(_players.has(sound_name), "Unknown sound: %s" % sound_name)
 	return _players[sound_name]
+
+
+func pause(music_name_enum: Sounds):
+		var music_name = Sounds.find_key(music_name_enum)
+		time = music_name.get_playback_position()
+		music_name.stop()
+		
