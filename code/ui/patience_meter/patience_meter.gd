@@ -4,6 +4,8 @@ extends CanvasLayer
 @onready var _bar: ProgressBar = $Root/VBox/PatienceBar
 @onready var _label: Label = $Root/VBox/Label
 
+var _in_dialogue: bool = false
+
 
 func _ready() -> void:
 	_bar.min_value = 0.0
@@ -15,6 +17,8 @@ func _ready() -> void:
 	GlobalSignals.order_placed.connect(_on_order_placed)
 	GlobalSignals.order_resolved.connect(_on_order_resolved)
 	GlobalSignals.order_timed_out.connect(_on_order_timed_out)
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 
 
 func _on_patience_updated(ratio: float) -> void:
@@ -38,6 +42,16 @@ func _on_order_timed_out() -> void:
 	_update_visibility()
 
 
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	_in_dialogue = true
+	_update_visibility()
+
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	_in_dialogue = false
+	_update_visibility()
+
+
 func _update_visibility() -> void:
 	var has_order := OrderManager.has_active_order()
-	_root.visible = has_order and _bar.value > 0.0
+	_root.visible = has_order and _bar.value > 0.0 and not _in_dialogue
