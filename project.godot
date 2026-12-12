@@ -31,6 +31,11 @@ OrderManager="*uid://bg7fp5n8lpr1j"
 
 runtime/balloon_path="uid://4sbo1g7pdgq7"
 
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+
 [dotnet]
 
 project/assembly_name="EnterTeamName"

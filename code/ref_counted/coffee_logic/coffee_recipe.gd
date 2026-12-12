@@ -70,21 +70,6 @@ const TOPPINGS: Dictionary[GlobalConstants.TimePeriod, Array] = {
 ## CONST REFERENCE DICTS
 ############################################################################
 
-## Spoken forms for ids that don't read naturally. Anything else uses its id.
-const SPOKEN_NAMES: Dictionary[String, String] = {
-	"room": "room temperature",
-	"philippe_hot_water": "Philippe hot water",
-	"sulfuric_acid": "sulfuric acid",
-	"motor_oil": "motor oil",
-	"uranium_powder": "uranium powder",
-	"anti_matter": "anti-matter",
-	"classified_meat": "classified meat",
-	"pure_caffeine": "pure caffeine",
-	"literal_fire": "literal fire",
-	"human_eyes": "human eyes",
-	"space_time_fabric": "space-time fabric",
-}
-
 const COLORS: Dictionary[String, Color] = {
 	"caramel": Color(0.78, 0.48, 0.16),
 	"chocolate": Color(0.35, 0.18, 0.08),
@@ -137,19 +122,6 @@ func get_topping() -> String:
 
 func get_ingredients() -> Array[String]:
 	return _ingredients.duplicate()
-
-
-func is_valid() -> bool:
-	#if _topping.is_empty():
-	#	return false
-	#if _ingredients.is_empty():
-	#	return false
-	var seen: Dictionary = {}
-	for item in _ingredients:
-		if seen.has(item):
-			return false
-		seen[item] = true
-	return true
 
 
 # Display/debug key only — not used for order matching.
@@ -235,9 +207,6 @@ func _ingredients_match(other: Array[String]) -> bool:
 			return false
 	return true
 
-
-static func _spoken(id: String) -> String:
-	return SPOKEN_NAMES.get(id, id.replace("_", " "))
 
 static func color_of(id: String) -> Color:
 	return COLORS.get(id, Color(0.5, 0.5, 0.5))

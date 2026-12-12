@@ -264,10 +264,6 @@ func clear_pick() -> void:
 	_drag_from_cup_slot = false
 
 
-func get_picked_item() -> PickableItem:
-	return _picked_item
-
-
 func _apply_angle(angle: Angle) -> void:
 	var target_marker := _get_marker(angle)
 	if target_marker == null:
@@ -530,12 +526,6 @@ func _advance_until_blocked(start: Vector3, step: Vector3, item: PickableItem) -
 			break
 		furthest_free_pos = test_pos
 	return furthest_free_pos
-
-
-func _xz_dist_sq(a: Vector3, b: Vector3) -> float:
-	var dx := a.x - b.x
-	var dz := a.z - b.z
-	return dx * dx + dz * dz
 
 
 func _machine_exclude_rids() -> Array[RID]:
