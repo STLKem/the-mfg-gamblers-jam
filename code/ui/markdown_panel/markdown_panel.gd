@@ -31,9 +31,11 @@ var button_array: Array[Button] = []
 func _ready() -> void:
 	self.name_label.text = self.text
 	
-	for button in self.button_container.get_children():
-		button.state_changed = state_changed
-		self.button_array.append(button)
+	for row in self.button_container.get_children():
+		for child in row.get_children():
+			if child is Button:
+				child.state_changed = state_changed
+				self.button_array.append(child)
 
 ## returns the text of given label
 func get_label() -> String:
@@ -49,13 +51,15 @@ func set_day(value: int) -> void:
 	if value > 0:
 		self.current_day = value
 
-## sets given array of size 4 as labels for each button
+## sets given array of size 4 as labels for each button row
 func set_button_labels(values: Array[String]) -> void:
-	if len(values) != len(self.button_array):
+	var rows := self.button_container.get_children()
+	if len(values) != len(rows):
 		return
 	
-	for i in range(len(self.button_array)):
-		self.button_array.get(i).set_label(values.get(i))
+	for i in range(len(rows)):
+		var row_label: Label = rows[i].get_node("Label")
+		row_label.text = values[i]
 
 func _on_state_changed() -> void:
 	var have_state = 0

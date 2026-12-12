@@ -3,7 +3,8 @@ extends Node3D
 
 const QUEUE_SIZE := 4
 
-@export var npc_resources: Array[NPCResource] = []
+@export var npc_resources_sixty_s: Array[NPCResource] = []
+@export var npc_resources_future: Array[NPCResource] = []
 @export var npc_scene: PackedScene = preload("res://code/entities/customer_npc/customer_npc.tscn")
 
 @onready var _marker_1: Marker3D = $NpcMarker1
@@ -16,6 +17,7 @@ var _markers: Array[Marker3D] = []
 
 
 func _ready() -> void:
+	GlobalConstants.current_npc_count = QUEUE_SIZE
 	_markers = [_marker_1, _marker_2, _marker_3, _marker_4]
 
 ## Used for making sure only first npc gets the coffee order.
@@ -29,7 +31,7 @@ func get_front_npc() -> CustomerNPC:
 func spawn_all_npcs() -> void:
 	clear_npcs()
 	
-	var picks: Array[NPCResource] = npc_resources.duplicate(true)
+	var picks: Array[NPCResource] = npc_resources_sixty_s.duplicate(true) if GlobalConstants.current_time_period == GlobalConstants.TimePeriod.SIXTY_S else npc_resources_future.duplicate(true)
 	picks.shuffle()
 	
 	if picks.is_empty():
@@ -66,6 +68,7 @@ func _on_npc_left(npc: CustomerNPC) -> void:
 	var idx := _queue.find(npc)
 	if idx >= 0:
 		_queue.remove_at(idx)
+		GlobalConstants.current_npc_count = _queue.size()
 	call_deferred("_advance_queue")
 
 
