@@ -41,6 +41,11 @@ const INGREDIENT_FUTURE: Array[String] = [
 	"blood",
 ]
 
+const INGREDIENTS: Dictionary[GlobalConstants.TimePeriod, Array] = {
+	GlobalConstants.TimePeriod.SIXTY_S: INGREDIENT_60S,
+	GlobalConstants.TimePeriod.FUTURE: INGREDIENT_FUTURE
+}
+
 const TOPPING_60S: Array[String] = [
 	"cinnamon",
 	"marshmallow",
@@ -56,6 +61,10 @@ const TOPPING_FUTURE: Array[String] = [
 	"space_time_fabric",
 ]
 
+const TOPPINGS: Dictionary[GlobalConstants.TimePeriod, Array] = {
+	GlobalConstants.TimePeriod.SIXTY_S: TOPPING_60S,
+	GlobalConstants.TimePeriod.FUTURE: TOPPING_FUTURE,
+}
 
 ############################################################################
 ## CONST REFERENCE DICTS
@@ -183,23 +192,18 @@ static func recipe_from_parts(
 
 
 static func ingredients_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
-	if time_period == GlobalConstants.TimePeriod.FUTURE:
-		return INGREDIENT_FUTURE.duplicate()
-	return INGREDIENT_60S.duplicate()
+	return INGREDIENTS.get(time_period)
 
 
 static func toppings_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
-	if time_period == GlobalConstants.TimePeriod.FUTURE:
-		return TOPPING_FUTURE.duplicate()
-	return TOPPING_60S.duplicate()
+	return TOPPINGS.get(time_period)
 
 
 # Random recipe from shared TEMP/BASE + era-specific topping/ingredients.
-static func gen_random_recipe() -> CoffeeRecipe:
-	var time_period := GlobalConstants.CURRENT_TIME_PERIOD
-	var toppings := toppings_for(time_period)
-	var ingredients := ingredients_for(time_period)
-	var count := 3 if time_period == GlobalConstants.TimePeriod.FUTURE else 2
+static func gen_random_recipe(time_period: GlobalConstants.TimePeriod) -> CoffeeRecipe:
+	var toppings: Array[String] = toppings_for(time_period)
+	var ingredients: Array[String] = ingredients_for(time_period)
+	var count: int = 3 if time_period == GlobalConstants.TimePeriod.FUTURE else 2
 	return CoffeeRecipe.new(
 		TEMP.pick_random(),
 		BASE.pick_random(),
