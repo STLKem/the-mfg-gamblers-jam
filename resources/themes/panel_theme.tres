@@ -1,0 +1,19 @@
+[gd_resource type="Theme" format=3 uid="uid://cgho65fatob67"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t8f1j"]
+bg_color = Color(0.17254902, 0.11764706, 0.08627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_suvio"]
+bg_color = Color(0.17254902, 0.11764706, 0.08627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxFlat_t8f1j")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_suvio")

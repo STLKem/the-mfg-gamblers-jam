@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b6dxmefms4o25"
+path="res://.godot/imported/vivienne.dialogue-458924ec7dd47a879ffc734aaad5e5c5.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/vivi_dialogue/vivienne.dialogue"
+dest_files=["res://.godot/imported/vivienne.dialogue-458924ec7dd47a879ffc734aaad5e5c5.tres"]
+
+[params]
+
+defaults=true
