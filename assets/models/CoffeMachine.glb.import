@@ -44,8 +44,8 @@ _subresources={
 "materials": {
 "MaterialFood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/MatFood.tres",
-"use_external/path": "uid://c3xio082tj7qu"
+"use_external/fallback_path": "res://assets/Material/MatFoodAlpha.tres",
+"use_external/path": "uid://dte40gqw2gg0s"
 }
 },
 "meshes": {

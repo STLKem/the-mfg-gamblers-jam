@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://da2v6isec68on"
+uid="uid://h8h5livodacl"
 path="res://.godot/imported/SceneRay.glb-bfc298044d5ec0afef35ca5fe8b31826.scn"
 
 [deps]
@@ -43,6 +43,11 @@ materials/extract_path=""
 _subresources={
 "materials": {
 "Material60": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/Mat60s.tres",
+"use_external/path": "uid://c7abwm3sqpspr"
+},
+"MaterialRay": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/Material/Mat60s.tres",
 "use_external/path": "uid://c7abwm3sqpspr"

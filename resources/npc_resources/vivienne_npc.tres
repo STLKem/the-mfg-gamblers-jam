@@ -8,5 +8,7 @@
 script = ExtResource("1_script")
 display_name = "Vivienne"
 dialogue_resource = ExtResource("2_dialogue")
+coffee_options = Array[String](["hot-latte-caramel", "hot-latte-cinnamon", "hot-latte-vanilla"])
 sprite = ExtResource("3_sprite")
+patience_seconds = null
 order_speech_style = 4

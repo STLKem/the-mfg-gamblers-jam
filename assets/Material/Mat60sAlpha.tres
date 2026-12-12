@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dln0q0sgbjww8"]
+
+[ext_resource type="Shader" uid="uid://4a82lcd3tofv" path="res://assets/Shader/Shader.tres" id="1_qckan"]
+[ext_resource type="Texture2D" uid="uid://chcspa6d574qw" path="res://assets/Texture/TexPaletteMain.png" id="2_obc0r"]
+[ext_resource type="Texture2D" uid="uid://cd70ha41r50x5" path="res://assets/Texture/TexData.png" id="3_180gx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qckan")
+shader_parameter/Colour = ExtResource("2_obc0r")
+shader_parameter/Data = ExtResource("3_180gx")
+shader_parameter/EmissionStrenght = 1.0

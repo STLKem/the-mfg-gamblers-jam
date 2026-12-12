@@ -6,13 +6,19 @@
 [ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Shader/docklands_01_4k.hdr" id="4_uxg1x"]
 [ext_resource type="PackedScene" uid="uid://c7b47m4247k8n" path="res://assets/models/TopEyes.glb" id="5_5vcri"]
 [ext_resource type="PackedScene" uid="uid://bul7475a1vqu2" path="res://assets/models/TrayGear.glb" id="6_qqhig"]
-[ext_resource type="PackedScene" uid="uid://bnkuyxbcu6kbl" path="res://assets/models/SceneRay.glb" id="7_htacx"]
 [ext_resource type="PackedScene" uid="uid://6q5mrclejc2c" path="res://assets/models/TvRay.glb" id="8_b01de"]
+[ext_resource type="PackedScene" uid="uid://cf3ah12sx74jg" path="res://assets/models/TopTentacle.glb" id="8_te2fn"]
+[ext_resource type="PackedScene" uid="uid://bqcql7xlmujll" path="res://assets/models/TopSPFrabric.glb" id="9_pjw4w"]
+[ext_resource type="PackedScene" uid="uid://cg4ev2j3ql312" path="res://assets/models/TrayEyes.glb" id="10_njkou"]
+[ext_resource type="PackedScene" uid="uid://debcfbrtuei8" path="res://assets/models/TraySPFrabric.glb" id="11_ytdhy"]
+[ext_resource type="PackedScene" uid="uid://cyr7vq84yihyu" path="res://assets/models/TrayTentacle.glb" id="12_jl8kp"]
+[ext_resource type="PackedScene" uid="uid://dw5e0nxrxfbvs" path="res://assets/models/TopGear.glb" id="13_uxg1x"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="17_oa035"]
 [ext_resource type="PackedScene" uid="uid://blr4d4dyv4m3y" path="res://code/entities/order_board/order_board.tscn" id="18_2bwpt"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="19_xaxft"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="20_ay267"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="21_hhscf"]
+[ext_resource type="PackedScene" uid="uid://h8h5livodacl" path="res://SceneRay.glb" id="21_ikbvi"]
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="22_r4oi7"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="23_cri3p"]
 
@@ -137,93 +143,86 @@ process_material = SubResource("ParticleProcessMaterial_netv3")
 draw_pass_1 = SubResource("QuadMesh_24kb3")
 
 [node name="Light" type="Node3D" parent="." unique_id=86664299]
-visible = false
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=1483416121]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.7057458, 2.2095487, -2.7088513)
-light_size = 1.0
-light_bake_mode = 1
-shadow_enabled = true
-spot_range = 1.768
-spot_attenuation = 0.87
-
-[node name="SpotLight3D5" type="SpotLight3D" parent="Light" unique_id=1491520395]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.2030038, 3.7594898, 0.37769425)
-light_energy = 2.0
-light_size = 1.0
-light_bake_mode = 1
-shadow_enabled = true
-spot_attenuation = 1.45
-
-[node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=1448177742]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2381276, 2.2095487, -2.7088513)
-light_size = 1.0
-shadow_enabled = true
-spot_range = 1.8
-spot_attenuation = 1.45
-
-[node name="SpotLight3D3" type="SpotLight3D" parent="Light" unique_id=380943884]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.6105466, 2.2095487, -2.7088513)
-light_size = 1.0
-light_bake_mode = 1
-shadow_enabled = true
-spot_range = 1.6
-spot_attenuation = 1.45
-
-[node name="SpotLight3D4" type="SpotLight3D" parent="Light" unique_id=1436381469]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -4.534884, 2.2095487, -2.7088513)
-light_energy = 0.6
-light_size = 1.0
-light_bake_mode = 1
-shadow_enabled = true
-spot_attenuation = 1.45
-
-[node name="OmniLight3D3" type="OmniLight3D" parent="Light" unique_id=960939235]
-transform = Transform3D(0.9999646, 0.008423795, 0, -0.008423795, 0.9999646, 0, 0, 0, 1, -9.153825, 1.4287653, -2.3443334)
-omni_range = 7.254
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=2097760599]
-transform = Transform3D(0.9999911, 0.0042119315, 0, -0.0042119315, 0.9999911, 0, 0, 0, 1, 4.0753484, 1.4612536, -4.0298734)
-
-[node name="AreaLight3D3" type="AreaLight3D" parent="Light" unique_id=1839418490]
-transform = Transform3D(1.1920929e-07, 0, -1, 0, 1, 0, 1, 0, 1.1920929e-07, 4.716, 3.746, -6.105)
-light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
-light_energy = 6.0
-light_specular = 4.308
-shadow_enabled = true
-area_size = Vector2(22.731087, 4)
-
-[node name="AreaLight3D" type="AreaLight3D" parent="Light" unique_id=1180172661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.625, 3.746, -5.069)
-light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
-light_energy = 7.0
-light_specular = 6.0
-shadow_enabled = true
-area_size = Vector2(22.731087, 4)
-
-[node name="AreaLight3D2" type="AreaLight3D" parent="Light" unique_id=963278749]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.625, 3.746, 2.403)
-light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
-light_energy = 11.0
-shadow_enabled = true
-area_attenuation = 0.808
-area_size = Vector2(22.731087, 4)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Light" unique_id=910874633]
 environment = SubResource("Environment_7x47x")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Light" unique_id=1136377689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16638124, 0.95361245, -14.295582)
+light_color = Color(1.788, 0, 0.085, 1)
+light_energy = 5.0
+omni_range = 0.55
+omni_attenuation = 1.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=1725588884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.783555, 0.9768062, -10.482977)
+light_color = Color(1.788, 0, 0.085, 1)
+light_energy = 5.0
+omni_range = 0.55
+omni_attenuation = 1.5
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=1183089680]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.7925491, 3.9827547, -10.504976)
+spot_range = 4.629
+spot_attenuation = -0.9
+spot_angle = 35.40987
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="Light" unique_id=1723232555]
+transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, -3.7925491, 3.753199, -10.504976)
+spot_range = 4.629
+spot_attenuation = 1.88
+spot_angle = 56.13
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="Light" unique_id=1624292019]
+transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, 0.14956379, 3.7531984, -14.308652)
+spot_range = 4.629
+spot_attenuation = 1.88
+spot_angle = 56.13
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="Light" unique_id=733587590]
+transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, 4.4551477, 3.7531984, -7.55618)
+spot_range = 3.642
+spot_attenuation = 1.43
+spot_angle = 56.13
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=442808000]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.1536274, 3.9827545, -14.322623)
+spot_range = 4.629
+spot_attenuation = -0.9
+spot_angle = 35.40987
+
+[node name="SpotLight3D6" type="SpotLight3D" parent="Light" unique_id=286131989]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 4.4808497, 3.4904432, -7.5588226)
+spot_range = 5.014
+spot_attenuation = -0.85
+spot_angle = 35.40987
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1603063468]
 transform = Transform3D(-0.15031557, 0.69907224, -0.69907314, -4.775841e-09, 0.70710725, 0.70710635, 0.9886381, 0.10628908, -0.10628922, 0.14516187, 6, -1.9639325)
 visible = false
 shadow_enabled = true
 
-[node name="TopEyes" parent="." unique_id=1341749268 instance=ExtResource("5_5vcri")]
+[node name="Node3D" type="Node3D" parent="." unique_id=967232400]
 
-[node name="TrayGear" parent="." unique_id=1359774224 instance=ExtResource("6_qqhig")]
+[node name="TopEyes" parent="Node3D" unique_id=1341749268 instance=ExtResource("5_5vcri")]
 
-[node name="SceneRay" parent="." unique_id=1597694094 instance=ExtResource("7_htacx")]
+[node name="TrayGear" parent="Node3D" unique_id=1359774224 instance=ExtResource("6_qqhig")]
 
-[node name="TvRay" parent="." unique_id=1698058800 instance=ExtResource("8_b01de")]
+[node name="TvRay" parent="Node3D" unique_id=1698058800 instance=ExtResource("8_b01de")]
+
+[node name="TopTentacle" parent="Node3D" unique_id=301627895 instance=ExtResource("8_te2fn")]
+
+[node name="TopSPFrabric" parent="Node3D" unique_id=1023851279 instance=ExtResource("9_pjw4w")]
+
+[node name="TrayEyes" parent="Node3D" unique_id=1086136222 instance=ExtResource("10_njkou")]
+
+[node name="TraySPFrabric" parent="Node3D" unique_id=300808389 instance=ExtResource("11_ytdhy")]
+
+[node name="TrayTentacle" parent="Node3D" unique_id=485555270 instance=ExtResource("12_jl8kp")]
+
+[node name="SceneRay" parent="Node3D" unique_id=1107313476 instance=ExtResource("21_ikbvi")]
+
+[node name="TopGear" parent="Node3D" unique_id=1731631745 instance=ExtResource("13_uxg1x")]
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=203367443]
 visible = false
@@ -259,8 +258,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MachineCounter/StaticBody3D" unique_id=267874216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
 shape = SubResource("BoxShape3D_ibpeh")
-
-[node name="Node3D" type="Node3D" parent="." unique_id=967232400]
 
 [node name="NpcManager" parent="." unique_id=946040735 instance=ExtResource("17_oa035")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -3.2159016)
@@ -345,4 +342,5 @@ shape = SubResource("BoxShape3D_m8gyt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
 shape = SubResource("BoxShape3D_m6ex5")
 
+[editable path="Node3D/TrayGear"]
 [editable path="NpcManager"]
