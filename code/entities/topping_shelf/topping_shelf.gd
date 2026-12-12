@@ -2,20 +2,21 @@ class_name ToppingShelf
 extends Node3D
 
 const TOPPING_SCENE := preload("res://code/entities/items/pickable_items/shelf_topping.tscn")
-const TOPPING_IDS: Array[String] = CoffeeRecipe.TOPPING
 
 
 func _ready() -> void:
 	_spawn_toppings()
 
 
+
 func _spawn_toppings() -> void:
 	const SPACING := 0.28
+	var topping_ids := CoffeeRecipe.toppings_for(GlobalConstants.current_time_period)
 	# x of the first piece, so the whole row is centred on the board
-	var start_x := -SPACING * (TOPPING_IDS.size() - 1) * 0.5
+	var start_x := -SPACING * (topping_ids.size() - 1) * 0.5
 
 	var slot := 0
-	for topping in TOPPING_IDS:
+	for topping in topping_ids:
 		var curr_topping := TOPPING_SCENE.instantiate() as ShelfTopping
 		curr_topping.id = topping
 		add_child(curr_topping)
