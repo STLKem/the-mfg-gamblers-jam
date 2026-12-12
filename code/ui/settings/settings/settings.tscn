@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mjejvqd8ox7q" path="res://code/ui/settings/settings/settings.gd" id="1_v6aof"]
 [ext_resource type="Script" uid="uid://lsght2jbqbu6" path="res://code/ui/settings/categories/categories_expand.gd" id="2_ih54q"]
 [ext_resource type="PackedScene" uid="uid://d07fm7x8bmhhr" path="res://code/ui/settings/slider/slider.tscn" id="2_xnrao"]
+[ext_resource type="Script" uid="uid://d3dlt3n7d58f5" path="res://code/ui/settings/categories/sound_category.gd" id="3_51i0l"]
 [ext_resource type="PackedScene" uid="uid://ml41eq4efucp" path="res://code/ui/settings/check_box/check_box.tscn" id="4_7otjp"]
 [ext_resource type="Script" uid="uid://c28itxcrakgq7" path="res://code/ui/settings/categories/graphics_category.gd" id="4_o7kvl"]
 [ext_resource type="PackedScene" uid="uid://x5bneuxh4x13" path="res://code/ui/settings/value_box/value_box.tscn" id="5_oi0v7"]
@@ -82,27 +83,19 @@ offset_top = -20.0
 offset_right = 40.0
 offset_bottom = 20.0
 grow_vertical = 2
+script = ExtResource("3_51i0l")
 
 [node name="Slider" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=867603506 instance=ExtResource("2_xnrao")]
 layout_mode = 2
-setting_name = "master volume"
-max_value = 100
-step = 1
-value = 50
+setting_name = "Master volume"
 
 [node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("2_xnrao")]
 layout_mode = 2
-setting_name = "music volume"
-max_value = 100
-step = 1
-value = 50
+setting_name = "Music volume"
 
 [node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("2_xnrao")]
 layout_mode = 2
-setting_name = "effetcs volume"
-max_value = 100
-step = 1
-value = 50
+setting_name = "SFX volume"
 
 [node name="GraphicsCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1724430107]
 visible = false

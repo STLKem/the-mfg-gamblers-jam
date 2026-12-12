@@ -1,5 +1,6 @@
 extends Node
 
+
 ## Named players — add a new @onready + entry in `_players` when you add a sound node.
 @onready var hit: AudioStreamPlayer = $Hit
 @onready var spider_song: AudioStreamPlayer = $SpiderSong
@@ -81,6 +82,8 @@ func _ready() -> void:
 func play(sound_name_enum: Sounds) -> void:
 	var sound_name= Sounds.find_key(sound_name_enum)
 	var player : AudioStreamPlayer= _get_player(sound_name)
+	if _current_music == player:
+		return
 	if player.bus == &"Music":
 		change(sound_name_enum)
 		return
@@ -95,13 +98,13 @@ func change(music_name_enum: Sounds) -> void:
 	assert(next_music.bus == &"Music", "change() expects a Music bus player: %s" % music_name)
 	if _current_music != null and _current_music.playing and _current_music != next_music:
 		
-		create_tween().tween_property(_current_music,"volume_db",-50,fade_time)
+		create_tween().tween_property(_current_music,"volume_linear",0,fade_time)
 		await get_tree().create_timer(fade_time).timeout
 		
 		_current_music.stop()
 		
 
-	next_music.volume_db = 0
+	next_music.volume_linear = 1.0
 	
 	next_music.play()
 	
@@ -112,7 +115,7 @@ func change(music_name_enum: Sounds) -> void:
 func stop(player: AudioStreamPlayer) -> void:
 	#var player : AudioStreamPlayer= _get_player(sound_name)
 	#
-	create_tween().tween_property(player,"volume_db",-50,fade_time)
+	create_tween().tween_property(player,"volume_linear",0,fade_time)
 	await get_tree().create_timer(fade_time).timeout
 	
 	player.stop()
