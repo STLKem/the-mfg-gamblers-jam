@@ -300,7 +300,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=1533264689]
-transform = Transform3D(-3.2689844e-08, 0.66386074, -0.7478563, 2.9018281e-08, 0.7478562, 0.6638608, 1.0000001, -8.6217456e-16, -4.3711395e-08, 2.0441284, 2.1232, 1.3672372)
+transform = Transform3D(-3.2689844e-08, 0.66386074, -0.7478563, 2.9018281e-08, 0.7478562, 0.6638608, 1.0000001, -8.6217456e-16, -4.3711395e-08, 0.25240207, 1.6291842, 0.65004754)
 gizmo_extents = 0.35
 
 [node name="CameraMovement" parent="." unique_id=1784598892 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_jke05")]
