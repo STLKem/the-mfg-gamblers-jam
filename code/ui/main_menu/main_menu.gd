@@ -6,6 +6,11 @@ extends Control
 @onready var background = $parallaxBG
 @onready var gameLogo = $gameLogo
 
+signal start_button_pressed
+signal settings_button_pressed
+signal credits_button_pressed
+
+
 var baseScale: Vector2
 var originalPosition: Vector2
 # Called when the node enters the scene tree for the first time.
@@ -15,6 +20,12 @@ func _ready() -> void:
 	gameLogo.pivot_offset = gameLogo.size / 2
 	gameLogo.position -= gameLogo.size / 2 * (1.0 - baseScale.x)
 	breathing_tween()
+
+
+	$startButton.pressed.connect(_start_pressed)
+	$optionsButton.pressed.connect(_options_pressed)
+	$creditsButton.pressed.connect(_credits_pressed)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -38,13 +49,15 @@ func breathing_tween():
 	tween.tween_property(gameLogo, "scale", peak, 1.0)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-func _start_button_pressed() -> void:
-	print("Start button pressed")
+func _start_pressed() -> void:
+	print("start pressed")
+	start_button_pressed.emit()
+
+func _options_pressed() -> void:
+	print("options pressed")
+	settings_button_pressed.emit()
 
 
-func _options_button_pressed() -> void:
-	print("Options button pressed")
-
-
-func _credits_button_pressed() -> void:
-	print("Credits button pressed")
+func _credits_pressed() -> void:
+	print("credits pressed")
+	credits_button_pressed.emit()
