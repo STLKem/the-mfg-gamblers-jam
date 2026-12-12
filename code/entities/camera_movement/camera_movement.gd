@@ -95,7 +95,7 @@ func _update_drag(delta: float) -> void:
 	if is_ingredient:
 		point = _get_mouse_point_on_x_plane(_drag_lock_x)
 	else:
-		point = _get_mouse_point_on_plane(_picked_item.global_position.y)
+		point = _get_mouse_point_on_plane(_picked_item.global_position.y + _grab_height)
 	if not (point is Vector3):
 		return
 	
