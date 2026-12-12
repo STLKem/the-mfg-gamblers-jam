@@ -102,6 +102,7 @@ func _on_timeloop_initiated() -> void:
 			current_day = 1
 			markdown_book.reset_states()
 			#TODO change to a new func to allow animation or smth
+			GlobalConstants.URRENT_TIME_PERIOD = GlobalConstants.TimePeriod.FUTURE
 			_start_next_scene()
 		current_day += 1
 		await screen_fade.fade_out()

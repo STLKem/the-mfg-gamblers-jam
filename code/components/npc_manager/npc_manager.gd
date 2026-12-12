@@ -1,14 +1,14 @@
 class_name NPCManager
 extends Node3D
 
-@export var npc_resources_sixty_s: Array[NPCResource] = []
-@export var npc_resources_future: Array[NPCResource] = []
+@export var npc_resources: Array[NPCResource] = []
 @export var npc_scene: PackedScene = preload("res://code/entities/customer_npc/customer_npc.tscn")
 
 @onready var _marker_1: Marker3D = $NpcMarker1
 @onready var _marker_2: Marker3D = $NpcMarker2
 @onready var _marker_3: Marker3D = $NpcMarker3
 @onready var _marker_4: Marker3D = $NpcMarker4
+@onready var _cup_serve_zone: Area3D = $CupServeZone
 
 var _queue: Array[CustomerNPC] = []
 var _markers: Array[Marker3D] = []
@@ -21,6 +21,7 @@ func _ready() -> void:
 	assert(_marker_2 != null, "MARKER MUST NOT BE NULL")
 	assert(_marker_3 != null, "MARKER MUST NOT BE NULL")
 	assert(_marker_4 != null, "MARKER MUST NOT BE NULL")
+	_cup_serve_zone.body_entered.connect(_on_cup_serve_zone_body_entered)
 
 
 ## Used for making sure only first npc gets the coffee order.
@@ -30,11 +31,21 @@ func get_front_npc() -> CustomerNPC:
 	return _queue[0]
 
 
+func _on_cup_serve_zone_body_entered(body: Node3D) -> void:
+	if not (body is CoffeeCup):
+		return
+	var front := get_front_npc()
+	if front == null:
+		return
+	# try_serve_cup only succeeds when an order exists / cup has coffee.
+	front.try_serve_cup(body as CoffeeCup)
+
+
 ## Spawns up to 4 NPCs from npc_resources onto NpcMarker1..4 in shuffled order.
 func spawn_all_npcs() -> void:
 	clear_npcs()
 	
-	var picks: Array[NPCResource] = npc_resources_sixty_s.duplicate(true) if GlobalConstants.CURRENT_TIME_PERIOD == GlobalConstants.TimePeriod.SIXTY_S else npc_resources_future.duplicate(true)
+	var picks: Array[NPCResource] = npc_resources.duplicate(true)
 	picks.shuffle()
 	
 	if picks.is_empty():
