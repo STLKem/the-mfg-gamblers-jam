@@ -1,23 +1,26 @@
 extends Node
 
 #TODO possibly change this later to be more variable, used in game tree
-const markdown_key: Array[Array] = [[1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1, -1]]
+const MARKDOWN_KEY: Array[Array] = [[1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1, -1]]
 
-const npc_names_sixty_s: Array[String] = ["One", "Two", "Three", "Four"]
-const npc_names_future: Array[String] = ["Five", "Six", "Seven", "Eight"]
+const NPC_NAMES_SIXTY_S: Array[String] = ["Georgia", "Virgil", "Liza", "Vivienne"]
+const NPC_NAMES_FUTURE: Array[String] = ["Gemma & Nile", "Lady Diva Sabrina", "Gromuthar", "Phillipe"]
 
-const npc_features_sixty_s: Array[String] = ["They recently have come into a lot of money", "They work two jobs", "They participate in a local sports group", "They are single"]
-const npc_features_future: Array[String] = ["They have one younger brother ", "They currently own a pet", "They have a hidden tattoo", "They have lived “abroad”"]
+const NPC_FEATURES_SIXTY_S: Array[String] = ["They recently have come into a lot of money", "They work two jobs", "They participate in a local sports group", "They are single"]
+const NPC_FEATURES_FUTURE: Array[String] = ["They have one younger brother ", "They currently own a pet", "They have a hidden tattoo", "They have lived “abroad”"]
 
 enum TimePeriod {
 	SIXTY_S,
 	FUTURE,
 }
 
+# TODO this shouldn't be here, the scene must do everything that defines the time period
 ## Current world era. Change this to switch 60s / Future pools (orders, shelves, etc.).
-var current_time_period: TimePeriod = TimePeriod.SIXTY_S
+var CURRENT_TIME_PERIOD: TimePeriod = TimePeriod.FUTURE
 
-const player_group: String = "player"
+const PLAYER_GROUP: String = "player"
 const COFFEE_BUTTONS_GROUP: String = "coffee_machine_buttons"
 
-var current_npc_count: int = 4
+# use wisely as using too big number can lead to a crash (possibly this big number is 5)
+## maximum npcs that can be in queue at a world
+const MAX_NPC_AT_QUEUE: int = 4

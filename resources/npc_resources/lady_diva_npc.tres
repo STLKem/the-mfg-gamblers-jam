@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://cnpcladydiva1"]
+
+[ext_resource type="Script" uid="uid://c5lhxhopujbyj" path="res://resources/npc_resources/npc_resource.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cladydiva0001" path="res://resources/dialogue_resources/lady_diva_dialogue/lady_diva.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="3_sprite"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Lady Diva Sabrina"
+dialogue_resource = ExtResource("2_dialogue")
+sprite = ExtResource("3_sprite")
+patience_seconds = 35.0
+time_period = 1
+order_speech_style = 1

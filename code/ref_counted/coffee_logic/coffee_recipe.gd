@@ -1,6 +1,7 @@
 class_name CoffeeRecipe
 extends RefCounted
 
+@warning_ignore("standalone_expression")
 """
 NOTE: Display key format (to_key) is:
 	TEMP-BASE-TOPPING-INGREDIENT[-INGREDIENT...]
@@ -40,6 +41,11 @@ const INGREDIENT_FUTURE: Array[String] = [
 	"blood",
 ]
 
+const INGREDIENTS: Dictionary[GlobalConstants.TimePeriod, Array] = {
+	GlobalConstants.TimePeriod.SIXTY_S: INGREDIENT_60S,
+	GlobalConstants.TimePeriod.FUTURE: INGREDIENT_FUTURE
+}
+
 const TOPPING_60S: Array[String] = [
 	"cinnamon",
 	"marshmallow",
@@ -55,25 +61,14 @@ const TOPPING_FUTURE: Array[String] = [
 	"space_time_fabric",
 ]
 
+const TOPPINGS: Dictionary[GlobalConstants.TimePeriod, Array] = {
+	GlobalConstants.TimePeriod.SIXTY_S: TOPPING_60S,
+	GlobalConstants.TimePeriod.FUTURE: TOPPING_FUTURE,
+}
 
 ############################################################################
 ## CONST REFERENCE DICTS
 ############################################################################
-
-## Spoken forms for ids that don't read naturally. Anything else uses its id.
-const SPOKEN_NAMES: Dictionary[String, String] = {
-	"room": "room temperature",
-	"philippe_hot_water": "Philippe hot water",
-	"sulfuric_acid": "sulfuric acid",
-	"motor_oil": "motor oil",
-	"uranium_powder": "uranium powder",
-	"anti_matter": "anti-matter",
-	"classified_meat": "classified meat",
-	"pure_caffeine": "pure caffeine",
-	"literal_fire": "literal fire",
-	"human_eyes": "human eyes",
-	"space_time_fabric": "space-time fabric",
-}
 
 const COLORS: Dictionary[String, Color] = {
 	"caramel": Color(0.78, 0.48, 0.16),
@@ -129,19 +124,6 @@ func get_ingredients() -> Array[String]:
 	return _ingredients.duplicate()
 
 
-func is_valid() -> bool:
-	#if _topping.is_empty():
-	#	return false
-	#if _ingredients.is_empty():
-	#	return false
-	var seen: Dictionary = {}
-	for item in _ingredients:
-		if seen.has(item):
-			return false
-		seen[item] = true
-	return true
-
-
 # Display/debug key only — not used for order matching.
 func to_key() -> String:
 	if _temp.is_empty() or _base.is_empty():
@@ -168,19 +150,6 @@ func matches(other_recipe: CoffeeRecipe) -> bool:
 		return false
 	return _ingredients_match(other_recipe._ingredients)
 
-# TODO it seems this isn't necessary, might want to remove
-func to_speech() -> String:
-	var text := "%s %s" % [_spoken(_temp), _spoken(_base)]
-	if not _ingredients.is_empty():
-		var spoken_ingredients: PackedStringArray = []
-		for item in _ingredients:
-			spoken_ingredients.append(_spoken(item))
-		text += " with " + " and ".join(spoken_ingredients)
-	if not _topping.is_empty():
-		text += ", topped with " + _spoken(_topping)
-	return text
-
-
 ############################################################################
 ## STATIC FUNCS
 ############################################################################
@@ -195,23 +164,18 @@ static func recipe_from_parts(
 
 
 static func ingredients_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
-	if time_period == GlobalConstants.TimePeriod.FUTURE:
-		return INGREDIENT_FUTURE.duplicate()
-	return INGREDIENT_60S.duplicate()
+	return INGREDIENTS.get(time_period, INGREDIENT_60S)
 
 
 static func toppings_for(time_period: GlobalConstants.TimePeriod) -> Array[String]:
-	if time_period == GlobalConstants.TimePeriod.FUTURE:
-		return TOPPING_FUTURE.duplicate()
-	return TOPPING_60S.duplicate()
+	return TOPPINGS.get(time_period, TOPPING_60S)
 
 
 # Random recipe from shared TEMP/BASE + era-specific topping/ingredients.
-static func gen_random_recipe() -> CoffeeRecipe:
-	var time_period := GlobalConstants.current_time_period
-	var toppings := toppings_for(time_period)
-	var ingredients := ingredients_for(time_period)
-	var count := 3 if time_period == GlobalConstants.TimePeriod.FUTURE else 2
+static func gen_random_recipe(time_period: GlobalConstants.TimePeriod) -> CoffeeRecipe:
+	var toppings: Array[String] = toppings_for(time_period)
+	var ingredients: Array[String] = ingredients_for(time_period)
+	var count: int = 3 if time_period == GlobalConstants.TimePeriod.FUTURE else 2
 	return CoffeeRecipe.new(
 		TEMP.pick_random(),
 		BASE.pick_random(),
@@ -243,9 +207,6 @@ func _ingredients_match(other: Array[String]) -> bool:
 			return false
 	return true
 
-
-static func _spoken(id: String) -> String:
-	return SPOKEN_NAMES.get(id, id.replace("_", " "))
 
 static func color_of(id: String) -> Color:
 	return COLORS.get(id, Color(0.5, 0.5, 0.5))
