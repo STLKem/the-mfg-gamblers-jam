@@ -53,10 +53,13 @@ func breathing_tween():
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _start_pressed() -> void:
+	print("we pressed start or wtf")
 	start_button_pressed.emit()
 
 func _options_pressed() -> void:
+	print("we pressed options or wtf")
 	settings_button_pressed.emit()
 
 func _credits_pressed() -> void:
+	print("we pressed credits or wtf")
 	credits_button_pressed.emit()

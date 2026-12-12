@@ -24,12 +24,12 @@ buses/default_bus_layout="uid://dxvpecpmckcb8"
 GlobalConstants="*uid://b0x5bjp0ujwsd"
 GlobalSignals="*uid://v5q5mmcd6q7i"
 AudioManager="*uid://dikkqup258oya"
-DialogueManager="*uid://c3rodes2l3gxb"
 OrderManager="*uid://bg7fp5n8lpr1j"
+DialogueManager="*uid://c3rodes2l3gxb"
 
 [dialogue_manager]
 
-runtime/balloon_path="uid://4sbo1g7pdgq7"
+runtime/balloon_path="uid://b5uwxyv2rc5j2"
 
 [display]
 
@@ -350,7 +350,7 @@ skip_dialogue={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue", "res://resources/dialogue_resources/trial_npc_order.dialogue", "res://resources/dialogue_resources/gpt_npc_order.dialogue", "res://resources/dialogue_resources/virgil_npc_order.dialogue", "res://resources/dialogue_resources/liza_npc_order.dialogue", "res://resources/dialogue_resources/vivienne_npc_order.dialogue", "res://resources/dialogue_resources/georgia_dialogue/georgia.dialogue", "res://resources/dialogue_resources/liza_dialogue/liza.dialogue", "res://resources/dialogue_resources/virgil_dialogue/virgil.dialogue", "res://resources/dialogue_resources/vivi_dialogue/vivienne.dialogue", "res://resources/dialogue_resources/gemma_nile_dialogue/gemma_nile.dialogue", "res://resources/dialogue_resources/lady_diva_dialogue/lady_diva.dialogue", "res://resources/dialogue_resources/gromuthar_dialogue/gromuthar.dialogue", "res://resources/dialogue_resources/philippe_dialogue/philippe.dialogue")
+locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resources/test_dialogue_resource.dialogue", "res://resources/dialogue_resources/trial_npc_order.dialogue", "res://resources/dialogue_resources/gpt_npc_order.dialogue", "res://resources/dialogue_resources/virgil_npc_order.dialogue", "res://resources/dialogue_resources/liza_npc_order.dialogue", "res://resources/dialogue_resources/vivienne_npc_order.dialogue", "res://resources/dialogue_resources/georgia_dialogue/georgia.dialogue", "res://resources/dialogue_resources/liza_dialogue/liza.dialogue", "res://resources/dialogue_resources/virgil_dialogue/virgil.dialogue", "res://resources/dialogue_resources/vivi_dialogue/vivienne.dialogue", "res://resources/dialogue_resources/gemma_nile_dialogue/gemma_nile.dialogue", "res://resources/dialogue_resources/gromuthar_dialogue/gromuthar.dialogue", "res://resources/dialogue_resources/lady_diva_dialogue/lady_diva.dialogue", "res://resources/dialogue_resources/philippe_dialogue/philippe.dialogue")
 
 [layer_names]
 
@@ -365,3 +365,12 @@ locale/translations_pot_files=PackedStringArray("res://resources/dialogue_resour
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+lights_and_shadows/contact_shadow/enabled=true
+lights_and_shadows/contact_shadow/shadow_length=2
+lights_and_shadows/contact_shadow/surface_thickness=0.00999999999999999
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=5
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=5
+lights_and_shadows/multi_bounce_occlusion/enabled=true
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile=5
+global_illumination/voxel_gi/quality=1
