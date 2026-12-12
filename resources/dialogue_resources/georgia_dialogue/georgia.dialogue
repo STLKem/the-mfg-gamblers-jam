@@ -57,17 +57,14 @@ Georgia Petunia Tay-Tay: At least give me something about you first before I spi
  - Oh, er... sure.
 	=> branch_2F
 
-
-
 ~ branch_2A
 Player: I... Have not tried that! But it sounds [i]AMAZING[/i]?!
 Player: You probably have multiple jobs to afford all those fun drinks, yeah?
 Georgia Petunia Tay-Tay: Oh yes, of course, hun! [color=green][b]Gotta work as an influencer, gotta work as a makeup artist...[/b][/color] You know the grind, too?
  - Oh, do I ever...
-	Player: Oh, do I ever... (rev 1)
+	Player: Oh, do I ever...
  - Haha, yeah defintely!
-	Player: Haha, yeah defintely! (rev 1)
-# They work two jobs
+	Player: Haha, yeah defintely!
 => branch_final_rev_1
 
 ~ branch_2B
@@ -76,20 +73,18 @@ Player: You must have lots of money to afford those, I'm jealous! I have to work
 Georgia Petunia Tay-Tay: Oh I work hard, too! I just have some cushion.
 Georgia Petunia Tay-Tay: [color=green][b]My old man sat on some rusty coins and then hit the dust[/b][/color], you catch my meaning?
  - Not too sure what you mean *wink*
-	Player: Not too sure what you mean *wink* (rev 2)
+	Player: Not too sure what you mean *wink*
  - I do, I do...
-	Player: I do, I do... That's nice! (rev 2)
-# They recently have come into a lot of money
+	Player: I do, I do... That's nice!
 => branch_final_rev_2
 
 ~ branch_2C
 Player: That does sound like a nightmare! You know that you're worth more than a few followers, though, right?
 Georgia Petunia Tay-Tay: Oh, sure, sure, whatever. I mean [color=green][b]without any partner[/b][/color], how else am I to get other people to validate my worth? Oh well...
  - You don't need anyone to validate your worth!!
-	Player: You don't need anyone to validate your worth!! (rev 3)
+	Player: You don't need anyone to validate your worth!!
  - Awh, but you're so sweet and cool!
-	Player: Awh, but you're so sweet and cool! Don't worry about anything else. [i](She's single!)[/i] (rev 3)
-# They are single
+	Player: Awh, but you're so sweet and cool! Don't worry about anything else. [i](She's single!)[/i]
 => branch_final_rev_3
 
 ~ branch_2D
@@ -98,10 +93,9 @@ Player: Have you tried anything else besides social media to connect with people
 Georgia Petunia Tay-Tay: Well, [color=green][b]I have been trying this local pickleball team[/b][/color]. It's pretty neat.
 Georgia Petunia Tay-Tay: Have you heard of pickleball?
  - I... have not.
-	Player: I... have not. But it's good to hear you've found something to try! (rev 4)
+	Player: I... have not. But it's good to hear you've found something to try!
  - I LOVE PICKLEBALL! 
-	Player: I LOVE PICKLEBALL!  (rev 4)
-# They participate in a local sports group
+	Player: I LOVE PICKLEBALL!
 => branch_final_rev_4
 
 ~ branch_2E
@@ -110,10 +104,9 @@ Player: I've been dating this guy for a year now!
 Georgia Petunia Tay-Tay: [i]STAWPPP GIRLIE YEESSSSS[/i]. Hashtag [i]SO PROUD[/i]. What's he like?
 Georgia Petunia Tay-Tay: Low key, [i]SO[/i] jealous, right now. Like, [color=green][b]I wish I had a partner![/b][/color]
  - He's super kind!
-	Player: He's super kind! (rev 3)
+	Player: He's super kind!
  - He's... okay, I guess.
-	Player: He's... okay, I guess. (rev 3)
-# They are single
+	Player: He's... okay, I guess.
 => branch_final_rev_3
 
 ~ branch_2F
@@ -121,30 +114,27 @@ Player: Oh, er... sure. I'm not too sure what I can tell you about my love life.
 Player: What I can tell you, is that I'm a [i]HUGE[/i] fan of volleyball. Do you like sports?
 Georgia Petunia Tay-Tay: Yes! I think sports are like, so cool. [color=green][b]I play in a pickleball league[/b][/color], actually!
  - Hashtag winning, girlie pop.
-	Player: Hashtag winning, girlie pop. (rev 4)
+	Player: Hashtag winning, girlie pop.
  - Nice stuff girlie!!
-	Player: Nice stuff girlie!! (rev 4)
-# They participate in a local sports group
+	Player: Nice stuff girlie!!
 => branch_final_rev_4
 
-
-
 ~ branch_final_rev_1
-# They work two jobs
+: [color=green][b]They work two jobs[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-# They recently have come into a lot of money
+: [color=green][b]They recently have come into a lot of money[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-# They are single
+: [color=green][b]They are single[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_4
-# They participate in a local sports group
+: [color=green][b]They participate in a local sports group[/b][/color]
 do on_leave()
 => END
