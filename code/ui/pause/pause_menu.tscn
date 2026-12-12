@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://crpkj1ylb0ypj"]
+
+[ext_resource type="Script" uid="uid://2soc4x1xc2hu" path="res://code/ui/pause/pause_menu.gd" id="1_06v4p"]
+
+[node name="PauseMenu" type="Control" unique_id=352124712]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06v4p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1012404473]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -50.5
+offset_right = 35.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resume" type="Button" parent="VBoxContainer" unique_id=593596202]
+layout_mode = 2
+text = "Resume"
+
+[node name="settings" type="Button" parent="VBoxContainer" unique_id=217663450]
+layout_mode = 2
+text = "Settings"
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=1886140855]
+layout_mode = 2
+text = "Quit"
