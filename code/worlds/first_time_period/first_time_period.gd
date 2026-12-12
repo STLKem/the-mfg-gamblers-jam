@@ -11,6 +11,7 @@ const CUP_SCENE := preload("res://code/entities/items/pickable_items/coffee_test
 @onready var _cup_park: Marker3D = $CupPark
 @onready var _coffee_machine: CoffeeMachine = $CoffeeMachine
 @onready var _npc_manager: NPCManager = $NpcManager
+@onready var _bin: Area3D = $TrashBin
 
 var _cup: CoffeeCup = null
 var _machine_park_pose: Transform3D
@@ -94,6 +95,10 @@ func _resolve_cup_drop(cup: CoffeeCup) -> void:
 		_place_cup_at(_serve_spot.global_transform, true)
 		return
 
+	if _bin.overlaps_body(_cup):
+		_discard_cup(cup)
+		return
+
 	if _coffee_machine.is_in_coffee_machine(cup.global_position) and _coffee_machine.try_snap_cup(cup):
 		_machine_park_pose = cup.global_transform
 		_park_pose_valid = true
@@ -101,6 +106,14 @@ func _resolve_cup_drop(cup: CoffeeCup) -> void:
 
 	_coffee_machine.release_cup(cup)
 	cup.place_upright_at(cup.global_position)
+	cup.snap_to_surface(cup.global_position)
+	_machine_park_pose = cup.global_transform
+	_park_pose_valid = true
+
+func _discard_cup(cup: CoffeeCup) -> void:
+	cup.empty()
+	_coffee_machine.release_cup(cup)
+	cup.place_upright_at(_cup_park.global_position)
 	cup.snap_to_surface(cup.global_position)
 	_machine_park_pose = cup.global_transform
 	_park_pose_valid = true
