@@ -27,3 +27,6 @@ signal timeloop_initiated
 
 ##shows markdown book
 signal show_markdown_book
+
+##updates markdown book with names and options
+signal update_markdown_book

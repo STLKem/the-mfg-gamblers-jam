@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://d3cbwwmo4aihf"]
+
+[ext_resource type="Script" uid="uid://mjejvqd8ox7q" path="res://code/ui/settings/settings/settings.gd" id="1_v6aof"]
+[ext_resource type="Script" uid="uid://lsght2jbqbu6" path="res://code/ui/settings/categories/categories_expand.gd" id="2_ih54q"]
+[ext_resource type="PackedScene" uid="uid://d07fm7x8bmhhr" path="res://code/ui/settings/slider/slider.tscn" id="2_xnrao"]
+[ext_resource type="PackedScene" uid="uid://ml41eq4efucp" path="res://code/ui/settings/check_box/check_box.tscn" id="4_7otjp"]
+[ext_resource type="Script" uid="uid://c28itxcrakgq7" path="res://code/ui/settings/categories/graphics_category.gd" id="4_o7kvl"]
+[ext_resource type="PackedScene" uid="uid://x5bneuxh4x13" path="res://code/ui/settings/value_box/value_box.tscn" id="5_oi0v7"]
+
+[node name="SettingsMenu" type="Control" unique_id=1801627303]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v6aof")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=536980998]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -412.0
+offset_top = -85.5
+offset_bottom = 85.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 300
+
+[node name="Categories" type="VBoxContainer" parent="HBoxContainer" unique_id=1269603816]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Gameplay" type="Button" parent="HBoxContainer/Categories" unique_id=762200474]
+layout_mode = 2
+text = "Gameplay"
+
+[node name="Accessebillity" type="Button" parent="HBoxContainer/Categories" unique_id=2058919879]
+layout_mode = 2
+text = "Accessibillity"
+
+[node name="Sound" type="Button" parent="HBoxContainer/Categories" unique_id=1375407987]
+layout_mode = 2
+text = "Sound"
+
+[node name="Graphics" type="Button" parent="HBoxContainer/Categories" unique_id=1286210857]
+layout_mode = 2
+text = "Graphics"
+
+[node name="CategoriesExpand" type="Control" parent="HBoxContainer" unique_id=503662120]
+layout_mode = 2
+script = ExtResource("2_ih54q")
+
+[node name="GameplayCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1747949642]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+
+[node name="AccessebillityCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1662242055]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -38.5
+offset_right = 318.0
+offset_bottom = 38.5
+grow_vertical = 2
+
+[node name="SoundCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1208182689]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="Slider" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=867603506 instance=ExtResource("2_xnrao")]
+layout_mode = 2
+setting_name = "master volume"
+max_value = 100
+step = 1
+value = 50
+
+[node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("2_xnrao")]
+layout_mode = 2
+setting_name = "music volume"
+max_value = 100
+step = 1
+value = 50
+
+[node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("2_xnrao")]
+layout_mode = 2
+setting_name = "effetcs volume"
+max_value = 100
+step = 1
+value = 50
+
+[node name="GraphicsCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1724430107]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+script = ExtResource("4_o7kvl")
+
+[node name="CheckBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=591530378 instance=ExtResource("4_7otjp")]
+layout_mode = 2
+setting_name = "Fullscreen"
+
+[node name="CheckBox2" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=1538563035 instance=ExtResource("4_7otjp")]
+layout_mode = 2
+setting_name = "V-sync"
+value = true
+
+[node name="ValueBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=492755054 instance=ExtResource("5_oi0v7")]
+layout_mode = 2
+setting_name = "Max FPS"
+min_value = 30
+max_value = 999
+step = 1
+value = 60
+
+[node name="exitButton" type="Button" parent="." unique_id=1807502374]
+layout_mode = 0
+offset_left = 460.0
+offset_top = -284.0
+offset_right = 501.0
+offset_bottom = -253.0
+text = "EXIT"
+
+[connection signal="pressed" from="HBoxContainer/Categories/Gameplay" to="HBoxContainer/CategoriesExpand" method="_on_gameplay_pressed"]
+[connection signal="pressed" from="HBoxContainer/Categories/Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]
+[connection signal="pressed" from="HBoxContainer/Categories/Sound" to="HBoxContainer/CategoriesExpand" method="_on_sound_pressed"]
+[connection signal="pressed" from="HBoxContainer/Categories/Graphics" to="HBoxContainer/CategoriesExpand" method="_on_graphics_pressed"]
+[connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_value_change"]
+[connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox2" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_2_value_change"]
+[connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/ValueBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_value_box_value_change"]
+[connection signal="pressed" from="exitButton" to="." method="_on_button_pressed"]
