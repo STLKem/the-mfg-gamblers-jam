@@ -40,12 +40,17 @@ enum Angle {
 var _current_angle: Angle = Angle.FRONT
 var _switch_tween: Tween
 var _is_dialogue_active: bool = false
-var _grab_offset: Vector3 = Vector3.ZERO
-
 var _picked_item: PickableItem = null
-var _drag_height: float = 0.0
+
+var _grab_offset: Vector3 = Vector3.ZERO
+## 3D vector to track where in global space the mouse ray hit the draggable when the dragging began
+var _grab_hit_point: Vector3 = Vector3.ZERO
+## Distance from ITEM origin that point was on
+var _grab_height: float = 0.0
+
 ## World X frozen at grab for ingredients (Y/Z still free).
 var _drag_lock_x: float = 0.0
+
 var _lmb_held: bool = false
 var _drag_block_shape: SphereShape3D = SphereShape3D.new()
 ## True when this drag started from CupSlot — free to leave the machine body.
@@ -90,7 +95,7 @@ func _update_drag(delta: float) -> void:
 	if is_ingredient:
 		point = _get_mouse_point_on_x_plane(_drag_lock_x)
 	else:
-		point = _get_mouse_point_on_plane(_drag_height)
+		point = _get_mouse_point_on_plane(_picked_item.global_position.y + _grab_height)
 	if not (point is Vector3):
 		return
 	
@@ -139,35 +144,6 @@ func _update_drag(delta: float) -> void:
 func _on_cup_consumed_clear_pick() -> void:
 	if _picked_item is CoffeeCup:
 		clear_pick()
-
-
-# func _physics_process(delta: float) -> void:
-# 	# Always release if LMB is up (avoids lost unhandled mouse-up / edge cases).
-# 	if _picked_item != null and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-# 		_handle_ungrab_item()
-# 		return
-
-# 	if _picked_item == null:
-# 		return
-# 	# Kinematic drag: upright, glued to table/shelf surface.
-# 	_picked_item.freeze = true
-# 	_picked_item.angular_velocity = Vector3.ZERO
-# 	_picked_item.linear_velocity = Vector3.ZERO
-# 	var point: Variant = _get_mouse_point_on_plane(_drag_height)
-# 	if point is Vector3:
-# 		var from_xz := _picked_item.global_position
-# 		var target_xz: Vector3 = from_xz.lerp(
-# 			point, clampf(follow_speed * delta, 0.0, 1.0)
-# 		)
-# 		target_xz = _clamp_drag_through_obstacles(from_xz, target_xz, _picked_item)
-# 		var surface_y := _sample_surface_y(target_xz, _picked_item)
-# 		var lift := topping_lift_height if _picked_item is ShelfTopping else lift_height
-# 		if _picked_item is CoffeeCup:
-# 			var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
-# 			if machine != null and machine.is_in_coffee_machine(target_xz):
-# 				surface_y = maxf(surface_y, machine.get_body_lift_y())
-# 		var next := Vector3(target_xz.x, surface_y + lift, target_xz.z)
-# 		_picked_item.global_transform = Transform3D(Basis.IDENTITY, next)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -379,6 +355,7 @@ func _raycast_pickable() -> PickableItem:
 			return null
 		var collider: Object = hit.collider
 		if collider is PickableItem:
+			_grab_hit_point = hit.position
 			return collider as PickableItem
 		# Skip non-pickable body and continue the ray.
 		if collider is CollisionObject3D:
@@ -411,26 +388,26 @@ func _try_begin_drag() -> bool:
 		var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
 		if machine != null:
 			machine.release_cup(item as CoffeeCup)
-	_drag_height = _resolve_table_drag_height(_picked_item)
+
 	_drag_lock_x = _picked_item.global_position.x
 	_grab_offset = Vector3.ZERO
-	var grab_point: Variant
 	if item is ShelfTopping and (item as ShelfTopping).is_ingredient:
-		grab_point = _get_mouse_point_on_x_plane(_drag_lock_x)
-	else:
-		grab_point = _get_mouse_point_on_plane(_drag_height)
-	if grab_point is Vector3:
-		_grab_offset = _picked_item.global_position - (grab_point as Vector3)
-		if item is ShelfTopping and (item as ShelfTopping).is_ingredient:
+		# Ingredients drag on a vertical plane, so measure against that plane.
+		var grab_point: Variant = _get_mouse_point_on_x_plane(_drag_lock_x)
+		if grab_point is Vector3:
+			_grab_offset = _picked_item.global_position - (grab_point as Vector3)
 			_grab_offset.x = 0.0
-		else:
-			_grab_offset.y = 0.0
+	else:
+		# Everything else: measure against the exact point that was clicked.
+		_grab_height = _grab_hit_point.y - _picked_item.global_position.y
+		_grab_offset = _picked_item.global_position - _grab_hit_point
+		_grab_offset.y = 0.0
 	return true
 
 
-## Horizontal drag plane follows the table under the item.
-func _resolve_table_drag_height(item: PickableItem) -> float:
-	return _sample_surface_y(item.global_position, item)
+## Horizontal drag plane follows the table under the item. Commented out because it's not used anymore,  might need later idk
+# func _resolve_table_drag_height(item: PickableItem) -> float:
+# 	return _sample_surface_y(item.global_position, item)
 
 
 func _sample_surface_y(around: Vector3, exclude_item: PickableItem) -> float:
