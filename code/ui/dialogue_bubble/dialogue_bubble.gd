@@ -159,6 +159,7 @@ func apply_dialogue_line() -> void:
 	progress.hide()
 	is_waiting_for_input = false
 	balloon.focus_mode = Control.FOCUS_ALL
+	balloon.mouse_filter = Control.MOUSE_FILTER_STOP
 	balloon.grab_focus()
 
 	character_label.visible = not dialogue_line.character.is_empty()
@@ -186,6 +187,7 @@ func apply_dialogue_line() -> void:
 		await audio_stream_player.finished
 		next(dialogue_line.next_id)
 	elif dialogue_line.responses.size() > 0:
+		balloon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
 		responses_menu.focus_first_item()
