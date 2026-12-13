@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://6k5i83dly3p5" path="res://code/components/bg_noise_component.tscn" id="2_rydb4"]
 [ext_resource type="Texture2D" uid="uid://dpncgipe0bphk" path="res://assets/Texture/qwantani_moon_noon_puresky_4k.exr" id="3_mlx0e"]
 [ext_resource type="PackedScene" uid="uid://c50ov6yqq7ptl" path="res://assets/models/TrayFire.glb" id="4_duexm"]
-[ext_resource type="PackedScene" uid="uid://d00p82g8bpv0i" path="res://assets/models/ShelfRay.glb" id="6_qbbqj"]
 [ext_resource type="PackedScene" uid="uid://bqrtwreq3cg3x" path="res://assets/models/TopEyes.glb" id="7_exh8p"]
 [ext_resource type="PackedScene" uid="uid://bul7475a1vqu2" path="res://assets/models/TrayGear.glb" id="8_n06sl"]
 [ext_resource type="PackedScene" uid="uid://dko01kloaq504" path="res://assets/models/TvRay.glb" id="9_6m0xv"]
@@ -42,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://bg1thc20u8hti" path="res://assets/models/ingredients/IngrMatcha.glb" id="40_1prxy"]
 [ext_resource type="PackedScene" uid="uid://dv6obm1ko7o7y" path="res://assets/models/ingredients/IngrCaffeine.glb" id="41_8rry4"]
 [ext_resource type="PackedScene" uid="uid://dgjsnp26l80tt" path="res://assets/models/ingredients/IngrBlood.glb" id="42_umeeq"]
+[ext_resource type="PackedScene" uid="uid://cbka1yw4y1048" path="res://assets/models/temp/ShelfRay.glb" id="43_qqam8"]
 [ext_resource type="PackedScene" path="res://code/entities/topping_tray/topping_tray.tscn" id="43_topping_tray"]
 [ext_resource type="PackedScene" path="res://code/entities/topping_tray/literal_fire_top.tscn" id="44_fire_top"]
 
@@ -211,8 +211,6 @@ visible = false
 shadow_enabled = true
 
 [node name="Node3D" type="Node3D" parent="." unique_id=967232400]
-
-[node name="ShelfRay" parent="Node3D" unique_id=313842496 instance=ExtResource("6_qbbqj")]
 
 [node name="TvRay" parent="Node3D" unique_id=1698058800 instance=ExtResource("9_6m0xv")]
 
@@ -409,75 +407,78 @@ transform = Transform3D(0.98220205, 0, -0.18782751, 0, 1, 0, 0.18782751, 0, 0.98
 shape = SubResource("BoxShape3D_m8gyt")
 
 [node name="IngredientPhilippeHotWater" parent="." unique_id=1366503427 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9953216, 0.49602377)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9256135, 0.49602377)
 ingredient_id = "philippe_hot_water"
 visual_scene = ExtResource("31_qqam8")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientConcrete" parent="." unique_id=2032820030 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9953216, 0.7259853)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9256135, 0.7259853)
 ingredient_id = "concrete"
 visual_scene = ExtResource("32_rydb4")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientSulfuricAcid" parent="." unique_id=1041196368 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9953216, 0.9556432)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9256135, 0.9556432)
 ingredient_id = "sulfuric_acid"
 visual_scene = ExtResource("33_qmtur")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientGunpowder" parent="." unique_id=898167221 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9953216, 1.1853327)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9256135, 1.1853327)
 ingredient_id = "gunpowder"
 visual_scene = ExtResource("34_m6n3t")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientMotorOil" parent="." unique_id=2084273844 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9953216, 1.4124941)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9256135, 1.4124941)
 ingredient_id = "motor_oil"
 visual_scene = ExtResource("35_5xnx6")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientUraniumPowder" parent="." unique_id=752085953 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9953216, 1.6414092)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.9256135, 1.6414092)
 ingredient_id = "uranium_powder"
 visual_scene = ExtResource("36_rho2i")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientAntiMatter" parent="." unique_id=384188107 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.6699836, 0.49491048)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.4274607, 0.49491048)
 ingredient_id = "anti_matter"
 visual_scene = ExtResource("37_7ytbv")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientClassifiedMeat" parent="." unique_id=62882616 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.6699836, 0.724872)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.4274607, 0.724872)
 ingredient_id = "classified_meat"
 visual_scene = ExtResource("38_6u6xs")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientDiesel" parent="." unique_id=783498550 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.6699836, 0.95452976)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.4274607, 0.95452976)
 ingredient_id = "diesel"
 visual_scene = ExtResource("39_beb8e")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientMatcha" parent="." unique_id=759490713 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.6699836, 1.1842195)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.4274607, 1.1842195)
 ingredient_id = "matcha"
 visual_scene = ExtResource("40_1prxy")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientPureCaffeine" parent="." unique_id=1299020434 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.6699836, 1.4113808)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.4274607, 1.4113808)
 ingredient_id = "pure_caffeine"
 visual_scene = ExtResource("41_8rry4")
 visual_scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="IngredientBlood" parent="." unique_id=806673324 instance=ExtResource("30_5cfr2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.6699836, 1.6402957)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161355, 1.4274607, 1.6402957)
 ingredient_id = "blood"
 visual_scene = ExtResource("42_umeeq")
 visual_scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="ShelfRay" parent="." unique_id=871917974 instance=ExtResource("43_qqam8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6598579)
 
 [editable path="NpcManager"]
