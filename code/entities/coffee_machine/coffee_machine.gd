@@ -25,6 +25,8 @@ var temp_index: int = 0
 var base_index: int = 0
 var _slotted_cup: CoffeeCup = null
 var _loaded_ingredients: Array[String] = []
+## Tween to have the cup boogie into its anchor
+var _snap_tween: Tween
 
 ############################################################################
 ## FUNCS
@@ -72,20 +74,36 @@ func _time_travel() -> void:
 	print("LOGGING coffee_machine.gd: _time_travel initiated")
 	GlobalSignals.timeloop_initiated.emit()
 
-func try_snap_cup(cup: CoffeeCup) -> bool:
+
+func try_snap_cup(cup: CoffeeCup, animate: bool = true) -> bool:
 	if cup == null:
 		return false
 	if _slotted_cup != null and is_instance_valid(_slotted_cup) and _slotted_cup != cup:
 		return false
 	_slotted_cup = cup
-	# Exact CupSlot pose — do not raycast onto the table.
-	cup.place_upright_at(_cup_slot_marker.global_position)
+	if _snap_tween != null:
+		_snap_tween.kill()
+	if not animate:
+		# Exact CupSlot pose — do not raycast onto the table.
+		cup.place_upright_at(_cup_slot_marker.global_position)
+		return true
+	# Slide from where it was dropped into the exact CupSlot pose.
+	cup.place_upright_at(cup.global_position)
+	_snap_tween = cup.create_tween()
+	_snap_tween.tween_property(cup, "global_position", _cup_slot_marker.global_position, 0.12)
 	return true
 
 
 func release_cup(cup: CoffeeCup) -> void:
 	if _slotted_cup == cup:
 		_slotted_cup = null
+		# A grab mid-slide must not be pulled back to the slot.
+		if _snap_tween != null:
+			_snap_tween.kill()
+
+
+func get_slot_position() -> Vector3:
+	return _cup_slot_marker.global_position
 
 
 func has_cup() -> bool:
