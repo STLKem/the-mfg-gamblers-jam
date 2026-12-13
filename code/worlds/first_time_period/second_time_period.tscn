@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://b5v6oi28drmt3" path="res://assets/Material/MatFire.tres" id="3_jl8kp"]
 [ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Shader/docklands_01_4k.hdr" id="4_uxg1x"]
 [ext_resource type="PackedScene" uid="uid://bqrtwreq3cg3x" path="res://assets/models/TopEyes.glb" id="5_5vcri"]
+[ext_resource type="PackedScene" uid="uid://cul5i5ltx3kts" path="res://assets/models/ShelfRay.glb" id="5_pjw4w"]
 [ext_resource type="PackedScene" uid="uid://bul7475a1vqu2" path="res://assets/models/TrayGear.glb" id="6_qqhig"]
 [ext_resource type="PackedScene" uid="uid://6q5mrclejc2c" path="res://assets/models/TvRay.glb" id="8_b01de"]
 [ext_resource type="PackedScene" uid="uid://cf3ah12sx74jg" path="res://assets/models/TopTentacle.glb" id="8_te2fn"]
@@ -13,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://debcfbrtuei8" path="res://assets/models/TraySPFrabric.glb" id="11_ytdhy"]
 [ext_resource type="PackedScene" uid="uid://cyr7vq84yihyu" path="res://assets/models/TrayTentacle.glb" id="12_jl8kp"]
 [ext_resource type="PackedScene" uid="uid://dw5e0nxrxfbvs" path="res://assets/models/TopGear.glb" id="13_uxg1x"]
+[ext_resource type="PackedScene" uid="uid://cunkxf3neyfmn" path="res://assets/models/TvRayScreen.glb" id="16_njkou"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="17_oa035"]
 [ext_resource type="PackedScene" uid="uid://blr4d4dyv4m3y" path="res://code/entities/order_board/order_board.tscn" id="18_2bwpt"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="19_xaxft"]
@@ -121,6 +123,7 @@ size = Vector3(2.6, 0.8, 0.12)
 script = ExtResource("1_njkou")
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1172284881]
+transform = Transform3D(1.16, 0, 0, 0, 1.16, 0, 0, 0, 1.16, 7.33469, 0, -3.4723625)
 quality = 3
 supersampling = true
 bounces = 8
@@ -163,39 +166,56 @@ omni_attenuation = 1.5
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=1183089680]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.7925491, 3.9827547, -10.504976)
+light_color = Color(0.69803923, 0.3882353, 0.88235295, 1)
 spot_range = 4.629
-spot_attenuation = -0.9
+spot_attenuation = -1.66
 spot_angle = 35.40987
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="Light" unique_id=1723232555]
 transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, -3.7925491, 3.753199, -10.504976)
+light_color = Color(0.69803923, 0.3882353, 0.88235295, 1)
 spot_range = 4.629
 spot_attenuation = 1.88
 spot_angle = 56.13
 
 [node name="SpotLight3D4" type="SpotLight3D" parent="Light" unique_id=1624292019]
 transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, 0.14956379, 3.7531984, -14.308652)
+light_color = Color(0.69803923, 0.3882353, 0.88235295, 1)
 spot_range = 4.629
 spot_attenuation = 1.88
 spot_angle = 56.13
 
 [node name="SpotLight3D5" type="SpotLight3D" parent="Light" unique_id=733587590]
 transform = Transform3D(-1, 0, -8.742278e-08, 8.742278e-08, -4.371139e-08, -1, -3.821371e-15, -1, 4.371139e-08, 4.4551477, 3.7531984, -7.55618)
+light_color = Color(0.03137255, 0.7411765, 0.8235294, 1)
 spot_range = 3.642
 spot_attenuation = 1.43
 spot_angle = 56.13
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=442808000]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.1536274, 3.9827545, -14.322623)
+light_color = Color(0.69803923, 0.3882353, 0.88235295, 1)
 spot_range = 4.629
-spot_attenuation = -0.9
+spot_attenuation = -1.66
 spot_angle = 35.40987
 
 [node name="SpotLight3D6" type="SpotLight3D" parent="Light" unique_id=286131989]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 4.4808497, 3.4904432, -7.5588226)
+light_color = Color(0.03137255, 0.7411765, 0.8235294, 1)
 spot_range = 5.014
 spot_attenuation = -0.85
 spot_angle = 35.40987
+
+[node name="SpotLight3D7" type="SpotLight3D" parent="Light" unique_id=1423693278]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.9201002, 4.110912, 0.9571115)
+spot_range = 5.884
+spot_attenuation = -0.21
+spot_angle = 55.0
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Light" unique_id=1704292627]
+transform = Transform3D(0.34202033, -0.069376975, 0.93712807, 0, 0.9972709, 0.07382946, -0.9396926, -0.02525118, 0.34108692, 8.771972, 2.5459144, 3.2429416)
+area_range = 3.631
+area_attenuation = -0.346
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1603063468]
 transform = Transform3D(-0.15031557, 0.69907224, -0.69907314, -4.775841e-09, 0.70710725, 0.70710635, 0.9886381, 0.10628908, -0.10628922, 0.14516187, 6, -1.9639325)
@@ -203,6 +223,8 @@ visible = false
 shadow_enabled = true
 
 [node name="Node3D" type="Node3D" parent="." unique_id=967232400]
+
+[node name="ShelfRay" parent="Node3D" unique_id=313842496 instance=ExtResource("5_pjw4w")]
 
 [node name="TopEyes" parent="Node3D" unique_id=1341749268 instance=ExtResource("5_5vcri")]
 
@@ -223,6 +245,8 @@ shadow_enabled = true
 [node name="TopGear" parent="Node3D" unique_id=1731631745 instance=ExtResource("13_uxg1x")]
 
 [node name="SceneRay" parent="Node3D" unique_id=510033952 instance=ExtResource("21_te2fn")]
+
+[node name="TvRayScreen" parent="Node3D" unique_id=1079208018 instance=ExtResource("16_njkou")]
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=203367443]
 visible = false
