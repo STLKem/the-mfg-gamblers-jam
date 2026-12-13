@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0xpsukso71e4"
-path="res://.godot/imported/TrayMarshmallows.glb-c796eee927aaad2faac1f8cdefed482a.scn"
+path="res://.godot/imported/TrayMarshmallows.glb-457394aa365c779a6ae89090bf529ba4.scn"
 
 [deps]
 
-source_file="res://assets/models/TrayMarshmallows.glb"
-dest_files=["res://.godot/imported/TrayMarshmallows.glb-c796eee927aaad2faac1f8cdefed482a.scn"]
+source_file="res://assets/models/60s/TrayMarshmallows.glb"
+dest_files=["res://.godot/imported/TrayMarshmallows.glb-457394aa365c779a6ae89090bf529ba4.scn"]
 
 [params]
 

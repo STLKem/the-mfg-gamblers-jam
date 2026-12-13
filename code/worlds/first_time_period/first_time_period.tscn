@@ -40,7 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://b5yyuj2ur6stv" path="res://assets/models/60s/TopMarshmallows.glb" id="top_marsh"]
 [ext_resource type="PackedScene" uid="uid://dkl75gdpfpsxs" path="res://assets/models/60s/TrayCookie.glb" id="tray_cookie"]
 [ext_resource type="PackedScene" uid="uid://pkccojmh5o0r" path="res://assets/models/60s/TrayCream.glb" id="tray_cream"]
-[ext_resource type="PackedScene" uid="uid://c0xpsukso71e4" path="res://assets/models/TrayMarshmallows.glb" id="tray_marsh"]
+[ext_resource type="PackedScene" uid="uid://c0xpsukso71e4" path="res://assets/models/60s/TrayMarshmallows.glb" id="tray_marsh"]
 
 [sub_resource type="Curve" id="Curve_afidk"]
 _data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
