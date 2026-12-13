@@ -3,15 +3,23 @@
 [ext_resource type="Script" uid="uid://bsm4g56h8jer0" path="res://code/game_tree/game_tree.gd" id="1_r18w7"]
 [ext_resource type="PackedScene" uid="uid://2cf5j4dd5erd" path="res://code/ui/screen_fade/screen_fade.tscn" id="2_0jrtf"]
 [ext_resource type="PackedScene" uid="uid://b3m5x6vt4ama1" path="res://code/ui/credits/credits.tscn" id="2_g2djj"]
+[ext_resource type="PackedScene" uid="uid://d0xyxilff7r5m" path="res://code/ui/video_player/video_player.tscn" id="2_mn62a"]
 [ext_resource type="PackedScene" uid="uid://3yo66af31lf8" path="res://code/ui/main_menu/main_menu.tscn" id="2_oyjd2"]
 [ext_resource type="PackedScene" uid="uid://d3cbwwmo4aihf" path="res://code/ui/settings/settings/settings_menu.tscn" id="2_r18w7"]
 [ext_resource type="PackedScene" uid="uid://k0xh8yiii1b3" path="res://code/ui/markdown_book/markdown_book.tscn" id="3_0jrtf"]
 [ext_resource type="PackedScene" uid="uid://crpkj1ylb0ypj" path="res://code/ui/pause/pause_menu.tscn" id="5_y70ll"]
 [ext_resource type="PackedScene" uid="uid://bde6gd1dxhj4i" path="res://code/ui/linked_images/linked_images.tscn" id="7_vy1hy"]
+[ext_resource type="Texture2D" uid="uid://qsrw8arli40i" path="res://assets/2D/tutorial_images/tuto_01.png" id="9_ivq30"]
+[ext_resource type="Texture2D" uid="uid://bubg2qcvmcieb" path="res://assets/2D/tutorial_images/tuto_02.png" id="10_mn62a"]
 [ext_resource type="PackedScene" uid="uid://sa5rwatr42hk" path="res://code/ui/booklet_button/booklet_button.tscn" id="11_ivq30"]
 
 [node name="game tree" type="Node" unique_id=95169724]
 script = ExtResource("1_r18w7")
+
+[node name="Videos" type="CanvasLayer" parent="." unique_id=445893781]
+
+[node name="VideoPlayer" parent="Videos" unique_id=1844694742 instance=ExtResource("2_mn62a")]
+visible = false
 
 [node name="Menus" type="CanvasLayer" parent="." unique_id=1955085313]
 
@@ -26,6 +34,8 @@ mouse_filter = 2
 
 [node name="PauseMenu" parent="Menus" unique_id=352124712 instance=ExtResource("5_y70ll")]
 visible = false
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="SettingsMenu" parent="Menus" unique_id=1801627303 instance=ExtResource("2_r18w7")]
@@ -38,11 +48,14 @@ mouse_filter = 2
 visible = false
 mouse_filter = 2
 
-[node name="Monologue" parent="UI" unique_id=2023715324 instance=ExtResource("7_vy1hy")]
+[node name="Tutorial" parent="UI" unique_id=835175061 instance=ExtResource("7_vy1hy")]
+unique_name_in_owner = true
 visible = false
 mouse_filter = 2
+image_textures = Array[Texture2D]([ExtResource("9_ivq30"), ExtResource("10_mn62a")])
 
-[node name="Tuorial" parent="UI" unique_id=835175061 instance=ExtResource("7_vy1hy")]
+[node name="Monologue" parent="UI" unique_id=307861811 instance=ExtResource("7_vy1hy")]
+unique_name_in_owner = true
 visible = false
 mouse_filter = 2
 
