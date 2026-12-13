@@ -259,7 +259,7 @@ npc_resources = Array[ExtResource("18_qbbqj")]([ExtResource("19_exh8p"), ExtReso
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35296926, -0.17293489, 0.07910824)
 
 [node name="NpcMarker2" parent="NpcManager" index="1" unique_id=485561537]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8005154, -0.17293489, 0.58775043)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9705347, -0.17293489, 0.49580312)
 
 [node name="NpcMarker3" parent="NpcManager" index="2" unique_id=1036730152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7529728, -0.17293489, 1.5050286)
@@ -276,7 +276,7 @@ transform = Transform3D(0.5277503, 0, 0.28544626, 0, 0.59999996, 0, -0.28544626,
 [node name="CameraAngles" type="Node3D" parent="." unique_id=308657821]
 
 [node name="FrontMarker" type="Marker3D" parent="CameraAngles" unique_id=1401285543]
-transform = Transform3D(0.9741993, 0.02718044, -0.22404617, 0.034150187, 0.96353763, 0.26538494, 0.22309011, -0.2661891, 0.93774956, -0.6827534, 1.9084239, -0.32314485)
+transform = Transform3D(0.9741993, 0.02718044, -0.22404617, -0.013188746, 0.99788123, 0.06371173, 0.2253031, -0.059113055, 0.9724938, -0.6827534, 1.7238684, -0.32314485)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=1533264689]
