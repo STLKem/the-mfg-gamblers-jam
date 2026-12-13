@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
 [ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/60s/CoffeMachine.glb" id="14_gy341"]
 [ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/60s/Tv60.glb" id="16_sp4tp"]
+[ext_resource type="PackedScene" uid="uid://dp4i7aamp6vx3" path="res://assets/models/60s/Tv60Screen.glb" id="17_sp4tp"]
 [ext_resource type="PackedScene" path="res://code/entities/topping_tray/topping_tray.tscn" id="17_tray"]
 [ext_resource type="PackedScene" uid="uid://dwl3wtcasohgt" path="res://assets/models/ingredients/IngrAlmond.glb" id="ingredient_almond"]
 [ext_resource type="PackedScene" uid="uid://csweahnb0or65" path="res://assets/models/ingredients/IngrAntimatter.glb" id="ingredient_anti_matter"]
@@ -347,6 +348,8 @@ visual_scene = ExtResource("ingredient_blood")
 visible = false
 
 [node name="Tv60" parent="3D_Asset" unique_id=1344533639 instance=ExtResource("16_sp4tp")]
+
+[node name="Tv60Screen" parent="3D_Asset" unique_id=1557625625 instance=ExtResource("17_sp4tp")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1603063468]
 transform = Transform3D(-0.15031557, 0.69907224, -0.69907314, -4.775841e-09, 0.70710725, 0.70710635, 0.9886381, 0.10628908, -0.10628922, 0.14516187, 6, -1.9639325)
