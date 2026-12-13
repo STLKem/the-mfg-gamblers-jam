@@ -17,12 +17,13 @@ func update() -> void:
 	spin_box.min_value = min_value
 	spin_box.max_value = max_value
 	spin_box.step = step
-	spin_box.value = value
+	spin_box.set_value_no_signal(value)
 
 
 func _ready() -> void:
 	update()
 
 
-func _on_spin_box_value_changed(v: int) -> void:
-	emit_signal("value_change", v)
+func _on_spin_box_value_changed(v: float) -> void:
+	value = roundi(v)
+	value_change.emit(value)

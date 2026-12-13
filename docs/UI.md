@@ -1,39 +1,20 @@
-This is made on adding settings menu, so there won't be every ui included yet
+# UI Scaling
+
+The project uses a 1920x1080 design size with `canvas_items` stretching and a `keep` aspect ratio. 2D UI scales uniformly with the window; other aspect ratios use letterboxing instead of cropping the layout. Prefer anchors and containers for new UI rather than adding resolution-specific offsets.
 
 # Settings Menu
 
-Signals for menus managment:
-	- `exit_settings_button_pressed()` its inside `SettingsMenu` node in `settings.tscn`. It will activate after pressing `EXIT` button in settings menu
+`SettingsMenu.exit_pressed` is emitted when the player presses **EXIT**.
 
-Usage of settings menu:
-1. After getting into settings there are four categories. To add setting to a category you need to add one of three settings components:
-	- `check_box` button to change a bool value
-	- `slider` slider changing int value
-	- `value_box` box to enter int value
-These settings components are supposed to go to:
-	`SettingsMenu` Root node of `settings.tscn`
-		`HBoxContainer`
-			`CategoriesExpand`
-				Category you have choosen
-Every component have a signal `value_change()` that activates when player changes value of setting and it gives that value as `v`.
-Also every component have their own values to change in inspector:
-	- `Setting Name` changes name of setting that will be shown in game
-	- `Value` value that setting have by deffault when launching game
-	- `Min Value` minimum value that setting can have (slider and value_box)
-	- `Max Value` maximum value that setting can have (slider and value_box)
-	- `Step` by how much value in setting changes (slider and value_box)
-Those components are located in:
-	`code`
-		`ui`
-			`settings`
-				folder of component you want
+Settings are saved to `user://settings.cfg` by the `SettingsManager` autoload and applied when the game starts. **Reset defaults** restores the built-in values.
 
-2. If you want to add functionality to setting you are supposed to link `value_change()` signal to category that setting is located in. 
-If category doesn't have script, attach one and place it in:
-	`code`
-		`ui`
-			`settings`
-				`categories`
+Available categories:
+- **Gameplay:** mouse and controller sensitivity.
+- **Accessibility:** inverted vertical look.
+- **Sound:** Master, Music, and SFX volume.
+- **Graphics:** fullscreen, V-sync, window resolution, and FPS limit. Set the FPS limit to `0` for no cap. Windowed resolution requests are applied exactly and centered when they fit; if larger than the usable screen area, the window stays at the requested size and may extend beyond the screen. The Graphics panel shows the actual client size. Fullscreen uses the display's native resolution.
+
+To add a setting, add its component under the relevant category in `settings_menu.tscn`, assign its setting key and ranges, and handle its `value_change` signal in that category's script. Sliders and checkboxes include the configured setting key in the signal; value boxes emit the selected integer. Apply and persist values through `SettingsManager`.
 
 # Pause Menu
 
