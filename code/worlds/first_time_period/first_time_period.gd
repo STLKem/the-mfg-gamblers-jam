@@ -147,7 +147,7 @@ func _place_cup_at(xform: Transform3D, stick_to_surface: bool = true) -> void:
 
 func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 	var best: CoffeeCup = null
-	var best_d := 0.85
+	var best_d := 0.35
 	for node in get_tree().get_nodes_in_group("pickable_cups"):
 		if node is CoffeeCup:
 			var cup := node as CoffeeCup

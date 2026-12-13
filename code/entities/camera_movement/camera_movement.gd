@@ -29,8 +29,6 @@ enum Angle {
 @export var follow_speed: float = 70.0
 ## How fast a dragged item rises or drops to a new surface height.
 @export var height_follow_speed: float = 18.0
-## Optional fixed table Y fallback. If >= 0 and no ray hit, use this.
-@export var table_drag_y: float = -1.0
 ## Toppings can sit slightly above the shelf surface.
 @export var topping_lift_height: float = 0.04
 
