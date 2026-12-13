@@ -35,6 +35,7 @@ const LIQUID_SHADER: Shader = preload("res://shaders/CoffeeMachine/coffee_machin
 # discard labels
 @onready var _ingredient_discard: Label3D = $DiscardIngredients
 @onready var _cup_discard: Label3D = $DiscardCup
+@onready var _ingredient_arrow: Label3D = $IngredientArrow
 
 var temp_index: int = 0
 var base_index: int = 0
@@ -46,6 +47,7 @@ var _liquid_mat: ShaderMaterial
 var _fill_tween: Tween
 ## How many layers' worth of liquid is showing right now
 var _fill: float = 0.0
+var _arrow_base_z: float = 0.0
 
 ############################################################################
 ## FUNCS
@@ -66,12 +68,29 @@ func _ready() -> void:
 		screen._change_screen(base_index)
 	_open_tube_window()
 	_build_liquid()
+	if _ingredient_arrow != null:
+		_arrow_base_z = _ingredient_arrow.position.z
+		_ingredient_arrow.visible = false
 
 
 # for pop up elements showing u can discard
 func _process(_delta: float) -> void:
 	_ingredient_discard.visible = not _loaded_ingredients.is_empty()
 	_cup_discard.visible = _any_cup_has_coffee()
+	_update_ingredient_arrow()
+
+
+func _update_ingredient_arrow() -> void:
+	if _ingredient_arrow == null:
+		return
+	var camera := get_tree().get_first_node_in_group("camera_movement") as CameraMovement
+	var holding_ingredient := false
+	if camera != null:
+		var picked := camera.get_picked_item()
+		holding_ingredient = picked is IngredientItem or (picked is ShelfTopping and (picked as ShelfTopping).is_ingredient)
+	_ingredient_arrow.visible = holding_ingredient
+	if holding_ingredient:
+		_ingredient_arrow.position.z = _arrow_base_z + sin(Time.get_ticks_msec() * 0.006) * 0.035
 
 # check if cups exist
 func _any_cup_has_coffee() -> bool:
@@ -143,6 +162,16 @@ func get_slot_position() -> Vector3:
 
 func has_cup() -> bool:
 	return _slotted_cup != null and is_instance_valid(_slotted_cup)
+
+
+func get_slotted_cup() -> CoffeeCup:
+	if has_cup():
+		return _slotted_cup
+	return null
+
+
+func get_loaded_ingredient_count() -> int:
+	return _loaded_ingredients.size()
 
 
 func try_add_ingredient(ing_id: String) -> bool:

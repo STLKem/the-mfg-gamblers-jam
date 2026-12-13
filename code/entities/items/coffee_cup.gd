@@ -4,6 +4,7 @@ class_name CoffeeCup
 
 ## Local pose where topping visuals spawn (edit in coffee_test.tscn).
 @onready var topping_spawn: Marker3D = $ToppingSpawn
+@onready var _liquid: MeshInstance3D = $Liquid
 
 var brew_recipe: CoffeeRecipe = CoffeeRecipe.new()
 
@@ -15,6 +16,8 @@ var _topping_visual_scale: Vector3 = Vector3.ONE
 func _ready() -> void:
 	super._ready()
 	add_to_group("pickable_cups")
+	if _liquid != null:
+		_liquid.visible = has_coffee()
 
 
 func has_coffee() -> bool:
@@ -35,6 +38,8 @@ func apply_brew(temp: String = "", base: String = "", ingredients: Array[String]
 	_topping_visual_scene = null
 	_topping_visual_scale = Vector3.ONE
 	_clear_topping_visual()
+	if _liquid != null:
+		_liquid.visible = true
 	return true
 
 
@@ -121,3 +126,5 @@ func empty() -> void:
 	_topping_visual_scene = null
 	_topping_visual_scale = Vector3.ONE
 	_clear_topping_visual()
+	if _liquid != null:
+		_liquid.visible = false

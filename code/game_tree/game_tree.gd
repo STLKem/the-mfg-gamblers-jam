@@ -37,7 +37,10 @@ var dialogue_player_wrong_raypunk: VideoStream = preload("res://assets/videos/Di
 @onready var monologue_ui: LinkedImages = $UI/Monologue
 @onready var tutorial_ui: LinkedImages = $UI/Tutorial
 @onready var reopen_booklet_button: TextureButton = $UI/BookletButton
+@onready var how_to_play_button: TextureButton = $UI/HowToPlayButton
 @onready var settings_button: TextureButton = $UI/SettingsButton
+@onready var play_hud: PlayHud = $UI/PlayHud
+@onready var hover_tooltip: HoverTooltip = $HoverTooltip
 
 ############# VIDEO PLAYERS ############
 
@@ -95,6 +98,7 @@ func _ready() -> void:
 	pause_menu.resume_button_pressed.connect(_resume_game)
 	pause_menu.open_settings_button_pressed.connect(_on_pause_settings_button_pressed)
 	pause_menu.quit_game_button_pressed.connect(_on_quit_game_button_pressed)
+	how_to_play_button.pressed.connect(_on_how_to_play_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	
 	###### UI SIGNALS ######
@@ -150,6 +154,7 @@ func _can_pause_game() -> bool:
 		and not markdown_book.visible
 		and not monologue_ui.visible
 		and not tutorial_ui.visible
+		and not video_player.visible
 	)
 
 
@@ -179,6 +184,14 @@ func _on_settings_button_pressed() -> void:
 		_pause_game()
 
 
+func _on_how_to_play_button_pressed() -> void:
+	if not _can_pause_game() or _is_paused:
+		return
+	tutorial_ui.reset()
+	tutorial_ui.show()
+	refresh_pause_button()
+
+
 func _on_quit_game_button_pressed() -> void:
 	get_tree().quit()
 
@@ -199,14 +212,23 @@ func hide_pause_menu() -> void:
 
 func hide_pause_button() -> void:
 	settings_button.hide()
+	how_to_play_button.hide()
+	play_hud.hide()
+	hover_tooltip.set_enabled(false)
 
 
 func refresh_pause_button() -> void:
-	settings_button.visible = (
-		_can_pause_game()
-		and not _is_paused
-		and not reopen_booklet_button.visible
-	)
+	var can_play := _can_pause_game() and not _is_paused
+	settings_button.visible = can_play and not reopen_booklet_button.visible
+	how_to_play_button.visible = can_play
+	if reopen_booklet_button.visible:
+		how_to_play_button.offset_left = -396.0
+		how_to_play_button.offset_right = -268.0
+	else:
+		how_to_play_button.offset_left = -232.0
+		how_to_play_button.offset_right = -104.0
+	play_hud.visible = can_play
+	hover_tooltip.set_enabled(not video_player.visible and not credits_menu.visible)
 
 
 ########################################
@@ -296,6 +318,7 @@ func _on_main_menu_credits_button_pressed() -> void:
 
 func _on_all_npcs_served() -> void:
 	_served_all_npcs = true
+	play_hud.set_waiting_for_timeloop(true)
 	
 	_hide_uis()
 	markdown_book.show()
@@ -443,6 +466,8 @@ func _reset_run_state() -> void:
 	markdown_book.hide()
 	OrderManager.clear_order()
 	reopen_booklet_button.hide_button()
+	play_hud.reset_session_hints()
+	play_hud.set_waiting_for_timeloop(false)
 	monologue_ui.hide()
 	for linked_images: LinkedImages in _linked_images:
 		linked_images.reset()
@@ -477,6 +502,7 @@ func _hide_uis() -> void:
 
 func _start_next_scene() -> void:
 	_served_all_npcs = false
+	play_hud.set_waiting_for_timeloop(false)
 	reopen_booklet_button.hide_button()
 	
 	_current_scene_index += 1
@@ -488,6 +514,7 @@ func _start_next_scene() -> void:
 
 func _reload_current_scene() -> void:
 	_served_all_npcs = false
+	play_hud.set_waiting_for_timeloop(false)
 	reopen_booklet_button.hide_button()
 	
 	if current_scene:
@@ -543,6 +570,7 @@ func _play_video(video: VideoStream) -> bool:
 	video_player.stream = video
 	video_player.paused = false
 	video_player.show()
+	refresh_pause_button()
 	video_player.play()
 
 	# Let one frame decode and draw before revealing the screen
@@ -563,6 +591,7 @@ func _play_video(video: VideoStream) -> bool:
 	screen_fade.fade_out(0.2)
 	await screen_fade.fade_out_finished
 	video_player.hide()
+	refresh_pause_button()
 	return true
 
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://yjhxf0g2lu7v"]
+
+[ext_resource type="Script" uid="uid://cpcmq8di8qhig" path="res://code/ui/hover_tooltip/hover_tooltip.gd" id="1_tip"]
+
+[node name="HoverTooltip" type="CanvasLayer" unique_id=1360574330]
+layer = 80
+script = ExtResource("1_tip")
+
+[node name="Label" type="Label" parent="." unique_id=340454595]
+visible = false
+offset_right = 45.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Item"

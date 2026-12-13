@@ -44,23 +44,40 @@ func _spawn_cup() -> void:
 	_cup = CUP_SCENE.instantiate() as CoffeeCup
 	add_child(_cup)
 	_cup.place_upright_at(_cup_park.global_position)
-	_cup.snap_to_surface(_cup_park.global_position)
 	_machine_park_pose = _cup.global_transform
 	_park_pose_valid = true
+	if _camera_movement.get_current_angle() == CameraMovement.Angle.FRONT:
+		_coffee_machine.release_cup(_cup)
+		_place_cup_at(_serve_spot.global_transform, false)
+	else:
+		if _should_snap_to_slot(_cup_park.global_position) and _coffee_machine.try_snap_cup(_cup, false):
+			_machine_park_pose = _cup.global_transform
+		else:
+			_coffee_machine.release_cup(_cup)
+			_place_cup_at(_cup_park.global_transform, false)
+
+
+func _is_machine_pose_valid(world_pos: Vector3) -> bool:
+	return world_pos.distance_to(_cup_park.global_position) < world_pos.distance_to(_serve_spot.global_position)
 
 
 func _on_camera_angle_changed(angle: CameraMovement.Angle) -> void:
 	if _cup == null or not is_instance_valid(_cup):
 		return
 
-	_camera_movement.force_drop()
+	if _camera_movement.get_picked_item() == _cup:
+		_camera_movement.clear_pick()
+
 	if angle == CameraMovement.Angle.FRONT:
-		_machine_park_pose = _cup.global_transform
-		_park_pose_valid = true
+		if _is_machine_pose_valid(_cup.global_position):
+			_machine_park_pose = _cup.global_transform
+			_park_pose_valid = true
 		_coffee_machine.release_cup(_cup)
-		_place_cup_at(_serve_spot.global_transform, true)
+		_place_cup_at(_serve_spot.global_transform, false)
 	else:
-		var target := _machine_park_pose if _park_pose_valid else _cup_park.global_transform
+		var target := _cup_park.global_transform
+		if _park_pose_valid and _is_machine_pose_valid(_machine_park_pose.origin):
+			target = _machine_park_pose
 		# No slide here: the cup is coming back from the front counter.
 		if _should_snap_to_slot(target.origin) and _coffee_machine.try_snap_cup(_cup, false):
 			_machine_park_pose = _cup.global_transform
@@ -147,23 +164,24 @@ func _place_cup_at(xform: Transform3D, stick_to_surface: bool = true) -> void:
 
 
 func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
-	# how close a topping has to be dropped to a cup to land on it
-	const APPLY_RADIUS := 0.35
+	# how close a topping has to be dropped to a cup to land on it (XZ so lifted toppings over the slot still hit)
+	const APPLY_RADIUS := 0.4
 	var best: CoffeeCup = null
 	var best_d := APPLY_RADIUS
+	var around_xz := Vector2(around.x, around.z)
 	for node in get_tree().get_nodes_in_group("pickable_cups"):
 		if node is CoffeeCup:
 			var cup := node as CoffeeCup
 			if not cup.has_coffee():
 				continue
-			var d := around.distance_to(cup.global_position)
+			var d := around_xz.distance_to(Vector2(cup.global_position.x, cup.global_position.z))
 			if d <= best_d:
 				best_d = d
 				best = cup
 	if best != null:
 		return best
 	if _cup != null and is_instance_valid(_cup) and _cup.has_coffee():
-		if around.distance_to(_cup.global_position) <= APPLY_RADIUS:
+		if around_xz.distance_to(Vector2(_cup.global_position.x, _cup.global_position.z)) <= APPLY_RADIUS:
 			return _cup
 	return null
 

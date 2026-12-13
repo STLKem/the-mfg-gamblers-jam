@@ -254,6 +254,45 @@ func get_current_angle() -> Angle:
 	return _current_angle
 
 
+func get_picked_item() -> PickableItem:
+	return _picked_item
+
+
+func get_hover_object() -> Object:
+	if _camera == null or get_viewport() == null or _is_dialogue_active:
+		return null
+	var eye := _camera.global_position
+	var best_obj: Object = null
+	var best_dist := INF
+
+	var item := _raycast_pickable()
+	if item != null:
+		best_obj = item
+		best_dist = eye.distance_to(_grab_hit_point)
+
+	var tray_hit := _raycast_tray_hit()
+	if not tray_hit.is_empty():
+		var tray := _find_topping_tray(tray_hit.collider as Node)
+		if tray != null:
+			var tray_dist := eye.distance_to(tray_hit.position as Vector3)
+			if tray_dist < best_dist:
+				best_obj = tray
+				best_dist = tray_dist
+
+	var collider := _raycast_collider()
+	if collider is Node:
+		var node: Node = collider as Node
+		while node != null:
+			if node is InteractableComponent:
+				var col_dist := eye.distance_to(_ray.get_collision_point())
+				if col_dist < best_dist:
+					best_obj = node
+				break
+			node = node.get_parent()
+
+	return best_obj
+
+
 func force_drop() -> void:
 	if _picked_item != null:
 		_handle_ungrab_item()
@@ -633,7 +672,7 @@ func _can_rest_at(point: Vector2, from: Vector3, item: PickableItem) -> bool:
 	var pos := Vector3(point.x, from.y, point.y)
 	if _is_drag_blocked(pos, item):
 		return false
-	var ignore_machine := not (item is DragableTopping)
+	var ignore_machine := item is CoffeeCup or item is DragableTopping or item is ShelfTopping
 	for i in PATH_SAMPLES:
 		var t := float(i + 1) / float(PATH_SAMPLES + 1)
 		if _xz_hits_drag_blocker(from.lerp(pos, t), ignore_machine):
@@ -644,6 +683,8 @@ func _can_rest_at(point: Vector2, from: Vector3, item: PickableItem) -> bool:
 func _is_drag_blocked(pos: Vector3, item: PickableItem) -> bool:
 	if item is CoffeeCup:
 		return _cup_blocked_at(pos)
+	if item is DragableTopping or item is ShelfTopping:
+		return _xz_hits_drag_blocker(pos, true)
 	return _xz_hits_drag_blocker(pos)
 
 func _advance_until_blocked(start: Vector3, step: Vector3, item: PickableItem) -> Vector3:
