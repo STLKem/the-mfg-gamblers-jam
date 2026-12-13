@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://budh1kp44lduq" path="res://code/worlds/second_time_period/second_time_period.gd" id="1_go7sh"]
 [ext_resource type="LightmapGIData" uid="uid://dicqlh153h77y" path="res://code/worlds/first_time_period/second_time_period.lmbake" id="2_8nobo"]
+[ext_resource type="PackedScene" uid="uid://6k5i83dly3p5" path="res://code/components/bg_noise_component.tscn" id="2_rydb4"]
 [ext_resource type="Texture2D" uid="uid://dpncgipe0bphk" path="res://assets/Texture/qwantani_moon_noon_puresky_4k.exr" id="3_mlx0e"]
 [ext_resource type="PackedScene" uid="uid://c50ov6yqq7ptl" path="res://assets/models/TrayFire.glb" id="4_duexm"]
 [ext_resource type="PackedScene" uid="uid://d00p82g8bpv0i" path="res://assets/models/ShelfRay.glb" id="6_qbbqj"]
@@ -117,6 +118,8 @@ size = Vector3(2.9, 0.8, 0.12)
 
 [node name="second time period" type="Node3D" unique_id=736213609]
 script = ExtResource("1_go7sh")
+
+[node name="BgNoiseComponent" parent="." unique_id=123334599 instance=ExtResource("2_rydb4")]
 
 [node name="LightmapGIRay" type="LightmapGI" parent="." unique_id=1172284881]
 transform = Transform3D(1.16, 0, 0, 0, 1.16, 0, 0, 0, 1.16, 7.33469, 0, -3.4723625)
@@ -293,8 +296,6 @@ machine_marker = NodePath("../CameraAngles/MachineMarker")
 
 [node name="CoffeeMachine" parent="." unique_id=967153821 instance=ExtResource("22_qmtur")]
 transform = Transform3D(0.9904167, 0, 0.13811131, 0, 1, 0, -0.13811131, 0, 0.9904167, 0.1676335, 0, 0.26922345)
-glass_radius = 0.125
-pour_time = 0.45
 
 [node name="CupPark" type="Marker3D" parent="." unique_id=1714628486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8621365, 0.942862, 0.43031907)

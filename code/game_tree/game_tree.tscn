@@ -26,6 +26,8 @@ mouse_filter = 2
 
 [node name="PauseMenu" parent="Menus" unique_id=352124712 instance=ExtResource("5_y70ll")]
 visible = false
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="SettingsMenu" parent="Menus" unique_id=1801627303 instance=ExtResource("2_r18w7")]
