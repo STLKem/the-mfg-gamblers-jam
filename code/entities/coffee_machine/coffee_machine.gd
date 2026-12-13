@@ -12,6 +12,11 @@ const BASES: Array[String] = CoffeeRecipe.BASE
 const CUP_SLOT_SNAP_DISTANCE: float = 0.3
 const MAX_INGREDIENTS: int = 4
 
+## Radius of each ingredient layer in Tube on top of machine
+@export var layer_radius: float = 0.1
+## thickness of one ingredient layer, four to fill the tube
+@export var layer_height: float = 0.07
+
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
 @onready var screen: MeshInstance3D = $Main_body/Screen
 
@@ -138,30 +143,27 @@ func _clear_ingredients() -> void:
 	_refresh_ingredient_display()
 
 
+## Rebuilds the stack of coloured layers in the tube, oldest ingredient at the bottom.
 func _refresh_ingredient_display() -> void:
-	const CUBE_SIZE := 0.04
 	if _ingredient_slots == null:
 		return
+	for old_layer in _ingredient_slots.get_children():
+		old_layer.queue_free()
 
-	var markers: Array[Marker3D] = []
-	for child in _ingredient_slots.get_children():
-		if child is Marker3D:
-			markers.append(child as Marker3D)
-			for visual in child.get_children():
-				visual.queue_free()
-
-	var count := mini(_loaded_ingredients.size(), markers.size())
-	for i in count:
-		var cube := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3.ONE * CUBE_SIZE
-		cube.mesh = mesh
+	for i in _loaded_ingredients.size():
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = layer_radius
+		mesh.bottom_radius = layer_radius
+		mesh.height = layer_height
+		# 12 sides to match the tube.
+		mesh.radial_segments = 12
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = CoffeeRecipe.color_of(_loaded_ingredients[i])
-		cube.material_override = mat
-		# Machine is scaled 2x; keep cubes visually on the marker.
-		cube.position = Vector3(0.0, CUBE_SIZE * 0.5, 0.0)
-		markers[i].add_child(cube)
+		var layer := MeshInstance3D.new()
+		layer.mesh = mesh
+		layer.material_override = mat
+		layer.position = Vector3(0.0, layer_height * (float(i) + 0.5), 0.0)
+		_ingredient_slots.add_child(layer)
 
 
 func is_near_slot(world_pos: Vector3, max_distance: float = CUP_SLOT_SNAP_DISTANCE) -> bool:
@@ -192,7 +194,6 @@ func _circle_overlaps_box_xz(shape_node: CollisionShape3D, world_pos: Vector3, r
 	
 	var local_coord := shape_node.to_local(world_pos)
 	var half := box.size * .5
-	# The machine is scaled 2x in the world, so convert the radius to local units.
 	var local_radius := rad / shape_node.global_basis.get_scale().x
 	var dx := maxf(absf(local_coord.x) - half.x, 0.0)
 	var dz := maxf(absf(local_coord.z) - half.z, 0.0)
