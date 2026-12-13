@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" uid="uid://b5v6oi28drmt3" path="res://assets/Material/MatFire.tres" id="1_fire"]
+
+[sub_resource type="Curve" id="Curve_fire"]
+_data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_fire"]
+curve = SubResource("Curve_fire")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fire"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, 5, 0)
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_fire")
+color = Color(4.122557, 1.2715228, 1.2715228, 1)
+hue_variation_min = -0.04000002
+hue_variation_max = 0.21999997
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_fire"]
+
+[node name="LiteralFireTop" type="Node3D"]
+
+[node name="FireParticles" type="GPUParticles3D" parent="."]
+material_override = ExtResource("1_fire")
+cast_shadow = 0
+amount = 20
+lifetime = 1.2
+process_material = SubResource("ParticleProcessMaterial_fire")
+draw_pass_1 = SubResource("QuadMesh_fire")

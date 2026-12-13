@@ -51,7 +51,9 @@ func _on_patience_updated(ratio: float, patience_remaining: float, delta: float)
 	var secs = int(patience_remaining) % 60
 	_time_left.text = "%02d:%02d" % [mins, secs]
 	
-	_clock.texture.region = Rect2(clock_region_thing, 0.0, 64.0, 0.0)
+	var clock_texture := _clock.texture as AtlasTexture
+	if clock_texture != null:
+		clock_texture.region = Rect2(clock_region_thing, 0.0, 64.0, 64.0)
 	_clock.queue_redraw()
 	_update_visibility()
 
@@ -101,7 +103,9 @@ func _update_visibility() -> void:
 		bar_tween = create_tween()
 		clock_tween = create_tween().set_parallel(true)
 		
-		_clock.texture.region = Rect2(0.0, 0.0, 64.0, 0.0)
+		var clock_texture := _clock.texture as AtlasTexture
+		if clock_texture != null:
+			clock_texture.region = Rect2(0.0, 0.0, 64.0, 64.0)
 		_clock.queue_redraw()
 		
 		bar_tween.tween_property(_root, "position:y", -40, 1.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)

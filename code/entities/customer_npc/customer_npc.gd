@@ -50,8 +50,6 @@ func set_queue_active(active: bool) -> void:
 	_queue_active = active
 	if _click_body != null:
 		_click_body.input_ray_pickable = active
-	if _sprite != null:
-		_sprite.modulate.a = 1.0 if active else 0.65
 
 
 func _process(delta: float) -> void:

@@ -110,9 +110,26 @@ func return_home(duration: float = 0.15) -> void:
 		return
 	if _home_tween != null:
 		_home_tween.kill()
+	_home_tween = null
+
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	set_physics_enabled(false)
+	freeze = true
+	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	collision_layer = 0
+	collision_mask = 0
+
 	_home_tween = create_tween()
-	_home_tween.tween_property(self, "global_position", _home_transform.origin, duration)
-	_home_tween.tween_callback(snap_home)
+	_home_tween.set_ease(Tween.EASE_OUT)
+	_home_tween.set_trans(Tween.TRANS_QUAD)
+	_home_tween.tween_property(self, "global_position", _home_transform.origin, maxf(duration, 0.0))
+	_home_tween.tween_callback(_finish_return_home)
+
+
+func _finish_return_home() -> void:
+	_home_tween = null
+	snap_home()
 
 
 func _apply_home_transform() -> void:
