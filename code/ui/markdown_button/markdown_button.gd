@@ -1,4 +1,4 @@
-extends Button
+extends TextureButton
 
 var state_changed: Signal
 

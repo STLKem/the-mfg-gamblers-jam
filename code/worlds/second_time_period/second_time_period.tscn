@@ -231,7 +231,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_netv3")
 shape = SubResource("BoxShape3D_24kb3")
 
 [node name="FrontCounter" type="MeshInstance3D" parent="." unique_id=645382437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.55, -1.9969237)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.39169443, -1.9969237)
 visible = false
 mesh = SubResource("BoxMesh_yae3l")
 surface_material_override/0 = SubResource("StandardMaterial3D_amdvt")
@@ -243,7 +243,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.00414443)
 shape = SubResource("BoxShape3D_j1gsw")
 
 [node name="MachineCounter" type="MeshInstance3D" parent="." unique_id=75219405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9475348, 0.28208184, 1.1142488)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9475348, 0.34479374, 1.1142488)
 visible = false
 mesh = SubResource("BoxMesh_w77yh")
 surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
@@ -262,7 +262,7 @@ npc_resources = Array[ExtResource("18_qbbqj")]([ExtResource("19_exh8p"), ExtReso
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35296926, -0.17293489, 0.07910824)
 
 [node name="NpcMarker2" parent="NpcManager" index="1" unique_id=485561537]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8005154, -0.17293489, 0.58775043)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9705347, -0.17293489, 0.49580312)
 
 [node name="NpcMarker3" parent="NpcManager" index="2" unique_id=1036730152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7529728, -0.17293489, 1.5050286)
@@ -279,7 +279,7 @@ transform = Transform3D(0.5277503, 0, 0.28544626, 0, 0.59999996, 0, -0.28544626,
 [node name="CameraAngles" type="Node3D" parent="." unique_id=308657821]
 
 [node name="FrontMarker" type="Marker3D" parent="CameraAngles" unique_id=1401285543]
-transform = Transform3D(0.9741993, 0.02718044, -0.22404617, 0.034150187, 0.96353763, 0.26538494, 0.22309011, -0.2661891, 0.93774956, -0.6827534, 1.9084239, -0.32314485)
+transform = Transform3D(0.9741993, 0.02718044, -0.22404617, -0.013188746, 0.99788123, 0.06371173, 0.2253031, -0.059113055, 0.9724938, -0.6827534, 1.7238684, -0.32314485)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=1533264689]
@@ -339,7 +339,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.63
 visible = false
 
 [node name="TableBounds" type="StaticBody3D" parent="." unique_id=1116620126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.638757, -0.31791818, -1.3243864)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.638757, -0.2552063, -1.3243864)
 collision_layer = 2
 collision_mask = 0
 
@@ -384,7 +384,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1994348, 1.4, 3.9653678)
 shape = SubResource("BoxShape3D_57b5d")
 
 [node name="FrontTableBounds" type="StaticBody3D" parent="." unique_id=1363266403]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7524413)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15830559, -1.7524413)
 collision_layer = 2
 collision_mask = 0
 

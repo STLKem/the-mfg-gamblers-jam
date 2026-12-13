@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ci6lnvmkgpxy4" path="res://code/entities/items/ingredient_item.gd" id="1_ingredient"]
 
 [sub_resource type="BoxShape3D" id="IngredientCollision"]
-size = Vector3(0.09, 0.18, 0.09)
+size = Vector3(0.1433168, 0.17618287, 0.14219117)
 
 [node name="IngredientItem" type="RigidBody3D" unique_id=1366503427]
 freeze = true
@@ -12,7 +12,8 @@ script = ExtResource("1_ingredient")
 id = &"chocolate"
 
 [node name="VisualRoot" type="Node3D" parent="." unique_id=1360380076]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.4969112e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=338940436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011862963, 0.0872882, -0.0012115389)
 shape = SubResource("IngredientCollision")

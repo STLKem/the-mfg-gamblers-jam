@@ -15,6 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://c17orl87t7m8q" path="res://assets/2D/UI/creditsSelected.png" id="11_fe1fe"]
 [ext_resource type="Texture2D" uid="uid://8415uy6wjbbc" path="res://assets/2D/UI/2D_Button_UIOptionsClicked.png" id="11_h3yix"]
 [ext_resource type="Texture2D" uid="uid://dvssdjtfyvro0" path="res://assets/2D/UI/2D_Button_UIOptionsSelected.png" id="12_uao1b"]
+[ext_resource type="Texture2D" uid="uid://dvf6etcet21h2" path="res://assets/2D/UI/quitNormal.png" id="16_fe1fe"]
+[ext_resource type="Texture2D" uid="uid://b8mktlt5rorjo" path="res://assets/2D/UI/quitClicked.png" id="17_aylhk"]
+[ext_resource type="Texture2D" uid="uid://wry3l1pftlvt" path="res://assets/2D/UI/quitSelected.png" id="18_lkhwn"]
 
 [node name="mainMenu" type="Control" unique_id=573270619]
 layout_mode = 3
@@ -184,29 +187,26 @@ text = "Credits"
 [node name="quitButton" type="TextureButton" parent="." unique_id=772452725]
 z_index = 4096
 layout_mode = 0
-offset_left = 794.0
+offset_left = 782.125
 offset_top = 797.0
-offset_right = 1029.0
-offset_bottom = 875.0
+offset_right = 1022.1256
+offset_bottom = 886.0
 scale = Vector2(1.5, 1.5)
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("6_lojea")
-texture_pressed = ExtResource("7_nu823")
-texture_hover = ExtResource("5_stqvq")
+texture_normal = ExtResource("16_fe1fe")
+texture_pressed = ExtResource("17_aylhk")
+texture_hover = ExtResource("18_lkhwn")
 
 [node name="Label" type="Label" parent="quitButton" unique_id=847063452]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -43.49997
-offset_top = -9.0
-offset_right = 27.50003
-offset_bottom = 18.0
+offset_left = -35.5
+offset_top = 17.425
+offset_right = 35.50009
+offset_bottom = 44.425026
 grow_horizontal = 2
-grow_vertical = 2
 theme = ExtResource("9_l662p")
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
