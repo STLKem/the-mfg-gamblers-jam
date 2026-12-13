@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cwvhjmrnpvq02"
+path="res://.godot/imported/gpt_npc_order.dialogue-731cbe83425b72ac95cb9dccf5eb7252.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/should_i_delete?/gpt_npc_order.dialogue"
+dest_files=["res://.godot/imported/gpt_npc_order.dialogue-731cbe83425b72ac95cb9dccf5eb7252.tres"]
+
+[params]
+
+defaults=true

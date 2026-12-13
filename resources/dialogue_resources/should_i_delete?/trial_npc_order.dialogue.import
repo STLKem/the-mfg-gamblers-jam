@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bu5cbl7qrrr2f"
+path="res://.godot/imported/trial_npc_order.dialogue-2d0aad791240743b366267ce15026a23.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/should_i_delete?/trial_npc_order.dialogue"
+dest_files=["res://.godot/imported/trial_npc_order.dialogue-2d0aad791240743b366267ce15026a23.tres"]
+
+[params]
+
+defaults=true

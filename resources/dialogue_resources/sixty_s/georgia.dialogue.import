@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bx5lwlkv62rxw"
+path="res://.godot/imported/georgia.dialogue-1341da2aedfa7932d0aef109408e10d2.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/sixty_s/georgia.dialogue"
+dest_files=["res://.godot/imported/georgia.dialogue-1341da2aedfa7932d0aef109408e10d2.tres"]
+
+[params]
+
+defaults=true

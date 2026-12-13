@@ -44,6 +44,9 @@ func reset_states() -> void:
 	for panel in self.panel_array:
 		panel.reset_states()
 
+func is_completed() -> bool:
+	return false
+
 ## compares the given key to the answers that are currently selected.
 ## index 0 is the top panel
 func compare_to_key(key: Array[Array]) -> bool:
@@ -55,9 +58,10 @@ func compare_to_key(key: Array[Array]) -> bool:
 			return false
 	return true
 
-func update_markdown_book() -> void:
-	var names: Array[String] = GlobalConstants.NPC_NAMES_SIXTY_S if GlobalConstants.CURRENT_TIME_PERIOD == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_NAMES_FUTURE
-	var lables: Array[String] = GlobalConstants.NPC_FEATURES_SIXTY_S if GlobalConstants.CURRENT_TIME_PERIOD == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_FEATURES_FUTURE 
+# shit idea, must have made it as export variable for time_period to set it in editor
+func update_markdown_book(time_period: GlobalConstants.TimePeriod) -> void:
+	var names: Array[String] = GlobalConstants.NPC_NAMES_SIXTY_S if time_period == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_NAMES_FUTURE
+	var lables: Array[String] = GlobalConstants.NPC_FEATURES_SIXTY_S if time_period == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_FEATURES_FUTURE 
 	set_labels(names)
 	set_button_labels(lables)
 

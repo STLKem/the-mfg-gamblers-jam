@@ -6,6 +6,7 @@ class_name GameTree
 
 @onready var worlds_container: Node3D = $world
 var first_time_period_packed_scene: PackedScene = preload("res://code/worlds/first_time_period/first_time_period.tscn")
+var second_time_period_packed_scene: PackedScene = preload("res://code/worlds/second_time_period/second_time_period.tscn")
 var current_scene: Node3D
 
 ############# MENUS ##############
@@ -29,12 +30,22 @@ var current_day: int:
 		markdown_book.set_day(value)
 		current_day = value
 
+############# CONSTANTS ##############
+
+const MARKDOWN_KEY: Array[Array] = [[1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1, -1]]
+
 ############# LOCAL VARIABLES #############
 
 var _served_all_npcs: bool = false
 
 var _current_linked_images_ui_index: int = 0
 var _linked_images: Array[LinkedImages]
+
+var _current_scene_index: int = 0
+var _scenes: Array[PackedScene] = [
+	first_time_period_packed_scene,
+	second_time_period_packed_scene,
+]
 
 ############# FUNCTIONS #############
 
@@ -91,7 +102,7 @@ func _on_main_menu_start_button_pressed() -> void:
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
 	_hide_uis()
-	_start_next_scene()
+	_reload_current_scene()
 	screen_fade.fade_in(.2)
 	await screen_fade.fade_in_finished
 
@@ -120,18 +131,20 @@ func _on_all_npcs_served() -> void:
 	markdown_book.show()
 
 func _on_timeloop_initiated() -> void:
-	if _served_all_npcs:
-		if current_day >= 4 and markdown_book.compare_to_key(GlobalConstants.MARKDOWN_KEY):
-			#TODO change current_scene
-			current_day = 1
-			markdown_book.reset_states()
-			#TODO change to a new func to allow animation or smth
-			GlobalConstants.CURRENT_TIME_PERIOD = GlobalConstants.TimePeriod.FUTURE
-			_start_next_scene()
-		current_day += 1
+	if not _served_all_npcs:
+		return
+	
+	if markdown_book.compare_to_key(MARKDOWN_KEY):
+		current_day = 1
+		markdown_book.reset_states()
 		await screen_fade.fade_out()
 		_start_next_scene()
 		await screen_fade.fade_in()
+	
+	current_day += 1
+	await screen_fade.fade_out()
+	_reload_current_scene()
+	await screen_fade.fade_in()
 
 
 # what is this for?
@@ -158,13 +171,39 @@ func _hide_uis() -> void:
 func _start_next_scene() -> void:
 	_served_all_npcs = false
 	reopen_booklet_button.hide_button()
+	
+	_current_scene_index += 1
+	
 	if current_scene:
 		current_scene.queue_free()
 	
-	var instance: Node = first_time_period_packed_scene.instantiate()
+	var instance: Node
+	instance = _scenes.get(_current_scene_index).instantiate()
+	
 	if instance is Node3D:
 		current_scene = instance
 		worlds_container.add_child(current_scene)
+	else:
+		printerr("great, you did something wrong, the scene instance must be Node3D")
+
+func _reload_current_scene() -> void:
+	_served_all_npcs = false
+	reopen_booklet_button.hide_button()
+	
+	if current_scene:
+		current_scene.queue_free()
+	
+	var instance: Node
+	if _current_scene_index >= _scenes.size():
+		instance = Node.new()
+	else:
+		instance = _scenes.get(_current_scene_index).instantiate()
+	
+	if instance is Node3D:
+		current_scene = instance
+		worlds_container.add_child(current_scene)
+	else:
+		printerr("great, you did something wrong, the scene instance must be Node3D")
 
 func _try_show_next_linked_images() -> void:
 	for i in _linked_images:

@@ -19,7 +19,7 @@ var _park_pose_valid: bool = false
 
 
 func _ready() -> void:
-	GlobalSignals.update_markdown_book.emit()
+	GlobalSignals.update_markdown_book.emit(GlobalConstants.TimePeriod.SIXTY_S)
 	_camera_movement.front_marker = _front_marker
 	_camera_movement.machine_marker = _machine_marker
 	_camera_movement.snap_to_angle(CameraMovement.Angle.FRONT)
