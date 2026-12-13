@@ -24,7 +24,7 @@ signal order_timed_out
 
 ## patience bar value from 1 to 0
 @warning_ignore("unused_signal")
-signal patience_updated(ratio: float)
+signal patience_updated(ratio: float, patience_remaining: float, delta: float)
 
 ## cup was served / consumed and should respawn empty
 @warning_ignore("unused_signal")
