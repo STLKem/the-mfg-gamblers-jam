@@ -27,6 +27,8 @@ AudioManager="*uid://dikkqup258oya"
 DialogueManager="*uid://c3rodes2l3gxb"
 CoffeeManager="*uid://cvvoh5iergynl"
 OrderManager="*uid://bg7fp5n8lpr1j"
+SettingsManager="*res://code/globals/settings_manager.gd"
+CursorManager="*uid://dra4v1bfkiu55"
 
 [dialogue_manager]
 
@@ -36,6 +38,7 @@ runtime/balloon_path="uid://b5uwxyv2rc5j2"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
 
 [dotnet]
 
