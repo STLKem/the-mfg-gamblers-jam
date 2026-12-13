@@ -2,7 +2,14 @@
 
 [ext_resource type="Script" uid="uid://ddt52irw8iajo" path="res://code/ui/markdown_panel/markdown_panel.gd" id="1_68tr8"]
 [ext_resource type="PackedScene" uid="uid://4no8tehh1u0l" path="res://code/ui/markdown_button/markdown_button.tscn" id="1_ba3tu"]
-[ext_resource type="Texture2D" uid="uid://cqmrtmd1ej1js" path="res://assets/2D/UI/markdownbook/nameDrawingGemmaNale.png" id="2_faqul"]
+[ext_resource type="Texture2D" uid="uid://bpr56xcoxywkm" path="res://assets/temp/clue1.png" id="4_7faly"]
+[ext_resource type="Texture2D" uid="uid://d15jk4dv7wxhi" path="res://assets/temp/clue5.png" id="5_dpblk"]
+[ext_resource type="Texture2D" uid="uid://bsne20eno11sn" path="res://assets/temp/clue2.png" id="7_puojk"]
+[ext_resource type="Texture2D" uid="uid://c6yg3rwl0ri0j" path="res://assets/temp/clue6.png" id="8_qlqf6"]
+[ext_resource type="Texture2D" uid="uid://1usklwf77p8q" path="res://assets/temp/clue3.png" id="9_lnnsh"]
+[ext_resource type="Texture2D" uid="uid://h8flr21ikpst" path="res://assets/temp/clue7.png" id="10_cwls8"]
+[ext_resource type="Texture2D" uid="uid://b01a3xr1agu8h" path="res://assets/temp/clue4.png" id="11_w4061"]
+[ext_resource type="Texture2D" uid="uid://4b1oayea3u1v" path="res://assets/temp/clue8.png" id="12_wupm7"]
 
 [node name="MarkdownPanel" type="HBoxContainer" unique_id=1846983564]
 offset_right = 40.0
@@ -14,14 +21,26 @@ script = ExtResource("1_68tr8")
 custom_minimum_size = Vector2(45, 70)
 custom_maximum_size = Vector2(-1, 70)
 layout_mode = 2
-size_flags_horizontal = 19
-texture = ExtResource("2_faqul")
+size_flags_horizontal = 0
 expand_mode = 3
 stretch_mode = 5
 
-[node name="ButtonContainer" type="GridContainer" parent="." unique_id=792543285]
+[node name="NameTexture2" type="TextureRect" parent="." unique_id=1691250758]
+visible = false
+custom_minimum_size = Vector2(45, 70)
+custom_maximum_size = Vector2(-1, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ButtonSpacer" type="Control" parent="." unique_id=168883295]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="ButtonContainer" type="GridContainer" parent="." unique_id=792543285]
+layout_mode = 2
+size_flags_horizontal = 16
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 21
 columns = 2
@@ -34,6 +53,15 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 size_flags_horizontal = 18
+texture = ExtResource("4_7faly")
+expand_mode = 3
+
+[node name="ClueTexture2" type="TextureRect" parent="ButtonContainer/HBoxContainer" unique_id=96299089]
+visible = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 18
+texture = ExtResource("5_dpblk")
 expand_mode = 3
 
 [node name="ButtonA" parent="ButtonContainer/HBoxContainer" unique_id=214112838 instance=ExtResource("1_ba3tu")]
@@ -47,6 +75,14 @@ size_flags_horizontal = 3
 [node name="ClueTexture" type="TextureRect" parent="ButtonContainer/HBoxContainer2" unique_id=369576329]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
+texture = ExtResource("7_puojk")
+expand_mode = 3
+
+[node name="ClueTexture2" type="TextureRect" parent="ButtonContainer/HBoxContainer2" unique_id=1235190332]
+visible = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("8_qlqf6")
 expand_mode = 3
 
 [node name="ButtonB" parent="ButtonContainer/HBoxContainer2" unique_id=67265998 instance=ExtResource("1_ba3tu")]
@@ -60,6 +96,14 @@ size_flags_horizontal = 3
 [node name="ClueTexture" type="TextureRect" parent="ButtonContainer/HBoxContainer3" unique_id=1560128335]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
+texture = ExtResource("9_lnnsh")
+expand_mode = 3
+
+[node name="ClueTexture2" type="TextureRect" parent="ButtonContainer/HBoxContainer3" unique_id=36248395]
+visible = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("10_cwls8")
 expand_mode = 3
 
 [node name="ButtonC" parent="ButtonContainer/HBoxContainer3" unique_id=740138368 instance=ExtResource("1_ba3tu")]
@@ -73,6 +117,14 @@ size_flags_horizontal = 3
 [node name="ClueTexture" type="TextureRect" parent="ButtonContainer/HBoxContainer4" unique_id=764597037]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
+texture = ExtResource("11_w4061")
+expand_mode = 3
+
+[node name="ClueTexture2" type="TextureRect" parent="ButtonContainer/HBoxContainer4" unique_id=285959132]
+visible = false
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("12_wupm7")
 expand_mode = 3
 
 [node name="ButtonD" parent="ButtonContainer/HBoxContainer4" unique_id=839375006 instance=ExtResource("1_ba3tu")]

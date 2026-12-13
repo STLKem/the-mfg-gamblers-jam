@@ -3,8 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://36cfflv51bs3" path="res://code/ui/markdown_panel/markdown_panel.tscn" id="1_28sy0"]
 [ext_resource type="Script" uid="uid://db0x1b7os1ul7" path="res://code/ui/markdown_book/markdown_book.gd" id="1_chxij"]
 [ext_resource type="Texture2D" uid="uid://reluu35rj66v" path="res://assets/2D/UI/markdownbook/notebook v3_blank_outline.png" id="2_oawli"]
+[ext_resource type="Texture2D" uid="uid://7ja7y432ge38" path="res://assets/temp/nameDrawingGPT.png" id="4_8mkbu"]
 [ext_resource type="Texture2D" uid="uid://dvflriol218l8" path="res://assets/2D/UI/markdownbook/confirm_selection.png" id="4_rnift"]
-[ext_resource type="Texture2D" uid="uid://b4bg7fm3k6y8y" path="res://assets/2D/UI/markdownbook/drawing1.png" id="5_wt6wj"]
+[ext_resource type="Texture2D" uid="uid://b0i5i5jhg7ij5" path="res://assets/temp/nameDrawingGemmaNale.png" id="5_pk1xc"]
+[ext_resource type="Texture2D" uid="uid://bvhp4w6eoqieo" path="res://assets/temp/nameDrawingVirgil.png" id="6_may4x"]
+[ext_resource type="Texture2D" uid="uid://bs3uwk677en6v" path="res://assets/temp/nameDrawingDivaSabrina.png" id="7_5rxay"]
+[ext_resource type="Texture2D" uid="uid://s5644cs3qc83" path="res://assets/temp/nameDrawingLiza.png" id="8_d6xmb"]
+[ext_resource type="Texture2D" uid="uid://c238fbhwpkcch" path="res://assets/temp/nameDrawingGromuthar.png" id="9_ctk7c"]
+[ext_resource type="Texture2D" uid="uid://dfbvs2dm67l2j" path="res://assets/temp/nameDrawingVivienne.png" id="10_mietw"]
+[ext_resource type="Texture2D" uid="uid://b0cofn27d53gc" path="res://assets/temp/nameDrawingPhilippe.png" id="11_2g1tr"]
 
 [node name="MarkdownBook" type="Control" unique_id=1579294521]
 layout_mode = 3
@@ -14,7 +21,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_chxij")
-current_day = 4
 
 [node name="BookTexture" type="TextureRect" parent="." unique_id=658152085]
 layout_mode = 1
@@ -23,10 +29,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -520.0
-offset_top = -331.5
-offset_right = 520.0
-offset_bottom = 331.5
+offset_left = -580.3922
+offset_top = -370.0
+offset_right = 580.3922
+offset_bottom = 370.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_oawli")
@@ -55,35 +61,50 @@ theme_override_constants/separation = 37
 layout_mode = 2
 text = "Person 1"
 
+[node name="NameTexture" parent="VBoxContainer/PanelContainer/Panel1" index="0" unique_id=548274499]
+texture = ExtResource("4_8mkbu")
+
+[node name="NameTexture2" parent="VBoxContainer/PanelContainer/Panel1" index="1" unique_id=1691250758]
+texture = ExtResource("5_pk1xc")
+
 [node name="Panel2" parent="VBoxContainer/PanelContainer" unique_id=971507132 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 2"
+
+[node name="NameTexture" parent="VBoxContainer/PanelContainer/Panel2" index="0" unique_id=548274499]
+texture = ExtResource("6_may4x")
+
+[node name="NameTexture2" parent="VBoxContainer/PanelContainer/Panel2" index="1" unique_id=1691250758]
+texture = ExtResource("7_5rxay")
 
 [node name="Panel3" parent="VBoxContainer/PanelContainer" unique_id=1883965744 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 3"
 
+[node name="NameTexture" parent="VBoxContainer/PanelContainer/Panel3" index="0" unique_id=548274499]
+texture = ExtResource("8_d6xmb")
+
+[node name="NameTexture2" parent="VBoxContainer/PanelContainer/Panel3" index="1" unique_id=1691250758]
+texture = ExtResource("9_ctk7c")
+
 [node name="Panel4" parent="VBoxContainer/PanelContainer" unique_id=335106722 instance=ExtResource("1_28sy0")]
 layout_mode = 2
 text = "Person 4"
+
+[node name="NameTexture" parent="VBoxContainer/PanelContainer/Panel4" index="0" unique_id=548274499]
+texture = ExtResource("10_mietw")
+
+[node name="NameTexture2" parent="VBoxContainer/PanelContainer/Panel4" index="1" unique_id=1691250758]
+texture = ExtResource("11_2g1tr")
 
 [node name="ConfirmButton" type="TextureButton" parent="VBoxContainer" unique_id=1648018148]
 layout_mode = 2
 texture_normal = ExtResource("4_rnift")
 stretch_mode = 3
 
-[node name="imcrine" type="Control" parent="." unique_id=864763432]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="TextureRect" type="TextureRect" parent="imcrine" unique_id=1038680305]
-layout_mode = 0
-offset_left = 767.0
-offset_top = 316.0
-offset_right = 857.0
-offset_bottom = 404.0
-texture = ExtResource("5_wt6wj")
-
 [connection signal="pressed" from="VBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
+
+[editable path="VBoxContainer/PanelContainer/Panel1"]
+[editable path="VBoxContainer/PanelContainer/Panel2"]
+[editable path="VBoxContainer/PanelContainer/Panel3"]
+[editable path="VBoxContainer/PanelContainer/Panel4"]
