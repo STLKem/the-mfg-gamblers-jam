@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://blr4d4dyv4m3y"]
 
 [ext_resource type="Script" uid="uid://d1ajeo1dfnxtx" path="res://code/entities/order_board/order_board.gd" id="1_order_board"]
-[ext_resource type="FontFile" uid="uid://r31h5au36l74" path="res://assets/fonts/Comicy.ttf" id="2_viuj8"]
+[ext_resource type="FontFile" uid="uid://dvu7txjuu1a42" path="res://assets/fonts/BaiJamjuree-Bold.ttf" id="3_anda4"]
+[ext_resource type="FontFile" uid="uid://bivw383iseuny" path="res://assets/fonts/BaiJamjuree-Regular.ttf" id="3_wvowp"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_vvyf7"]
 viewport_path = NodePath("SubViewport")
@@ -12,7 +13,8 @@ script = ExtResource("1_order_board")
 [node name="OrderHeader" type="Label3D" parent="." unique_id=211511349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06189525, 0.02851522)
 text = "ORDER"
-font = ExtResource("2_viuj8")
+font = ExtResource("3_wvowp")
+font_size = 38
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2014134037]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.12817067, -0.5313096, 0.018)
@@ -23,11 +25,12 @@ disable_3d = true
 transparent_bg = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="SubViewport" unique_id=465344090]
-custom_minimum_size = Vector2(500, 500)
+custom_minimum_size = Vector2(512, 512)
 offset_right = 500.0
 offset_bottom = 40.0
-scale = Vector2(1.75, 1.75)
-theme_override_font_sizes/normal_font_size = 16
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("3_anda4")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "- a [color=#592e14]room[/color] temperature macchiato
 - with philippe hot water
