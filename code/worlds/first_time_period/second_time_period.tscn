@@ -123,6 +123,7 @@ size = Vector3(2.6, 0.8, 0.12)
 script = ExtResource("1_njkou")
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1172284881]
+transform = Transform3D(1.16, 0, 0, 0, 1.16, 0, 0, 0, 1.16, 7.33469, 0, -3.4723625)
 quality = 3
 supersampling = true
 bounces = 8
