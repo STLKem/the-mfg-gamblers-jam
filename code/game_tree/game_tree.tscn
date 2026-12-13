@@ -16,26 +16,33 @@ script = ExtResource("1_r18w7")
 
 [node name="Credits" parent="Menus" unique_id=2078776408 instance=ExtResource("2_g2djj")]
 visible = false
+mouse_filter = 2
 
 [node name="mainMenu" parent="Menus" unique_id=573270619 instance=ExtResource("2_oyjd2")]
+mouse_filter = 2
 
 [node name="screen fade" parent="Menus" unique_id=1715242778 instance=ExtResource("2_0jrtf")]
 
 [node name="PauseMenu" parent="Menus" unique_id=352124712 instance=ExtResource("5_y70ll")]
 visible = false
+mouse_filter = 2
 
 [node name="SettingsMenu" parent="Menus" unique_id=1801627303 instance=ExtResource("2_r18w7")]
 visible = false
+mouse_filter = 2
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1247611537]
 
 [node name="MarkdownBook" parent="UI" unique_id=1579294521 instance=ExtResource("3_0jrtf")]
 visible = false
+mouse_filter = 2
 
 [node name="Monologue" parent="UI" unique_id=2023715324 instance=ExtResource("7_vy1hy")]
 visible = false
+mouse_filter = 2
 
 [node name="Tuorial" parent="UI" unique_id=835175061 instance=ExtResource("7_vy1hy")]
 visible = false
+mouse_filter = 2
 
 [node name="world" type="Node3D" parent="." unique_id=1736624771]

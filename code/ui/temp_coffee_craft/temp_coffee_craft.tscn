@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://d5vqfpqe3sjl"]
+[gd_scene format=3 uid="uid://d5vqfpqe3sjl"]
 
 [ext_resource type="Script" uid="uid://c8a64f86i5jep" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.gd" id="1_craft"]
 
-[node name="TempCoffeeCraft" type="CanvasLayer"]
+[node name="TempCoffeeCraft" type="CanvasLayer" unique_id=743951987]
 layer = 11
 script = ExtResource("1_craft")
 
-[node name="BrewRoot" type="Control" parent="."]
+[node name="BrewRoot" type="Control" parent="." unique_id=640032963]
 layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
@@ -19,8 +19,9 @@ offset_right = -16.0
 offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="BrewRoot"]
+[node name="Panel" type="PanelContainer" parent="BrewRoot" unique_id=110559501]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,19 +29,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="BrewRoot/Panel"]
+[node name="VBox" type="VBoxContainer" parent="BrewRoot/Panel" unique_id=906346376]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Title" type="Label" parent="BrewRoot/Panel/VBox"]
+[node name="Title" type="Label" parent="BrewRoot/Panel/VBox" unique_id=96077939]
 layout_mode = 2
 text = "Coffee Debug"
 horizontal_alignment = 1
 
-[node name="NeededLabel" type="Label" parent="BrewRoot/Panel/VBox"]
+[node name="NeededLabel" type="Label" parent="BrewRoot/Panel/VBox" unique_id=393782281]
 layout_mode = 2
 text = "Ordered: -"
 
-[node name="CurrentLabel" type="Label" parent="BrewRoot/Panel/VBox"]
+[node name="CurrentLabel" type="Label" parent="BrewRoot/Panel/VBox" unique_id=304876153]
 layout_mode = 2
 text = "Brewed: -"
