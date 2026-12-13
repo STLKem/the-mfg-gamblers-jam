@@ -60,7 +60,8 @@ func _on_camera_angle_changed(angle: CameraMovement.Angle) -> void:
 		_place_cup_at(_serve_spot.global_transform, true)
 	else:
 		var target := _machine_park_pose if _park_pose_valid else _cup_park.global_transform
-		if _coffee_machine.is_near_slot(target.origin) and _coffee_machine.try_snap_cup(_cup):
+		# No slide here: the cup is coming back from the front counter.
+		if _should_snap_to_slot(target.origin) and _coffee_machine.try_snap_cup(_cup, false):
 			_machine_park_pose = _cup.global_transform
 			_park_pose_valid = true
 		else:
@@ -116,8 +117,8 @@ func _resolve_cup_drop(cup: CoffeeCup) -> void:
 	#	_discard_cup(cup)
 	#	return
 
-	if _coffee_machine.is_in_coffee_machine(cup.global_position) and _coffee_machine.try_snap_cup(cup):
-		_machine_park_pose = cup.global_transform
+	if _should_snap_to_slot(cup.global_position) and _coffee_machine.try_snap_cup(cup):
+		_machine_park_pose = Transform3D(Basis.IDENTITY, _coffee_machine.get_slot_position())
 		_park_pose_valid = true
 		return
 
@@ -162,3 +163,6 @@ func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 		if around.distance_to(_cup.global_position) <= 0.85:
 			return _cup
 	return null
+
+func _should_snap_to_slot(world_pos: Vector3) -> bool:
+	return _coffee_machine.is_in_coffee_machine(world_pos) or _coffee_machine.is_near_slot(world_pos)
