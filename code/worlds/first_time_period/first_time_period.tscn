@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://blr4d4dyv4m3y" path="res://code/entities/order_board/order_board.tscn" id="1_ji37i"]
 [ext_resource type="Script" uid="uid://cq1wsierqsjrl" path="res://code/worlds/first_time_period/first_time_period.gd" id="1_jke05"]
 [ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Texture/docklands_01_4k.hdr" id="2_65p2y"]
+[ext_resource type="PackedScene" uid="uid://6k5i83dly3p5" path="res://code/components/bg_noise_component.tscn" id="2_ig41y"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_jke05"]
 [ext_resource type="LightmapGIData" uid="uid://bj6ws4emnp5r1" path="res://code/worlds/first_time_period/first_time_period.lmbake" id="2_sp4tp"]
 [ext_resource type="PackedScene" uid="uid://gaho5dop1kb4" path="res://assets/models/60s/Scene60.glb" id="2_tnxuk"]
@@ -129,6 +130,9 @@ size = Vector3(2.9, 0.8, 0.12)
 
 [node name="first time period" type="Node3D" unique_id=736213609]
 script = ExtResource("1_jke05")
+
+[node name="BgNoiseComponent" parent="." unique_id=123334599 instance=ExtResource("2_ig41y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.5, -5.1)
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1172284881]
 quality = 3
