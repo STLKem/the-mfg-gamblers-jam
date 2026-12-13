@@ -42,6 +42,8 @@ var _liquid_mat: ShaderMaterial
 var _fill_tween: Tween
 ## How many layers' worth of liquid is showing right now
 var _fill: float = 0.0
+var _is_pouring: bool = false
+
 
 ############################################################################
 ## FUNCS
@@ -108,15 +110,18 @@ func try_snap_cup(cup: CoffeeCup, animate: bool = true) -> bool:
 	cup.place_upright_at(cup.global_position)
 	_snap_tween = cup.create_tween()
 	_snap_tween.tween_property(cup, "global_position", _cup_slot_marker.global_position, 0.12)
+
 	return true
-
-
+	
 func release_cup(cup: CoffeeCup) -> void:
+	if _is_pouring and _slotted_cup == cup:
+		return
 	if _slotted_cup == cup:
 		_slotted_cup = null
 		# A grab mid-slide must not be pulled back to the slot.
 		if _snap_tween != null:
 			_snap_tween.kill()
+
 
 
 func get_slot_position() -> Vector3:
@@ -232,6 +237,7 @@ func get_body_lift_y() -> float:
 
 ## Helper func to determine if within xz coords, ignoring y cuz we set it here
 func _circle_overlaps_box_xz(shape_node: CollisionShape3D, world_pos: Vector3, rad: float) -> bool:
+
 	var box := shape_node.shape as BoxShape3D
 	if box == null:
 		return false
@@ -265,15 +271,22 @@ func _set_coffee_screen(base_number: int):
 	screen._change_screen(base_number)
 
 func _make_coffee() -> void:
-	
-	if not has_cup():
+	if not has_cup() or _is_pouring:
 		return
+	_is_pouring = true
 	AudioManager.play_in_pos(AudioManager.Sounds.coffee_machine, $CupSlotAnchor)
 	var cup: CoffeeCup = _slotted_cup
+	var saved_layer: int = cup.collision_layer
+	cup.collision_layer = 0
 	var temp_name: String = TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
 	var base_name: String = BASES[clampi(base_index, 0, BASES.size() - 1)]
 	cup.apply_brew(temp_name, base_name, _loaded_ingredients.duplicate())
 	_clear_ingredients()
+	await get_tree().create_timer(pour_time).timeout
+	if is_instance_valid(cup):
+		cup.collision_layer = saved_layer
+	_is_pouring = false
+	
 
 
 ## Swaps the body material for one that cuts a window into the tube and puts the glass pane instead
