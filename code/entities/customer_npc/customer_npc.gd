@@ -90,7 +90,7 @@ func on_leave() -> void:
 	_patience_running = false
 	_is_resolving = true
 	OrderManager.clear_order()
-	GlobalSignals.patience_updated.emit(0.0)
+	GlobalSignals.patience_updated.emit(0.0, 0, 0)
 
 
 func try_serve_cup(cup: CoffeeCup) -> bool:
@@ -127,7 +127,7 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 func _start_patience() -> void:
 	_patience_remaining = patience_seconds
 	_patience_running = true
-	GlobalSignals.patience_updated.emit(1.0)
+	GlobalSignals.patience_updated.emit(1.0, 0, 0)
 
 
 func _on_patience_expired() -> void:
@@ -137,7 +137,7 @@ func _on_patience_expired() -> void:
 	_patience_running = false
 	_is_resolving = true
 	GlobalSignals.order_timed_out.emit()
-	GlobalSignals.patience_updated.emit(0.0)
+	GlobalSignals.patience_updated.emit(0.0, 0, 0)
 
 	var camera := _find_camera_movement()
 	if camera != null:
