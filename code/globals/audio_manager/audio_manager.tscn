@@ -64,26 +64,32 @@ script = ExtResource("6_s11qo")
 
 [node name="Tableware_1" type="AudioStreamPlayer" parent="Tableware" unique_id=1667325669]
 stream = ExtResource("7_3txvp")
+volume_db = 2.026
 bus = &"SFX"
 
 [node name="Tableware_2" type="AudioStreamPlayer" parent="Tableware" unique_id=1778696308]
 stream = ExtResource("8_rdmq8")
+volume_db = 2.026
 bus = &"SFX"
 
 [node name="Tableware_3" type="AudioStreamPlayer" parent="Tableware" unique_id=1105694779]
 stream = ExtResource("9_obnsu")
+volume_db = 2.026
 bus = &"SFX"
 
 [node name="Tableware_4" type="AudioStreamPlayer" parent="Tableware" unique_id=1368089876]
 stream = ExtResource("10_gutst")
+volume_db = 2.026
 bus = &"SFX"
 
 [node name="Tableware_5" type="AudioStreamPlayer" parent="Tableware" unique_id=1883440445]
 stream = ExtResource("11_3vm18")
+volume_db = 2.026
 bus = &"SFX"
 
 [node name="Tableware_6" type="AudioStreamPlayer" parent="Tableware" unique_id=1592779942]
 stream = ExtResource("12_2rfvm")
+volume_db = 2.026
 bus = &"SFX"
 
 [node name="CoffeeBag" type="Node" parent="." unique_id=1179843252]
@@ -131,6 +137,7 @@ bus = &"SFX"
 
 [node name="CrowdNoise" type="AudioStreamPlayer" parent="." unique_id=639870091]
 stream = ExtResource("23_rvbt0")
+volume_db = -10.0
 bus = &"SFX"
 
 [node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=1144299023]
