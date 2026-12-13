@@ -146,8 +146,10 @@ func _place_cup_at(xform: Transform3D, stick_to_surface: bool = true) -> void:
 
 
 func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
+	# how close a topping has to be dropped to a cup to land on it
+	const APPLY_RADIUS := 0.35
 	var best: CoffeeCup = null
-	var best_d := 0.35
+	var best_d := APPLY_RADIUS
 	for node in get_tree().get_nodes_in_group("pickable_cups"):
 		if node is CoffeeCup:
 			var cup := node as CoffeeCup
@@ -160,7 +162,7 @@ func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 	if best != null:
 		return best
 	if _cup != null and is_instance_valid(_cup) and _cup.has_coffee():
-		if around.distance_to(_cup.global_position) <= 0.85:
+		if around.distance_to(_cup.global_position) <= APPLY_RADIUS:
 			return _cup
 	return null
 
