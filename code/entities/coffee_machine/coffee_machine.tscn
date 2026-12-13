@@ -1,22 +1,65 @@
-[gd_scene format=3 uid="uid://dtihnynt3b8q3"]
+[gd_scene format=4 uid="uid://dtihnynt3b8q3"]
 
-[ext_resource type="Script" uid="uid://xca8ym2kjix6" path="res://code/entities/coffee_machine/coffee_machine.gd" id="1_460vi"]
+[ext_resource type="Texture2D" uid="uid://c36okpjkdoii8" path="res://assets/placeholder_assets/placeholder_screen_texture.png" id="2_6xint"]
 [ext_resource type="Script" uid="uid://df31r4tqcum1r" path="res://code/components/interactions/interactable_button_component.gd" id="2_fr07v"]
 [ext_resource type="PackedScene" uid="uid://ck268e2754lm5" path="res://assets/models/60sCoffeeMachine/CoffeButton.glb" id="2_hxqcj"]
+[ext_resource type="Script" uid="uid://bh6lqweejuiam" path="res://code/entities/coffee_machine/screen.gd" id="2_lsasg"]
+[ext_resource type="Script" uid="uid://f53o3sf1gtdm" path="res://code/entities/coffee_machine/temperature_gauge.gd" id="3_fr07v"]
 [ext_resource type="PackedScene" uid="uid://di4okx5xihoe2" path="res://assets/models/60sCoffeeMachine/CoffeButtonLeft.glb" id="3_xsifa"]
 [ext_resource type="PackedScene" uid="uid://d1msx6qe2g1ui" path="res://assets/models/60sCoffeeMachine/CoffeButtonRight.glb" id="4_aktx0"]
 [ext_resource type="PackedScene" uid="uid://cvtiglndcrm2l" path="res://assets/models/60sCoffeeMachine/CoffeLeverglb.glb" id="5_eayjd"]
 [ext_resource type="PackedScene" uid="uid://i7583vku244u" path="res://assets/models/60sCoffeeMachine/CoffeMachine.glb" id="6_c2pnd"]
 [ext_resource type="PackedScene" uid="uid://wrtgn52uuugu" path="res://assets/models/60sCoffeeMachine/CoffeScreen.glb" id="7_xsifa"]
+[ext_resource type="Material" uid="uid://c3xio082tj7qu" path="res://assets/Material/MatFood.tres" id="10_2mel8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
-size = Vector3(0.41688538, 0.44214478, 0.60008025)
+size = Vector3(0.6, 1.1, 0.73)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2dd1r"]
-size = Vector3(0.22679138, 0.44099426, 0.6040039)
+size = Vector3(0.345, 1.1, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShapeIngredientDrop"]
-size = Vector3(0.2705353, 0.14053497, 0.124780275)
+size = Vector3(0.6, 0.25, 0.73)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_sllli"]
+_surfaces = [{
+"aabb": AABB(-0.1029374, -0.010716319, -0.0059125423, 0.19511247, 0.021432638, 1e-05),
+"format": 34896613377,
+"index_count": 21,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAFAAQABgAHAAUACAAHAAYA"),
+"name": "MaterialFood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 9,
+"vertex_data": PackedByteArray("VkGTUAAAAAD/////AAAAAP//AAAAAAAAVkFrrwAAAAApM5NQAAAAACkza68AAAAAFSUAAAAAAAAVJf//AAAAAAAA/38AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ryu84"]
+resource_name = "CoffeNeedle_Cube_071"
+_surfaces = [{
+"aabb": AABB(-0.1029374, -0.010716319, -0.0059125423, 0.19511247, 0.021432638, 1e-05),
+"attribute_data": PackedByteArray("t8WMBub5qykgxTIFUPlRKPzFMgUr+lEoZcWMBpX5qym3xaYG5vnFKWXFpgaV+cUp/MXABiv63ykgxcAGUPnfKY7FAwe9+SIq"),
+"format": 34896613431,
+"index_count": 21,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAFAAQABgAHAAUACAAHAAYA"),
+"material": ExtResource("10_2mel8"),
+"name": "MaterialFood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 9,
+"vertex_data": PackedByteArray("VkGTUAAA/7//////AAD/v///AAAAAP+/VkFrrwAA/78pM5NQAAD/vykza68AAP6/FSUAAAAA/r8VJf//AAD+vwAA/38AAP6//3//f/9//3//f/9//3//f/9//3//f/9//3//f/9//3//f/9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_sllli")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mel8"]
+albedo_texture = ExtResource("2_6xint")
+uv1_scale = Vector3(0.233, 0.169, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jo76h"]
+material = SubResource("StandardMaterial3D_2mel8")
+size = Vector2(0.15, 0.15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aktx0"]
 size = Vector3(0.04, 0.0532959, 0.056944273)
@@ -34,32 +77,27 @@ size = Vector3(0.04, 0.10114746, 0.10775681)
 size = Vector3(0.3483203, 0.075859375, 0.092888184)
 
 [node name="Coffee_machine" type="StaticBody3D" unique_id=967153821]
-script = ExtResource("1_460vi")
+script = ExtResource("2_lsasg")
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5362175, 0.016287234, 0.09919233)
-visible = false
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.7344396, 1.5146095, -0.13285296)
 shape = SubResource("BoxShape3D_body")
 
 [node name="CupCollision" type="CollisionShape3D" parent="." unique_id=73398838]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.452523, 0.018836975, 0.099853516)
-visible = false
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.85, 1.5, -0.135)
 shape = SubResource("BoxShape3D_2dd1r")
 
 [node name="CupSlotAnchor" type="Marker3D" parent="." unique_id=404391199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6498628, -0.090698294, 0.111884)
-visible = false
 
 [node name="IngredientDropZone" type="Area3D" parent="." unique_id=981954224]
-visible = false
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IngredientDropZone" unique_id=447679935]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060580716, 0.32042646, 0.11348882)
-visible = false
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.73, 2.14, -0.135)
 shape = SubResource("BoxShapeIngredientDrop")
 debug_color = Color(1, 1, 1, 0.41960785)
 
@@ -91,6 +129,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.018572785)
 [node name="Main_body" parent="." unique_id=130159275 instance=ExtResource("6_c2pnd")]
 
 [node name="CoffeScreen" parent="Main_body" unique_id=535979872 instance=ExtResource("7_xsifa")]
+
+[node name="Temperature_gauge" type="MeshInstance3D" parent="Main_body" unique_id=1176924353]
+transform = Transform3D(0.052335974, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, 0.052335974, 1.455, 1.473, -0.3)
+script = ExtResource("3_fr07v")
+
+[node name="Gauge_needle" type="MeshInstance3D" parent="Main_body/Temperature_gauge" unique_id=1352424507]
+transform = Transform3D(0.27399215, 0, 0.002048755, 0, 0.27400002, 0, -0.002048755, 0, 0.27399215, -0.0338355, 0.00089228153, 0.0029952526)
+mesh = SubResource("ArrayMesh_ryu84")
+
+[node name="Screen" type="MeshInstance3D" parent="Main_body" unique_id=1114893611]
+transform = Transform3D(0.06538651, 0, -0.99786, 0, 1, 0, 0.99786, 0, 0.06538651, 1.478, 1.473, -0.12)
+mesh = SubResource("QuadMesh_jo76h")
 
 [node name="ClickLeft" type="Area3D" parent="." unique_id=205940478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.474, 1.474, -0.2)
