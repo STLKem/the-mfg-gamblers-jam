@@ -1,0 +1,93 @@
+[gd_resource type="VisualShader" format=3 uid="uid://4a82lcd3tofv"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_uuvhg"]
+parameter_name = "TexScale"
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_7sknp"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_b7ne7"]
+parameter_name = "EmissionStrenght"
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_m7t1n"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 3
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_8egno"]
+output_port_for_preview = 0
+input_name = "view"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_3bx3p"]
+constant = 1.0
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_geq74"]
+function = 31
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_m7t1n"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_m7t1n"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_b7ub4"]
+parameter_name = "Colour"
+texture_type = 1
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_8egno"]
+default_input_values = [0, 0.0, 1, 0.1]
+operator = 2
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_uuvhg"]
+parameter_name = "Data"
+texture_type = 1
+color_default = 1
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_7sknp"]
+output_port_for_preview = 0
+expanded_output_ports = [0]
+source = 5
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_b7ne7"]
+source = 5
+
+[sub_resource type="VisualShaderNodeVec2Constant" id="VisualShaderNodeVec2Constant_mt8xt"]
+constant = Vector2(1, 1)
+
+[resource]
+nodes/fragment/0/position = Vector2(420, 140)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture2DParameter_b7ub4")
+nodes/fragment/2/position = Vector2(-1060, 300)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture2DParameter_uuvhg")
+nodes/fragment/3/position = Vector2(-1140, 860)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_7sknp")
+nodes/fragment/4/position = Vector2(-760, 640)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture_b7ne7")
+nodes/fragment/5/position = Vector2(-740, 300)
+nodes/fragment/9/node = SubResource("VisualShaderNodeVec2Constant_mt8xt")
+nodes/fragment/9/position = Vector2(-1740, 500)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatParameter_uuvhg")
+nodes/fragment/11/position = Vector2(-1880, 640)
+nodes/fragment/12/node = SubResource("VisualShaderNodeFloatOp_7sknp")
+nodes/fragment/12/position = Vector2(-220, 820)
+nodes/fragment/13/node = SubResource("VisualShaderNodeFloatParameter_b7ne7")
+nodes/fragment/13/position = Vector2(-740, 1080)
+nodes/fragment/14/node = SubResource("VisualShaderNodeMix_m7t1n")
+nodes/fragment/14/position = Vector2(-257.7561, 295.5404)
+nodes/fragment/15/node = SubResource("VisualShaderNodeInput_8egno")
+nodes/fragment/15/position = Vector2(-1620, 480)
+nodes/fragment/16/node = SubResource("VisualShaderNodeFloatConstant_3bx3p")
+nodes/fragment/16/position = Vector2(-60, 200)
+nodes/fragment/17/node = SubResource("VisualShaderNodeFloatFunc_geq74")
+nodes/fragment/17/position = Vector2(160, 140)
+nodes/fragment/18/node = SubResource("VisualShaderNodeUVFunc_m7t1n")
+nodes/fragment/18/position = Vector2(-1160, 600)
+nodes/fragment/19/node = SubResource("VisualShaderNodeInput_m7t1n")
+nodes/fragment/19/position = Vector2(-1760, 860)
+nodes/fragment/20/node = SubResource("VisualShaderNodeFloatOp_8egno")
+nodes/fragment/20/position = Vector2(-1340, 800)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 2, 2, 0, 5, 2, 5, 0, 14, 0, 4, 0, 14, 1, 16, 0, 17, 0, 17, 0, 0, 2, 16, 0, 0, 3, 14, 0, 0, 0, 18, 0, 4, 0, 15, 0, 18, 0, 19, 0, 20, 0, 20, 0, 18, 2, 5, 0, 0, 0, 4, 1, 0, 2, 4, 3, 12, 0, 13, 0, 12, 1, 4, 2, 0, 3, 4, 4, 0, 1, 12, 0, 0, 5)
