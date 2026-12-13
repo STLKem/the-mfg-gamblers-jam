@@ -223,10 +223,10 @@ draw_pass_1 = SubResource("QuadMesh_24kb3")
 [node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0037128925)
 
-[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=1562680707]
+[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=3903472]
 transform = Transform3D(0.08276987, 0, 0, 0, 0.08276987, 0, 0, 0, 0.08276987, -1.2724636, 0.95217824, -1.7945235)
 
-[node name="3D_Ceiling60" parent="3D_Asset/Scene60" index="17" unique_id=1551087613]
+[node name="3D_Ceiling60" parent="3D_Asset/Scene60" index="17" unique_id=1537088725]
 transform = Transform3D(10.056044, 0, 0, 0, 9.129837, 0, 0, 0, 10.056044, -3.5480404, 3.011276, -2.559236)
 
 [node name="ToppingTrayMarshmallows" parent="3D_Asset" unique_id=1698077053 instance=ExtResource("17_tray")]

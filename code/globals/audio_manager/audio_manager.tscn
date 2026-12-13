@@ -18,13 +18,13 @@
 [ext_resource type="AudioStream" uid="uid://d0bfg4shmyifg" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag4.wav" id="16_u4li5"]
 [ext_resource type="AudioStream" uid="uid://cvgrw1v8lsrbj" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag5.wav" id="17_s6ety"]
 [ext_resource type="AudioStream" uid="uid://dfyxc7ab2rck5" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag6.wav" id="18_rxp8w"]
-[ext_resource type="AudioStream" uid="uid://bs6xxa4c6fodo" path="res://assets/audio/sfx/SFX_CoffeeMachine.wav" id="19_0iyr3"]
 [ext_resource type="AudioStream" uid="uid://d3q8npmm8b1ep" path="res://assets/audio/sfx/sfx_CoffeeSelect_LargeDrink.wav" id="20_hv4lk"]
 [ext_resource type="AudioStream" uid="uid://ckypig7apa6mx" path="res://assets/audio/sfx/sfx_CoffeeSelect_MediumDrink.wav" id="21_7d2hb"]
 [ext_resource type="AudioStream" uid="uid://cakoys8rs62oy" path="res://assets/audio/sfx/sfx_CoffeeSelect_SmallDrink.wav" id="22_b7h2c"]
 [ext_resource type="AudioStream" uid="uid://dedyiep414hch" path="res://assets/audio/sfx/sfx_crowdNoise.wav" id="23_rvbt0"]
 [ext_resource type="AudioStream" uid="uid://ft2h1p1ivatd" path="res://assets/audio/sfx/sfx_footsteps.wav" id="24_hipii"]
 [ext_resource type="AudioStream" uid="uid://xh2gcvfvkqj8" path="res://assets/audio/music/Character 01 - GPT/mus_60s_character1_gpt_MAIN-FULLTRACK.wav" id="25_s6ety"]
+[ext_resource type="AudioStream" uid="uid://ctawstpuhei2m" path="res://assets/audio/music/Character 02 - Virgil/mus_60s_character2_virgil_MAIN-FULLTRACK.wav" id="26_hipii"]
 [ext_resource type="AudioStream" uid="uid://d0074pp255fb4" path="res://assets/audio/music/Character 04 - Vivi/mus_60s_character4_Vivi_MAIN-FULLTRACK.wav" id="26_rxp8w"]
 [ext_resource type="AudioStream" uid="uid://dw5ehv8mej33g" path="res://assets/audio/music/Character 05 - Leonard/mus_raypunk_character5_leonard_MAIN-FULLTRACK.wav" id="27_0iyr3"]
 [ext_resource type="AudioStream" uid="uid://dxy8dp6ekrmc6" path="res://assets/audio/music/Character 03 - Lisa/mus_60s_character3_lisa_MAIN-FULLTRACK.wav" id="27_rvbt0"]
@@ -120,7 +120,7 @@ stream = ExtResource("18_rxp8w")
 bus = &"SFX"
 
 [node name="CoffeeMachine" type="AudioStreamPlayer" parent="." unique_id=1245261978]
-stream = ExtResource("19_0iyr3")
+stream = ExtResource("22_b7h2c")
 volume_db = 5.0
 bus = &"SFX"
 
@@ -149,7 +149,7 @@ stream = ExtResource("25_s6ety")
 bus = &"Music"
 
 [node name="60sVirgil" type="AudioStreamPlayer" parent="." unique_id=1366699101]
-stream = ExtResource("26_rxp8w")
+stream = ExtResource("26_hipii")
 bus = &"Music"
 
 [node name="60sLisa" type="AudioStreamPlayer" parent="." unique_id=950381605]
