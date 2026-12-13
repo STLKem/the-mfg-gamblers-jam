@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cgromuthar001"
+path="res://.godot/imported/gromuthar.dialogue-22d7f531de0d4ef862aea459c1a025f1.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/future/gromuthar.dialogue"
+dest_files=["res://.godot/imported/gromuthar.dialogue-22d7f531de0d4ef862aea459c1a025f1.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://cnpcphilippe1"]
+
+[ext_resource type="Script" uid="uid://c5lhxhopujbyj" path="res://resources/npc_resources/npc_resource.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cphilippe0001" path="res://resources/dialogue_resources/future/philippe.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://3fh20o8jh1iu" path="res://assets/2D/characters/philippe.png" id="3_k0sqv"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Phillipe"
+dialogue_resource = ExtResource("2_dialogue")
+sprite = ExtResource("3_k0sqv")
+sprite_scale = 0.25
+patience_seconds = 55.0
+time_period = 1
