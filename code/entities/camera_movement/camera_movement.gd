@@ -49,7 +49,6 @@ var _drag_plane_y: float = 0.0
 ## World X frozen at grab for ingredients (Y/Z still free).
 var _drag_lock_x: float = 0.0
 
-var _lmb_held: bool = false
 var _drag_block_shape: SphereShape3D = SphereShape3D.new()
 ## True when this drag started from CupSlot — free to leave the machine body.
 var _drag_from_cup_slot: bool = false
@@ -105,13 +104,8 @@ func _update_drag(delta: float) -> void:
 	var from: Vector3 = _picked_item.global_position
 	var to: Vector3 = (point as Vector3) + _grab_offset
 	if not is_ingredient:
-		# Near the horizon the plane, the effective mouse locations
-		# shoots off into the distance, where tiny
+		# Keep the target under the cursor but out of blockers.
 		to = _limit_target_to_line_of_sight(from, to, _picked_item)
-		# mouse moves swing it wildly, this hopes to fix that (but only kinda does)
-		const MAX_MOUSE_REACH := 0.4
-		var pull := Vector3(to.x - from.x, 0.0, to.z - from.z)
-		to = from + pull.limit_length(MAX_MOUSE_REACH)
 
 
 	#these lerps were shamelessly stolen, I'm not this clever for the exp(-follow...)
@@ -182,7 +176,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 		if mouse_button.pressed:
-			_lmb_held = true
 			# Grab / button click always wins over edge camera switch.
 			if _try_begin_drag():
 				get_viewport().set_input_as_handled()
@@ -204,7 +197,6 @@ func _unhandled_input(event: InputEvent) -> void:
 					get_viewport().set_input_as_handled()
 					return
 		else:
-			_lmb_held = false
 			if _picked_item != null:
 				_handle_ungrab_item()
 				get_viewport().set_input_as_handled()
@@ -480,11 +472,6 @@ func _find_topping_tray(node: Node) -> ToppingTray:
 			return current as ToppingTray
 		current = current.get_parent()
 	return null
-
-
-## Horizontal drag plane follows the table under the item. Commented out because it's not used anymore,  might need later idk
-# func _resolve_table_drag_height(item: PickableItem) -> float:
-# 	return _sample_surface_y(item.global_position, item)
 
 
 func _sample_surface_y(around: Vector3, exclude_item: PickableItem) -> float:
