@@ -12,7 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_65p2y"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_7x47x"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
-[ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/Tv60.glb" id="16_sp4tp"]
+[ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/60s/CoffeMachine.glb" id="14_gy341"]
+[ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/60s/Tv60.glb" id="16_sp4tp"]
 [ext_resource type="PackedScene" path="res://code/entities/topping_tray/topping_tray.tscn" id="17_tray"]
 [ext_resource type="PackedScene" uid="uid://dwl3wtcasohgt" path="res://assets/models/ingredients/IngrAlmond.glb" id="ingredient_almond"]
 [ext_resource type="PackedScene" uid="uid://csweahnb0or65" path="res://assets/models/ingredients/IngrAntimatter.glb" id="ingredient_anti_matter"]
@@ -32,13 +33,12 @@
 [ext_resource type="PackedScene" uid="uid://ciqv3yf23sv4f" path="res://assets/models/ingredients/IngrSugar.glb" id="ingredient_sugar"]
 [ext_resource type="PackedScene" uid="uid://cjy4ptl2eg5d2" path="res://assets/models/ingredients/IngrAcid.glb" id="ingredient_sulfuric_acid"]
 [ext_resource type="PackedScene" uid="uid://7pnush5jwlce" path="res://assets/models/ingredients/IngrUranium.glb" id="ingredient_uranium_powder"]
-[ext_resource type="PackedScene" uid="uid://cu2pvpuo3ivpu" path="res://assets/models/TopCinnamon.glb" id="top_cinn"]
-[ext_resource type="PackedScene" uid="uid://1mtaskqls3x0" path="res://assets/models/TopCookie.glb" id="top_cookie"]
-[ext_resource type="PackedScene" uid="uid://w8ia40110ctk" path="res://assets/models/TopCream.glb" id="top_cream"]
-[ext_resource type="PackedScene" uid="uid://b5yyuj2ur6stv" path="res://assets/models/TopMarshmallows.glb" id="top_marsh"]
-[ext_resource type="PackedScene" uid="uid://cxyoonyxu3nlo" path="res://assets/models/TrayCinnamon.glb" id="tray_cinn"]
-[ext_resource type="PackedScene" uid="uid://dkl75gdpfpsxs" path="res://assets/models/TrayCookie.glb" id="tray_cookie"]
-[ext_resource type="PackedScene" uid="uid://pkccojmh5o0r" path="res://assets/models/TrayCream.glb" id="tray_cream"]
+[ext_resource type="PackedScene" uid="uid://cu2pvpuo3ivpu" path="res://assets/models/60s/TopCinnamon.glb" id="top_cinn"]
+[ext_resource type="PackedScene" uid="uid://1mtaskqls3x0" path="res://assets/models/60s/TopCookie.glb" id="top_cookie"]
+[ext_resource type="PackedScene" uid="uid://w8ia40110ctk" path="res://assets/models/60s/TopCream.glb" id="top_cream"]
+[ext_resource type="PackedScene" uid="uid://b5yyuj2ur6stv" path="res://assets/models/60s/TopMarshmallows.glb" id="top_marsh"]
+[ext_resource type="PackedScene" uid="uid://dkl75gdpfpsxs" path="res://assets/models/60s/TrayCookie.glb" id="tray_cookie"]
+[ext_resource type="PackedScene" uid="uid://pkccojmh5o0r" path="res://assets/models/60s/TrayCream.glb" id="tray_cream"]
 [ext_resource type="PackedScene" uid="uid://c0xpsukso71e4" path="res://assets/models/TrayMarshmallows.glb" id="tray_marsh"]
 
 [sub_resource type="Curve" id="Curve_afidk"]
@@ -233,7 +233,7 @@ environment = SubResource("Environment_7x47x")
 [node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0037128925)
 
-[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=241248699]
+[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=323071250]
 transform = Transform3D(0.08276987, 0, 0, 0, 0.08276987, 0, 0, 0, 0.08276987, -1.2724636, 0.95217824, -1.7945235)
 
 [node name="ToppingTrayMarshmallows" parent="3D_Asset" unique_id=1698077053 instance=ExtResource("17_tray")]
@@ -245,7 +245,7 @@ topping_scene = ExtResource("top_marsh")
 [node name="ToppingTrayCinnamon" parent="3D_Asset" unique_id=68863730 instance=ExtResource("17_tray")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 1.07)
 topping_id = 0
-tray_scene = ExtResource("tray_cinn")
+tray_scene = ExtResource("tray_marsh")
 topping_scene = ExtResource("top_cinn")
 
 [node name="ToppingTrayCookie" parent="3D_Asset" unique_id=1635236325 instance=ExtResource("17_tray")]
