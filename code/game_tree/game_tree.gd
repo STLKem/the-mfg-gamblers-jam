@@ -47,8 +47,8 @@ var dialogue_player_wrong_raypunk: VideoStream = load("res://assets/videos/Dialo
 @export var starting_day: int = 1
 var current_day: int:
 	set(value):
-		markdown_book.set_day(value)
-		current_day = value
+		current_day = clampi(value, 1, 4)
+		markdown_book.set_day(current_day)
 
 ############# CONSTANTS ##############
 
@@ -311,20 +311,18 @@ func _restart_loop() -> void:
 func _play_restart_loop_videos_future() -> void:
 	if current_day == 1:
 		_play_video(dialogue_first_loop_raypunk)
-	elif current_day != 4:
+	elif current_day < 4:
 		_play_video(dialogue_consecutive_loop_raypunk)
 	else:
-		current_day = 3
 		_play_video(dialogue_player_wrong_raypunk)
 		_play_video(dialogue_consecutive_loop_raypunk)
 
 func _play_restart_loop_videos_60s() -> void:
 	if current_day == 1:
 		_play_video(dialogue_first_loop_60s)
-	elif current_day != 4:
+	elif current_day < 4:
 		_play_video(dialogue_consecutive_loop_60s)
 	else:
-		current_day = 3
 		_play_video(dialogue_player_wrong_60s)
 		_play_video(dialogue_consecutive_loop_60s)
 

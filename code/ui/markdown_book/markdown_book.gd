@@ -32,8 +32,8 @@ func set_labels(values: Array[String], time_period: GlobalConstants.TimePeriod) 
 		return
 	
 	for i in range(len(self.panel_array)):
-		self.panel_array.get(i).set_label(values.get(i))
-		self.panel_array.get(i).upd_clue(time_period, i)
+		self.panel_array.get(i).set_label(values.get(i), time_period)
+		self.panel_array.get(i).upd_clue(time_period)
 
 ## sets given array of size 4 as labels for every panel's button rows
 func set_button_labels(values: Array[String]) -> void:
