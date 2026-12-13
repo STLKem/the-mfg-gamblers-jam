@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://4no8tehh1u0l"]
 
 [ext_resource type="Script" uid="uid://dkovjjrbgbs76" path="res://code/ui/markdown_button/markdown_button.gd" id="1_06ywr"]
-[ext_resource type="Texture2D" uid="uid://5gwyrtoyi5ae" path="res://assets/placeholder_assets/placeholder_markdown_circle.png" id="2_iotcy"]
-[ext_resource type="Texture2D" uid="uid://cds7pkmbun3v1" path="res://assets/placeholder_assets/placeholder_markdown_cross.png" id="3_ojsm8"]
+[ext_resource type="Texture2D" uid="uid://bq0fkdm0diico" path="res://assets/2D/UI/markdownbook/box.png" id="1_iotcy"]
+[ext_resource type="Texture2D" uid="uid://0jys8pgggqgc" path="res://assets/2D/UI/markdownbook/tick.png" id="3_iotcy"]
+[ext_resource type="Texture2D" uid="uid://dnpg7ty2el78r" path="res://assets/2D/UI/markdownbook/cross.png" id="4_ojsm8"]
 
-[node name="MarkdownButton" type="Button" unique_id=214112838]
-custom_minimum_size = Vector2(30, 30)
-offset_right = 8.0
-offset_bottom = 8.0
-text = "A"
-clip_text = true
+[node name="MarkdownButton" type="TextureButton" unique_id=207652565]
+offset_left = -6.0
+offset_top = -7.0
+offset_right = 18.0
+offset_bottom = 18.0
+texture_normal = ExtResource("1_iotcy")
+stretch_mode = 0
 script = ExtResource("1_06ywr")
 
 [node name="Circle" type="TextureRect" parent="." unique_id=1462307764]
@@ -22,14 +24,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -19.000002
-offset_top = -18.500002
-offset_right = 81.0
-offset_bottom = 81.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 63.499992
+offset_bottom = 50.999992
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_iotcy")
+texture = ExtResource("3_iotcy")
+expand_mode = 1
 
 [node name="Cross" type="TextureRect" parent="." unique_id=1860396808]
 visible = false
@@ -41,13 +44,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -19.000002
-offset_top = -18.500002
-offset_right = 81.0
-offset_bottom = 81.5
+offset_left = -10.000001
+offset_top = -10.999999
+offset_right = 42.5
+offset_bottom = 44.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("3_ojsm8")
+texture = ExtResource("4_ojsm8")
+expand_mode = 1
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
