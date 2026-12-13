@@ -9,4 +9,4 @@ render_priority = 0
 shader = ExtResource("1_1ehqf")
 shader_parameter/Colour = ExtResource("2_7uyf3")
 shader_parameter/Data = ExtResource("3_jsbp0")
-shader_parameter/EmissionStrenght = 1.0
+shader_parameter/EmissionStrenght = 0.0
