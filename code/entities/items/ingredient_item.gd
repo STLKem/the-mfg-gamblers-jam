@@ -24,6 +24,8 @@ class_name IngredientItem
 )
 var ingredient_id: String = "chocolate"
 
+
+
 @export var visual_scene: PackedScene:
 	set(value):
 		visual_scene = value
@@ -36,6 +38,8 @@ var ingredient_id: String = "chocolate"
 
 var _home_transform: Transform3D
 var _home_transform_saved: bool = false
+## The slide-back-to-shelf animation
+var _home_tween: Tween
 
 
 func _ready() -> void:
@@ -82,6 +86,8 @@ func _reset_instance_root_transform(node: Node) -> void:
 
 
 func begin_drag() -> void:
+	if _home_tween != null:
+		_home_tween.kill()
 	collision_layer = 0
 	collision_mask = 0
 	freeze = true
@@ -97,6 +103,16 @@ func snap_home() -> void:
 	_apply_home_transform()
 	if is_inside_tree():
 		call_deferred("_apply_home_transform")
+
+## Slides back to the shelf spot, then locks in with snap_home
+func return_home(duration: float = 0.15) -> void:
+	if not _home_transform_saved:
+		return
+	if _home_tween != null:
+		_home_tween.kill()
+	_home_tween = create_tween()
+	_home_tween.tween_property(self, "global_position", _home_transform.origin, duration)
+	_home_tween.tween_callback(snap_home)
 
 
 func _apply_home_transform() -> void:

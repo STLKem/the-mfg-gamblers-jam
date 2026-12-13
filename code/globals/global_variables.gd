@@ -16,7 +16,7 @@ enum TimePeriod {
 
 # TODO this shouldn't be here, the scene must do everything that defines the time period
 ## Current world era. Change this to switch 60s / Future pools (orders, shelves, etc.).
-var CURRENT_TIME_PERIOD: TimePeriod = TimePeriod.FUTURE
+var CURRENT_TIME_PERIOD: TimePeriod = TimePeriod.SIXTY_S
 
 const PLAYER_GROUP: String = "player"
 const COFFEE_BUTTONS_GROUP: String = "coffee_machine_buttons"

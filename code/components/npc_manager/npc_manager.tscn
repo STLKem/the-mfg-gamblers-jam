@@ -37,5 +37,5 @@ input_ray_pickable = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CupServeZone" unique_id=869190005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10617143, 0.9, 0.11068116)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.106, 0.9, 0.2)
 shape = SubResource("BoxShapeCupServe")
