@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://budmv4mhv5lg4"
-path="res://.godot/imported/Shelf60.glb-5cbc11c901c409b04b348c17752e43a9.scn"
+uid="uid://dkl75gdpfpsxs"
+path="res://.godot/imported/TrayCookie.glb-9566d03ed9b15ef5182908efabb58fda.scn"
 
 [deps]
 
-source_file="res://assets/models/Shelf60.glb"
-dest_files=["res://.godot/imported/Shelf60.glb-5cbc11c901c409b04b348c17752e43a9.scn"]
+source_file="res://assets/models/60s/TrayCookie.glb"
+dest_files=["res://.godot/imported/TrayCookie.glb-9566d03ed9b15ef5182908efabb58fda.scn"]
 
 [params]
 
@@ -42,21 +42,10 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Material60": {
+"MaterialFood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/Mat60s.tres",
-"use_external/path": "uid://c7abwm3sqpspr"
-}
-},
-"meshes": {
-"Shelf60_Cube_053": {
-"generate/lightmap_uv": 1,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": false,
-"save_to_file/fallback_path": "",
-"save_to_file/path": ""
+"use_external/fallback_path": "res://assets/Material/MatFood.tres",
+"use_external/path": "uid://c3xio082tj7qu"
 }
 }
 }

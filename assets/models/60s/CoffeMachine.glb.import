@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxhwjj7ce2jsc"
-path="res://.godot/imported/Cup.glb-330769ccb60090fdc585d97f0ce740a3.scn"
+uid="uid://dkc8joapq2ggq"
+path="res://.godot/imported/CoffeMachine.glb-4640d87675842308ed97a2f004d9f2b0.scn"
 
 [deps]
 
-source_file="res://assets/models/Cup.glb"
-dest_files=["res://.godot/imported/Cup.glb-330769ccb60090fdc585d97f0ce740a3.scn"]
+source_file="res://assets/models/60s/CoffeMachine.glb"
+dest_files=["res://.godot/imported/CoffeMachine.glb-4640d87675842308ed97a2f004d9f2b0.scn"]
 
 [params]
 
@@ -27,7 +27,7 @@ nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
 meshes/generate_lods=true
 meshes/create_shadow_meshes=true
-meshes/light_baking=1
+meshes/light_baking=2
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
@@ -42,14 +42,14 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Material60": {
+"MaterialFood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/Mat60s.tres",
-"use_external/path": "uid://c7abwm3sqpspr"
+"use_external/fallback_path": "res://assets/Material/MatFood.tres",
+"use_external/path": "uid://c3xio082tj7qu"
 }
 },
 "meshes": {
-"Cup_Circle_019": {
+"CoffeMachine_Cube_054": {
 "generate/lightmap_uv": 1,
 "generate/lods": 0,
 "generate/shadow_meshes": 0,

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b5yyuj2ur6stv"
-path="res://.godot/imported/TopMarshmallows.glb-5d9135e31bcca1e8a4c6ff436909b451.scn"
+uid="uid://dw5e0nxrxfbvs"
+path="res://.godot/imported/TopGear.glb-32b50ae7bc739c78c7994f12f6db1237.scn"
 
 [deps]
 
-source_file="res://assets/models/TopMarshmallows.glb"
-dest_files=["res://.godot/imported/TopMarshmallows.glb-5d9135e31bcca1e8a4c6ff436909b451.scn"]
+source_file="res://assets/models/TopGear.glb"
+dest_files=["res://.godot/imported/TopGear.glb-32b50ae7bc739c78c7994f12f6db1237.scn"]
 
 [params]
 
@@ -40,15 +40,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"materials": {
-"MaterialFood": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/MatFood.tres",
-"use_external/path": "uid://c3xio082tj7qu"
-}
-}
-}
+_subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

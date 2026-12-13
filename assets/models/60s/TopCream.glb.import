@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://xwkm4yi77vbh"
-path="res://.godot/imported/Tv60.glb-81283a91941dfbbbbc5fdaf84093c6cb.scn"
+uid="uid://w8ia40110ctk"
+path="res://.godot/imported/TopCream.glb-69fc8320f2da86fd2d58722928c42288.scn"
 
 [deps]
 
-source_file="res://assets/models/Tv60.glb"
-dest_files=["res://.godot/imported/Tv60.glb-81283a91941dfbbbbc5fdaf84093c6cb.scn"]
+source_file="res://assets/models/60s/TopCream.glb"
+dest_files=["res://.godot/imported/TopCream.glb-69fc8320f2da86fd2d58722928c42288.scn"]
 
 [params]
 
@@ -40,26 +40,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"materials": {
-"Material60": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/Mat60s.tres",
-"use_external/path": "uid://c7abwm3sqpspr"
-}
-},
-"meshes": {
-"Tv60_Cylinder_007": {
-"generate/lightmap_uv": 1,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": false,
-"save_to_file/fallback_path": "",
-"save_to_file/path": ""
-}
-}
-}
+_subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
