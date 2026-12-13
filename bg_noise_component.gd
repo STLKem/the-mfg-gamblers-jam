@@ -6,6 +6,7 @@ extends Node3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	AudioManager.play_in_pos(AudioManager.Sounds.crowd, pos)
+	
 	timer.connect("timeout",_on_timeout)
 	timer.start()
 
@@ -14,4 +15,4 @@ func _ready() -> void:
 
 func _on_timeout():
 	AudioManager.play_in_pos(AudioManager.Sounds.tableware,pos)
-	timer.wait_time = randf_range(0.5,3)
+	timer.wait_time = randf_range(0.5,2)

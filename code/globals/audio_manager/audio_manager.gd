@@ -35,6 +35,8 @@ extends Node
 @onready var tableware: Node = $Tableware
 @onready var coffee_bag: Node = $CoffeeBag
 
+
+var playing_sounds:Array
 var time: float = 0.0
 var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
@@ -71,8 +73,6 @@ func _ready() -> void:
 		"spider_song": spider_song,
 		"uke_song": uke_song,
 		"pencil_writing": pencil_writing,
-		"tableware": tableware.select_random_var(),
-		"coffee_bag": coffee_bag.select_random_var(),
 		"coffee_machine": coffee_machine,
 		"coffee_select_large": coffee_select_large,
 		"coffee_select_medium": coffee_select_medium,
@@ -90,15 +90,26 @@ func _ready() -> void:
 		"main_menu": main_menu,
 		"vivi_voice": vivi_voice,
 		"virgil_voice": virgil_voice,
-		"background": background
+		"background": background,
 	}
 	
 
 ## Plays a sound/music player by its @onready name, e.g. AudioManager.play("hit").
 ## Music names reuse `change()` so only one music track plays at a time.
 func play(sound_name_enum: Sounds) -> void:
-	var sound_name= Sounds.find_key(sound_name_enum)
-	var player : AudioStreamPlayer= _get_player(sound_name)
+	var sound_name
+	var player : AudioStreamPlayer
+	
+	if sound_name_enum == Sounds.background:
+		change(Sounds.background)
+		return
+	elif sound_name_enum == Sounds.coffee_bag:
+		sound_name = tableware.select_random_var()
+		player = sound_name
+	else:
+		sound_name= Sounds.find_key(sound_name_enum)
+		player = _get_player(sound_name)
+		
 	if _current_music == player:
 		return
 	if player.bus == &"Music" and _current_music != null:
@@ -111,16 +122,28 @@ func play(sound_name_enum: Sounds) -> void:
 
 
 func play_in_pos(sound_name_enum:Sounds,sound_marker:Marker3D):
-	var sound_name= Sounds.find_key(sound_name_enum)
-	var player : AudioStreamPlayer= _get_player(sound_name)
-	
+	var sound_name
+	var player : AudioStreamPlayer
+	if sound_name_enum == Sounds.tableware:
+		sound_name = tableware.select_random_var()
+		player = sound_name
+	else:
+		sound_name= Sounds.find_key(sound_name_enum)
+		player = _get_player(sound_name)
+
+	print(sound_name)
 	var player_3d = AudioStreamPlayer3D.new()
 	add_child(player_3d)
 	
 	player_3d.global_position = sound_marker.global_position
 	player_3d.stream = player.stream
+	player_3d.bus = player.bus
+	player_3d.volume_db = player.volume_db
+	player_3d.volume_linear = player.volume_linear
+	player_3d.pitch_scale = player.pitch_scale
 	player_3d.play()
-	player_3d.connect("finished", func(): player_3d.queue_free())
+	player_3d.connect("finished", func():
+		player_3d.queue_free())
 
 ## Stops the current music (if any) and starts another music player by name.
 func change(music_name_enum: Sounds) -> void:
@@ -138,8 +161,8 @@ func change(music_name_enum: Sounds) -> void:
 		else:
 			_current_music.stop()
 		
-
-	next_music.volume_linear = 1.0
+	if next_music.bus == &"Music":
+		next_music.volume_linear = 1.0
 	if next_music == background:
 		if background.get_playback_position() == 0:
 			print("play")
