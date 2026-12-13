@@ -2,6 +2,9 @@ extends PickableItem
 
 class_name CoffeeCup
 
+## Local pose where topping visuals spawn (edit in coffee_test.tscn).
+@onready var topping_spawn: Marker3D = $ToppingSpawn
+
 var brew_recipe: CoffeeRecipe = CoffeeRecipe.new()
 
 var _topping_visual: Node3D = null
@@ -68,19 +71,26 @@ func _sync_order_manager() -> void:
 	OrderManager.set_from_cup(brew_recipe._temp, brew_recipe._base, brew_recipe._topping, brew_recipe._ingredients)
 
 
+func _topping_spawn_local() -> Vector3:
+	if topping_spawn != null:
+		return topping_spawn.position
+	return Vector3(0.0, 0.02, 0.0)
+
+
 func _spawn_topping_visual() -> void:
 	_clear_topping_visual()
+	var spawn_pos := _topping_spawn_local()
 	if _topping_visual_scene != null:
 		var visual: Node = _topping_visual_scene.instantiate()
-		_flatten_instance_transforms(visual)
+		_reset_instance_root_transform(visual)
 		if visual is Node3D:
 			var n := visual as Node3D
 			n.scale = _topping_visual_scale
-			n.position = Vector3(0.0, 0.24, 0.0)
+			n.position = spawn_pos
 			_topping_visual = n
 		else:
 			_topping_visual = Node3D.new()
-			_topping_visual.position = Vector3(0.0, 0.24, 0.0)
+			_topping_visual.position = spawn_pos
 			_topping_visual.add_child(visual)
 		add_child(_topping_visual)
 		return
@@ -93,19 +103,17 @@ func _spawn_topping_visual() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = CoffeeRecipe.color_of(brew_recipe._topping)
 	mesh_inst.material_override = mat
-	mesh_inst.position = Vector3(0.0, 0.24, 0.0)
+	mesh_inst.position = spawn_pos
 	_topping_visual = mesh_inst
 	add_child(_topping_visual)
 
 
-func _flatten_instance_transforms(node: Node) -> void:
+func _reset_instance_root_transform(node: Node) -> void:
 	if node is Node3D:
-		var n := node as Node3D
-		n.position = Vector3.ZERO
-		n.rotation = Vector3.ZERO
-		n.scale = Vector3.ONE
-	for child in node.get_children():
-		_flatten_instance_transforms(child)
+		var instance := node as Node3D
+		instance.position = Vector3.ZERO
+		instance.rotation = Vector3.ZERO
+		instance.scale = Vector3.ONE
 
 
 func _clear_topping_visual() -> void:
