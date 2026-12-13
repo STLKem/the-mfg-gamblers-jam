@@ -164,7 +164,7 @@ func _start_next_scene() -> void:
 	var instance: Node = first_time_period_packed_scene.instantiate()
 	if instance is Node3D:
 		current_scene = instance
-	worlds_container.add_child(current_scene)
+		worlds_container.add_child(current_scene)
 
 func _try_show_next_linked_images() -> void:
 	for i in _linked_images:
