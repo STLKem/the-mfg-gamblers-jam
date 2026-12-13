@@ -3,6 +3,12 @@ extends Node3D
 
 @onready var _label: RichTextLabel = $SubViewport/RichTextLabel
 
+# colours for the order text, one colour per kind of word instead of recipe colors, should be readable on black
+const CAFE_TYPE_COLOR := Color("ffd84d")   # yellow: temperature + base
+const INGREDIENT_COLOR := Color("4fd1c5")  # teal
+const TOPPING_COLOR := Color("ff8a80")     # light red
+
+
 
 func _ready() -> void:
 	OrderManager.order_changed.connect(_on_order_changed)
@@ -17,27 +23,43 @@ func _on_order_changed(new_coffee: String) -> void:
 func _update_label(recipe: String) -> void:
 	if recipe.is_empty():
 		_label.text = ""
-	else:
-		var recipe_array: PackedStringArray = recipe.split("-", false)
-		for i in range(len(recipe_array)):
-			var recipe_string: String = recipe_array.get(i)
-			
-			# updates string to be correctly displayed
-			if NPCManager.SPOKEN_NAMES.has(recipe_string):
-				recipe_array.set(i, NPCManager.SPOKEN_NAMES.get(recipe_string))
-			
-			# updates string to add color
-			if CoffeeRecipe.COLORS.has(recipe_string):
-				var color:String = CoffeeRecipe.COLORS.get(recipe_string).to_html()
-				recipe_array.set(i, "[color=#" + color + "]" + recipe_array.get(i) + "[/color]")
-				
-		
-		var coffee_base: PackedStringArray = recipe_array.slice(0, 2)
-		var toppings: PackedStringArray = recipe_array.slice(2, 3)
-		var ingredients: PackedStringArray = recipe_array.slice(3)
-		
-		var base_string: String = "- a " + (" ").join(coffee_base)
-		var ingredient_string: String = "- with " + ("\n- and ").join(ingredients)
-		var topping_string: String = "- " + (" ").join(toppings) + " on top"
-		
-		_label.text = base_string + "\n" + ingredient_string + "\n" + topping_string
+		return
+
+	var coffee_base: PackedStringArray = []
+	var toppings: PackedStringArray = []
+	var ingredients: PackedStringArray = []
+
+	for id: String in recipe.split(CoffeeRecipe.SEPERATOR, false):
+		var display_name: String = NPCManager.SPOKEN_NAMES.get(id, id.replace("_", " "))
+
+		if id in CoffeeRecipe.TEMP or id in CoffeeRecipe.BASE:
+			coffee_base.append(_colored(display_name, CAFE_TYPE_COLOR))
+
+		elif _is_topping(id):
+			toppings.append(_colored(display_name, TOPPING_COLOR))
+
+		else:
+			ingredients.append(_colored(display_name, INGREDIENT_COLOR))
+
+	var lines: PackedStringArray = []
+	lines.append("- a " + " ".join(coffee_base))
+
+	if not ingredients.is_empty():
+		lines.append("- with " + "\n- and ".join(ingredients))
+	
+	if not toppings.is_empty():
+		lines.append("- " + " ".join(toppings) + " on top")
+	
+	_label.text = "\n".join(lines)
+
+
+# richtext (or whatever it's called i dont remember) format to handle string color
+func _colored(text: String, color: Color) -> String:
+	return "[color=#%s]%s[/color]" % [color.to_html(false), text]
+
+
+func _is_topping(id: String) -> bool:
+	for period_toppings: Array in CoffeeRecipe.TOPPINGS.values():
+		if id in period_toppings:
+			return true
+	return false
