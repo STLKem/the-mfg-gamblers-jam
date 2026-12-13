@@ -18,7 +18,6 @@
 [ext_resource type="AudioStream" uid="uid://d0bfg4shmyifg" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag4.wav" id="16_u4li5"]
 [ext_resource type="AudioStream" uid="uid://cvgrw1v8lsrbj" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag5.wav" id="17_s6ety"]
 [ext_resource type="AudioStream" uid="uid://dfyxc7ab2rck5" path="res://assets/audio/sfx/sfx_coffee_bag/sfx_coffeeBag6.wav" id="18_rxp8w"]
-[ext_resource type="AudioStream" uid="uid://bs6xxa4c6fodo" path="res://assets/audio/sfx/SFX_CoffeeMachine.wav" id="19_0iyr3"]
 [ext_resource type="AudioStream" uid="uid://d3q8npmm8b1ep" path="res://assets/audio/sfx/sfx_CoffeeSelect_LargeDrink.wav" id="20_hv4lk"]
 [ext_resource type="AudioStream" uid="uid://ckypig7apa6mx" path="res://assets/audio/sfx/sfx_CoffeeSelect_MediumDrink.wav" id="21_7d2hb"]
 [ext_resource type="AudioStream" uid="uid://cakoys8rs62oy" path="res://assets/audio/sfx/sfx_CoffeeSelect_SmallDrink.wav" id="22_b7h2c"]
@@ -122,7 +121,7 @@ stream = ExtResource("18_rxp8w")
 bus = &"SFX"
 
 [node name="CoffeeMachine" type="AudioStreamPlayer" parent="." unique_id=1245261978]
-stream = ExtResource("19_0iyr3")
+stream = ExtResource("22_b7h2c")
 volume_db = 5.0
 bus = &"SFX"
 
