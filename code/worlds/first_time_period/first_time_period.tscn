@@ -2,21 +2,94 @@
 
 [ext_resource type="PackedScene" uid="uid://blr4d4dyv4m3y" path="res://code/entities/order_board/order_board.tscn" id="1_ji37i"]
 [ext_resource type="Script" uid="uid://cq1wsierqsjrl" path="res://code/worlds/first_time_period/first_time_period.gd" id="1_jke05"]
+[ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Shader/docklands_01_4k.hdr" id="2_65p2y"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_jke05"]
+[ext_resource type="PackedScene" uid="uid://gaho5dop1kb4" path="res://assets/models/60s/Scene60.glb" id="2_tnxuk"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="3_1532g"]
+[ext_resource type="Material" uid="uid://b5v6oi28drmt3" path="res://assets/Material/MatFire.tres" id="3_fvmmn"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="4_tnxuk"]
+[ext_resource type="LightmapGIData" uid="uid://bmu0fg17octip" path="res://assets/Lightmaps/Lightmaps.lmbake" id="4_vvyf7"]
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_65p2y"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_7x47x"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
+[ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/60s/CoffeMachine.glb" id="14_gy341"]
+[ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/60s/Tv60.glb" id="16_sp4tp"]
+[ext_resource type="PackedScene" path="res://code/entities/topping_tray/topping_tray.tscn" id="17_tray"]
+[ext_resource type="PackedScene" uid="uid://dwl3wtcasohgt" path="res://assets/models/ingredients/IngrAlmond.glb" id="ingredient_almond"]
+[ext_resource type="PackedScene" uid="uid://csweahnb0or65" path="res://assets/models/ingredients/IngrAntimatter.glb" id="ingredient_anti_matter"]
+[ext_resource type="PackedScene" uid="uid://dgjsnp26l80tt" path="res://assets/models/ingredients/IngrBlood.glb" id="ingredient_blood"]
+[ext_resource type="PackedScene" uid="uid://bj5iveqm8gmkh" path="res://assets/models/ingredients/IngrChoco.glb" id="ingredient_chocolate"]
+[ext_resource type="PackedScene" uid="uid://coe8t2eh585d4" path="res://assets/models/ingredients/IngrMeat.glb" id="ingredient_classified_meat"]
+[ext_resource type="PackedScene" uid="uid://bl84llbca7l0g" path="res://assets/models/ingredients/IngrConcrete.glb" id="ingredient_concrete"]
+[ext_resource type="PackedScene" uid="uid://cv5kx1x7whxu3" path="res://assets/models/ingredients/IngrDiesel.glb" id="ingredient_diesel"]
+[ext_resource type="PackedScene" uid="uid://cgdw3gtm2nlo4" path="res://assets/models/ingredients/IngrGunpowder.glb" id="ingredient_gunpowder"]
+[ext_resource type="PackedScene" path="res://code/entities/items/pickable_items/ingredient_item.tscn" id="ingredient_item"]
+[ext_resource type="PackedScene" uid="uid://bg1thc20u8hti" path="res://assets/models/ingredients/IngrMatcha.glb" id="ingredient_matcha"]
+[ext_resource type="PackedScene" uid="uid://chuwc2kystci7" path="res://assets/models/ingredients/IngrMilk.glb" id="ingredient_milk"]
+[ext_resource type="PackedScene" uid="uid://dgvmhifp4j1gs" path="res://assets/models/ingredients/IngrMotorOil.glb" id="ingredient_motor_oil"]
+[ext_resource type="PackedScene" uid="uid://cxult26aackgp" path="res://assets/models/ingredients/IngrNutmeg.glb" id="ingredient_nutmeg"]
+[ext_resource type="PackedScene" uid="uid://s4vox4d7ock0" path="res://assets/models/ingredients/IngrHotwater.glb" id="ingredient_philippe_hot_water"]
+[ext_resource type="PackedScene" uid="uid://dv6obm1ko7o7y" path="res://assets/models/ingredients/IngrCaffeine.glb" id="ingredient_pure_caffeine"]
+[ext_resource type="PackedScene" uid="uid://ciqv3yf23sv4f" path="res://assets/models/ingredients/IngrSugar.glb" id="ingredient_sugar"]
+[ext_resource type="PackedScene" uid="uid://cjy4ptl2eg5d2" path="res://assets/models/ingredients/IngrAcid.glb" id="ingredient_sulfuric_acid"]
+[ext_resource type="PackedScene" uid="uid://7pnush5jwlce" path="res://assets/models/ingredients/IngrUranium.glb" id="ingredient_uranium_powder"]
+[ext_resource type="PackedScene" uid="uid://cu2pvpuo3ivpu" path="res://assets/models/60s/TopCinnamon.glb" id="top_cinn"]
+[ext_resource type="PackedScene" uid="uid://1mtaskqls3x0" path="res://assets/models/60s/TopCookie.glb" id="top_cookie"]
+[ext_resource type="PackedScene" uid="uid://w8ia40110ctk" path="res://assets/models/60s/TopCream.glb" id="top_cream"]
+[ext_resource type="PackedScene" uid="uid://b5yyuj2ur6stv" path="res://assets/models/60s/TopMarshmallows.glb" id="top_marsh"]
+[ext_resource type="PackedScene" uid="uid://dkl75gdpfpsxs" path="res://assets/models/60s/TrayCookie.glb" id="tray_cookie"]
+[ext_resource type="PackedScene" uid="uid://pkccojmh5o0r" path="res://assets/models/60s/TrayCream.glb" id="tray_cream"]
+[ext_resource type="PackedScene" uid="uid://c0xpsukso71e4" path="res://assets/models/TrayMarshmallows.glb" id="tray_marsh"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_fvmmn"]
-size = Vector3(14, 0.1, 10)
+[sub_resource type="Curve" id="Curve_afidk"]
+_data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
+point_count = 3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_netv3"]
-albedo_color = Color(0.35, 0.32, 0.28, 1)
+[sub_resource type="CurveTexture" id="CurveTexture_afwph"]
+curve = SubResource("Curve_afidk")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_24kb3"]
-size = Vector3(14, 0.1, 10)
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_netv3"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, 5, 0)
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_afwph")
+color = Color(4.122557, 1.2715228, 1.2715228, 1)
+hue_variation_min = -0.04000002
+hue_variation_max = 0.21999997
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_24kb3"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
+panorama = ExtResource("2_65p2y")
+energy_multiplier = 2.0
+
+[sub_resource type="Sky" id="Sky_7x47x"]
+sky_material = SubResource("PanoramaSkyMaterial_65p2y")
+radiance_size = 6
+
+[sub_resource type="Environment" id="Environment_7x47x"]
+background_mode = 2
+background_energy_multiplier = 1.3
+sky = SubResource("Sky_7x47x")
+ambient_light_source = 2
+ambient_light_color = Color(0.8784314, 0.61960787, 0.47058824, 1)
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_agx_contrast = 1.0
+ssr_fade_in = 0.012370363
+ssao_radius = 2.6
+ssao_intensity = 2.32
+glow_enabled = true
+glow_bloom = 0.1
+glow_hdr_luminance_cap = 14.0
+volumetric_fog_density = 0.74
+adjustment_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_yae3l"]
 size = Vector3(7, 1.1, 0.7)
@@ -28,7 +101,7 @@ albedo_color = Color(0.42, 0.28, 0.18, 1)
 size = Vector3(7, 1.1, 0.7)
 
 [sub_resource type="BoxMesh" id="BoxMesh_w77yh"]
-size = Vector3(1.4, 1.2, 3.3020508)
+size = Vector3(0.86812747, 1.2, 3.7241454)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isng0"]
 albedo_color = Color(0.22, 0.22, 0.25, 1)
@@ -37,10 +110,10 @@ albedo_color = Color(0.22, 0.22, 0.25, 1)
 size = Vector3(1.3974609, 1.1318359, 3.3955688)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gy341"]
-size = Vector3(0.12, 0.8, 3.14)
+size = Vector3(0.12, 1.3674195, 3.14)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57b5d"]
-size = Vector3(1.54, 0.8, 0.12)
+size = Vector3(1.54, 1.2915528, 0.12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vvyf7"]
 size = Vector3(0.12, 0.8, 0.82)
@@ -57,22 +130,232 @@ size = Vector3(2.6, 0.8, 0.12)
 [node name="first time period" type="Node3D" unique_id=736213609]
 script = ExtResource("1_jke05")
 
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1172284881]
+quality = 3
+supersampling = true
+bounces = 8
+texel_scale = 2.0
+environment_mode = 3
+environment_custom_color = Color(1.0067247, 0.8923335, 0.7853223, 1)
+environment_custom_energy = 5.0
+light_data = ExtResource("4_vvyf7")
+
+[node name="VFX Fire" type="Node3D" parent="." unique_id=762478753]
+visible = false
+
+[node name="Flame" type="GPUParticles3D" parent="VFX Fire" unique_id=210197235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+material_override = ExtResource("3_fvmmn")
+cast_shadow = 0
+amount = 20
+lifetime = 1.2
+process_material = SubResource("ParticleProcessMaterial_netv3")
+draw_pass_1 = SubResource("QuadMesh_24kb3")
+
+[node name="Light" type="Node3D" parent="." unique_id=86664299]
+visible = false
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Light" unique_id=1483416121]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.7057458, 2.2095487, -2.7088513)
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_range = 1.768
+spot_attenuation = 0.87
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="Light" unique_id=1491520395]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.2030038, 3.7594898, 0.37769425)
+light_energy = 2.0
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_attenuation = 1.45
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Light" unique_id=1448177742]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2381276, 2.2095487, -2.7088513)
+light_size = 1.0
+shadow_enabled = true
+spot_range = 1.8
+spot_attenuation = 1.45
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="Light" unique_id=380943884]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.6105466, 2.2095487, -2.7088513)
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_range = 1.6
+spot_attenuation = 1.45
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="Light" unique_id=1436381469]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -4.534884, 2.2095487, -2.7088513)
+light_energy = 0.6
+light_size = 1.0
+light_bake_mode = 1
+shadow_enabled = true
+spot_attenuation = 1.45
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Light" unique_id=960939235]
+transform = Transform3D(0.9999646, 0.008423795, 0, -0.008423795, 0.9999646, 0, 0, 0, 1, -9.153825, 1.4287653, -2.3443334)
+omni_range = 7.254
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=2097760599]
+transform = Transform3D(0.9999911, 0.0042119315, 0, -0.0042119315, 0.9999911, 0, 0, 0, 1, 4.0753484, 1.4612536, -4.0298734)
+
+[node name="AreaLight3D3" type="AreaLight3D" parent="Light" unique_id=1839418490]
+transform = Transform3D(1.1920929e-07, 0, -1, 0, 1, 0, 1, 0, 1.1920929e-07, 4.716, 3.746, -6.105)
+light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
+light_energy = 6.0
+light_specular = 4.308
+shadow_enabled = true
+area_size = Vector2(22.731087, 4)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Light" unique_id=1180172661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.625, 3.746, -5.069)
+light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
+light_energy = 7.0
+light_specular = 6.0
+shadow_enabled = true
+area_size = Vector2(22.731087, 4)
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="Light" unique_id=963278749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.625, 3.746, 2.403)
+light_color = Color(0.8392157, 0.7607843, 0.7490196, 1)
+light_energy = 11.0
+shadow_enabled = true
+area_attenuation = 0.808
+area_size = Vector2(22.731087, 4)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Light" unique_id=910874633]
+environment = SubResource("Environment_7x47x")
+
+[node name="3D_Asset" type="Node3D" parent="." unique_id=1790164231]
+
+[node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0037128925)
+
+[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=323071250]
+transform = Transform3D(0.08276987, 0, 0, 0, 0.08276987, 0, 0, 0, 0.08276987, -1.2724636, 0.95217824, -1.7945235)
+
+[node name="ToppingTrayMarshmallows" parent="3D_Asset" unique_id=1698077053 instance=ExtResource("17_tray")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 1.37)
+topping_id = 1
+tray_scene = ExtResource("tray_marsh")
+topping_scene = ExtResource("top_marsh")
+
+[node name="ToppingTrayCinnamon" parent="3D_Asset" unique_id=68863730 instance=ExtResource("17_tray")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 1.07)
+topping_id = 0
+tray_scene = ExtResource("tray_marsh")
+topping_scene = ExtResource("top_cinn")
+
+[node name="ToppingTrayCookie" parent="3D_Asset" unique_id=1635236325 instance=ExtResource("17_tray")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 1.67)
+tray_scene = ExtResource("tray_cookie")
+topping_scene = ExtResource("top_cookie")
+
+[node name="ToppingTrayCream" parent="3D_Asset" unique_id=257568394 instance=ExtResource("17_tray")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 0.77)
+topping_id = 3
+tray_scene = ExtResource("tray_cream")
+topping_scene = ExtResource("top_cream")
+
+[node name="IngredientChocolate" parent="3D_Asset" unique_id=1091462093 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 0.47658658)
+visual_scene = ExtResource("ingredient_chocolate")
+
+[node name="IngredientMilk" parent="3D_Asset" unique_id=927540847 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 0.5765866)
+ingredient_id = "milk"
+visual_scene = ExtResource("ingredient_milk")
+
+[node name="IngredientSugar" parent="3D_Asset" unique_id=653227218 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 0.67658657)
+ingredient_id = "sugar"
+visual_scene = ExtResource("ingredient_sugar")
+
+[node name="IngredientAlmond" parent="3D_Asset" unique_id=1394280857 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 0.77658653)
+ingredient_id = "almond"
+visual_scene = ExtResource("ingredient_almond")
+
+[node name="IngredientNutmeg" parent="3D_Asset" unique_id=1921743205 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 0.87658656)
+ingredient_id = "nutmeg"
+visual_scene = ExtResource("ingredient_nutmeg")
+
+[node name="IngredientPhilippeHotWater" parent="3D_Asset" unique_id=1916167864 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 0.9765866)
+ingredient_id = "philippe_hot_water"
+visual_scene = ExtResource("ingredient_philippe_hot_water")
+
+[node name="IngredientConcrete" parent="3D_Asset" unique_id=503301319 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.0765866)
+ingredient_id = "concrete"
+visual_scene = ExtResource("ingredient_concrete")
+
+[node name="IngredientSulfuricAcid" parent="3D_Asset" unique_id=1780662344 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.1765866)
+ingredient_id = "sulfuric_acid"
+visual_scene = ExtResource("ingredient_sulfuric_acid")
+
+[node name="IngredientGunpowder" parent="3D_Asset" unique_id=1855920522 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.2765865)
+ingredient_id = "gunpowder"
+visual_scene = ExtResource("ingredient_gunpowder")
+
+[node name="IngredientMotorOil" parent="3D_Asset" unique_id=100466198 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.3765866)
+ingredient_id = "motor_oil"
+visual_scene = ExtResource("ingredient_motor_oil")
+
+[node name="IngredientUraniumPowder" parent="3D_Asset" unique_id=332178119 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.4765866)
+ingredient_id = "uranium_powder"
+visual_scene = ExtResource("ingredient_uranium_powder")
+
+[node name="IngredientAntiMatter" parent="3D_Asset" unique_id=1502907629 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.5765866)
+ingredient_id = "anti_matter"
+visual_scene = ExtResource("ingredient_anti_matter")
+
+[node name="IngredientClassifiedMeat" parent="3D_Asset" unique_id=746758603 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.6765866)
+ingredient_id = "classified_meat"
+visual_scene = ExtResource("ingredient_classified_meat")
+
+[node name="IngredientDiesel" parent="3D_Asset" unique_id=1088264117 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.7765865)
+ingredient_id = "diesel"
+visual_scene = ExtResource("ingredient_diesel")
+
+[node name="IngredientMatcha" parent="3D_Asset" unique_id=2023100585 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.8765867)
+ingredient_id = "matcha"
+visual_scene = ExtResource("ingredient_matcha")
+
+[node name="IngredientPureCaffeine" parent="3D_Asset" unique_id=2119433660 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.9765866)
+ingredient_id = "pure_caffeine"
+visual_scene = ExtResource("ingredient_pure_caffeine")
+
+[node name="IngredientBlood" parent="3D_Asset" unique_id=659634125 instance=ExtResource("ingredient_item")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 2.0765865)
+ingredient_id = "blood"
+visual_scene = ExtResource("ingredient_blood")
+
+[node name="CoffeMachine" parent="3D_Asset" unique_id=1356853209 instance=ExtResource("14_gy341")]
+visible = false
+
+[node name="Tv60" parent="3D_Asset" unique_id=1344533639 instance=ExtResource("16_sp4tp")]
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1603063468]
 transform = Transform3D(-0.15031557, 0.69907224, -0.69907314, -4.775841e-09, 0.70710725, 0.70710635, 0.9886381, 0.10628908, -0.10628922, 0.14516187, 6, -1.9639325)
+visible = false
 shadow_enabled = true
 
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=203367443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0068365335, -0.05, 0.00068831444)
-mesh = SubResource("BoxMesh_fvmmn")
-surface_material_override/0 = SubResource("StandardMaterial3D_netv3")
-
-[node name="FloorBody" type="StaticBody3D" parent="Floor" unique_id=1827611051]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/FloorBody" unique_id=1824988018]
-shape = SubResource("BoxShape3D_24kb3")
-
 [node name="FrontCounter" type="MeshInstance3D" parent="." unique_id=645382437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.40364873, -1.7500293)
+visible = false
 mesh = SubResource("BoxMesh_yae3l")
 surface_material_override/0 = SubResource("StandardMaterial3D_amdvt")
 
@@ -82,7 +365,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_amdvt")
 shape = SubResource("BoxShape3D_j1gsw")
 
 [node name="MachineCounter" type="MeshInstance3D" parent="." unique_id=75219405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.6, 2.1010253)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.777805, 0.3505391, 0.56120163)
+visible = false
 mesh = SubResource("BoxMesh_w77yh")
 surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
 
@@ -93,22 +377,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0
 shape = SubResource("BoxShape3D_ibpeh")
 
 [node name="NpcManager" parent="." unique_id=946040735 instance=ExtResource("7_npcmgr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -1.4483805)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -3.2159016)
 
-[node name="CollisionShape3D" parent="NpcManager/CupServeZone" parent_id_path=PackedInt32Array(946040735, 11441985) index="0" unique_id=869190005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15179801, 0.9, 0.88590527)
+[node name="CupServeZone" parent="NpcManager" index="4" unique_id=11441985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1640557, 0.86852)
+
+[node name="CollisionShape3D" parent="NpcManager/CupServeZone" index="0" unique_id=869190005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10617143, 0.9, 0.08471465)
 
 [node name="OrderBoard" parent="." unique_id=1083365936 instance=ExtResource("1_ji37i")]
-transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.6769378, -1.6350192, 2.0362844, -0.59944254)
+transform = Transform3D(0.6769378, 0, 0.73604035, 0, 1, 0, -0.73604035, 0, 0.6769378, -1.6429776, 2.042224, -1.1583782)
 
 [node name="CameraAngles" type="Node3D" parent="." unique_id=308657821]
 
 [node name="FrontMarker" type="Marker3D" parent="CameraAngles" unique_id=1401285543]
-transform = Transform3D(1, 0, 0, 0, 0.97892874, 0.20420237, 0, -0.20420237, 0.97892874, -0.35671642, 1.8856454, 1.5466579)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9797246, 0.200349, 0, -0.200349, 0.9797246, -0.3762942, 1.66, -0.4052372)
 gizmo_extents = 0.35
 
 [node name="MachineMarker" type="Marker3D" parent="CameraAngles" unique_id=1533264689]
-transform = Transform3D(-4.3686022e-08, 0.034071386, -0.99941957, 1.4893069e-09, 0.99941945, 0.034071356, 1.0000001, 4.662849e-16, -4.3711395e-08, 2.0441284, 2.1232, 1.8640591)
+transform = Transform3D(-4.2814577e-08, 0.20152652, -0.9794831, 8.809003e-09, 0.97948307, 0.20152652, 1.0000001, 4.662849e-16, -4.3711395e-08, 0.5873276, 1.6291842, 0.65004754)
 gizmo_extents = 0.35
 
 [node name="CameraMovement" parent="." unique_id=1784598892 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_jke05")]
@@ -120,69 +407,67 @@ machine_marker = NodePath("../CameraAngles/MachineMarker")
 [node name="TempCoffeeCraft" parent="." unique_id=47984170 instance=ExtResource("4_tnxuk")]
 
 [node name="CoffeeMachine" parent="." unique_id=967153821 instance=ExtResource("5_65p2y")]
-transform = Transform3D(-2, 0, 1.7484555e-07, 0, 2, 0, -1.7484555e-07, 0, -2, 3.6305997, 1.55, 1.35)
 
 [node name="CupPark" type="Marker3D" parent="." unique_id=1714628486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0978138, 1.348338, 2.0813034)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5363506, 0.95084804, 0.44968635)
 gizmo_extents = 0.2
 
 [node name="ServeSpot" type="Marker3D" parent="." unique_id=1538449366]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36528778, 1.2, 0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36528778, 0.9536946, -1.7213988)
 
 [node name="ToppingShelf" parent="." unique_id=1952454210 instance=ExtResource("6_7x47x")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5699852, 1.3176537, 2.9472997)
-
-[node name="ToppingShelf2" parent="." unique_id=672681412 instance=ExtResource("6_7x47x")]
-transform = Transform3D(-6.7683125e-08, 0, 1, 0, 1, 0, -1.5484095, 0, -4.371139e-08, 3.5699852, 2.4276843, 2.4479818)
-kind = 1
-board_width = 2.5
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6320202, 1.28, 2.9472997)
+visible = false
 
 [node name="TableBounds" type="StaticBody3D" parent="." unique_id=1116620126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6892028, 0.012048125, -1.0416058)
 collision_layer = 2
 collision_mask = 0
 
 [node name="WallMinX" type="CollisionShape3D" parent="TableBounds" unique_id=724826544]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64, 1.4, 2.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.007669, 1.5622436, 2.05)
 shape = SubResource("BoxShape3D_gy341")
 
 [node name="WallMaxX" type="CollisionShape3D" parent="TableBounds" unique_id=852348745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.06, 1.4, 2.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7840285, 1.5214661, 2.05)
 shape = SubResource("BoxShape3D_gy341")
 
 [node name="WallMinZ" type="CollisionShape3D" parent="TableBounds" unique_id=1186190554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.4, 0.54)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.4939698, 0.4187789)
 shape = SubResource("BoxShape3D_57b5d")
 
 [node name="WallMaxZ" type="CollisionShape3D" parent="TableBounds" unique_id=222835501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.4, 3.56)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.5518066, 3.0151024)
 shape = SubResource("BoxShape3D_57b5d")
 
 [node name="FrontTableBounds" type="StaticBody3D" parent="." unique_id=1363266403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7938168)
 collision_layer = 2
 collision_mask = 0
 
 [node name="WallMinX" type="CollisionShape3D" parent="FrontTableBounds" unique_id=892750992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.94, 1.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8895245, 1.3, 0)
 shape = SubResource("BoxShape3D_vvyf7")
 
 [node name="WallMaxX" type="CollisionShape3D" parent="FrontTableBounds" unique_id=465864178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.94, 1.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45430708, 1.3, 0)
 shape = SubResource("BoxShape3D_vvyf7")
 
 [node name="WallMaxZ" type="CollisionShape3D" parent="FrontTableBounds" unique_id=171977219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.3, 0.41)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.3, 0.3792038)
 shape = SubResource("BoxShape3D_sp4tp")
 
 [node name="WallMinZLeft" type="CollisionShape3D" parent="FrontTableBounds" unique_id=526428198]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 1.3, -0.41)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2860327, 1.3, -0.2887714)
+shape = SubResource("BoxShape3D_m8gyt")
+
+[node name="WallMinZLeft2" type="CollisionShape3D" parent="FrontTableBounds" unique_id=298803017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48161054, 1.3, -0.41795373)
 shape = SubResource("BoxShape3D_m8gyt")
 
 [node name="WallMinZRight" type="CollisionShape3D" parent="FrontTableBounds" unique_id=363654273]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2820513, 1.3, -0.2887714)
 shape = SubResource("BoxShape3D_m6ex5")
 
-[node name="WallMinZRight2" type="CollisionShape3D" parent="FrontTableBounds" unique_id=143860740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20340443, 1.3, -0.5242592)
-shape = SubResource("BoxShape3D_m6ex5")
-
+[editable path="3D_Asset/Scene60"]
 [editable path="NpcManager"]

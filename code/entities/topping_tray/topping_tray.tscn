@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://code/entities/topping_tray/topping_tray.gd" id="1_tray"]
+
+[sub_resource type="BoxShape3D" id="ClickBox"]
+size = Vector3(0.35, 0.12, 0.35)
+
+[node name="ToppingTray" type="Node3D"]
+script = ExtResource("1_tray")
+
+[node name="ClickArea" type="Area3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClickArea"]
+shape = SubResource("ClickBox")

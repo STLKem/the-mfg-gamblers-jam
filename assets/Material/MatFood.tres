@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3xio082tj7qu"]
+
+[ext_resource type="Shader" uid="uid://n3wi5nmmlxdn" path="res://assets/Shader/ShaderMain.tres" id="1_7icxi"]
+[ext_resource type="Texture2D" uid="uid://du8p0joy8w837" path="res://assets/Texture/TexPaletteFood.png" id="2_7icxi"]
+[ext_resource type="Texture2D" uid="uid://c7srsbnu7aam7" path="res://assets/Texture/TexData.png" id="3_x4kri"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7icxi")
+shader_parameter/Color = ExtResource("2_7icxi")
+shader_parameter/Data = ExtResource("3_x4kri")
+shader_parameter/FloatParameter = 4.0
