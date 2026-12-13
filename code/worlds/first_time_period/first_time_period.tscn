@@ -33,30 +33,6 @@
 [ext_resource type="PackedScene" uid="uid://pkccojmh5o0r" path="res://assets/models/60s/TrayCream.glb" id="tray_cream"]
 [ext_resource type="PackedScene" uid="uid://c0xpsukso71e4" path="res://assets/models/60s/TrayMarshmallows.glb" id="tray_marsh"]
 
-[sub_resource type="Curve" id="Curve_afidk"]
-_data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_afwph"]
-curve = SubResource("Curve_afidk")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_netv3"]
-emission_shape = 1
-emission_sphere_radius = 0.2
-angle_min = -360.0
-angle_max = 360.00003
-gravity = Vector3(0, 5, 0)
-scale_min = 0.75
-scale_max = 1.5
-scale_curve = SubResource("CurveTexture_afwph")
-color = Color(4.122557, 1.2715228, 1.2715228, 1)
-hue_variation_min = -0.04000002
-hue_variation_max = 0.21999997
-turbulence_noise_strength = 0.1
-turbulence_noise_scale = 0.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_24kb3"]
-
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
 panorama = ExtResource("2_65p2y")
 energy_multiplier = 2.0
@@ -82,6 +58,30 @@ glow_bloom = 0.1
 glow_hdr_luminance_cap = 14.0
 volumetric_fog_density = 0.74
 adjustment_enabled = true
+
+[sub_resource type="Curve" id="Curve_afidk"]
+_data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_afwph"]
+curve = SubResource("Curve_afidk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_netv3"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, 5, 0)
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_afwph")
+color = Color(4.122557, 1.2715228, 1.2715228, 1)
+hue_variation_min = -0.04000002
+hue_variation_max = 0.21999997
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_24kb3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_yae3l"]
 size = Vector3(7, 1.1, 0.7)
@@ -131,18 +131,6 @@ environment_mode = 3
 environment_custom_color = Color(1.0067247, 0.8923335, 0.7853223, 1)
 environment_custom_energy = 5.0
 light_data = ExtResource("2_sp4tp")
-
-[node name="VFX Fire" type="Node3D" parent="." unique_id=762478753]
-visible = false
-
-[node name="Flame" type="GPUParticles3D" parent="VFX Fire" unique_id=210197235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
-material_override = ExtResource("3_fvmmn")
-cast_shadow = 0
-amount = 20
-lifetime = 1.2
-process_material = SubResource("ParticleProcessMaterial_netv3")
-draw_pass_1 = SubResource("QuadMesh_24kb3")
 
 [node name="Light" type="Node3D" parent="." unique_id=86664299]
 
@@ -219,6 +207,18 @@ area_size = Vector2(22.731087, 4)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Light" unique_id=910874633]
 environment = SubResource("Environment_7x47x")
 
+[node name="VFX Fire" type="Node3D" parent="." unique_id=762478753]
+visible = false
+
+[node name="Flame" type="GPUParticles3D" parent="VFX Fire" unique_id=210197235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+material_override = ExtResource("3_fvmmn")
+cast_shadow = 0
+amount = 20
+lifetime = 1.2
+process_material = SubResource("ParticleProcessMaterial_netv3")
+draw_pass_1 = SubResource("QuadMesh_24kb3")
+
 [node name="3D_Asset" type="Node3D" parent="." unique_id=1790164231]
 
 [node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
@@ -254,28 +254,33 @@ tray_scene = ExtResource("tray_cream")
 topping_scene = ExtResource("top_cream")
 
 [node name="IngredientChocolate" parent="3D_Asset" unique_id=1091462093 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 0.7424829)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 0.68236226)
 visual_scene = ExtResource("ingredient_chocolate")
+visual_scale = Vector3(1, 1, 1)
 
 [node name="IngredientMilk" parent="3D_Asset" unique_id=927540847 instance=ExtResource("ingredient_item")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 0.8424829)
 ingredient_id = "milk"
 visual_scene = ExtResource("ingredient_milk")
+visual_scale = Vector3(1, 1, 1)
 
 [node name="IngredientSugar" parent="3D_Asset" unique_id=653227218 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 0.9424829)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 0.9997521)
 ingredient_id = "sugar"
 visual_scene = ExtResource("ingredient_sugar")
+visual_scale = Vector3(1, 1, 1)
 
 [node name="IngredientAlmond" parent="3D_Asset" unique_id=1394280857 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 1.0424829)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 1.1553082)
 ingredient_id = "almond"
 visual_scene = ExtResource("ingredient_almond")
+visual_scale = Vector3(1, 1, 1)
 
 [node name="IngredientNutmeg" parent="3D_Asset" unique_id=1921743205 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 1.1424829)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 1.2553083)
 ingredient_id = "nutmeg"
 visual_scene = ExtResource("ingredient_nutmeg")
+visual_scale = Vector3(1, 1, 1)
 
 [node name="CoffeMachine" parent="3D_Asset" unique_id=1356853209 instance=ExtResource("14_gy341")]
 visible = false
@@ -300,20 +305,17 @@ surface_material_override/0 = SubResource("StandardMaterial3D_amdvt")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FrontCounter/StaticBody3D" unique_id=1171509172]
 shape = SubResource("BoxShape3D_j1gsw")
 
-[node name="MachineCounter" type="MeshInstance3D" parent="." unique_id=75219405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.777805, 0.3505391, 0.56120163)
-visible = false
-mesh = SubResource("BoxMesh_w77yh")
-surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="MachineCounter" unique_id=196559524]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MachineCounter/StaticBody3D" unique_id=267874216]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
-shape = SubResource("BoxShape3D_ibpeh")
-
 [node name="NpcManager" parent="." unique_id=946040735 instance=ExtResource("7_npcmgr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5580975, -3.2159016)
+
+[node name="NpcMarker2" parent="NpcManager" index="1" unique_id=485561537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3257166, 0, 0)
+
+[node name="NpcMarker3" parent="NpcManager" index="2" unique_id=1036730152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5395641, 0, 0)
+
+[node name="NpcMarker4" parent="NpcManager" index="3" unique_id=2083181995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.706923, 0, 0)
 
 [node name="CupServeZone" parent="NpcManager" index="4" unique_id=11441985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1640557, 0.86852)
@@ -337,6 +339,18 @@ gizmo_extents = 0.35
 [node name="CameraMovement" parent="." unique_id=1784598892 node_paths=PackedStringArray("front_marker", "machine_marker") instance=ExtResource("2_jke05")]
 front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
+
+[node name="MachineCounter" type="MeshInstance3D" parent="." unique_id=75219405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.777805, 0.3505391, 0.56120163)
+visible = false
+mesh = SubResource("BoxMesh_w77yh")
+surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MachineCounter" unique_id=196559524]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MachineCounter/StaticBody3D" unique_id=267874216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034116983, 0.06591797, 0.0054626465)
+shape = SubResource("BoxShape3D_ibpeh")
 
 [node name="PatienceMeter" parent="." unique_id=145563503 instance=ExtResource("3_1532g")]
 
