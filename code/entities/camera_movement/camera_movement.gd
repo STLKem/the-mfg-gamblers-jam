@@ -31,6 +31,8 @@ enum Angle {
 @export var height_follow_speed: float = 18.0
 ## Toppings can sit slightly above the shelf surface.
 @export var topping_lift_height: float = 0.04
+## How high a tray topping floats above the counter (clears the cup rim)
+@export var tray_topping_lift_height: float = 0.15
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _ray: RayCast3D = $RayCast3D
@@ -52,6 +54,9 @@ var _drag_lock_x: float = 0.0
 var _drag_block_shape: SphereShape3D = SphereShape3D.new()
 ## True when this drag started from CupSlot — free to leave the machine body.
 var _drag_from_cup_slot: bool = false
+
+## Where the dragged item really is. Physics writes a stale pose back onto the node, so never read it from there.
+var _drag_pos: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -101,14 +106,14 @@ func _update_drag(delta: float) -> void:
 	if not (point is Vector3):
 		return
 	
-	var from: Vector3 = _picked_item.global_position
+	var from: Vector3 = _drag_pos
 	var to: Vector3 = (point as Vector3) + _grab_offset
 	if not is_ingredient:
 		# Keep the target under the cursor but out of blockers.
 		to = _limit_target_to_line_of_sight(from, to, _picked_item)
 
 
-	#these lerps were shamelessly stolen, I'm not this clever for the exp(-follow...)
+	#these lerps were shamelessly stolen
 	var target := from.lerp(to, 1.0 - exp(-follow_speed * delta))
 	if is_ingredient:
 		target.x = _drag_lock_x
@@ -119,12 +124,17 @@ func _update_drag(delta: float) -> void:
 		var floor_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 		var min_y := floor_y + _picked_item.base_offset + topping_lift_height
 		target.y = maxf(target.y, min_y)
+		_drag_pos = target
 		_picked_item.global_transform = Transform3D(Basis.IDENTITY, target)
 		return
 
 	target = _clamp_drag_through_obstacles(from, target, _picked_item)
 
-	var lift := topping_lift_height if (shelf_topping != null or is_tray_topping) else lift_height
+	var lift := lift_height
+	if is_tray_topping:
+		lift = tray_topping_lift_height
+	elif shelf_topping != null:
+		lift = topping_lift_height
 	# Sample from the item's current height so the step-up limit is measured from where it is.
 	var surface_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 	if _picked_item is CoffeeCup:
@@ -139,7 +149,8 @@ func _update_drag(delta: float) -> void:
 	var y_speed := height_follow_speed * (3.0 if goal_y > from.y else 1.0)
 	var next_y: float = lerpf(from.y, goal_y, 1.0 - exp(-y_speed * delta))
 
-	_picked_item.global_transform = Transform3D(Basis.IDENTITY, Vector3(target.x, next_y, target.z))
+	_drag_pos = Vector3(target.x, next_y, target.z)
+	_picked_item.global_transform = Transform3D(Basis.IDENTITY, _drag_pos)
 	# Keep physics body in sync so Area3D (CupServeZone) can see the dragged cup.
 	if _picked_item is CoffeeCup:
 		PhysicsServer3D.body_set_state(
@@ -381,8 +392,11 @@ func _try_begin_drag() -> bool:
 	if _picked_item != null:
 		return false
 	var item := _raycast_pickable()
-	if item == null:
-		item = _try_pull_from_tray()
+	var tray_hit := _raycast_tray_hit()
+	if not tray_hit.is_empty():
+		var eye := _camera.global_position
+		if item == null or eye.distance_to(tray_hit.position) < eye.distance_to(_grab_hit_point):
+			item = _try_pull_from_tray()
 	if item == null:
 		return false
 	_picked_item = item
@@ -423,6 +437,13 @@ func _try_begin_drag() -> bool:
 		_drag_plane_y = _grab_hit_point.y
 		_grab_offset = _picked_item.global_position - _grab_hit_point
 		_grab_offset.y = 0.0
+
+	_drag_pos = _picked_item.global_position
+	if item is DragableTopping:
+		# drag on the plane the topping floats at, so it stays under the cursor
+		var surface_y := _sample_footprint_y(_drag_pos, item)
+		if not is_inf(surface_y):
+			_drag_plane_y = surface_y + item.base_offset + tray_topping_lift_height
 	return true
 
 
@@ -561,6 +582,10 @@ func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableIte
 
 ## Returns the spot nearest the mouse target along the camera's line of sight where the item can actually sit
 func _limit_target_to_line_of_sight(from: Vector3, to: Vector3, item: PickableItem) -> Vector3:
+	# diff rules for draggable toppings
+	if item is DragableTopping:
+		return to
+
 	const STEP := 0.03
 	const MAX_DISTANCE := 3.0
 	const REFINE_STEPS := 6
@@ -610,6 +635,8 @@ func _can_rest_at(point: Vector2, from: Vector3, item: PickableItem) -> bool:
 
 
 func _is_drag_blocked(pos: Vector3, item: PickableItem) -> bool:
+	if item is DragableTopping:
+		return false
 	if item is CoffeeCup:
 		return _cup_blocked_at(pos)
 	return _xz_hits_drag_blocker(pos)
@@ -702,15 +729,17 @@ func _try_click_interactable() -> bool:
 func _handle_ungrab_item() -> void:
 	if _picked_item == null:
 		return
+	if is_instance_valid(_picked_item):
+		_picked_item.global_position = _drag_pos
 	var item := _picked_item
 	_picked_item = null
 	_drag_from_cup_slot = false
 	item_dropped.emit(item)
 	if item is DragableTopping and is_instance_valid(item):
-		# Ephemeral pull from a tray — despawn; next grab spawns a new Top.
+		# Ephemeral pull from a tray despawn next grab spawns a new Top.
 		(item as DragableTopping).discard()
 	elif item is ShelfTopping and is_instance_valid(item):
-		# Shelf toppings always return to their slot after any drop.
+		# Shelf toppings always return to their slot after any drop
 		var topping := item as ShelfTopping
 		topping.snap_home()
 		topping.call_deferred("snap_home")
