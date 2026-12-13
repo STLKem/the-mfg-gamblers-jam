@@ -42,15 +42,10 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Cinnamon": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/MatCinamon.tres",
-"use_external/path": "uid://q8m7415tn6e4"
-},
 "MaterialFood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/MatFood.tres",
-"use_external/path": "uid://c3xio082tj7qu"
+"use_external/fallback_path": "res://assets/Material/MatSpaceTime.tres",
+"use_external/path": "uid://d3vd7la07urno"
 }
 }
 }

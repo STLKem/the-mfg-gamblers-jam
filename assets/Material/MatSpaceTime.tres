@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d3vd7la07urno"]
+
+[ext_resource type="Shader" uid="uid://4a82lcd3tofv" path="res://assets/Shader/ShaderSpacetime.tres" id="1_1ehqf"]
+[ext_resource type="Texture2D" uid="uid://du8p0joy8w837" path="res://assets/Texture/TexPaletteFood.png" id="2_7uyf3"]
+[ext_resource type="Texture2D" uid="uid://c3blpihj54ypi" path="res://assets/Texture/TexSpacetime.png" id="3_jsbp0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_1ehqf")
+shader_parameter/Colour = ExtResource("2_7uyf3")
+shader_parameter/Data = ExtResource("3_jsbp0")
+shader_parameter/EmissionStrenght = 1.0
