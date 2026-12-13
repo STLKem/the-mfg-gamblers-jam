@@ -29,8 +29,6 @@ func _ready() -> void:
 	GlobalSignals.cup_consumed.connect(_on_cup_consumed)
 	
 	AudioManager.background.stream = preload("uid://bkaudrvd5in7h")
-	AudioManager.coffee_machine.stream = preload("uid://b8mmnmqwo1vcu")
-	AudioManager.coffee_machine.pitch_scale = 1
 	AudioManager.play(AudioManager.Sounds.background)
 	
 	_spawn_cup()
