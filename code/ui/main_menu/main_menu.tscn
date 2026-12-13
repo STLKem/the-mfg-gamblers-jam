@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://t4a032asuxj1" path="res://code/ui/main_menu/main_menu.gd" id="1_3y6js"]
 [ext_resource type="Texture2D" uid="uid://w11d46bubue2" path="res://assets/2D/main_menu_background.png" id="2_3y6js"]
-[ext_resource type="PackedScene" uid="uid://bf34byt2ael71" path="res://code/ui/main_menu_button/main_menu_button.tscn" id="3_v67s2"]
-[ext_resource type="Theme" uid="uid://donyntxtrgvx0" path="res://resources/button_theme.tres" id="4_stqvq"]
+[ext_resource type="Texture2D" uid="uid://cpbx0je808lf5" path="res://assets/2D/UI/creditsClicked.png" id="4_stqvq"]
 [ext_resource type="FontFile" uid="uid://r31h5au36l74" path="res://assets/fonts/Comicy.ttf" id="5_3y6js"]
+[ext_resource type="Texture2D" uid="uid://cbset5e43y55g" path="res://assets/2D/UI/startSelected.png" id="5_stqvq"]
 [ext_resource type="Texture2D" uid="uid://ciavxpraljdtj" path="res://assets/2D/game_logo.png" id="6_ifcq6"]
+[ext_resource type="Texture2D" uid="uid://dd5vm4rm2u4ne" path="res://assets/2D/UI/startNormal.png" id="6_lojea"]
+[ext_resource type="Texture2D" uid="uid://ctikixggiobku" path="res://assets/2D/UI/startClicked.png" id="7_nu823"]
 [ext_resource type="Texture2D" uid="uid://bc5b05sjstxnp" path="res://assets/2D/team_logo.png" id="7_v67s2"]
+[ext_resource type="Texture2D" uid="uid://dwfj62hahy2ge" path="res://assets/2D/UI/creditsNormal.png" id="9_h3yix"]
+[ext_resource type="Theme" uid="uid://de8ipbm07snka" path="res://resources/themes/new_button_theme.tres" id="9_l662p"]
+[ext_resource type="Texture2D" uid="uid://coa3ilnepdy8v" path="res://assets/2D/UI/optionsNormal.png" id="9_vw55k"]
+[ext_resource type="Texture2D" uid="uid://dt2vhbgs2krnx" path="res://assets/2D/UI/optionsClicked.png" id="10_uao1b"]
+[ext_resource type="Texture2D" uid="uid://c17orl87t7m8q" path="res://assets/2D/UI/creditsSelected.png" id="11_fe1fe"]
+[ext_resource type="Texture2D" uid="uid://lr4k3s8e20qc" path="res://assets/2D/UI/optionsSelected.png" id="12_nwsnn"]
 
 [node name="mainMenu" type="Control" unique_id=573270619]
 layout_mode = 3
@@ -25,33 +33,6 @@ offset_right = 3094.252
 offset_bottom = 1750.1417
 scale = Vector2(0.6748648, 0.6748648)
 texture = ExtResource("2_3y6js")
-
-[node name="startButton" parent="." unique_id=898491294 instance=ExtResource("3_v67s2")]
-layout_mode = 1
-offset_top = -15.0
-offset_bottom = 47.0
-theme = ExtResource("4_stqvq")
-theme_override_font_sizes/font_size = 32
-
-[node name="optionsButton" parent="." unique_id=1909599178 instance=ExtResource("3_v67s2")]
-layout_mode = 1
-offset_left = -99.0
-offset_top = 71.0
-offset_right = 100.0
-offset_bottom = 133.0
-theme = ExtResource("4_stqvq")
-theme_override_font_sizes/font_size = 32
-text = "Options"
-
-[node name="creditsButton" parent="." unique_id=1376813864 instance=ExtResource("3_v67s2")]
-layout_mode = 1
-offset_left = -99.0
-offset_top = 157.0
-offset_right = 100.0
-offset_bottom = 219.0
-theme = ExtResource("4_stqvq")
-theme_override_font_sizes/font_size = 32
-text = "Credits"
 
 [node name="aGameBy" type="RichTextLabel" parent="." unique_id=2091404741]
 layout_mode = 0
@@ -95,6 +76,142 @@ offset_bottom = 1995.0
 scale = Vector2(0.1262369, 0.1262369)
 texture = ExtResource("7_v67s2")
 
-[connection signal="pressed" from="startButton" to="." method="_start_button_pressed"]
-[connection signal="pressed" from="optionsButton" to="." method="_options_button_pressed"]
-[connection signal="pressed" from="creditsButton" to="." method="_credits_button_pressed"]
+[node name="startButton" type="TextureButton" parent="." unique_id=1403830117]
+z_index = 4096
+layout_mode = 0
+offset_left = 794.0
+offset_top = 411.0
+offset_right = 1029.0
+offset_bottom = 489.0
+scale = Vector2(1.5, 1.5)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_lojea")
+texture_pressed = ExtResource("7_nu823")
+texture_hover = ExtResource("5_stqvq")
+
+[node name="Label" type="Label" parent="startButton" unique_id=2032807488]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.83322
+offset_top = -8.999931
+offset_right = 40.16678
+offset_bottom = 25.000069
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_l662p")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 14
+theme_override_fonts/font = ExtResource("5_3y6js")
+theme_override_font_sizes/font_size = 27
+text = "Start"
+
+[node name="optionsButton" type="TextureButton" parent="." unique_id=692263914]
+z_index = 4096
+layout_mode = 0
+offset_left = 776.0
+offset_top = 545.0
+offset_right = 1033.0
+offset_bottom = 626.0
+scale = Vector2(1.5, 1.5)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_vw55k")
+texture_pressed = ExtResource("10_uao1b")
+texture_hover = ExtResource("12_nwsnn")
+
+[node name="Label" type="Label" parent="optionsButton" unique_id=352906605]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.6662
+offset_top = -12.8333435
+offset_right = 56.3338
+offset_bottom = 14.1666565
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_l662p")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 14
+theme_override_fonts/font = ExtResource("5_3y6js")
+theme_override_font_sizes/font_size = 27
+text = "Options"
+
+[node name="creditsButton" type="TextureButton" parent="." unique_id=969453083]
+z_index = 4096
+layout_mode = 0
+offset_left = 780.0
+offset_top = 688.0
+offset_right = 1005.0
+offset_bottom = 750.0
+scale = Vector2(1.5, 1.5)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_h3yix")
+texture_pressed = ExtResource("4_stqvq")
+texture_hover = ExtResource("11_fe1fe")
+
+[node name="Label" type="Label" parent="creditsButton" unique_id=143103140]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.16671
+offset_top = -11.666668
+offset_right = 70.83328
+offset_bottom = 22.333332
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_l662p")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 14
+theme_override_fonts/font = ExtResource("5_3y6js")
+theme_override_font_sizes/font_size = 27
+text = "Credits"
+
+[node name="quitButton" type="TextureButton" parent="." unique_id=772452725]
+z_index = 4096
+layout_mode = 0
+offset_left = 794.0
+offset_top = 797.0
+offset_right = 1029.0
+offset_bottom = 875.0
+scale = Vector2(1.5, 1.5)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_lojea")
+texture_pressed = ExtResource("7_nu823")
+texture_hover = ExtResource("5_stqvq")
+
+[node name="Label" type="Label" parent="quitButton" unique_id=847063452]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.49997
+offset_top = -9.0
+offset_right = 27.50003
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_l662p")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 14
+theme_override_fonts/font = ExtResource("5_3y6js")
+theme_override_font_sizes/font_size = 27
+text = "Quit"

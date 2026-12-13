@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://de8ipbm07snka"]
+
+[ext_resource type="FontFile" uid="uid://r31h5au36l74" path="res://assets/fonts/Comicy.ttf" id="1_xxboy"]
+
+[resource]
+default_font = ExtResource("1_xxboy")
