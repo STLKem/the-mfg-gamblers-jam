@@ -60,7 +60,8 @@ func _on_camera_angle_changed(angle: CameraMovement.Angle) -> void:
 		_place_cup_at(_serve_spot.global_transform, true)
 	else:
 		var target := _machine_park_pose if _park_pose_valid else _cup_park.global_transform
-		if _coffee_machine.is_near_slot(target.origin) and _coffee_machine.try_snap_cup(_cup):
+		# No slide here: the cup is coming back from the front counter.
+		if _should_snap_to_slot(target.origin) and _coffee_machine.try_snap_cup(_cup, false):
 			_machine_park_pose = _cup.global_transform
 			_park_pose_valid = true
 		else:
@@ -91,7 +92,6 @@ func _resolve_dragable_topping_drop(topping: DragableTopping) -> void:
 func _resolve_ingredient_item_drop(ingredient: IngredientItem) -> void:
 	if _coffee_machine.is_ingredient_drop(ingredient.global_position):
 		_coffee_machine.try_add_ingredient(ingredient.ingredient_id)
-	ingredient.snap_home()
 
 
 func _resolve_shelf_topping_drop(topping: ShelfTopping) -> void:
@@ -107,17 +107,18 @@ func _resolve_shelf_topping_drop(topping: ShelfTopping) -> void:
 
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
-	# FRONT serve happens on zone touch during drag; release just parks the cup.
+	# FRONT serve happens on zone touch during drag; release leaves the cup where it was dropped.
 	if _camera_movement.get_current_angle() == CameraMovement.Angle.FRONT:
-		_place_cup_at(_serve_spot.global_transform, true)
+		cup.place_upright_at(cup.global_position)
+		cup.snap_to_surface(cup.global_position)
 		return
 
 	#if _bin.overlaps_body(_cup):
 	#	_discard_cup(cup)
 	#	return
 
-	if _coffee_machine.is_in_coffee_machine(cup.global_position) and _coffee_machine.try_snap_cup(cup):
-		_machine_park_pose = cup.global_transform
+	if _should_snap_to_slot(cup.global_position) and _coffee_machine.try_snap_cup(cup):
+		_machine_park_pose = Transform3D(Basis.IDENTITY, _coffee_machine.get_slot_position())
 		_park_pose_valid = true
 		return
 
@@ -145,8 +146,10 @@ func _place_cup_at(xform: Transform3D, stick_to_surface: bool = true) -> void:
 
 
 func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
+	# how close a topping has to be dropped to a cup to land on it
+	const APPLY_RADIUS := 0.35
 	var best: CoffeeCup = null
-	var best_d := 0.85
+	var best_d := APPLY_RADIUS
 	for node in get_tree().get_nodes_in_group("pickable_cups"):
 		if node is CoffeeCup:
 			var cup := node as CoffeeCup
@@ -159,6 +162,9 @@ func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 	if best != null:
 		return best
 	if _cup != null and is_instance_valid(_cup) and _cup.has_coffee():
-		if around.distance_to(_cup.global_position) <= 0.85:
+		if around.distance_to(_cup.global_position) <= APPLY_RADIUS:
 			return _cup
 	return null
+
+func _should_snap_to_slot(world_pos: Vector3) -> bool:
+	return _coffee_machine.is_in_coffee_machine(world_pos) or _coffee_machine.is_near_slot(world_pos)

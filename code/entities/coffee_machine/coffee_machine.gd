@@ -11,6 +11,17 @@ const BASES: Array[String] = CoffeeRecipe.BASE
 ## How close the cup must be to CupSlot to snap in.
 const CUP_SLOT_SNAP_DISTANCE: float = 0.3
 const MAX_INGREDIENTS: int = 4
+const TUBE_SHADER: Shader = preload("res://shaders/CoffeeMachine/coffee_machine_tube.gdshader")
+const LIQUID_SHADER: Shader = preload("res://shaders/CoffeeMachine/coffee_machine_liquid.gdshader")
+
+## Radius of the liquid in the tube (the tube's inside radius is 0.104)
+@export var layer_radius: float = 0.1
+## thickness of one ingredient layer, four to fill the tube
+@export var layer_height: float = 0.07
+## radius of the glass pane in the tube window
+@export var glass_radius: float = 0.125
+## Seconds for a layer to pour in/ for tube to drain
+@export var pour_time: float = 0.45
 
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
 @onready var screen: MeshInstance3D = $Main_body/Screen
@@ -25,6 +36,12 @@ var temp_index: int = 0
 var base_index: int = 0
 var _slotted_cup: CoffeeCup = null
 var _loaded_ingredients: Array[String] = []
+## Tween to have the cup boogie into its anchor
+var _snap_tween: Tween
+var _liquid_mat: ShaderMaterial
+var _fill_tween: Tween
+## How many layers' worth of liquid is showing right now
+var _fill: float = 0.0
 
 ############################################################################
 ## FUNCS
@@ -43,6 +60,8 @@ func _ready() -> void:
 	
 	if screen != null and screen.has_method("_change_screen"):
 		screen._change_screen(base_index)
+	_open_tube_window()
+	_build_liquid()
 
 
 func _connect_buttons() -> void:
@@ -72,20 +91,36 @@ func _time_travel() -> void:
 	print("LOGGING coffee_machine.gd: _time_travel initiated")
 	GlobalSignals.timeloop_initiated.emit()
 
-func try_snap_cup(cup: CoffeeCup) -> bool:
+
+func try_snap_cup(cup: CoffeeCup, animate: bool = true) -> bool:
 	if cup == null:
 		return false
 	if _slotted_cup != null and is_instance_valid(_slotted_cup) and _slotted_cup != cup:
 		return false
 	_slotted_cup = cup
-	# Exact CupSlot pose — do not raycast onto the table.
-	cup.place_upright_at(_cup_slot_marker.global_position)
+	if _snap_tween != null:
+		_snap_tween.kill()
+	if not animate:
+		# Exact CupSlot pose — do not raycast onto the table.
+		cup.place_upright_at(_cup_slot_marker.global_position)
+		return true
+	# Slide from where it was dropped into the exact CupSlot pose.
+	cup.place_upright_at(cup.global_position)
+	_snap_tween = cup.create_tween()
+	_snap_tween.tween_property(cup, "global_position", _cup_slot_marker.global_position, 0.12)
 	return true
 
 
 func release_cup(cup: CoffeeCup) -> void:
 	if _slotted_cup == cup:
 		_slotted_cup = null
+		# A grab mid-slide must not be pulled back to the slot.
+		if _snap_tween != null:
+			_snap_tween.kill()
+
+
+func get_slot_position() -> Vector3:
+	return _cup_slot_marker.global_position
 
 
 func has_cup() -> bool:
@@ -100,7 +135,8 @@ func try_add_ingredient(ing_id: String) -> bool:
 	if _loaded_ingredients.size() >= MAX_INGREDIENTS:
 		return false
 	_loaded_ingredients.append(ing_id)
-	_refresh_ingredient_display()
+	_refresh_ingredient_display(true)
+	AudioManager.play(AudioManager.Sounds.coffee_bag)
 	return true
 
 
@@ -120,30 +156,58 @@ func _clear_ingredients() -> void:
 	_refresh_ingredient_display()
 
 
-func _refresh_ingredient_display() -> void:
-	const CUBE_SIZE := 0.04
-	if _ingredient_slots == null:
+## Sends the loaded ingredients to the liquid shader, oldest at the bottom, like oil on water
+func _refresh_ingredient_display(animate_newest: bool = false) -> void:
+	if _liquid_mat == null:
 		return
+	var count := _loaded_ingredients.size()
+	var colors := PackedColorArray()
+	for i in MAX_INGREDIENTS:
+		colors.append(CoffeeRecipe.color_of(_loaded_ingredients[i]) if i < count else Color.BLACK)
+	# While draining, keep the old colours until the tube is empty.
+	if count > 0:
+		_liquid_mat.set_shader_parameter("layer_colors", colors)
+		_liquid_mat.set_shader_parameter("layer_count", count)
 
-	var markers: Array[Marker3D] = []
-	for child in _ingredient_slots.get_children():
-		if child is Marker3D:
-			markers.append(child as Marker3D)
-			for visual in child.get_children():
-				visual.queue_free()
+	if _fill_tween != null:
+		_fill_tween.kill()
+	_fill_tween = create_tween()
+	if animate_newest and count > 0:
+		_set_fill(float(count - 1))
+		_fill_tween.tween_method(_set_fill, float(count - 1), float(count), pour_time)
+		_pour_stream(colors[count - 1], float(count - 1))
+	else:
+		# brewing: the tube drains
+		_fill_tween.tween_method(_set_fill, _fill, float(count), pour_time)
+		if count == 0:
+			_fill_tween.tween_callback(func() -> void: _liquid_mat.set_shader_parameter("layer_count", 0))
 
-	var count := mini(_loaded_ingredients.size(), markers.size())
-	for i in count:
-		var cube := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3.ONE * CUBE_SIZE
-		cube.mesh = mesh
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = CoffeeRecipe.color_of(_loaded_ingredients[i])
-		cube.material_override = mat
-		# Machine is scaled 2x; keep cubes visually on the marker.
-		cube.position = Vector3(0.0, CUBE_SIZE * 0.5, 0.0)
-		markers[i].add_child(cube)
+
+func _set_fill(layers: float) -> void:
+	_fill = layers
+	_liquid_mat.set_shader_parameter("fill_layers", layers)
+
+
+#  stream from the top of the tube down to the liquid while a layer pours in
+func _pour_stream(color: Color, layers_below: float) -> void:
+	var tube_top := layer_height * float(MAX_INGREDIENTS)
+	var bottom := layer_height * layers_below
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.012
+	mesh.bottom_radius = 0.012
+	mesh.height = tube_top - bottom
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.emission_enabled = true
+	mat.emission = color
+	mat.emission_energy_multiplier = 0.25
+	var stream := MeshInstance3D.new()
+	stream.mesh = mesh
+	stream.material_override = mat
+	stream.position = Vector3(0.0, (tube_top + bottom) * 0.5, 0.0)
+	_ingredient_slots.add_child(stream)
+	get_tree().create_timer(pour_time).timeout.connect(stream.queue_free)
+
 
 
 func is_near_slot(world_pos: Vector3, max_distance: float = CUP_SLOT_SNAP_DISTANCE) -> bool:
@@ -174,7 +238,6 @@ func _circle_overlaps_box_xz(shape_node: CollisionShape3D, world_pos: Vector3, r
 	
 	var local_coord := shape_node.to_local(world_pos)
 	var half := box.size * .5
-	# The machine is scaled 2x in the world, so convert the radius to local units.
 	var local_radius := rad / shape_node.global_basis.get_scale().x
 	var dx := maxf(absf(local_coord.x) - half.x, 0.0)
 	var dz := maxf(absf(local_coord.z) - half.z, 0.0)
@@ -211,3 +274,65 @@ func _make_coffee() -> void:
 	var base_name: String = BASES[clampi(base_index, 0, BASES.size() - 1)]
 	cup.apply_brew(temp_name, base_name, _loaded_ingredients.duplicate())
 	_clear_ingredients()
+
+
+## Swaps the body material for one that cuts a window into the tube and puts the glass pane instead
+func _open_tube_window() -> void:
+	var body_mesh := get_node_or_null("Main_body/3D_CoffeMachine60") as MeshInstance3D
+	if body_mesh == null:
+		return
+	var old_mat := body_mesh.get_active_material(0) as ShaderMaterial
+	var mat := ShaderMaterial.new()
+	mat.shader = TUBE_SHADER
+	if old_mat != null:
+		for param in ["Color", "Data", "FloatParameter"]:
+			mat.set_shader_parameter(param, old_mat.get_shader_parameter(param))
+	mat.set_shader_parameter("tube_base", _ingredient_slots.global_position)
+	body_mesh.set_surface_override_material(0, mat)
+
+	var tube_height := layer_height * float(MAX_INGREDIENTS)
+	var glass_mesh := CylinderMesh.new()
+	glass_mesh.top_radius = glass_radius
+	glass_mesh.bottom_radius = glass_radius
+	glass_mesh.height = tube_height
+	glass_mesh.radial_segments = 24
+	var glass_mat := StandardMaterial3D.new()
+	glass_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass_mat.albedo_color = Color(0.8, 0.95, 1.0, 0.16)
+	glass_mat.roughness = 0.05
+	glass_mat.metallic_specular = 1.0
+	var glass := MeshInstance3D.new()
+	glass.name = "TubeGlass"
+	glass.mesh = glass_mesh
+	glass.material_override = glass_mat
+	glass.position = _ingredient_slots.position + Vector3(0.0, tube_height * 0.5, 0.0)
+	add_child(glass)
+
+
+## one cylinder filling the inside of the tube. the shader decides how much of it shows and in what colours
+func _build_liquid() -> void:
+	var tube_height := layer_height * float(MAX_INGREDIENTS)
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = layer_radius
+	mesh.bottom_radius = layer_radius
+	mesh.height = tube_height
+	mesh.radial_segments = 24
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.02
+	var noise_tex := NoiseTexture2D.new()
+	noise_tex.noise = noise
+	noise_tex.seamless = true
+	noise_tex.width = 128
+	noise_tex.height = 128
+	_liquid_mat = ShaderMaterial.new()
+	_liquid_mat.shader = LIQUID_SHADER
+	_liquid_mat.set_shader_parameter("waves_noise", noise_tex)
+	_liquid_mat.set_shader_parameter("layer_height", layer_height)
+	_liquid_mat.set_shader_parameter("tube_height", tube_height)
+	var liquid := MeshInstance3D.new()
+	liquid.name = "TubeLiquid"
+	liquid.mesh = mesh
+	liquid.material_override = _liquid_mat
+	liquid.position = _ingredient_slots.position + Vector3(0.0, tube_height * 0.5, 0.0)
+	add_child(liquid)
+	_refresh_ingredient_display()
