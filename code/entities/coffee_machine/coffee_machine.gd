@@ -286,7 +286,18 @@ func _open_tube_window() -> void:
 	mat.shader = TUBE_SHADER
 	if old_mat != null:
 		for param in ["Color", "Data", "FloatParameter"]:
-			mat.set_shader_parameter(param, old_mat.get_shader_parameter(param))
+			var value: Variant = old_mat.get_shader_parameter(param)
+			if value != null:
+				mat.set_shader_parameter(param, value)
+
+	var fallback_color := load("res://assets/Texture/TexPaletteMain.png") as Texture2D
+	var fallback_data := load("res://assets/Texture/TexData.png") as Texture2D
+	if mat.get_shader_parameter("Color") == null and fallback_color != null:
+		mat.set_shader_parameter("Color", fallback_color)
+	if mat.get_shader_parameter("Data") == null and fallback_data != null:
+		mat.set_shader_parameter("Data", fallback_data)
+	if mat.get_shader_parameter("FloatParameter") == null:
+		mat.set_shader_parameter("FloatParameter", 4.0)
 	mat.set_shader_parameter("tube_base", _ingredient_slots.global_position)
 	body_mesh.set_surface_override_material(0, mat)
 
@@ -319,11 +330,8 @@ func _build_liquid() -> void:
 	mesh.radial_segments = 24
 	var noise := FastNoiseLite.new()
 	noise.frequency = 0.02
-	var noise_tex := NoiseTexture2D.new()
-	noise_tex.noise = noise
-	noise_tex.seamless = true
-	noise_tex.width = 128
-	noise_tex.height = 128
+	var noise_image: Image = noise.get_seamless_image(128, 128)
+	var noise_tex := ImageTexture.create_from_image(noise_image)
 	_liquid_mat = ShaderMaterial.new()
 	_liquid_mat.shader = LIQUID_SHADER
 	_liquid_mat.set_shader_parameter("waves_noise", noise_tex)

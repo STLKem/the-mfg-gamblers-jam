@@ -23,9 +23,11 @@ func _on_button_pressed() -> void:
 func _show_next_texture() -> void:
 	if _current_image_index >= image_textures.size():
 		all_images_shown.emit()
-		texture_button.texture_normal = null
+		center_container.visible = false
 		return
 	
 	var texture: Texture2D = image_textures.get(_current_image_index)
-	texture_button.texture_normal = texture
+	if texture != null:
+		texture_button.texture_normal = texture
+		center_container.visible = true
 	_current_image_index += 1

@@ -19,23 +19,11 @@
 [ext_resource type="PackedScene" path="res://code/entities/topping_tray/topping_tray.tscn" id="17_tray"]
 [ext_resource type="PackedScene" uid="uid://1di224u1q577" path="res://assets/models/Shelf60.glb" id="43_p7iux"]
 [ext_resource type="PackedScene" uid="uid://dwl3wtcasohgt" path="res://assets/models/ingredients/IngrAlmond.glb" id="ingredient_almond"]
-[ext_resource type="PackedScene" uid="uid://csweahnb0or65" path="res://assets/models/ingredients/IngrAntimatter.glb" id="ingredient_anti_matter"]
-[ext_resource type="PackedScene" uid="uid://dgjsnp26l80tt" path="res://assets/models/ingredients/IngrBlood.glb" id="ingredient_blood"]
 [ext_resource type="PackedScene" uid="uid://bj5iveqm8gmkh" path="res://assets/models/ingredients/IngrChoco.glb" id="ingredient_chocolate"]
-[ext_resource type="PackedScene" uid="uid://coe8t2eh585d4" path="res://assets/models/ingredients/IngrMeat.glb" id="ingredient_classified_meat"]
-[ext_resource type="PackedScene" uid="uid://bl84llbca7l0g" path="res://assets/models/ingredients/IngrConcrete.glb" id="ingredient_concrete"]
-[ext_resource type="PackedScene" uid="uid://cv5kx1x7whxu3" path="res://assets/models/ingredients/IngrDiesel.glb" id="ingredient_diesel"]
-[ext_resource type="PackedScene" uid="uid://cgdw3gtm2nlo4" path="res://assets/models/ingredients/IngrGunpowder.glb" id="ingredient_gunpowder"]
 [ext_resource type="PackedScene" uid="uid://cohh581egpau0" path="res://code/entities/items/pickable_items/ingredient_item.tscn" id="ingredient_item"]
-[ext_resource type="PackedScene" uid="uid://bg1thc20u8hti" path="res://assets/models/ingredients/IngrMatcha.glb" id="ingredient_matcha"]
 [ext_resource type="PackedScene" uid="uid://chuwc2kystci7" path="res://assets/models/ingredients/IngrMilk.glb" id="ingredient_milk"]
-[ext_resource type="PackedScene" uid="uid://dgvmhifp4j1gs" path="res://assets/models/ingredients/IngrMotorOil.glb" id="ingredient_motor_oil"]
 [ext_resource type="PackedScene" uid="uid://cxult26aackgp" path="res://assets/models/ingredients/IngrNutmeg.glb" id="ingredient_nutmeg"]
-[ext_resource type="PackedScene" uid="uid://s4vox4d7ock0" path="res://assets/models/ingredients/IngrHotwater.glb" id="ingredient_philippe_hot_water"]
-[ext_resource type="PackedScene" uid="uid://dv6obm1ko7o7y" path="res://assets/models/ingredients/IngrCaffeine.glb" id="ingredient_pure_caffeine"]
 [ext_resource type="PackedScene" uid="uid://ciqv3yf23sv4f" path="res://assets/models/ingredients/IngrSugar.glb" id="ingredient_sugar"]
-[ext_resource type="PackedScene" uid="uid://cjy4ptl2eg5d2" path="res://assets/models/ingredients/IngrAcid.glb" id="ingredient_sulfuric_acid"]
-[ext_resource type="PackedScene" uid="uid://7pnush5jwlce" path="res://assets/models/ingredients/IngrUranium.glb" id="ingredient_uranium_powder"]
 [ext_resource type="PackedScene" uid="uid://cu2pvpuo3ivpu" path="res://assets/models/60s/TopCinnamon.glb" id="top_cinn"]
 [ext_resource type="PackedScene" uid="uid://1mtaskqls3x0" path="res://assets/models/60s/TopCookie.glb" id="top_cookie"]
 [ext_resource type="PackedScene" uid="uid://w8ia40110ctk" path="res://assets/models/60s/TopCream.glb" id="top_cream"]
@@ -232,10 +220,10 @@ environment = SubResource("Environment_7x47x")
 [node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0037128925)
 
-[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=1416562782]
+[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=1562680707]
 transform = Transform3D(0.08276987, 0, 0, 0, 0.08276987, 0, 0, 0, 0.08276987, -1.2724636, 0.95217824, -1.7945235)
 
-[node name="3D_Ceiling60" parent="3D_Asset/Scene60" index="17" unique_id=2033080432]
+[node name="3D_Ceiling60" parent="3D_Asset/Scene60" index="17" unique_id=1551087613]
 transform = Transform3D(10.056044, 0, 0, 0, 9.129837, 0, 0, 0, 10.056044, -3.5480404, 3.011276, -2.559236)
 
 [node name="ToppingTrayMarshmallows" parent="3D_Asset" unique_id=1698077053 instance=ExtResource("17_tray")]
@@ -284,66 +272,6 @@ visual_scene = ExtResource("ingredient_almond")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 1.1424829)
 ingredient_id = "nutmeg"
 visual_scene = ExtResource("ingredient_nutmeg")
-
-[node name="IngredientPhilippeHotWater" parent="3D_Asset" unique_id=1916167864 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 0.9765866)
-ingredient_id = "philippe_hot_water"
-visual_scene = ExtResource("ingredient_philippe_hot_water")
-
-[node name="IngredientConcrete" parent="3D_Asset" unique_id=503301319 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.0765866)
-ingredient_id = "concrete"
-visual_scene = ExtResource("ingredient_concrete")
-
-[node name="IngredientSulfuricAcid" parent="3D_Asset" unique_id=1780662344 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.1765866)
-ingredient_id = "sulfuric_acid"
-visual_scene = ExtResource("ingredient_sulfuric_acid")
-
-[node name="IngredientGunpowder" parent="3D_Asset" unique_id=1855920522 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.2765865)
-ingredient_id = "gunpowder"
-visual_scene = ExtResource("ingredient_gunpowder")
-
-[node name="IngredientMotorOil" parent="3D_Asset" unique_id=100466198 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.3765866)
-ingredient_id = "motor_oil"
-visual_scene = ExtResource("ingredient_motor_oil")
-
-[node name="IngredientUraniumPowder" parent="3D_Asset" unique_id=332178119 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.4765866)
-ingredient_id = "uranium_powder"
-visual_scene = ExtResource("ingredient_uranium_powder")
-
-[node name="IngredientAntiMatter" parent="3D_Asset" unique_id=1502907629 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.5765866)
-ingredient_id = "anti_matter"
-visual_scene = ExtResource("ingredient_anti_matter")
-
-[node name="IngredientClassifiedMeat" parent="3D_Asset" unique_id=746758603 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.6765866)
-ingredient_id = "classified_meat"
-visual_scene = ExtResource("ingredient_classified_meat")
-
-[node name="IngredientDiesel" parent="3D_Asset" unique_id=1088264117 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.7765865)
-ingredient_id = "diesel"
-visual_scene = ExtResource("ingredient_diesel")
-
-[node name="IngredientMatcha" parent="3D_Asset" unique_id=2023100585 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.8765867)
-ingredient_id = "matcha"
-visual_scene = ExtResource("ingredient_matcha")
-
-[node name="IngredientPureCaffeine" parent="3D_Asset" unique_id=2119433660 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 1.9765866)
-ingredient_id = "pure_caffeine"
-visual_scene = ExtResource("ingredient_pure_caffeine")
-
-[node name="IngredientBlood" parent="3D_Asset" unique_id=659634125 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.97, 0.97, 2.0765865)
-ingredient_id = "blood"
-visual_scene = ExtResource("ingredient_blood")
 
 [node name="CoffeMachine" parent="3D_Asset" unique_id=1356853209 instance=ExtResource("14_gy341")]
 visible = false
