@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://i7583vku244u" path="res://assets/models/60sCoffeeMachine/CoffeMachine.glb" id="6_c2pnd"]
 [ext_resource type="PackedScene" uid="uid://wrtgn52uuugu" path="res://assets/models/60sCoffeeMachine/CoffeScreen.glb" id="7_xsifa"]
 [ext_resource type="Material" uid="uid://c3xio082tj7qu" path="res://assets/Material/MatFood.tres" id="10_2mel8"]
-[ext_resource type="Shader" uid="uid://dbny7b43ukyg7" path="res://shaders/CoffeeMachineScreen/coffee_machine_screen.gdshader" id="10_jo76h"]
+[ext_resource type="Shader" uid="uid://dbny7b43ukyg7" path="res://shaders/CoffeeMachine/coffee_machine_screen.gdshader" id="10_jo76h"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
 size = Vector3(0.6, 0.60739744, 0.73)
@@ -80,6 +80,8 @@ size = Vector3(0.3483203, 0.075859375, 0.092888184)
 
 [node name="Coffee_machine" type="StaticBody3D" unique_id=967153821]
 script = ExtResource("1_460vi")
+glass_radius = null
+pour_time = null
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7344396, 1.2683082, -0.13285296)
