@@ -4,9 +4,9 @@ extends Node3D
 @onready var _label: RichTextLabel = $SubViewport/RichTextLabel
 
 # colours for the order text, one colour per kind of word instead of recipe colors, should be readable on black
-const CAFE_TYPE_COLOR := Color("ffd84d")   # yellow: temperature + base
-const INGREDIENT_COLOR := Color("4fd1c5")  # teal
-const TOPPING_COLOR := Color("ff8a80")     # light red
+const CAFE_TYPE_COLOR := Color("FFD401")   # yellow
+const INGREDIENT_COLOR := Color("2CBAFE")  # blue
+const TOPPING_COLOR := Color("F71745")     # red
 
 
 
