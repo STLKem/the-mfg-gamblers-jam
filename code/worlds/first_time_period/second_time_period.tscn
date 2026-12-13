@@ -222,6 +222,8 @@ shadow_enabled = true
 
 [node name="TopGear" parent="Node3D" unique_id=1731631745 instance=ExtResource("13_uxg1x")]
 
+[node name="SceneRay" parent="Node3D" unique_id=510033952 instance=ExtResource("21_te2fn")]
+
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=203367443]
 visible = false
 mesh = SubResource("BoxMesh_fvmmn")
@@ -339,8 +341,6 @@ shape = SubResource("BoxShape3D_m8gyt")
 [node name="WallMinZRight" type="CollisionShape3D" parent="FrontTableBounds" unique_id=363654273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.3, -0.41)
 shape = SubResource("BoxShape3D_m6ex5")
-
-[node name="SceneRay" parent="." unique_id=510033952 instance=ExtResource("21_te2fn")]
 
 [editable path="Node3D/TrayGear"]
 [editable path="NpcManager"]
