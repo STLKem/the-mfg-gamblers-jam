@@ -21,8 +21,12 @@ var current_scene: Node3D
 
 @onready var markdown_book: MarkDownBook = $UI/MarkdownBook
 @onready var monologue_ui: LinkedImages = $UI/Monologue
-@onready var tutorial_ui: LinkedImages = $UI/Tuorial
+@onready var tutorial_ui: LinkedImages = $UI/Tutorial
 @onready var reopen_booklet_button: TextureButton = $UI/BookletButton
+
+############# VIDEO PLAYERS ############
+
+@onready var video_player: VideoStreamPlayer = $Videos/VideoPlayer
 
 #TODO good for debugging/testing, but should likely be removed eventually
 @export var starting_day: int = 1
@@ -39,9 +43,10 @@ const MARKDOWN_KEY: Array[Array] = [[1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1
 
 var _served_all_npcs: bool = false
 var _is_paused: bool = false
+var _tutorial_showed: bool = false
 
 var _current_linked_images_ui_index: int = 0
-var _linked_images: Array[LinkedImages]
+var _linked_images: Array[LinkedImages] = []
 
 var _current_scene_index: int = 0
 var _scenes: Array[PackedScene] = [
@@ -52,6 +57,10 @@ var _scenes: Array[PackedScene] = [
 ############# FUNCTIONS #############
 
 func _ready() -> void:
+	###### linked images
+	# must be done here because godot hates us
+	_linked_images = [tutorial_ui]
+	
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	worlds_container.process_mode = Node.PROCESS_MODE_PAUSABLE
 	pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -82,8 +91,9 @@ func _ready() -> void:
 	markdown_book.visible = false
 	reopen_booklet_button.hide()
 	reopen_booklet_button.hide_button()
-	_linked_images = [monologue_ui, tutorial_ui]
 	self.current_day = self.starting_day
+	print(_linked_images)
+	print(monologue_ui)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -167,6 +177,9 @@ func _on_menu_exit_pressed() -> void:
 	await screen_fade.fade_in_finished
 
 func _on_main_menu_start_button_pressed() -> void:
+	#_play_video(cinematic1)
+	#_play_video(dialogue_after_cinematic)
+	
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
 	_hide_uis()
@@ -236,6 +249,7 @@ func _hide_uis() -> void:
 	pause_menu.hide()
 	markdown_book.hide()
 	reopen_booklet_button.hide_button()
+	video_player.hide()
 
 func _start_next_scene() -> void:
 	_served_all_npcs = false
@@ -246,14 +260,7 @@ func _start_next_scene() -> void:
 	if current_scene:
 		current_scene.queue_free()
 	
-	var instance: Node
-	instance = _scenes.get(_current_scene_index).instantiate()
-	
-	if instance is Node3D:
-		current_scene = instance
-		worlds_container.add_child(current_scene)
-	else:
-		printerr("great, you did something wrong, the scene instance must be Node3D")
+	_load_scene(_current_scene_index)
 
 func _reload_current_scene() -> void:
 	_served_all_npcs = false
@@ -262,11 +269,18 @@ func _reload_current_scene() -> void:
 	if current_scene:
 		current_scene.queue_free()
 	
+	_load_scene(_current_scene_index)
+
+func _load_scene(scene_index: int) -> void:
+	if not _tutorial_showed:
+		_try_show_next_linked_images()
+		_tutorial_showed = true
+	
 	var instance: Node
-	if _current_scene_index >= _scenes.size():
+	if scene_index >= _scenes.size():
 		instance = Node.new()
 	else:
-		instance = _scenes.get(_current_scene_index).instantiate()
+		instance = _scenes.get(scene_index).instantiate()
 	
 	if instance is Node3D:
 		current_scene = instance
@@ -274,12 +288,24 @@ func _reload_current_scene() -> void:
 	else:
 		printerr("great, you did something wrong, the scene instance must be Node3D")
 
+func _play_video(video: VideoStream) -> void:
+	screen_fade.fade_out(.2)
+	await screen_fade.fade_out_finished
+	video_player.stream = video
+	video_player.play()
+	screen_fade.fade_in(.2)
+	await screen_fade.fade_in_finished
+
 func _try_show_next_linked_images() -> void:
 	for i in _linked_images:
+		print(i)
 		i.hide()
 	
+	print(1)
 	if _current_linked_images_ui_index >= _linked_images.size():
 		return
 	
+	print(1)
 	_linked_images[_current_linked_images_ui_index].show()
+	print("showing ", _current_linked_images_ui_index)
 	_current_linked_images_ui_index += 1

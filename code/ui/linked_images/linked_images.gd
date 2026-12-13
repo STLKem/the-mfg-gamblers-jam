@@ -15,6 +15,15 @@ func _ready() -> void:
 	texture_button.pressed.connect(_on_button_pressed)
 	
 	_show_next_texture()
+	
+	self.draw.connect(_on_shown)
+	self.hidden.connect(_on_hidden)
+
+func _on_shown() -> void:
+	print("shit shown, ", name)
+
+func _on_hidden() -> void:
+	print("shit hidden, ", name)
 
 func _on_button_pressed() -> void:
 	print("button pressed")
