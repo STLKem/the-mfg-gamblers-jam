@@ -2,8 +2,8 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://cgdvhedp3hgip"
-path.s3tc="res://.godot/imported/Lightmaps_shadow.png-2b73ba695158c216c424cad4652d48ea.s3tc.ctexarray"
+uid="uid://b0xeugxtc1cuk"
+path.bptc="res://.godot/imported/second_time_period.exr-8f13ccccd925549767190a429b01bb01.bptc.ctexarray"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/Lightmaps/Lightmaps_shadow.png"
-dest_files=["res://.godot/imported/Lightmaps_shadow.png-2b73ba695158c216c424cad4652d48ea.s3tc.ctexarray"]
+source_file="res://code/worlds/first_time_period/second_time_period.exr"
+dest_files=["res://.godot/imported/second_time_period.exr-8f13ccccd925549767190a429b01bb01.bptc.ctexarray"]
 
 [params]
 
@@ -27,4 +27,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=1
-slices/vertical=5
+slices/vertical=1
