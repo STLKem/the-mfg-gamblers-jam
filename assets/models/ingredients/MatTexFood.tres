@@ -3,4 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://b20n0ukeoa1qm" path="res://assets/models/ingredients/TexIngrLabel.png" id="1_label"]
 
 [resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 albedo_texture = ExtResource("1_label")
+texture_filter = 0
