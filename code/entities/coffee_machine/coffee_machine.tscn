@@ -134,7 +134,7 @@ transform = Transform3D(0.052335974, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, 0.052
 script = ExtResource("3_fr07v")
 
 [node name="Gauge_needle" type="MeshInstance3D" parent="Main_body/Temperature_gauge" unique_id=1352424507]
-transform = Transform3D(0.27399212, 0, 0.002048757, 0, 0.27400002, 0, -0.002048757, 0, 0.27399212, -0.016651064, 0.00089228153, 0.0038958788)
+transform = Transform3D(0.25376862, -0.10332806, 0.00083719194, 0.10328461, 0.25371242, 0.006187648, -0.0031086272, -0.005415197, 0.27392855, -0.016651064, 0.00035059452, 0.0038958788)
 mesh = SubResource("ArrayMesh_ryu84")
 
 [node name="Screen" type="MeshInstance3D" parent="Main_body" unique_id=1114893611]
