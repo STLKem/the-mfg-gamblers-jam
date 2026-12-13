@@ -104,6 +104,15 @@ func _update_drag(delta: float) -> void:
 	
 	var from: Vector3 = _picked_item.global_position
 	var to: Vector3 = (point as Vector3) + _grab_offset
+	if not is_ingredient:
+		# Near the horizon the plane, the effective mouse locations
+		# shoots off into the distance, where tiny
+		to = _limit_target_to_line_of_sight(from, to, _picked_item)
+		# mouse moves swing it wildly, this hopes to fix that (but only kinda does)
+		const MAX_MOUSE_REACH := 0.4
+		var pull := Vector3(to.x - from.x, 0.0, to.z - from.z)
+		to = from + pull.limit_length(MAX_MOUSE_REACH)
+
 
 	#these lerps were shamelessly stolen, I'm not this clever for the exp(-follow...)
 	var target := from.lerp(to, 1.0 - exp(-follow_speed * delta))
@@ -562,6 +571,57 @@ func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableIte
 	pos = _advance_until_blocked(pos, Vector3(0.0, 0.0, motion.z), item) #it's fkin janky but it works
 	return Vector3(pos.x, to.y, pos.z)
 
+
+## Returns the spot nearest the mouse target along the camera's line of sight where the item can actually sit
+func _limit_target_to_line_of_sight(from: Vector3, to: Vector3, item: PickableItem) -> Vector3:
+	const STEP := 0.03
+	const MAX_DISTANCE := 3.0
+	const REFINE_STEPS := 6
+	_drag_block_shape.radius = 0.14 if item is CoffeeCup else 0.1
+
+	# the line from the camera through the target
+	var cam := Vector2(_camera.global_position.x, _camera.global_position.z)
+	var sight := Vector2(to.x, to.z) - cam
+	var sight_length := sight.length()
+	if sight_length < 0.001:
+		return to
+	var dir := sight / sight_length
+
+	var dist := minf(sight_length, MAX_DISTANCE)
+	if _can_rest_at(cam + dir * dist, from, item):
+		var open_point := cam + dir * dist
+		return Vector3(open_point.x, to.y, open_point.y)
+	var blocked_dist := dist
+	while dist > 0.0:
+		dist -= STEP
+		if _can_rest_at(cam + dir * dist, from, item):
+			var free_dist := dist
+			for i in REFINE_STEPS:
+				var mid := (free_dist + blocked_dist) * 0.5
+				if _can_rest_at(cam + dir * mid, from, item):
+					free_dist = mid
+				else:
+					blocked_dist = mid
+			var edge_point := cam + dir * free_dist
+			return Vector3(edge_point.x, to.y, edge_point.y)
+		blocked_dist = dist
+	# Nowhere usable on this line: stay put.
+	return Vector3(from.x, to.y, from.z)
+
+
+## True if the item could sit at this (x, z) point and get there without crossing a table wall
+func _can_rest_at(point: Vector2, from: Vector3, item: PickableItem) -> bool:
+	const PATH_SAMPLES := 8
+	var pos := Vector3(point.x, from.y, point.y)
+	if _is_drag_blocked(pos, item):
+		return false
+	for i in PATH_SAMPLES:
+		var t := float(i + 1) / float(PATH_SAMPLES + 1)
+		if _xz_hits_drag_blocker(from.lerp(pos, t), true):
+			return false
+	return true
+
+
 func _is_drag_blocked(pos: Vector3, item: PickableItem) -> bool:
 	if item is CoffeeCup:
 		return _cup_blocked_at(pos)
@@ -600,25 +660,32 @@ func _xz_hits_drag_blocker(pos: Vector3, ignore_machine: bool = false) -> bool:
 	return not hits.is_empty()
 
 
-## Ingredient drag: stop against layer-2 boxes in full 3D (blocks machine top, not only sides).
+## Ingredient drag: slide along layer 2 collisions in Y and Z (X stays locked)
 func _clamp_ingredient_through_blockers(from: Vector3, to: Vector3) -> Vector3:
 	const MAX_STEP := 0.5
-	const PATH_SLICES := 12
-	_drag_block_shape.radius = 0.1
+	_drag_block_shape.radius = _picked_item.drag_radius
 	var motion := (to - from).limit_length(MAX_STEP)
 	if motion.length_squared() < 0.000001:
 		return to
-	# Already inside — allow escape toward the mouse target.
+	# Already inside, so allow escape toward the mouse target
 	if _ingredient_hits_blocker(from):
 		return Vector3(_drag_lock_x, to.y, to.z)
-	var furthest := from
+	# One axis at a time, so a blocked axis doesn't cancel the other
+	var pos := Vector3(_drag_lock_x, from.y, from.z)
+	pos = _advance_ingredient_until_blocked(pos, Vector3(0.0, motion.y, 0.0))
+	pos = _advance_ingredient_until_blocked(pos, Vector3(0.0, 0.0, motion.z))
+	return pos
+
+
+func _advance_ingredient_until_blocked(start: Vector3, step: Vector3) -> Vector3:
+	const PATH_SLICES := 12
+	var furthest_free_pos := start
 	for slice in PATH_SLICES:
-		var test := from + motion * (float(slice + 1) / float(PATH_SLICES))
-		test.x = _drag_lock_x
-		if _ingredient_hits_blocker(test):
+		var test_pos := start + step * (float(slice + 1) / float(PATH_SLICES))
+		if _ingredient_hits_blocker(test_pos):
 			break
-		furthest = test
-	return furthest
+		furthest_free_pos = test_pos
+	return furthest_free_pos
 
 
 func _ingredient_hits_blocker(pos: Vector3) -> bool:

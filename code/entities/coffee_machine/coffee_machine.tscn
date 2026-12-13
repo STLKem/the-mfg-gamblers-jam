@@ -14,7 +14,7 @@
 [ext_resource type="Shader" uid="uid://dbny7b43ukyg7" path="res://shaders/CoffeeMachineScreen/coffee_machine_screen.gdshader" id="10_jo76h"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
-size = Vector3(0.6, 0.6364258, 0.73)
+size = Vector3(0.6, 0.60739744, 0.73)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2dd1r"]
 size = Vector3(0.213, 0.39795604, 0.625)
@@ -82,7 +82,7 @@ size = Vector3(0.3483203, 0.075859375, 0.092888184)
 script = ExtResource("1_460vi")
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
-transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.7344396, 1.2828224, -0.13285296)
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.7344396, 1.2683082, -0.13285296)
 shape = SubResource("BoxShape3D_body")
 
 [node name="CupCollision" type="CollisionShape3D" parent="." unique_id=73398838]
