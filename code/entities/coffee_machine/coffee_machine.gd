@@ -342,3 +342,10 @@ func _build_liquid() -> void:
 func discard_coffee() -> void:
 	if has_cup() == false: return;
 	_slotted_cup.empty();
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("reset_cup"):
+		discard_coffee();
+	
+	if event.is_action_pressed("discard_ingredients"):
+		_clear_ingredients();
