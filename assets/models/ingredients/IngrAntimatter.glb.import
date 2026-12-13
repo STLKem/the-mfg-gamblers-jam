@@ -45,7 +45,7 @@ _subresources={
 "MatTexFood": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/models/ingredients/MatTexFood.tres",
-"use_external/path": ""
+"use_external/path": "uid://drrg4s8byj4ac"
 },
 "MaterialFood": {
 "use_external/enabled": true,
