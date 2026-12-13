@@ -42,6 +42,41 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"EmissiveBlue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/MatBlueEmissive.tres",
+"use_external/path": "uid://dghs58csosfj3"
+},
+"EmissiveOrange": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/MatOrangeEmissive.tres",
+"use_external/path": "uid://ci8a1l37n1ha3"
+},
+"EmissivePurple": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/MatPurpleEmissive.tres",
+"use_external/path": "uid://duqknem3a6vcy"
+},
+"EmissiveRed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/MatRedEmissive.tres",
+"use_external/path": "uid://c4ml10mis3y6q"
+},
+"EmissiveTeal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/MatTealEmissive.tres",
+"use_external/path": "uid://be1v5p6oktjhu"
+},
+"EmissiveTurquoise": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/MatTurquoiseEmissive.tres",
+"use_external/path": "uid://dpar6j1sax28f"
+},
+"EmissiveYellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/Material/MatYellowEmissive.tres",
+"use_external/path": "uid://cbmc1vbnii306"
+},
 "Material60": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/Material/Mat60s.tres",
