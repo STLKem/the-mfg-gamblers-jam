@@ -24,6 +24,31 @@
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="22_r4oi7"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="23_cri3p"]
 
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
+panorama = ExtResource("4_uxg1x")
+energy_multiplier = 2.0
+
+[sub_resource type="Sky" id="Sky_7x47x"]
+sky_material = SubResource("PanoramaSkyMaterial_65p2y")
+radiance_size = 6
+
+[sub_resource type="Environment" id="Environment_7x47x"]
+background_mode = 2
+background_energy_multiplier = 1.3
+sky = SubResource("Sky_7x47x")
+ambient_light_source = 2
+ambient_light_color = Color(0.8784314, 0.61960787, 0.47058824, 1)
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_agx_contrast = 1.0
+ssr_fade_in = 0.012370363
+ssao_radius = 2.6
+ssao_intensity = 2.32
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.07
+volumetric_fog_density = 0.74
+
 [sub_resource type="Curve" id="Curve_afidk"]
 _data = [Vector2(0, 0), 0.0, 0.16822743, 0, 0, Vector2(0.27272728, 1), -0.75702226, -0.75702226, 0, 0, Vector2(1, 0), -1.5537722, 0.0, 0, 0]
 point_count = 3
@@ -47,32 +72,6 @@ turbulence_noise_strength = 0.1
 turbulence_noise_scale = 0.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_24kb3"]
-
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
-panorama = ExtResource("4_uxg1x")
-energy_multiplier = 2.0
-
-[sub_resource type="Sky" id="Sky_7x47x"]
-sky_material = SubResource("PanoramaSkyMaterial_65p2y")
-radiance_size = 6
-
-[sub_resource type="Environment" id="Environment_7x47x"]
-background_mode = 2
-background_energy_multiplier = 1.3
-sky = SubResource("Sky_7x47x")
-ambient_light_source = 2
-ambient_light_color = Color(0.8784314, 0.61960787, 0.47058824, 1)
-reflected_light_source = 2
-tonemap_mode = 3
-tonemap_agx_contrast = 1.0
-ssr_fade_in = 0.012370363
-ssao_radius = 2.6
-ssao_intensity = 2.32
-glow_enabled = true
-glow_bloom = 0.1
-glow_hdr_luminance_cap = 14.0
-volumetric_fog_density = 0.74
-adjustment_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_fvmmn"]
 size = Vector3(14, 0.1, 10)
@@ -133,6 +132,9 @@ environment_custom_color = Color(1.0065997, 0.486549, 1.1758243e-05, 1)
 environment_custom_energy = 5.0
 light_data = ExtResource("2_ytdhy")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=910874633]
+environment = SubResource("Environment_7x47x")
+
 [node name="VFX Fire" type="Node3D" parent="." unique_id=762478753]
 visible = false
 
@@ -146,9 +148,6 @@ process_material = SubResource("ParticleProcessMaterial_netv3")
 draw_pass_1 = SubResource("QuadMesh_24kb3")
 
 [node name="Light" type="Node3D" parent="." unique_id=86664299]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Light" unique_id=910874633]
-environment = SubResource("Environment_7x47x")
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Light" unique_id=1136377689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16638124, 0.95361245, -14.295582)
