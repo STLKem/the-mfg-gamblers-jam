@@ -9,19 +9,19 @@ var first_time_period_packed_scene: PackedScene = preload("res://code/worlds/fir
 var second_time_period_packed_scene: PackedScene = preload("res://code/worlds/second_time_period/second_time_period.tscn")
 var current_scene: Node3D
 
-var cinematic1: VideoStream = load("res://assets/videos/Cinematic1_converted.ogv")
-var cinematic2: VideoStream = load("res://assets/videos/Cinematic2_converted.ogv")
-var dialogue_after_cinematic1: VideoStream = load("res://assets/videos/Dialogue_After_First_Cinematic_converted.ogv")
+var cinematic1: VideoStream = preload("res://assets/videos/Cinematic1_converted.ogv")
+var cinematic2: VideoStream = preload("res://assets/videos/Cinematic2_converted.ogv")
+var dialogue_after_cinematic1: VideoStream = preload("res://assets/videos/Dialogue_After_First_Cinematic_converted.ogv")
 
-var dialogue_first_loop_60s: VideoStream = load("res://assets/videos/Dialogue_Consecutive_Loop_60s_converted.ogv")
-var dialogue_consecutive_loop_60s: VideoStream = load("res://assets/videos/Dialogue_Consecutive_Loop_60s_converted.ogv")
-var dialogue_player_wrong_60s: VideoStream = load("res://assets/videos/Dialogue_Player_Wrong_60s_converted.ogv")
-var dialogue_player_right_60s: VideoStream = load("res://assets/videos/Dialogue_Player_Right_60s_converted.ogv")
-var dialogue_after_time_travel_60s: VideoStream = load("res://assets/videos/Dialogue_After_Timetravel_converted.ogv")
+var dialogue_first_loop_60s: VideoStream = preload("res://assets/videos/Dialogue_First_Loop_60s_converted.ogv")
+var dialogue_consecutive_loop_60s: VideoStream = preload("res://assets/videos/Dialogue_Consecutive_Loop_60s_converted.ogv")
+var dialogue_player_wrong_60s: VideoStream = preload("res://assets/videos/Dialogue_Player_Wrong_60s_converted.ogv")
+var dialogue_player_right_60s: VideoStream = preload("res://assets/videos/Dialogue_Player_Right_60s_converted.ogv")
+var dialogue_after_time_travel_60s: VideoStream = preload("res://assets/videos/Dialogue_After_Timetravel_converted.ogv")
 
-var dialogue_first_loop_raypunk: VideoStream = load("res://assets/videos/Dialogue_First_Loop_raypunk_converted.ogv")
-var dialogue_consecutive_loop_raypunk: VideoStream = load("res://assets/videos/Dialogue_Consecutive_Loop_Raypunk_converted.ogv")
-var dialogue_player_wrong_raypunk: VideoStream = load("res://assets/videos/Dialogue_Player_Wrong_Rayunk_converted.ogv")
+var dialogue_first_loop_raypunk: VideoStream = preload("res://assets/videos/Dialogue_First_Loop_raypunk_converted.ogv")
+var dialogue_consecutive_loop_raypunk: VideoStream = preload("res://assets/videos/Dialogue_Consecutive_Loop_Raypunk_converted.ogv")
+var dialogue_player_wrong_raypunk: VideoStream = preload("res://assets/videos/Dialogue_Player_Wrong_Rayunk_converted.ogv")
 
 ############# MENUS ##############
 
@@ -60,7 +60,10 @@ const MARKDOWN_KEY_FUTURE: Array[Array] = [[1, 1, 1, 0],[0, 1, 1, 1],[1, 0, 1, 1
 var _served_all_npcs: bool = false
 var _game_finished: bool = false
 var _is_paused: bool = false
+var _is_starting_game: bool = false
+var _is_handling_timeloop: bool = false
 var _tutorial_showed: bool = false
+var _completed_loops: int = 0
 
 var _current_linked_images_ui_index: int = 0
 var _linked_images: Array[LinkedImages] = []
@@ -231,13 +234,25 @@ func _on_menu_exit_pressed() -> void:
 	await screen_fade.fade_in_finished
 
 func _on_main_menu_start_button_pressed() -> void:
+	if _is_starting_game:
+		return
+	_is_starting_game = true
+
 	screen_fade.fade_out(0.3)
 	await screen_fade.fade_out_finished
 
+	main_menu.hide()
 	AudioManager.stop(AudioManager.main_menu)
 
-	await _play_video(cinematic1)
-	await _play_video(dialogue_after_cinematic1)
+	var intro_started: bool = await _play_video(cinematic1)
+	if intro_started:
+		intro_started = await _play_video(dialogue_after_cinematic1)
+	if not intro_started:
+		_is_starting_game = false
+		main_menu.show()
+		screen_fade.fade_in(0.2)
+		await screen_fade.fade_in_finished
+		return
 
 	_hide_uis()
 
@@ -274,18 +289,21 @@ func _on_all_npcs_served() -> void:
 	refresh_pause_button()
 
 func _on_timeloop_initiated() -> void:
-	if _game_finished or not _served_all_npcs:
+	if _game_finished or _is_handling_timeloop or not _served_all_npcs:
 		return
 	
 	var expected_key: Array[Array] = _get_expected_markdown_key()
 	if expected_key.is_empty():
+		push_error("No markdown answer key for scene index %d." % _current_scene_index)
 		return
 	
+	_is_handling_timeloop = true
 	var is_puzzle_solved: bool = markdown_book.compare_to_key(expected_key)
 	if is_puzzle_solved:
 		await _handle_scene_solved()
 	else:
 		await _restart_loop()
+	_is_handling_timeloop = false
 
 
 func _get_expected_markdown_key() -> Array[Array]:
@@ -296,50 +314,61 @@ func _get_expected_markdown_key() -> Array[Array]:
 
 
 func _restart_loop() -> void:
+	_completed_loops += 1
 	current_day += 1
-	
+
+	var sequence_started: bool = false
 	match _current_scene_index:
+		0:
+			sequence_started = await _play_restart_loop_videos_60s()
 		1:
-			_play_restart_loop_videos_60s()
-		2:
-			_play_restart_loop_videos_future()
-			
+			sequence_started = await _play_restart_loop_videos_future()
+		_:
+			push_error("Cannot restart unknown scene index %d." % _current_scene_index)
+			return
+
+	if not sequence_started:
+		return
+
 	await screen_fade.fade_out()
 	_reload_current_scene()
 	await screen_fade.fade_in()
 
-func _play_restart_loop_videos_future() -> void:
-	if current_day == 1:
-		_play_video(dialogue_first_loop_raypunk)
-	elif current_day < 4:
-		_play_video(dialogue_consecutive_loop_raypunk)
-	else:
-		_play_video(dialogue_player_wrong_raypunk)
-		_play_video(dialogue_consecutive_loop_raypunk)
+func _play_restart_loop_videos_future() -> bool:
+	if _completed_loops == 1:
+		return await _play_video(dialogue_first_loop_raypunk)
+	if _completed_loops <= 3:
+		return await _play_video(dialogue_consecutive_loop_raypunk)
+	if not await _play_video(dialogue_player_wrong_raypunk):
+		return false
+	return await _play_video(dialogue_consecutive_loop_raypunk)
 
-func _play_restart_loop_videos_60s() -> void:
-	if current_day == 1:
-		_play_video(dialogue_first_loop_60s)
-	elif current_day < 4:
-		_play_video(dialogue_consecutive_loop_60s)
-	else:
-		_play_video(dialogue_player_wrong_60s)
-		_play_video(dialogue_consecutive_loop_60s)
+func _play_restart_loop_videos_60s() -> bool:
+	if _completed_loops == 1:
+		return await _play_video(dialogue_first_loop_60s)
+	if _completed_loops <= 3:
+		return await _play_video(dialogue_consecutive_loop_60s)
+	if not await _play_video(dialogue_player_wrong_60s):
+		return false
+	return await _play_video(dialogue_consecutive_loop_60s)
 
 
 func _handle_scene_solved() -> void:
 	match _current_scene_index:
-		0: 
-			_play_video(dialogue_player_right_60s)
-			_play_video(dialogue_after_time_travel_60s)
+		0:
+			if not await _play_video(dialogue_player_right_60s):
+				return
+			if not await _play_video(dialogue_after_time_travel_60s):
+				return
 			await _advance_to_next_scene()
-		1: 
-			_play_video(cinematic2)
-			_finish_game()
+		1:
+			if await _play_video(cinematic2):
+				await _finish_game()
 
 
 func _advance_to_next_scene() -> void:
 	current_day = 1
+	_completed_loops = 0
 	markdown_book.reset_states()
 	await screen_fade.fade_out()
 	_start_next_scene()
@@ -348,8 +377,10 @@ func _advance_to_next_scene() -> void:
 
 func _finish_game() -> void:
 	_game_finished = true
-	print("game finished")
-	# TODO: Trigger end-game sequence
+	_hide_uis()
+	credits_menu.show()
+	screen_fade.fade_in(0.2)
+	await screen_fade.fade_in_finished
 
 
 # what is this for?
@@ -416,7 +447,12 @@ func _load_scene(scene_index: int) -> void:
 	else:
 		printerr("great, you did something wrong, the scene instance must be Node3D")
 
-func _play_video(video: VideoStream) -> void:
+func _play_video(video: VideoStream) -> bool:
+	if video == null:
+		push_error("Cannot play a missing video stream.")
+		return false
+
+	video_player.stop()
 	video_player.stream = video
 	video_player.paused = false
 	video_player.show()
@@ -424,18 +460,23 @@ func _play_video(video: VideoStream) -> void:
 
 	# Let one frame decode and draw before revealing the screen
 	await get_tree().process_frame
+	if not video_player.is_playing():
+		push_error("VideoStreamPlayer failed to start: %s" % video.resource_path)
+		video_player.hide()
+		return false
+	print("Started video: %s" % video.resource_path)
 	video_player.paused = true
 
 	screen_fade.fade_in(0.2)
 	await screen_fade.fade_in_finished
 
 	video_player.paused = false
-	if video_player.is_playing():
-		await video_player.finished
+	await video_player.finished
 
 	screen_fade.fade_out(0.2)
 	await screen_fade.fade_out_finished
 	video_player.hide()
+	return true
 
 
 func _try_show_next_linked_images() -> void:
