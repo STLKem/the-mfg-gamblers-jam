@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://k0xh8yiii1b3" path="res://code/ui/markdown_book/markdown_book.tscn" id="3_0jrtf"]
 [ext_resource type="PackedScene" uid="uid://crpkj1ylb0ypj" path="res://code/ui/pause/pause_menu.tscn" id="5_y70ll"]
 [ext_resource type="PackedScene" uid="uid://bde6gd1dxhj4i" path="res://code/ui/linked_images/linked_images.tscn" id="7_vy1hy"]
-[ext_resource type="Theme" uid="uid://dw320uoa3ll3j" path="res://resources/themes/button_theme.tres" id="8_y70ll"]
+[ext_resource type="PackedScene" uid="uid://sa5rwatr42hk" path="res://code/ui/booklet_button/booklet_button.tscn" id="11_ivq30"]
 
 [node name="game tree" type="Node" unique_id=95169724]
 script = ExtResource("1_r18w7")
@@ -46,16 +46,13 @@ mouse_filter = 2
 visible = false
 mouse_filter = 2
 
-[node name="ReopenBookletButton" type="Button" parent="UI" unique_id=1820736063]
-anchors_preset = -1
-anchor_top = 0.003
-anchor_bottom = 0.003
-offset_left = 1805.0
-offset_top = -0.24000001
-offset_right = 1927.0
-offset_bottom = 28.76
-theme = ExtResource("8_y70ll")
-text = "Reopen Booklet
-"
+[node name="BookletButton" parent="UI" unique_id=1449528862 instance=ExtResource("11_ivq30")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -257.0
+offset_right = 0.0
+offset_bottom = 81.0
+grow_horizontal = 0
 
 [node name="world" type="Node3D" parent="." unique_id=1736624771]
