@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://crpkj1ylb0ypj" path="res://code/ui/pause/pause_menu.tscn" id="5_y70ll"]
 [ext_resource type="PackedScene" uid="uid://bde6gd1dxhj4i" path="res://code/ui/linked_images/linked_images.tscn" id="7_vy1hy"]
 [ext_resource type="Texture2D" uid="uid://qsrw8arli40i" path="res://assets/2D/tutorial_images/tuto_01.png" id="9_ivq30"]
-[ext_resource type="Texture2D" uid="uid://bubg2qcvmcieb" path="res://assets/2D/tutorial_images/tuto_02.png" id="10_mn62a"]
+[ext_resource type="Texture2D" uid="uid://jhi51p1qsew6" path="res://assets/2D/tutorial_images/tuto_02.png" id="10_mn62a"]
 [ext_resource type="PackedScene" uid="uid://sa5rwatr42hk" path="res://code/ui/booklet_button/booklet_button.tscn" id="11_ivq30"]
 [ext_resource type="Texture2D" uid="uid://cn5g2d0kh478i" path="res://assets/2D/UI/SettingsGear.png" id="12_settings_gear"]
 

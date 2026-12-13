@@ -35,7 +35,6 @@ func apply_brew(temp: String = "", base: String = "", ingredients: Array[String]
 	_topping_visual_scene = null
 	_topping_visual_scale = Vector3.ONE
 	_clear_topping_visual()
-	_sync_order_manager()
 	return true
 
 
@@ -58,17 +57,11 @@ func apply_topping(
 	_topping_visual_scene = visual_scene
 	_topping_visual_scale = visual_scale
 	_spawn_topping_visual()
-	_sync_order_manager()
 	return true
 
 
 func get_recipe() -> CoffeeRecipe:
 	return brew_recipe
-
-
-##debug delete later
-func _sync_order_manager() -> void:
-	OrderManager.set_from_cup(brew_recipe._temp, brew_recipe._base, brew_recipe._topping, brew_recipe._ingredients)
 
 
 func _topping_spawn_local() -> Vector3:
@@ -128,4 +121,3 @@ func empty() -> void:
 	_topping_visual_scene = null
 	_topping_visual_scale = Vector3.ONE
 	_clear_topping_visual()
-	_sync_order_manager()
