@@ -98,11 +98,13 @@ func _update_drag(delta: float) -> void:
 		or _picked_item is IngredientItem
 	)
 	var is_tray_topping := _picked_item is DragableTopping
+	# Shelf ingredients and tray toppings both travel on an upright plane so free in y and z while x locked.
+	var on_x_plane := is_ingredient or is_tray_topping
 
 	# Ingredients: no table trace.
 	# Everything else: horizontal plane at the height that was clicked.
 	var point: Variant
-	if is_ingredient:
+	if on_x_plane:
 		point = _get_mouse_point_on_x_plane(_drag_lock_x)
 	else:
 		point = _get_mouse_point_on_plane(_drag_plane_y)
@@ -111,18 +113,19 @@ func _update_drag(delta: float) -> void:
 	
 	var from: Vector3 = _drag_pos
 	var to: Vector3 = (point as Vector3) + _grab_offset
-	if not is_ingredient:
+	if not on_x_plane:
 		# Keep the target under the cursor but out of blockers.
 		to = _limit_target_to_line_of_sight(from, to, _picked_item)
 
 
 	#these lerps were shamelessly stolen
 	var target := from.lerp(to, 1.0 - exp(-follow_speed * delta))
-	if is_ingredient:
+	if on_x_plane:
 		target.x = _drag_lock_x
-		# Full 3D against layer-2 boxes (machine body + table walls), including from above.
-		target = _clamp_ingredient_through_blockers(from, target)
-		target.x = _drag_lock_x
+		if is_ingredient:
+			# Full 3D against layer-2 boxes (machine body & table walls) including from above
+			target = _clamp_ingredient_through_blockers(from, target)
+			target.x = _drag_lock_x
 		# Don't sink through the counter/shelf surface.
 		var floor_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 		var min_y := floor_y + _picked_item.base_offset + topping_lift_height
@@ -133,11 +136,7 @@ func _update_drag(delta: float) -> void:
 
 	target = _clamp_drag_through_obstacles(from, target, _picked_item)
 
-	var lift := lift_height
-	if is_tray_topping:
-		lift = tray_topping_lift_height
-	elif shelf_topping != null:
-		lift = topping_lift_height
+	var lift := topping_lift_height if shelf_topping != null else lift_height
 	# Sample from the item's current height so the step-up limit is measured from where it is.
 	var surface_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 	if _picked_item is CoffeeCup:
@@ -425,14 +424,19 @@ func _try_begin_drag() -> bool:
 			machine.release_cup(item as CoffeeCup)
 
 	_drag_lock_x = _picked_item.global_position.x
+	var tray_topping := item as DragableTopping
+	if tray_topping != null and tray_topping.owner_tray != null:
+		# Tray toppings travel straight up through the middle of their tray
+		_drag_lock_x = tray_topping.owner_tray.global_position.x
 	_grab_offset = Vector3.ZERO
 	var is_ingredient := item is IngredientItem or (
 		item is ShelfTopping and (item as ShelfTopping).is_ingredient
 	)
-	if is_ingredient:
-		# Ingredients drag on a vertical plane, so measure against that plane.
+	var on_x_plane := is_ingredient or tray_topping != null
+	if on_x_plane:
+		# Upright plane: measure against that plane, toppings get no offset, so they sit right under the cursor
 		var grab_point: Variant = _get_mouse_point_on_x_plane(_drag_lock_x)
-		if grab_point is Vector3:
+		if is_ingredient and grab_point is Vector3:
 			_grab_offset = _picked_item.global_position - (grab_point as Vector3)
 			_grab_offset.x = 0.0
 	else:
@@ -442,11 +446,7 @@ func _try_begin_drag() -> bool:
 		_grab_offset.y = 0.0
 
 	_drag_pos = _picked_item.global_position
-	if item is DragableTopping:
-		# drag on the plane the topping floats at, so it stays under the cursor
-		var surface_y := _sample_footprint_y(_drag_pos, item)
-		if not is_inf(surface_y):
-			_drag_plane_y = surface_y + item.base_offset + tray_topping_lift_height
+	_drag_pos.x = _drag_lock_x
 	return true
 
 
