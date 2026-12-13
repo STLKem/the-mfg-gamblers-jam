@@ -9,3 +9,4 @@ render_priority = 0
 shader = ExtResource("1_7icxi")
 shader_parameter/Color = ExtResource("2_7icxi")
 shader_parameter/Data = ExtResource("3_x4kri")
+shader_parameter/FloatParameter = 4.0

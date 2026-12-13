@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cq1wsierqsjrl" path="res://code/worlds/first_time_period/first_time_period.gd" id="1_jke05"]
 [ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Shader/docklands_01_4k.hdr" id="2_65p2y"]
 [ext_resource type="PackedScene" uid="uid://df63ps6uc1ifh" path="res://code/entities/camera_movement/camera_movement.tscn" id="2_jke05"]
-[ext_resource type="PackedScene" uid="uid://gaho5dop1kb4" path="res://assets/models/Scene60.glb" id="2_tnxuk"]
+[ext_resource type="PackedScene" uid="uid://gaho5dop1kb4" path="res://assets/models/60s/Scene60.glb" id="2_tnxuk"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="3_1532g"]
 [ext_resource type="Material" uid="uid://b5v6oi28drmt3" path="res://assets/Material/MatFire.tres" id="3_fvmmn"]
 [ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="4_tnxuk"]
@@ -12,16 +12,16 @@
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_65p2y"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_7x47x"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
-[ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/CoffeMachine.glb" id="14_gy341"]
-[ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/Tv60.glb" id="16_sp4tp"]
+[ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/60s/CoffeMachine.glb" id="14_gy341"]
+[ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/60s/Tv60.glb" id="16_sp4tp"]
 [ext_resource type="PackedScene" path="res://code/entities/topping_tray/topping_tray.tscn" id="17_tray"]
-[ext_resource type="PackedScene" uid="uid://cu2pvpuo3ivpu" path="res://assets/models/TopCinnamon.glb" id="top_cinn"]
-[ext_resource type="PackedScene" uid="uid://1mtaskqls3x0" path="res://assets/models/TopCookie.glb" id="top_cookie"]
-[ext_resource type="PackedScene" uid="uid://w8ia40110ctk" path="res://assets/models/TopCream.glb" id="top_cream"]
-[ext_resource type="PackedScene" uid="uid://b5yyuj2ur6stv" path="res://assets/models/TopMarshmallows.glb" id="top_marsh"]
-[ext_resource type="PackedScene" uid="uid://sf3inmtcgp85" path="res://assets/models/TrayCinnamon.glb" id="tray_cinn"]
-[ext_resource type="PackedScene" uid="uid://dkl75gdpfpsxs" path="res://assets/models/TrayCookie.glb" id="tray_cookie"]
-[ext_resource type="PackedScene" uid="uid://pkccojmh5o0r" path="res://assets/models/TrayCream.glb" id="tray_cream"]
+[ext_resource type="PackedScene" uid="uid://cu2pvpuo3ivpu" path="res://assets/models/60s/TopCinnamon.glb" id="top_cinn"]
+[ext_resource type="PackedScene" uid="uid://1mtaskqls3x0" path="res://assets/models/60s/TopCookie.glb" id="top_cookie"]
+[ext_resource type="PackedScene" uid="uid://w8ia40110ctk" path="res://assets/models/60s/TopCream.glb" id="top_cream"]
+[ext_resource type="PackedScene" uid="uid://b5yyuj2ur6stv" path="res://assets/models/60s/TopMarshmallows.glb" id="top_marsh"]
+[ext_resource type="PackedScene" uid="uid://sf3inmtcgp85" path="res://assets/models/60s/TrayCinnamon.glb" id="tray_cinn"]
+[ext_resource type="PackedScene" uid="uid://dkl75gdpfpsxs" path="res://assets/models/60s/TrayCookie.glb" id="tray_cookie"]
+[ext_resource type="PackedScene" uid="uid://pkccojmh5o0r" path="res://assets/models/60s/TrayCream.glb" id="tray_cream"]
 [ext_resource type="PackedScene" uid="uid://c0xpsukso71e4" path="res://assets/models/TrayMarshmallows.glb" id="tray_marsh"]
 
 [sub_resource type="Curve" id="Curve_afidk"]
@@ -216,7 +216,7 @@ environment = SubResource("Environment_7x47x")
 [node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0037128925)
 
-[node name="3D_Wall60_1" parent="3D_Asset/Scene60" index="12" unique_id=588321759]
+[node name="3D_Wall60_1" parent="3D_Asset/Scene60" index="12" unique_id=873243259]
 transform = Transform3D(-1, -1.629207e-07, -1.629207e-07, 1.629207e-07, 0, -1, 1.629207e-07, -1, 0, -0.00289613, 1.6583308, 2.209927)
 
 [node name="ToppingTrayMarshmallows" parent="3D_Asset" unique_id=1698077053 instance=ExtResource("17_tray")]

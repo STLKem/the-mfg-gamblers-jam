@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bob4si7idueoq"]
 
 [ext_resource type="Script" uid="uid://btwi43l5camjg" path="res://code/entities/items/coffee_cup.gd" id="1_cup"]
-[ext_resource type="PackedScene" uid="uid://dxhwjj7ce2jsc" path="res://assets/models/Cup.glb" id="2_x2eb4"]
+[ext_resource type="PackedScene" uid="uid://dxhwjj7ce2jsc" path="res://assets/models/60s/Cup.glb" id="2_x2eb4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vnctb"]
 size = Vector3(0.14, 0.22, 0.14)
