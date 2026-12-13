@@ -71,14 +71,47 @@ const TOPPINGS: Dictionary[GlobalConstants.TimePeriod, Array] = {
 ############################################################################
 
 const COLORS: Dictionary[String, Color] = {
-	"caramel": Color(0.78, 0.48, 0.16),
+	# temperatures
+	"cold": Color(0.2, 0.7, 0.9),
+	"room": Color(0.9, 0.6, 0.3),
+	"hot": Color(0.9, 0.2, 0.3),
+	# bases
+	"lungo": Color(0.6, 0.9, 0.8),
+	"americano": Color(0.9, 0.8, 0.1),
+	"doppio": Color(1.0, 0.9, 0.8),
+	"espresso": Color(0.3, 0.2, 0.1),
+	"macchiato": Color(1.0, 0.7, 0.8),
+	"ristretto": Color(0.1, 0.3, 0.9),
+	# ingredients 60s
 	"chocolate": Color(0.35, 0.18, 0.08),
-	"vanilla": Color(0.95, 0.9, 0.7),
+	"milk": Color(0.85, 0.9, 1.0),
+	"sugar": Color(0.9, 0.9, 0.8),
+	"almond": Color(0.9, 0.6, 0.3),
+	"nutmeg": Color(0.8, 0.5, 0.4),
+	# ingredients future
+	"philippe_hot_water": Color(0.196, 0.6, 0.933, 1.0),
+	"concrete": Color(0.5, 0.6, 0.6),
+	"sulfuric_acid": Color(1.0, 0.8, 0.5),
+	"gunpowder": Color(0.7, 0.6, 0.6),
+	"motor_oil": Color(0.15, 0.1, 0.1),
+	"uranium_powder": Color(0.5, 1.0, 0.5),
+	"anti_matter": Color(0.2, 0.1, 0.4),
+	"classified_meat": Color(0.7, 0.1, 0.3),
+	"diesel": Color(1.0, 0.8, 0.3),
+	"matcha": Color(0.1, 0.4, 0.1),
+	"pure_caffeine": Color(0.4, 0.7, 1.0),
+	"blood": Color(0.6, 0.1, 0.1),
+	# toppings 60s
 	"cinnamon": Color(0.65, 0.3, 0.15),
-	"cow": Color(1.0, 1.0, 1.0),
-	"oat": Color(0.85, 0.75, 0.55),
-	# TODO: add more later once we actually have the ingredietns in. I believe 
-	# There's also color stuff in a bunch of other files, so try and cut those down and put them in here if u see them
+	"marshmallow": Color(0.95, 0.78, 0.775),
+	"cookies": Color(0.533, 0.29, 0.2, 1.0),
+	"cream": Color(1.0, 0.8, 0.6),
+	# toppings future
+	"gear": Color(0.6, 0.6, 0.5),
+	"tentacle": Color(0.5, 0.5, 0.9),
+	"literal_fire": Color(0.9, 0.45, 0.0, 1.0),
+	"human_eyes": Color(0.85, 0.9, 1.0),
+	"space_time_fabric": Color(0.2, 0.1, 0.7),
 }
 
 
