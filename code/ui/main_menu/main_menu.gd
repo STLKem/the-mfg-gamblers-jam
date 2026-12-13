@@ -7,6 +7,7 @@ class_name MainMenu
 
 @onready var background = $parallaxBG
 @onready var gameLogo = $gameLogo
+@onready var quit_button: TextureButton = $quitButton
 
 signal start_button_pressed
 signal settings_button_pressed
@@ -28,6 +29,7 @@ func _ready() -> void:
 	$startButton.pressed.connect(_start_pressed)
 	$optionsButton.pressed.connect(_options_pressed)
 	$creditsButton.pressed.connect(_credits_pressed)
+	quit_button.pressed.connect(_quit_pressed)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -63,3 +65,6 @@ func _options_pressed() -> void:
 func _credits_pressed() -> void:
 	print("we pressed credits or wtf")
 	credits_button_pressed.emit()
+
+func _quit_pressed() -> void:
+	get_tree().quit()
