@@ -16,11 +16,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
 size = Vector3(0.6, 0.60739744, 0.73)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pus5"]
+size = Vector3(0.42539978, 0.1595459, 0.41261292)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_65u5j"]
+size = Vector3(0.2989769, 0.3123169, 0.22327042)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_2dd1r"]
 size = Vector3(0.213, 0.39795604, 0.625)
 
 [sub_resource type="BoxShape3D" id="BoxShapeIngredientDrop"]
-size = Vector3(0.9, 0.9, 1.1)
+size = Vector3(1.1819092, 0.7233154, 0.5984589)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sllli"]
 _surfaces = [{
@@ -87,6 +93,14 @@ pour_time = null
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7344396, 1.2683082, -0.13285296)
 shape = SubResource("BoxShape3D_body")
 
+[node name="BodyCollision2" type="CollisionShape3D" parent="." unique_id=115536791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7566183, 1.639128, -0.13822839)
+shape = SubResource("BoxShape3D_3pus5")
+
+[node name="BodyCollision3" type="CollisionShape3D" parent="." unique_id=93539930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7511728, 1.8726138, -0.13401505)
+shape = SubResource("BoxShape3D_65u5j")
+
 [node name="CupCollision" type="CollisionShape3D" parent="." unique_id=73398838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9155855, 1.380978, -0.14653668)
 shape = SubResource("BoxShape3D_2dd1r")
@@ -101,7 +115,7 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IngredientDropZone" unique_id=447679935]
-transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.73, 1.95, -0.135)
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.8879803, 1.8616577, -0.13863613)
 shape = SubResource("BoxShapeIngredientDrop")
 debug_color = Color(1, 1, 1, 0.41960785)
 

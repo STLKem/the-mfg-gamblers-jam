@@ -74,8 +74,11 @@ func _ready() -> void:
 		snap_to_angle(Angle.FRONT)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	_apply_peek()
+
+
+func _physics_process(delta: float) -> void:
 	_update_drag(delta)
 
 
@@ -98,8 +101,7 @@ func _update_drag(delta: float) -> void:
 		or _picked_item is IngredientItem
 	)
 	var is_tray_topping := _picked_item is DragableTopping
-	# Shelf ingredients and tray toppings both travel on an upright plane so free in y and z while x locked.
-	var on_x_plane := is_ingredient or is_tray_topping
+	var on_x_plane := is_ingredient
 
 	# Ingredients: no table trace.
 	# Everything else: horizontal plane at the height that was clicked.
@@ -136,7 +138,11 @@ func _update_drag(delta: float) -> void:
 
 	target = _clamp_drag_through_obstacles(from, target, _picked_item)
 
-	var lift := topping_lift_height if shelf_topping != null else lift_height
+	var lift := lift_height
+	if is_tray_topping:
+		lift = tray_topping_lift_height
+	elif shelf_topping != null:
+		lift = topping_lift_height
 	# Sample from the item's current height so the step-up limit is measured from where it is.
 	var surface_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 	if _picked_item is CoffeeCup:
@@ -424,17 +430,13 @@ func _try_begin_drag() -> bool:
 			machine.release_cup(item as CoffeeCup)
 
 	_drag_lock_x = _picked_item.global_position.x
-	var tray_topping := item as DragableTopping
-	if tray_topping != null and tray_topping.owner_tray != null:
-		# Tray toppings travel straight up through the middle of their tray
-		_drag_lock_x = tray_topping.owner_tray.global_position.x
 	_grab_offset = Vector3.ZERO
 	var is_ingredient := item is IngredientItem or (
 		item is ShelfTopping and (item as ShelfTopping).is_ingredient
 	)
-	var on_x_plane := is_ingredient or tray_topping != null
+	var on_x_plane := is_ingredient
 	if on_x_plane:
-		# Upright plane: measure against that plane, toppings get no offset, so they sit right under the cursor
+		# Ingredients keep their original X while following the cursor on a vertical plane.
 		var grab_point: Variant = _get_mouse_point_on_x_plane(_drag_lock_x)
 		if is_ingredient and grab_point is Vector3:
 			_grab_offset = _picked_item.global_position - (grab_point as Vector3)
@@ -446,7 +448,8 @@ func _try_begin_drag() -> bool:
 		_grab_offset.y = 0.0
 
 	_drag_pos = _picked_item.global_position
-	_drag_pos.x = _drag_lock_x
+	if is_ingredient:
+		_drag_pos.x = _drag_lock_x
 	return true
 
 
@@ -585,10 +588,6 @@ func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableIte
 
 ## Returns the spot nearest the mouse target along the camera's line of sight where the item can actually sit
 func _limit_target_to_line_of_sight(from: Vector3, to: Vector3, item: PickableItem) -> Vector3:
-	# diff rules for draggable toppings
-	if item is DragableTopping:
-		return to
-
 	const STEP := 0.03
 	const MAX_DISTANCE := 3.0
 	const REFINE_STEPS := 6
@@ -634,16 +633,15 @@ func _can_rest_at(point: Vector2, from: Vector3, item: PickableItem) -> bool:
 	var pos := Vector3(point.x, from.y, point.y)
 	if _is_drag_blocked(pos, item):
 		return false
+	var ignore_machine := not (item is DragableTopping)
 	for i in PATH_SAMPLES:
 		var t := float(i + 1) / float(PATH_SAMPLES + 1)
-		if _xz_hits_drag_blocker(from.lerp(pos, t), true):
+		if _xz_hits_drag_blocker(from.lerp(pos, t), ignore_machine):
 			return false
 	return true
 
 
 func _is_drag_blocked(pos: Vector3, item: PickableItem) -> bool:
-	if item is DragableTopping:
-		return false
 	if item is CoffeeCup:
 		return _cup_blocked_at(pos)
 	return _xz_hits_drag_blocker(pos)

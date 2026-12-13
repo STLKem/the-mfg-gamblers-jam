@@ -277,7 +277,7 @@ visual_scene = ExtResource("ingredient_almond")
 visual_scale = Vector3(1, 1, 1)
 
 [node name="IngredientNutmeg" parent="3D_Asset" unique_id=1921743205 instance=ExtResource("ingredient_item")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 1.2553083)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7014097, 1.6938677, 1.3113521)
 ingredient_id = "nutmeg"
 visual_scene = ExtResource("ingredient_nutmeg")
 visual_scale = Vector3(1, 1, 1)
@@ -295,7 +295,7 @@ visible = false
 shadow_enabled = true
 
 [node name="FrontCounter" type="MeshInstance3D" parent="." unique_id=645382437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.40364873, -1.7500293)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.3994922, -1.7500293)
 visible = false
 mesh = SubResource("BoxMesh_yae3l")
 surface_material_override/0 = SubResource("StandardMaterial3D_amdvt")
@@ -341,7 +341,7 @@ front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
 
 [node name="MachineCounter" type="MeshInstance3D" parent="." unique_id=75219405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.777805, 0.3505391, 0.56120163)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.777805, 0.34718722, 0.56120163)
 visible = false
 mesh = SubResource("BoxMesh_w77yh")
 surface_material_override/0 = SubResource("StandardMaterial3D_isng0")
@@ -372,7 +372,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.63
 visible = false
 
 [node name="TableBounds" type="StaticBody3D" parent="." unique_id=1116620126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6892028, 0.012048125, -1.0416058)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6892028, 0.008696258, -1.0416058)
+visible = false
 collision_layer = 2
 collision_mask = 0
 
@@ -393,7 +394,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.5518066, 3.0151024)
 shape = SubResource("BoxShape3D_57b5d")
 
 [node name="FrontTableBounds" type="StaticBody3D" parent="." unique_id=1363266403]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7938168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00415653, -1.7938168)
+visible = false
 collision_layer = 2
 collision_mask = 0
 
