@@ -23,7 +23,6 @@
 [ext_resource type="Resource" uid="uid://cnpcgromuthar" path="res://resources/npc_resources/future/gromuthar_npc.tres" id="20_n06sl"]
 [ext_resource type="PackedScene" uid="uid://bfo204ep37hls" path="res://code/ui/patience_meter/patience_meter.tscn" id="20_qqam8"]
 [ext_resource type="Resource" uid="uid://cnpcladydiva1" path="res://resources/npc_resources/future/lady_diva_npc.tres" id="21_6m0xv"]
-[ext_resource type="PackedScene" uid="uid://d5vqfpqe3sjl" path="res://code/ui/temp_coffee_craft/temp_coffee_craft.tscn" id="21_rydb4"]
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="22_qmtur"]
 [ext_resource type="Resource" uid="uid://cnpcphilippe1" path="res://resources/npc_resources/future/philippe_npc.tres" id="22_tai3a"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="23_m6n3t"]
@@ -292,8 +291,6 @@ front_marker = NodePath("../CameraAngles/FrontMarker")
 machine_marker = NodePath("../CameraAngles/MachineMarker")
 
 [node name="PatienceMeter" parent="." unique_id=145563503 instance=ExtResource("20_qqam8")]
-
-[node name="TempCoffeeCraft" parent="." unique_id=47984170 instance=ExtResource("21_rydb4")]
 
 [node name="CoffeeMachine" parent="." unique_id=967153821 instance=ExtResource("22_qmtur")]
 transform = Transform3D(0.9904167, 0, 0.13811131, 0, 1, 0, -0.13811131, 0, 0.9904167, 0.1676335, 0, 0.26922345)

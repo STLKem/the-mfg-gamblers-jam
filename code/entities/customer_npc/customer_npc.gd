@@ -73,8 +73,6 @@ func place_order(_legacy_arg: String = "") -> void:
 	_has_ordered = true
 	_start_patience()
 
-	print("LOGGING customer_npc: place_order order_drink: ", ordered_drink)
-
 
 func set_ordered_drink_speech(speech: String) -> void:
 	ordered_drink = speech
@@ -98,8 +96,6 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 	if cup == null:
 		return false
 
-	print("LOGGING customer_npc.gd: cup ", cup.get_recipe().to_key())
-	print(_has_ordered, " ", _is_resolving, " ", _is_in_dialogue)
 	if not _queue_active or not _has_ordered or _is_resolving or _is_in_dialogue:
 		return false
 
@@ -107,15 +103,11 @@ func try_serve_cup(cup: CoffeeCup) -> bool:
 		return false
 	var recipe := cup.get_recipe()
 
-	## debug only delete later
-	OrderManager.set_from_cup(recipe.get_temp(), recipe.get_base(), recipe.get_topping(), recipe.get_ingredients())
 	_patience_running = false
 	_is_resolving = true
 
 	var success := OrderManager.resolve_order(recipe)
-	OrderManager.clear_current()
 	GlobalSignals.cup_consumed.emit()
-	print("LOGGING customer_npc: cup_consumed emitted")
 	cup.queue_free()
 
 	if success:
