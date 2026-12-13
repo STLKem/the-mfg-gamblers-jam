@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="23_m6n3t"]
 [ext_resource type="PackedScene" uid="uid://byh6d0chhdnu1" path="res://assets/models/TopFabric.glb" id="24_5xnx6"]
 [ext_resource type="PackedScene" uid="uid://cohh581egpau0" path="res://code/entities/items/pickable_items/ingredient_item.tscn" id="30_5cfr2"]
+[ext_resource type="PackedScene" uid="uid://gncyb6ci7len" path="res://assets/models/TopFire.glb" id="31_qmtur"]
 [ext_resource type="PackedScene" uid="uid://s4vox4d7ock0" path="res://assets/models/ingredients/IngrHotwater.glb" id="31_qqam8"]
 [ext_resource type="PackedScene" uid="uid://bl84llbca7l0g" path="res://assets/models/ingredients/IngrConcrete.glb" id="32_rydb4"]
 [ext_resource type="PackedScene" uid="uid://cjy4ptl2eg5d2" path="res://assets/models/ingredients/IngrAcid.glb" id="33_qmtur"]
@@ -218,6 +219,8 @@ shadow_enabled = true
 
 [node name="TvRayScreen" parent="Node3D" unique_id=1079208018 instance=ExtResource("15_53jfa")]
 
+[node name="TrayFire" parent="Node3D" unique_id=557659048 instance=ExtResource("4_duexm")]
+
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=203367443]
 visible = false
 mesh = SubResource("BoxMesh_fvmmn")
@@ -380,6 +383,8 @@ shape = SubResource("BoxShape3D_57b5d")
 [node name="WallMaxZ" type="CollisionShape3D" parent="TableBounds" unique_id=222835501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1994348, 1.4, 3.9653678)
 shape = SubResource("BoxShape3D_57b5d")
+
+[node name="TopFire" parent="TableBounds" unique_id=1942813675 instance=ExtResource("31_qmtur")]
 
 [node name="FrontTableBounds" type="StaticBody3D" parent="." unique_id=1363266403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15830559, -1.7524413)
