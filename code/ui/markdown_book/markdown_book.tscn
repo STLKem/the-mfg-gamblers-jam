@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://36cfflv51bs3" path="res://code/ui/markdown_panel/markdown_panel.tscn" id="1_28sy0"]
 [ext_resource type="Script" uid="uid://db0x1b7os1ul7" path="res://code/ui/markdown_book/markdown_book.gd" id="1_chxij"]
+[ext_resource type="Texture2D" uid="uid://reluu35rj66v" path="res://assets/2D/UI/markdownbook/notebook v3_blank_outline.png" id="2_oawli"]
+[ext_resource type="Texture2D" uid="uid://dvflriol218l8" path="res://assets/2D/UI/markdownbook/confirm_selection.png" id="4_rnift"]
+[ext_resource type="Texture2D" uid="uid://b4bg7fm3k6y8y" path="res://assets/2D/UI/markdownbook/drawing1.png" id="5_wt6wj"]
 
 [node name="MarkdownBook" type="Control" unique_id=1579294521]
 layout_mode = 3
@@ -11,6 +14,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_chxij")
+current_day = 4
+
+[node name="BookTexture" type="TextureRect" parent="." unique_id=658152085]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -331.5
+offset_right = 520.0
+offset_bottom = 331.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_oawli")
+expand_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=624918167]
 layout_mode = 1
@@ -19,17 +39,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -132.0
-offset_top = -169.5
-offset_right = 132.0
-offset_bottom = 169.5
+offset_left = -353.0
+offset_top = -183.375
+offset_right = 390.0
+offset_bottom = 379.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 26
 
 [node name="PanelContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=219576248]
 layout_mode = 2
-theme_override_constants/separation = 25
+theme_override_constants/separation = 37
 
 [node name="Panel1" parent="VBoxContainer/PanelContainer" unique_id=1846983564 instance=ExtResource("1_28sy0")]
 layout_mode = 2
@@ -47,8 +67,23 @@ text = "Person 3"
 layout_mode = 2
 text = "Person 4"
 
-[node name="ConfirmButton" type="Button" parent="VBoxContainer" unique_id=1436207437]
+[node name="ConfirmButton" type="TextureButton" parent="VBoxContainer" unique_id=1648018148]
 layout_mode = 2
-text = "confirm selection"
+texture_normal = ExtResource("4_rnift")
+stretch_mode = 3
+
+[node name="imcrine" type="Control" parent="." unique_id=864763432]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="imcrine" unique_id=1038680305]
+layout_mode = 0
+offset_left = 767.0
+offset_top = 316.0
+offset_right = 857.0
+offset_bottom = 404.0
+texture = ExtResource("5_wt6wj")
 
 [connection signal="pressed" from="VBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]

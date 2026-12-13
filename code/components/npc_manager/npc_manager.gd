@@ -1,6 +1,8 @@
 class_name NPCManager
 extends Node3D
 
+const QUEUE_MOVE_DURATION: float = 0.4
+
 ## Spoken forms for recipe ids that don't read naturally. Anything else uses its id.
 const SPOKEN_NAMES: Dictionary[String, String] = {
 	"room": "room temperature",
@@ -114,7 +116,7 @@ func _on_npc_left(npc: CustomerNPC) -> void:
 
 func _advance_queue() -> void:
 	for i in _queue.size():
-		_place_at_marker(_queue[i], i)
+		_animate_to_marker(_queue[i], i)
 		_queue[i].set_queue_active(false)
 	_activate_front()
 
@@ -237,7 +239,6 @@ func _spoken_list(ids: Array[String]) -> Array[String]:
 	return words
 
 
-##TODO: make smoother transition instead of snap
 func _place_at_marker(npc: CustomerNPC, marker_index: int) -> void:
 	if marker_index < 0 or marker_index >= _markers.size():
 		return
@@ -245,6 +246,20 @@ func _place_at_marker(npc: CustomerNPC, marker_index: int) -> void:
 	if marker == null:
 		return
 	npc.global_transform = marker.global_transform
+
+
+func _animate_to_marker(npc: CustomerNPC, marker_index: int) -> void:
+	if marker_index < 0 or marker_index >= _markers.size():
+		return
+	var marker: Marker3D = _markers[marker_index]
+	if marker == null:
+		return
+
+	var tween := npc.create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(npc, "global_position", marker.global_position, QUEUE_MOVE_DURATION)
+	tween.parallel().tween_property(npc, "global_rotation", marker.global_rotation, QUEUE_MOVE_DURATION)
 
 
 func _on_cup_serve_zone_area_entered(_area: Area3D) -> void:
