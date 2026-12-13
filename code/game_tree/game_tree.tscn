@@ -17,11 +17,6 @@
 [node name="game tree" type="Node" unique_id=95169724]
 script = ExtResource("1_r18w7")
 
-[node name="Videos" type="CanvasLayer" parent="." unique_id=445893781]
-
-[node name="VideoPlayer" parent="Videos" unique_id=1844694742 instance=ExtResource("2_mn62a")]
-visible = false
-
 [node name="Menus" type="CanvasLayer" parent="." unique_id=1955085313]
 
 [node name="Credits" parent="Menus" unique_id=2078776408 instance=ExtResource("2_g2djj")]
@@ -87,3 +82,8 @@ texture_pressed = ExtResource("12_settings_gear")
 texture_hover = ExtResource("12_settings_gear")
 
 [node name="world" type="Node3D" parent="." unique_id=1736624771]
+
+[node name="Videos" type="CanvasLayer" parent="." unique_id=445893781]
+
+[node name="VideoPlayer" parent="Videos" unique_id=1844694742 instance=ExtResource("2_mn62a")]
+visible = false

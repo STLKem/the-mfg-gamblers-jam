@@ -1,7 +1,9 @@
 extends VideoStreamPlayer
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("skip_dialogue"):
+func _input(event: InputEvent) -> void:
+	if not is_playing():
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		stop()
 		finished.emit()
