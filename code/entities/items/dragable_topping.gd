@@ -30,20 +30,18 @@ func setup_visual(scene: PackedScene, mesh_scale: Vector3 = Vector3.ONE) -> void
 		return
 	var visual: Node = scene.instantiate()
 	visual.name = "TopVisual"
-	_flatten_instance_transforms(visual)
+	_reset_instance_root_transform(visual)
 	if visual is Node3D:
 		(visual as Node3D).scale = mesh_scale
 	add_child(visual)
 
 
-func _flatten_instance_transforms(node: Node) -> void:
+func _reset_instance_root_transform(node: Node) -> void:
 	if node is Node3D:
-		var n := node as Node3D
-		n.position = Vector3.ZERO
-		n.rotation = Vector3.ZERO
-		n.scale = Vector3.ONE
-	for child in node.get_children():
-		_flatten_instance_transforms(child)
+		var instance := node as Node3D
+		instance.position = Vector3.ZERO
+		instance.rotation = Vector3.ZERO
+		instance.scale = Vector3.ONE
 
 
 func begin_drag() -> void:

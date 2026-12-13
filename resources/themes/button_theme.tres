@@ -1,27 +1,19 @@
 [gd_resource type="Theme" format=3 uid="uid://dw320uoa3ll3j"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vcuue"]
+[ext_resource type="Texture2D" uid="uid://ctikixggiobku" path="res://assets/2D/UI/startClicked.png" id="1_s8tmu"]
+[ext_resource type="Texture2D" uid="uid://cbset5e43y55g" path="res://assets/2D/UI/startSelected.png" id="2_28wcl"]
+[ext_resource type="Texture2D" uid="uid://dd5vm4rm2u4ne" path="res://assets/2D/UI/startNormal.png" id="3_s3w2u"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jx0iw"]
-bg_color = Color(0.52156866, 0.36862746, 0.25882354, 1)
-border_width_bottom = 6
-border_color = Color(0.24313726, 0.15294118, 0.13725491, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 1
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vw55k"]
+texture = ExtResource("1_s8tmu")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b40q5"]
-bg_color = Color(0.43529412, 0.30588236, 0.21568628, 1)
-border_width_bottom = 6
-border_color = Color(0.24313726, 0.15294118, 0.13725491, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l662p"]
+texture = ExtResource("2_28wcl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwsnn"]
+texture = ExtResource("3_s3w2u")
 
 [resource]
-Button/styles/focus = SubResource("StyleBoxFlat_vcuue")
-Button/styles/hover = SubResource("StyleBoxFlat_jx0iw")
-Button/styles/normal = SubResource("StyleBoxFlat_b40q5")
+Button/styles/focus = SubResource("StyleBoxTexture_vw55k")
+Button/styles/hover = SubResource("StyleBoxTexture_l662p")
+Button/styles/normal = SubResource("StyleBoxTexture_nwsnn")

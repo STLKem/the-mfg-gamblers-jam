@@ -87,7 +87,10 @@ func _update_drag(delta: float) -> void:
 	_picked_item.linear_velocity = Vector3.ZERO
 
 	var shelf_topping := _picked_item as ShelfTopping
-	var is_ingredient := shelf_topping != null and shelf_topping.is_ingredient
+	var is_ingredient := (
+		(shelf_topping != null and shelf_topping.is_ingredient)
+		or _picked_item is IngredientItem
+	)
 	var is_tray_topping := _picked_item is DragableTopping
 
 	# Ingredients: mouse ray vs vertical plane (X locked) → free Y/Z, no table trace.
@@ -235,6 +238,12 @@ func force_drop() -> void:
 		_handle_ungrab_item()
 
 
+func release_picked_item(item: PickableItem) -> void:
+	if item == null or _picked_item != item:
+		return
+	clear_pick()
+
+
 ## Drop the pick without emitting item_dropped (e.g. cup already consumed on touch-serve).
 func clear_pick() -> void:
 	_picked_item = null
@@ -378,6 +387,8 @@ func _try_begin_drag() -> bool:
 	# Stay kinematic while dragging so collisions can't flip the cup/topping.
 	if item is DragableTopping:
 		(item as DragableTopping).begin_drag()
+	elif item is IngredientItem:
+		(item as IngredientItem).begin_drag()
 	elif item is ShelfTopping:
 		(item as ShelfTopping).begin_drag()
 	else:
@@ -396,7 +407,10 @@ func _try_begin_drag() -> bool:
 
 	_drag_lock_x = _picked_item.global_position.x
 	_grab_offset = Vector3.ZERO
-	if item is ShelfTopping and (item as ShelfTopping).is_ingredient:
+	var is_ingredient := item is IngredientItem or (
+		item is ShelfTopping and (item as ShelfTopping).is_ingredient
+	)
+	if is_ingredient:
 		# Ingredients drag on a vertical plane, so measure against that plane.
 		var grab_point: Variant = _get_mouse_point_on_x_plane(_drag_lock_x)
 		if grab_point is Vector3:
@@ -510,6 +524,9 @@ func _pickable_exclude_rids(extra: PickableItem) -> Array[RID]:
 		if node is CollisionObject3D and is_instance_valid(node):
 			rids.append((node as CollisionObject3D).get_rid())
 	for node in get_tree().get_nodes_in_group("shelf_toppings"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			rids.append((node as CollisionObject3D).get_rid())
+	for node in get_tree().get_nodes_in_group("ingredient_items"):
 		if node is CollisionObject3D and is_instance_valid(node):
 			rids.append((node as CollisionObject3D).get_rid())
 	for node in get_tree().get_nodes_in_group("dragable_toppings"):
@@ -643,6 +660,8 @@ func _handle_ungrab_item() -> void:
 		var topping := item as ShelfTopping
 		topping.snap_home()
 		topping.call_deferred("snap_home")
+	elif item is IngredientItem and is_instance_valid(item):
+		(item as IngredientItem).snap_home()
 
 
 func _get_mouse_point_on_plane(height: float) -> Variant:

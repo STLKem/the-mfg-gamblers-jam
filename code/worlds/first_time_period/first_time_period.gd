@@ -73,6 +73,8 @@ func _on_item_dropped(item: PickableItem) -> void:
 		return
 	if item is DragableTopping:
 		_resolve_dragable_topping_drop(item as DragableTopping)
+	elif item is IngredientItem:
+		_resolve_ingredient_item_drop(item as IngredientItem)
 	elif item is ShelfTopping:
 		_resolve_shelf_topping_drop(item as ShelfTopping)
 	elif item is CoffeeCup:
@@ -84,6 +86,12 @@ func _resolve_dragable_topping_drop(topping: DragableTopping) -> void:
 	if cup != null:
 		topping.try_apply_to_cup(cup)
 	topping.discard()
+
+
+func _resolve_ingredient_item_drop(ingredient: IngredientItem) -> void:
+	if _coffee_machine.is_ingredient_drop(ingredient.global_position):
+		_coffee_machine.try_add_ingredient(ingredient.ingredient_id)
+	ingredient.snap_home()
 
 
 func _resolve_shelf_topping_drop(topping: ShelfTopping) -> void:

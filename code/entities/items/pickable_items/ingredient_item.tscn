@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://code/entities/items/ingredient_item.gd" id="1_ingredient"]
+
+[sub_resource type="BoxShape3D" id="IngredientCollision"]
+size = Vector3(0.09, 0.18, 0.09)
+
+[node name="IngredientItem" type="RigidBody3D"]
+freeze = true
+freeze_mode = 1
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_ingredient")
+id = &"chocolate"
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("IngredientCollision")
