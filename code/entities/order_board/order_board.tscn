@@ -15,7 +15,7 @@ text = "ORDER"
 font = ExtResource("2_viuj8")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2014134037]
-transform = Transform3D(0.27, 0, 0, 0, 0.27, 0, 0, 0, 0.27, 0.09, -0.719, 0.018)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.12817067, -0.5313096, 0.018)
 texture = SubResource("ViewportTexture_vvyf7")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1987066367]
