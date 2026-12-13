@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nx1vxq0h5xuv"
-path.bptc="res://.godot/imported/docklands_01_4k.hdr-2632798728210e095cc010da76702428.bptc.ctex"
+uid="uid://b0m2jquunbyyg"
+path.bptc="res://.godot/imported/wooden_studio_14_4k.exr-2a5bd9fe8a4742d1f03d61fba471b1d6.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/Shader/docklands_01_4k.hdr"
-dest_files=["res://.godot/imported/docklands_01_4k.hdr-2632798728210e095cc010da76702428.bptc.ctex"]
+source_file="res://assets/Texture/wooden_studio_14_4k.exr"
+dest_files=["res://.godot/imported/wooden_studio_14_4k.exr-2a5bd9fe8a4742d1f03d61fba471b1d6.bptc.ctex"]
 
 [params]
 
