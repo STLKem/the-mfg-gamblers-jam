@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b5yyuj2ur6stv"
-path="res://.godot/imported/TopMarshmallows.glb-5d9135e31bcca1e8a4c6ff436909b451.scn"
+uid="uid://bqcql7xlmujll"
+path="res://.godot/imported/TopSPFrabric.glb-5baeda6a5a766671c5ffc970bea686ba.scn"
 
 [deps]
 
-source_file="res://assets/models/TopMarshmallows.glb"
-dest_files=["res://.godot/imported/TopMarshmallows.glb-5d9135e31bcca1e8a4c6ff436909b451.scn"]
+source_file="res://assets/models/TopSPFrabric.glb"
+dest_files=["res://.godot/imported/TopSPFrabric.glb-5baeda6a5a766671c5ffc970bea686ba.scn"]
 
 [params]
 

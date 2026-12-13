@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cxyoonyxu3nlo"
-path="res://.godot/imported/TrayCinnamon.glb-0ff6e60d8b6a6fb990bfa82a7b6908e5.scn"
+uid="uid://cul5i5ltx3kts"
+path="res://.godot/imported/ShelfRay.glb-947c86709fc16a793eb8825caebb8c61.scn"
 
 [deps]
 
-source_file="res://assets/models/TrayCinnamon.glb"
-dest_files=["res://.godot/imported/TrayCinnamon.glb-0ff6e60d8b6a6fb990bfa82a7b6908e5.scn"]
+source_file="res://assets/models/ShelfRay.glb"
+dest_files=["res://.godot/imported/ShelfRay.glb-947c86709fc16a793eb8825caebb8c61.scn"]
 
 [params]
 
