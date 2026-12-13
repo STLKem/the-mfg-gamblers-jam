@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://buknb4tvducrv" path="res://code/components/npc_manager/npc_manager.gd" id="1_gaqnf"]
 [ext_resource type="Script" uid="uid://c5lhxhopujbyj" path="res://resources/npc_resources/npc_resource.gd" id="2_f8vpg"]
-[ext_resource type="Resource" uid="uid://dc00d21o5d44p" path="res://resources/npc_resources/georgia_npc.tres" id="2_georgia"]
-[ext_resource type="Resource" uid="uid://6q0117yimv1m" path="res://resources/npc_resources/virgil_npc.tres" id="3_virgil"]
-[ext_resource type="Resource" uid="uid://bocslwwk3vg40" path="res://resources/npc_resources/liza_npc.tres" id="4_liza"]
-[ext_resource type="Resource" uid="uid://dicxc4tij62a1" path="res://resources/npc_resources/vivienne_npc.tres" id="5_vivi"]
+[ext_resource type="Resource" uid="uid://dc00d21o5d44p" path="res://resources/npc_resources/sixty_s/georgia_npc.tres" id="2_georgia"]
+[ext_resource type="Resource" uid="uid://6q0117yimv1m" path="res://resources/npc_resources/sixty_s/virgil_npc.tres" id="3_virgil"]
+[ext_resource type="Resource" uid="uid://bocslwwk3vg40" path="res://resources/npc_resources/sixty_s/liza_npc.tres" id="4_liza"]
+[ext_resource type="Resource" uid="uid://dicxc4tij62a1" path="res://resources/npc_resources/sixty_s/vivienne_npc.tres" id="5_vivi"]
 [ext_resource type="PackedScene" uid="uid://cqi4mfhslkrc7" path="res://code/entities/customer_npc/customer_npc.tscn" id="6_npc_scene"]
 
 [sub_resource type="BoxShape3D" id="BoxShapeCupServe"]
