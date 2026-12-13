@@ -275,7 +275,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5045784, -0.17293489, 2.435
 transform = Transform3D(0.9821303, 0, -0.18820229, 0, 1, 0, 0.18820229, 0, 0.9821303, 0.23189986, 0, 0.54909587)
 
 [node name="OrderBoard" parent="." unique_id=1083365936 instance=ExtResource("18_6k7k5")]
-transform = Transform3D(0.5277503, 0, 0.28544626, 0, 0.59999996, 0, -0.28544626, 0, 0.5277503, -1.125562, 1.7126878, -1.4771678)
+transform = Transform3D(0.35183352, 0, 0.19029751, 0, 0.39999998, 0, -0.19029751, 0, 0.35183352, -1.1246773, 1.7375294, -1.4776464)
 
 [node name="CameraAngles" type="Node3D" parent="." unique_id=308657821]
 
