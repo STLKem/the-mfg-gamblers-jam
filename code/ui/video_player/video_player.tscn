@@ -3,7 +3,13 @@
 [ext_resource type="Script" uid="uid://cmgrmp45lau33" path="res://code/ui/video_player/video_player.gd" id="1_opbwy"]
 
 [node name="VideoPlayer" type="VideoStreamPlayer" unique_id=1844694742]
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+expand = true
 script = ExtResource("1_opbwy")
 metadata/_edit_use_anchors_ = true
