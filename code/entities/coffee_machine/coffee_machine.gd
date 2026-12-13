@@ -32,6 +32,10 @@ const LIQUID_SHADER: Shader = preload("res://shaders/CoffeeMachine/coffee_machin
 @onready var _ingredient_slots: Node3D = $IngredientSlots
 @onready var _ingredient_drop_shape: CollisionShape3D = $IngredientDropZone/CollisionShape3D
 
+# discard labels
+@onready var _ingredient_discard: Label3D = $DiscardIngredients
+@onready var _cup_discard: Label3D = $DiscardCup
+
 var temp_index: int = 0
 var base_index: int = 0
 var _slotted_cup: CoffeeCup = null
@@ -62,6 +66,11 @@ func _ready() -> void:
 		screen._change_screen(base_index)
 	_open_tube_window()
 	_build_liquid()
+
+
+func _process(_delta: float) -> void:
+	_ingredient_discard.visible = not _loaded_ingredients.is_empty()
+	_cup_discard.visible = has_cup() and _slotted_cup.has_coffee()
 
 
 func _connect_buttons() -> void:
