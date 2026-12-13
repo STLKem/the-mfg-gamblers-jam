@@ -88,7 +88,7 @@ transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.997
 shape = SubResource("BoxShape3D_2dd1r")
 
 [node name="CupSlotAnchor" type="Marker3D" parent="." unique_id=404391199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6498628, -0.090698294, 0.111884)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6404443, 1.0215137, -0.12830982)
 
 [node name="IngredientDropZone" type="Area3D" parent="." unique_id=981954224]
 collision_layer = 0
