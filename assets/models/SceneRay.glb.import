@@ -82,11 +82,6 @@ _subresources={
 "use_external/fallback_path": "res://assets/Material/Mat60s.tres",
 "use_external/path": "uid://c7abwm3sqpspr"
 },
-"MaterialFood": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/MatFood.tres",
-"use_external/path": "uid://c3xio082tj7qu"
-},
 "MaterialRay": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/Material/Mat60s.tres",
@@ -107,6 +102,33 @@ _subresources={
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
 "generate/shadow_meshes": 1,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
+"save_to_file/path": ""
+},
+"SceneRay_Circle_025": {
+"generate/lightmap_uv": 1,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
+"save_to_file/path": ""
+},
+"SceneRay_Circle_026": {
+"generate/lightmap_uv": 1,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
+"save_to_file/path": ""
+},
+"SceneRay_Circle_027": {
+"generate/lightmap_uv": 1,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": false,
 "save_to_file/fallback_path": "",
@@ -203,6 +225,15 @@ _subresources={
 "save_to_file/path": ""
 },
 "SceneRay_NurbsPath_019": {
+"generate/lightmap_uv": 1,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
+"save_to_file/path": ""
+},
+"SceneRay_Plane_033": {
 "generate/lightmap_uv": 1,
 "generate/lods": 0,
 "generate/shadow_meshes": 0,
