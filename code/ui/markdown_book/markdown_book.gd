@@ -12,7 +12,7 @@ var panel_array: Array[HBoxContainer] = []
 			panel.set_day(value)
 		current_day = value
 
-@onready var panel_container: VBoxContainer = $VBoxContainer/PanelContainer
+@onready var panel_container: VBoxContainer = $TextureRect/VBoxContainer/PanelContainer
 
 func _ready() -> void:
 	GlobalSignals.update_markdown_book.connect(update_markdown_book)

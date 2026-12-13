@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://4no8tehh1u0l"]
 
 [ext_resource type="Script" uid="uid://dkovjjrbgbs76" path="res://code/ui/markdown_button/markdown_button.gd" id="1_06ywr"]
-[ext_resource type="Texture2D" uid="uid://5gwyrtoyi5ae" path="res://assets/placeholder_assets/placeholder_markdown_circle.png" id="2_iotcy"]
-[ext_resource type="Texture2D" uid="uid://cds7pkmbun3v1" path="res://assets/placeholder_assets/placeholder_markdown_cross.png" id="3_ojsm8"]
+[ext_resource type="Texture2D" uid="uid://dcrl6vx8ylymn" path="res://assets/2D/UI/markdown_book/markdown_book_check.png" id="2_06ywr"]
+[ext_resource type="Texture2D" uid="uid://bwfag3c8ebum7" path="res://assets/2D/UI/markdown_book/markdown_book_cross.png" id="3_iotcy"]
 
 [node name="MarkdownButton" type="Button" unique_id=214112838]
 custom_minimum_size = Vector2(30, 30)
@@ -29,11 +29,11 @@ offset_bottom = 81.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_iotcy")
+texture = ExtResource("2_06ywr")
+expand_mode = 1
 
 [node name="Cross" type="TextureRect" parent="." unique_id=1860396808]
 visible = false
-modulate = Color(0.8666667, 0, 0.09019608, 1)
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 1
 anchors_preset = 8
@@ -48,6 +48,6 @@ offset_bottom = 81.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("3_ojsm8")
+texture = ExtResource("3_iotcy")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

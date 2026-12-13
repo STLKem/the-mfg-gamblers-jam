@@ -39,6 +39,7 @@ text = "They have one younger brother "
 layout_mode = 2
 size_flags_horizontal = 0
 text = ""
+flat = true
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="ButtonContainer" unique_id=844553145]
 layout_mode = 2
@@ -53,6 +54,7 @@ text = "They currently own a pet"
 layout_mode = 2
 size_flags_horizontal = 0
 text = ""
+flat = true
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="ButtonContainer" unique_id=844553146]
 layout_mode = 2
@@ -67,6 +69,7 @@ text = "They have a hidden tattoo"
 layout_mode = 2
 size_flags_horizontal = 0
 text = ""
+flat = true
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="ButtonContainer" unique_id=844553147]
 layout_mode = 2
@@ -81,5 +84,6 @@ text = "They have lived “abroad”"
 layout_mode = 2
 size_flags_horizontal = 0
 text = ""
+flat = true
 
 [connection signal="state_changed" from="." to="." method="_on_state_changed"]
