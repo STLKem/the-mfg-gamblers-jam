@@ -11,12 +11,12 @@ extends Node
 
 @onready var gpt: AudioStreamPlayer = $"60sGpt"
 @onready var virgil: AudioStreamPlayer = $"60sVirgil"
-#@onready var gpt: AudioStreamPlayer = $"60sGpt"
+@onready var lisa: AudioStreamPlayer = $"60sLisa"
 @onready var vivi: AudioStreamPlayer = $"60sVivi"
 @onready var leonard: AudioStreamPlayer = $"RaypunkLeonard"
 @onready var gromuthar: AudioStreamPlayer = $"RaypunkGromuthar"
 @onready var katrina: AudioStreamPlayer = $"RaypunkKatrina"
-#@onready var gpt: AudioStreamPlayer = $"60sGpt"
+@onready var gemma_nile: AudioStreamPlayer = $RaypunkGemmaNile
 
 
 
@@ -52,14 +52,16 @@ enum Sounds {pencil_writing,
 		 footsteps,
 		gpt,
 		virgil,
+		lisa,
 		vivi,
 		leonard,
 		gromuthar,
 		katrina,
+		gemma_nile,
 		main_menu,
 		virgil_voice,
 		vivi_voice,
-		background
+		background,
 		}
 
 
@@ -79,10 +81,12 @@ func _ready() -> void:
 		"footsteps": footsteps,
 		"gpt": gpt,
 		"virgil": virgil,
+		"gemma_nile": gemma_nile,
 		"vivi": vivi,
 		"leonard": leonard,
 		"gromuthar": gromuthar,
 		"katrina": katrina,
+		"lisa": lisa,
 		"main_menu": main_menu,
 		"vivi_voice": vivi_voice,
 		"virgil_voice": virgil_voice,
@@ -133,7 +137,8 @@ func change(music_name_enum: Sounds) -> void:
 		
 
 	next_music.volume_linear = 1.0
-	
+	if next_music == background:
+		next_music.play(time)
 	next_music.play()
 	
 	_current_music = next_music
