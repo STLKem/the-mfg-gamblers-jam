@@ -1,6 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://q8m7415tn6e4"]
-
-[ext_resource type="Texture2D" uid="uid://bws1d3pq4irx3" path="res://assets/Texture/TexCinnamon.png" id="1_alnaa"]
-
-[resource]
-albedo_texture = ExtResource("1_alnaa")
