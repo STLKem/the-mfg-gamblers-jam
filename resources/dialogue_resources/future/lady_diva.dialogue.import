@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cladydiva0001"
+path="res://.godot/imported/lady_diva.dialogue-8f5098145a64d48ad399fa8f19bcd35d.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/future/lady_diva.dialogue"
+dest_files=["res://.godot/imported/lady_diva.dialogue-8f5098145a64d48ad399fa8f19bcd35d.tres"]
+
+[params]
+
+defaults=true
