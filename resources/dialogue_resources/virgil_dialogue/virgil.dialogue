@@ -10,7 +10,7 @@ Virgil: Oh! And you better use filtered water. I'll know if you didn't.
 ~ order_incorrect
 Virgil: Snort. HAH! You call that coffee?!?!?
 Virgil: Oh, I shoulda known the second I didn't recognize that machine that I'd be getting nothing but flavored water.
-Virgil: I bet you don't even know the difference between arabica and robusta GEGEGEGE (weird ass laugh).
+Virgil: I bet you don't even know the difference between arabica and robusta GEGEGEGE.
 do on_leave()
 => END
 
