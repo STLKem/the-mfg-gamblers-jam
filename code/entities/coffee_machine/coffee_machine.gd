@@ -336,3 +336,16 @@ func _build_liquid() -> void:
 	liquid.position = _ingredient_slots.position + Vector3(0.0, tube_height * 0.5, 0.0)
 	add_child(liquid)
 	_refresh_ingredient_display()
+
+
+
+func discard_coffee() -> void:
+	if has_cup() == false: return;
+	_slotted_cup.empty();
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("reset_cup"):
+		discard_coffee();
+	
+	if event.is_action_pressed("discard_ingredients"):
+		_clear_ingredients();
