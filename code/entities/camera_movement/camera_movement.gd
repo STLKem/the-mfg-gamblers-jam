@@ -45,8 +45,8 @@ var _picked_item: PickableItem = null
 var _grab_offset: Vector3 = Vector3.ZERO
 ## 3D vector to track where in global space the mouse ray hit the draggable when the dragging began
 var _grab_hit_point: Vector3 = Vector3.ZERO
-## Distance from ITEM origin that point was on
-var _grab_height: float = 0.0
+## Height of the drag plane, fixed for the whole drag so the item's own height can't move the mouse point
+var _drag_plane_y: float = 0.0
 
 ## World X frozen at grab for ingredients (Y/Z still free).
 var _drag_lock_x: float = 0.0
@@ -74,6 +74,7 @@ func _process(delta: float) -> void:
 	_update_drag(delta)
 
 
+# This function is becoming a behemoth
 func _update_drag(delta: float) -> void:
 	if _picked_item == null:
 		return
@@ -93,13 +94,13 @@ func _update_drag(delta: float) -> void:
 	)
 	var is_tray_topping := _picked_item is DragableTopping
 
-	# Ingredients: mouse ray vs vertical plane (X locked) → free Y/Z, no table trace.
-	# Everything else: horizontal table plane + surface snap.
+	# Ingredients: no table trace.
+	# Everything else: horizontal plane at the height that was clicked.
 	var point: Variant
 	if is_ingredient:
 		point = _get_mouse_point_on_x_plane(_drag_lock_x)
 	else:
-		point = _get_mouse_point_on_plane(_picked_item.global_position.y + _grab_height)
+		point = _get_mouse_point_on_plane(_drag_plane_y)
 	if not (point is Vector3):
 		return
 	
@@ -129,11 +130,13 @@ func _update_drag(delta: float) -> void:
 		var machine := get_tree().get_first_node_in_group("coffee_machine") as CoffeeMachine
 		if machine != null and machine.is_in_coffee_machine(target):
 			surface_y = maxf(surface_y, machine.get_body_lift_y())
-	var goal_y := surface_y + _picked_item.base_offset + lift
-	# Rise instantly (never inside a surface), ease down.
-	var next_y: float = goal_y
-	if goal_y < from.y:
-		next_y = lerpf(from.y, goal_y, 1.0 - exp(-height_follow_speed * delta))
+
+	# No surface found under the item: hold the current height.
+	var goal_y := from.y
+	if not is_inf(surface_y):
+		goal_y = surface_y + _picked_item.base_offset + lift
+	var y_speed := height_follow_speed * (3.0 if goal_y > from.y else 1.0)
+	var next_y: float = lerpf(from.y, goal_y, 1.0 - exp(-y_speed * delta))
 
 	_picked_item.global_transform = Transform3D(Basis.IDENTITY, Vector3(target.x, next_y, target.z))
 	# Keep physics body in sync so Area3D (CupServeZone) can see the dragged cup.
@@ -418,7 +421,7 @@ func _try_begin_drag() -> bool:
 			_grab_offset.x = 0.0
 	else:
 		# Everything else: measure against the exact point that was clicked.
-		_grab_height = _grab_hit_point.y - _picked_item.global_position.y
+		_drag_plane_y = _grab_hit_point.y
 		_grab_offset = _picked_item.global_position - _grab_hit_point
 		_grab_offset.y = 0.0
 	return true
@@ -494,9 +497,8 @@ func _sample_surface_y(around: Vector3, exclude_item: PickableItem) -> float:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():
 		return float(hit.position.y)
-	if table_drag_y >= 0.0:
-		return table_drag_y
-	return around.y
+	# Nothing under this point (e.g. past the counter edge): let the other samples decide.
+	return -INF
 
 
 #checks the 4 corners of the 4-gons, doesn't scale at all, but I don't rly care rn, it's a solution and im tired
@@ -661,7 +663,7 @@ func _handle_ungrab_item() -> void:
 		topping.snap_home()
 		topping.call_deferred("snap_home")
 	elif item is IngredientItem and is_instance_valid(item):
-		(item as IngredientItem).snap_home()
+		(item as IngredientItem).return_home()
 
 
 func _get_mouse_point_on_plane(height: float) -> Variant:
