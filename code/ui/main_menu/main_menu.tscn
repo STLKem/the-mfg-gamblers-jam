@@ -11,10 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://bc5b05sjstxnp" path="res://assets/2D/team_logo.png" id="7_v67s2"]
 [ext_resource type="Texture2D" uid="uid://dwfj62hahy2ge" path="res://assets/2D/UI/creditsNormal.png" id="9_h3yix"]
 [ext_resource type="Theme" uid="uid://de8ipbm07snka" path="res://resources/themes/new_button_theme.tres" id="9_l662p"]
-[ext_resource type="Texture2D" uid="uid://coa3ilnepdy8v" path="res://assets/2D/UI/optionsNormal.png" id="9_vw55k"]
-[ext_resource type="Texture2D" uid="uid://dt2vhbgs2krnx" path="res://assets/2D/UI/optionsClicked.png" id="10_uao1b"]
+[ext_resource type="Texture2D" uid="uid://hkuy2ma6drvq" path="res://assets/2D/UI/2D_Button_UIOptionsNormal.png" id="10_nwsnn"]
 [ext_resource type="Texture2D" uid="uid://c17orl87t7m8q" path="res://assets/2D/UI/creditsSelected.png" id="11_fe1fe"]
-[ext_resource type="Texture2D" uid="uid://lr4k3s8e20qc" path="res://assets/2D/UI/optionsSelected.png" id="12_nwsnn"]
+[ext_resource type="Texture2D" uid="uid://8415uy6wjbbc" path="res://assets/2D/UI/2D_Button_UIOptionsClicked.png" id="11_h3yix"]
+[ext_resource type="Texture2D" uid="uid://dvssdjtfyvro0" path="res://assets/2D/UI/2D_Button_UIOptionsSelected.png" id="12_uao1b"]
 
 [node name="mainMenu" type="Control" unique_id=573270619]
 layout_mode = 3
@@ -120,9 +120,9 @@ offset_right = 1033.0
 offset_bottom = 626.0
 scale = Vector2(1.5, 1.5)
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("9_vw55k")
-texture_pressed = ExtResource("10_uao1b")
-texture_hover = ExtResource("12_nwsnn")
+texture_normal = ExtResource("10_nwsnn")
+texture_pressed = ExtResource("11_h3yix")
+texture_hover = ExtResource("12_uao1b")
 
 [node name="Label" type="Label" parent="optionsButton" unique_id=352906605]
 layout_mode = 1
