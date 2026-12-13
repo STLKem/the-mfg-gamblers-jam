@@ -82,11 +82,11 @@ size = Vector3(0.3483203, 0.075859375, 0.092888184)
 script = ExtResource("1_460vi")
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
-transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.7344396, 1.2683082, -0.13285296)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7344396, 1.2683082, -0.13285296)
 shape = SubResource("BoxShape3D_body")
 
 [node name="CupCollision" type="CollisionShape3D" parent="." unique_id=73398838]
-transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.9155855, 1.380978, -0.14653668)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9155855, 1.380978, -0.14653668)
 shape = SubResource("BoxShape3D_2dd1r")
 
 [node name="CupSlotAnchor" type="Marker3D" parent="." unique_id=404391199]

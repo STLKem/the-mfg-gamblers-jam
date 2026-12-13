@@ -11,6 +11,9 @@ enum Angle {
 	MACHINE,
 }
 
+## How close the cup's center can get to walls and the machine while dragged
+const CUP_DRAG_RADIUS := 0.08
+
 @export_group("camera movement")
 @export var front_marker: Marker3D
 @export var machine_marker: Marker3D
@@ -564,7 +567,7 @@ func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableIte
 	motion = motion.limit_length(MAX_DRAG_STEP)
 
 	if item is CoffeeCup:
-		_drag_block_shape.radius = 0.14
+		_drag_block_shape.radius = CUP_DRAG_RADIUS
 	elif item is ShelfTopping or item is DragableTopping:
 		_drag_block_shape.radius = 0.1
 	else:
@@ -589,7 +592,7 @@ func _limit_target_to_line_of_sight(from: Vector3, to: Vector3, item: PickableIt
 	const STEP := 0.03
 	const MAX_DISTANCE := 3.0
 	const REFINE_STEPS := 6
-	_drag_block_shape.radius = 0.14 if item is CoffeeCup else 0.1
+	_drag_block_shape.radius = CUP_DRAG_RADIUS if item is CoffeeCup else 0.1
 
 	# the line from the camera through the target
 	var cam := Vector2(_camera.global_position.x, _camera.global_position.z)
