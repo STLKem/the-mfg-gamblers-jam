@@ -91,7 +91,6 @@ func _resolve_dragable_topping_drop(topping: DragableTopping) -> void:
 func _resolve_ingredient_item_drop(ingredient: IngredientItem) -> void:
 	if _coffee_machine.is_ingredient_drop(ingredient.global_position):
 		_coffee_machine.try_add_ingredient(ingredient.ingredient_id)
-	ingredient.snap_home()
 
 
 func _resolve_shelf_topping_drop(topping: ShelfTopping) -> void:
@@ -107,9 +106,10 @@ func _resolve_shelf_topping_drop(topping: ShelfTopping) -> void:
 
 
 func _resolve_cup_drop(cup: CoffeeCup) -> void:
-	# FRONT serve happens on zone touch during drag; release just parks the cup.
+	# FRONT serve happens on zone touch during drag; release leaves the cup where it was dropped.
 	if _camera_movement.get_current_angle() == CameraMovement.Angle.FRONT:
-		_place_cup_at(_serve_spot.global_transform, true)
+		cup.place_upright_at(cup.global_position)
+		cup.snap_to_surface(cup.global_position)
 		return
 
 	#if _bin.overlaps_body(_cup):
