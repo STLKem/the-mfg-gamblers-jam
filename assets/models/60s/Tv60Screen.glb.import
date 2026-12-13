@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c0xpsukso71e4"
-path="res://.godot/imported/TrayMarshmallows.glb-c796eee927aaad2faac1f8cdefed482a.scn"
+uid="uid://dp4i7aamp6vx3"
+path="res://.godot/imported/Tv60Screen.glb-8dc464ff6ae0cc48c8c5778544a2ed24.scn"
 
 [deps]
 
-source_file="res://assets/models/TrayMarshmallows.glb"
-dest_files=["res://.godot/imported/TrayMarshmallows.glb-c796eee927aaad2faac1f8cdefed482a.scn"]
+source_file="res://assets/models/60s/Tv60Screen.glb"
+dest_files=["res://.godot/imported/Tv60Screen.glb-8dc464ff6ae0cc48c8c5778544a2ed24.scn"]
 
 [params]
 
@@ -42,10 +42,10 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"MaterialFood": {
+"Material60": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/MatFood.tres",
-"use_external/path": "uid://c3xio082tj7qu"
+"use_external/fallback_path": "res://assets/Material/Mat60s.tres",
+"use_external/path": "uid://c7abwm3sqpspr"
 }
 }
 }
