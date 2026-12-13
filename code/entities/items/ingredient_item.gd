@@ -88,6 +88,7 @@ func _reset_instance_root_transform(node: Node) -> void:
 func begin_drag() -> void:
 	if _home_tween != null:
 		_home_tween.kill()
+		_home_tween = null
 	collision_layer = 0
 	collision_mask = 0
 	freeze = true
@@ -100,6 +101,9 @@ func begin_drag() -> void:
 func snap_home() -> void:
 	if not _home_transform_saved:
 		return
+	if _home_tween != null:
+		_home_tween.kill()
+		_home_tween = null
 	_apply_home_transform()
 	if is_inside_tree():
 		call_deferred("_apply_home_transform")
@@ -121,6 +125,7 @@ func return_home(duration: float = 0.15) -> void:
 	collision_mask = 0
 
 	_home_tween = create_tween()
+	_home_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_home_tween.set_ease(Tween.EASE_OUT)
 	_home_tween.set_trans(Tween.TRANS_QUAD)
 	_home_tween.tween_property(self, "global_position", _home_transform.origin, maxf(duration, 0.0))
