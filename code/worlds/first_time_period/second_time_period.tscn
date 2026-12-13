@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cq1wsierqsjrl" path="res://code/worlds/first_time_period/first_time_period.gd" id="1_njkou"]
 [ext_resource type="LightmapGIData" uid="uid://dicqlh153h77y" path="res://code/worlds/first_time_period/second_time_period.lmbake" id="2_njkou"]
 [ext_resource type="Material" uid="uid://b5v6oi28drmt3" path="res://assets/Material/MatFire.tres" id="3_jl8kp"]
-[ext_resource type="Texture2D" uid="uid://nx1vxq0h5xuv" path="res://assets/Shader/docklands_01_4k.hdr" id="4_uxg1x"]
+[ext_resource type="Texture2D" uid="uid://b0m2jquunbyyg" path="res://assets/Texture/wooden_studio_14_4k.exr" id="3_ytdhy"]
 [ext_resource type="PackedScene" uid="uid://c50ov6yqq7ptl" path="res://assets/models/TrayFire.glb" id="4_ytdhy"]
 [ext_resource type="PackedScene" uid="uid://bqrtwreq3cg3x" path="res://assets/models/TopEyes.glb" id="5_5vcri"]
 [ext_resource type="PackedScene" uid="uid://d00p82g8bpv0i" path="res://assets/models/ShelfRay.glb" id="5_pjw4w"]
@@ -26,7 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://byh6d0chhdnu1" path="res://assets/models/TopFabric.glb" id="24_jl8kp"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_65p2y"]
-panorama = ExtResource("4_uxg1x")
+panorama = ExtResource("3_ytdhy")
 energy_multiplier = 2.0
 
 [sub_resource type="Sky" id="Sky_7x47x"]
@@ -139,20 +139,6 @@ light_data = ExtResource("2_njkou")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=910874633]
 environment = SubResource("Environment_7x47x")
 
-[node name="NodeTrayFire" type="Node3D" parent="WorldEnvironment" unique_id=1441862974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.366624, 0, 0, 0)
-
-[node name="TrayFire" parent="WorldEnvironment/NodeTrayFire" unique_id=226085376 instance=ExtResource("4_ytdhy")]
-
-[node name="Fire_Particule" type="GPUParticles3D" parent="WorldEnvironment/NodeTrayFire" unique_id=210197235]
-transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.25881925, 0, -0.25881925, 0.96592575, -0.0031397939, 0, 0)
-material_override = ExtResource("3_jl8kp")
-cast_shadow = 0
-amount = 20
-lifetime = 1.3
-process_material = SubResource("ParticleProcessMaterial_netv3")
-draw_pass_1 = SubResource("QuadMesh_24kb3")
-
 [node name="Light" type="Node3D" parent="." unique_id=86664299]
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Light" unique_id=1136377689]
@@ -229,38 +215,42 @@ shadow_enabled = true
 
 [node name="Node3D" type="Node3D" parent="." unique_id=967232400]
 
+[node name="NodeTrayFire" type="Node3D" parent="Node3D" unique_id=1441862974]
+
+[node name="TrayFire" parent="Node3D/NodeTrayFire" unique_id=226085376 instance=ExtResource("4_ytdhy")]
+
+[node name="Fire_Particule" type="GPUParticles3D" parent="Node3D/NodeTrayFire" unique_id=210197235]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.5000001, 0, -0.5000001, 0.8660253, -0.0031397939, 0, 0)
+material_override = ExtResource("3_jl8kp")
+cast_shadow = 0
+amount = 20
+lifetime = 1.3
+process_material = SubResource("ParticleProcessMaterial_netv3")
+draw_pass_1 = SubResource("QuadMesh_24kb3")
+
 [node name="ShelfRay" parent="Node3D" unique_id=313842496 instance=ExtResource("5_pjw4w")]
-visible = false
 
 [node name="TopEyes" parent="Node3D" unique_id=1341749268 instance=ExtResource("5_5vcri")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -0.011769072, 0)
-visible = false
 
 [node name="TrayGear" parent="Node3D" unique_id=1359774224 instance=ExtResource("6_qqhig")]
-visible = false
 
 [node name="TvRay" parent="Node3D" unique_id=1698058800 instance=ExtResource("8_b01de")]
-visible = false
 
 [node name="TopTentacle" parent="Node3D" unique_id=301627895 instance=ExtResource("8_te2fn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13820747, 0)
-visible = false
 
 [node name="TrayEyes" parent="Node3D" unique_id=1086136222 instance=ExtResource("10_njkou")]
-visible = false
 
 [node name="TrayTentacle" parent="Node3D" unique_id=485555270 instance=ExtResource("12_jl8kp")]
-visible = false
 
 [node name="TopGear" parent="Node3D" unique_id=1731631745 instance=ExtResource("13_uxg1x")]
-visible = false
 
 [node name="SceneRay" parent="Node3D" unique_id=510033952 instance=ExtResource("21_te2fn")]
 
 [node name="TvRayScreen" parent="Node3D" unique_id=1079208018 instance=ExtResource("16_njkou")]
 
 [node name="TraySPFabric" parent="Node3D" unique_id=287006773 instance=ExtResource("16_ytdhy")]
-visible = false
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=203367443]
 visible = false
