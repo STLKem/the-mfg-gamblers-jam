@@ -222,10 +222,10 @@ func refresh_pause_button() -> void:
 	settings_button.visible = can_play and not reopen_booklet_button.visible
 	how_to_play_button.visible = can_play
 	if reopen_booklet_button.visible:
-		how_to_play_button.offset_left = -396.0
-		how_to_play_button.offset_right = -268.0
+		how_to_play_button.offset_left = -530.0
+		how_to_play_button.offset_right = -273.0
 	else:
-		how_to_play_button.offset_left = -232.0
+		how_to_play_button.offset_left = -361.0
 		how_to_play_button.offset_right = -104.0
 	play_hud.visible = can_play
 	hover_tooltip.set_enabled(not video_player.visible and not credits_menu.visible)
