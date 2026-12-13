@@ -3,7 +3,6 @@ extends TextureButton
 @onready var starting_position: Vector2 = self.global_position
 var button_hidden: bool = false:
 	set(value):
-		print(str(starting_position))
 		if value == self.button_hidden:
 			return
 		
