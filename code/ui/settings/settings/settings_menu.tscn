@@ -7,46 +7,51 @@
 [ext_resource type="Script" uid="uid://c28itxcrakgq7" path="res://code/ui/settings/categories/graphics_category.gd" id="4_pugs3"]
 [ext_resource type="PackedScene" uid="uid://ml41eq4efucp" path="res://code/ui/settings/check_box/check_box.tscn" id="5_on0gk"]
 [ext_resource type="PackedScene" uid="uid://x5bneuxh4x13" path="res://code/ui/settings/value_box/value_box.tscn" id="6_pmdge"]
+[ext_resource type="Script" path="res://code/ui/settings/categories/gameplay_category.gd" id="7_gameplay"]
+[ext_resource type="Script" path="res://code/ui/settings/categories/accessibility_category.gd" id="8_accessibility"]
 
 [node name="SettingsMenu" type="Control" unique_id=1801627303]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_afuh6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=536980998]
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -412.0
-offset_top = -85.5
-offset_bottom = 85.5
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = -40.0
+offset_bottom = -40.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_constants/separation = 300
+theme_override_constants/separation = 56
 
 [node name="Categories" type="VBoxContainer" parent="HBoxContainer" unique_id=1269603816]
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
-theme_override_constants/separation = 50
+size_flags_vertical = 3
+theme_override_constants/separation = 24
 
 [node name="Gameplay" type="Button" parent="HBoxContainer/Categories" unique_id=762200474]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Gameplay"
 
+[node name="Accessebillity" type="Button" parent="HBoxContainer/Categories" unique_id=2058919879]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Accessibility"
+
 [node name="Sound" type="Button" parent="HBoxContainer/Categories" unique_id=1375407987]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Sound"
-script = ExtResource("1_afuh6")
 
 [node name="Graphics" type="Button" parent="HBoxContainer/Categories" unique_id=1286210857]
 layout_mode = 2
@@ -55,58 +60,91 @@ text = "Graphics"
 
 [node name="CategoriesExpand" type="Control" parent="HBoxContainer" unique_id=503662120]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("2_afuh6")
 
 [node name="GameplayCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1747949642]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_vertical = 2
+script = ExtResource("7_gameplay")
+
+[node name="MouseSensitivity" parent="HBoxContainer/CategoriesExpand/GameplayCategory" instance=ExtResource("3_rgx85")]
+layout_mode = 2
+setting_name = "Mouse sensitivity"
+setting_key = &"mouse_sensitivity"
+min_value = 50.0
+max_value = 200.0
+step = 5.0
+value = 100.0
+
+[node name="JoypadSensitivity" parent="HBoxContainer/CategoriesExpand/GameplayCategory" instance=ExtResource("3_rgx85")]
+layout_mode = 2
+setting_name = "Controller sensitivity"
+setting_key = &"joypad_sensitivity"
+min_value = 50.0
+max_value = 200.0
+step = 5.0
+value = 100.0
 
 [node name="AccessebillityCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1662242055]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -38.5
-offset_right = 318.0
-offset_bottom = 38.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_vertical = 2
+script = ExtResource("8_accessibility")
+
+[node name="InvertY" parent="HBoxContainer/CategoriesExpand/AccessebillityCategory" instance=ExtResource("5_on0gk")]
+layout_mode = 2
+setting_name = "Invert vertical look"
+setting_key = &"invert_y"
+value = false
 
 [node name="SoundCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1208182689]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_vertical = 2
 script = ExtResource("3_pugs3")
 
 [node name="Slider" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=867603506 instance=ExtResource("3_rgx85")]
 layout_mode = 2
 setting_name = "Master volume"
+setting_key = &"Master"
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
 
 [node name="Slider2" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=62129243 instance=ExtResource("3_rgx85")]
 layout_mode = 2
 setting_name = "Music volume"
-value = 60
+setting_key = &"Music"
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
 
 [node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("3_rgx85")]
 layout_mode = 2
 setting_name = "SFX volume"
+setting_key = &"SFX"
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
 
 [node name="GraphicsCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1724430107]
 visible = false
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_vertical = 2
 script = ExtResource("4_pugs3")
 
@@ -114,45 +152,65 @@ script = ExtResource("4_pugs3")
 layout_mode = 2
 mouse_default_cursor_shape = 2
 setting_name = "Fullscreen"
+setting_key = &"fullscreen"
+value = false
 
 [node name="CheckBox2" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=1538563035 instance=ExtResource("5_on0gk")]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 setting_name = "V-sync"
+setting_key = &"vsync"
 value = true
 
 [node name="ValueBox" parent="HBoxContainer/CategoriesExpand/GraphicsCategory" unique_id=492755054 instance=ExtResource("6_pmdge")]
 layout_mode = 2
 mouse_default_cursor_shape = 1
-setting_name = "Max FPS"
-min_value = 30
-max_value = 999
-step = 1
+setting_name = "Max FPS (0 = unlimited)"
+min_value = 0
+max_value = 360
+step = 30
 value = 60
+
+[node name="ResolutionLabel" type="Label" parent="HBoxContainer/CategoriesExpand/GraphicsCategory"]
+layout_mode = 2
+text = "Window resolution"
+
+[node name="ResolutionOption" type="OptionButton" parent="HBoxContainer/CategoriesExpand/GraphicsCategory"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="exitButton" type="Button" parent="." unique_id=1807502374]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 460.0
-offset_top = -284.0
-offset_right = 501.0
-offset_bottom = -253.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 24.0
+offset_right = -40.0
+offset_bottom = 64.0
+grow_horizontal = 0
 mouse_default_cursor_shape = 2
 text = "EXIT"
 
-[node name="Accessebillity" type="Button" parent="." unique_id=2058919879]
-layout_mode = 0
-offset_left = -412.0
-offset_top = -56.0
-offset_right = -305.0
-offset_bottom = -25.0
+[node name="resetButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 24.0
+offset_right = -160.0
+offset_bottom = 64.0
+grow_horizontal = 0
 mouse_default_cursor_shape = 2
-text = "Accessibillity"
+text = "Reset defaults"
 
 [connection signal="pressed" from="HBoxContainer/Categories/Gameplay" to="HBoxContainer/CategoriesExpand" method="_on_gameplay_pressed"]
+[connection signal="pressed" from="HBoxContainer/Categories/Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Sound" to="HBoxContainer/CategoriesExpand" method="_on_sound_pressed"]
 [connection signal="pressed" from="HBoxContainer/Categories/Graphics" to="HBoxContainer/CategoriesExpand" method="_on_graphics_pressed"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_value_change"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/CheckBox2" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_check_box_2_value_change"]
 [connection signal="value_change" from="HBoxContainer/CategoriesExpand/GraphicsCategory/ValueBox" to="HBoxContainer/CategoriesExpand/GraphicsCategory" method="_on_value_box_value_change"]
-[connection signal="pressed" from="Accessebillity" to="HBoxContainer/CategoriesExpand" method="_on_accessebillity_pressed"]

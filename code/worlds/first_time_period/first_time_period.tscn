@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dtihnynt3b8q3" path="res://code/entities/coffee_machine/coffee_machine.tscn" id="5_65p2y"]
 [ext_resource type="PackedScene" uid="uid://ky801xq23eay" path="res://code/entities/topping_shelf/topping_shelf.tscn" id="6_7x47x"]
 [ext_resource type="PackedScene" uid="uid://dfgettjvsdqlb" path="res://code/components/npc_manager/npc_manager.tscn" id="7_npcmgr"]
+[ext_resource type="PackedScene" uid="uid://sf3inmtcgp85" path="res://assets/models/60s/TrayCinnamon.glb" id="9_hcbc5"]
 [ext_resource type="PackedScene" uid="uid://dkc8joapq2ggq" path="res://assets/models/60s/CoffeMachine.glb" id="14_gy341"]
 [ext_resource type="PackedScene" uid="uid://xwkm4yi77vbh" path="res://assets/models/60s/Tv60.glb" id="16_sp4tp"]
 [ext_resource type="PackedScene" path="res://code/entities/topping_tray/topping_tray.tscn" id="17_tray"]
@@ -237,24 +238,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0
 transform = Transform3D(0.08276987, 0, 0, 0, 0.08276987, 0, 0, 0, 0.08276987, -1.2724636, 0.95217824, -1.7945235)
 
 [node name="ToppingTrayMarshmallows" parent="3D_Asset" unique_id=1698077053 instance=ExtResource("17_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 1.37)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6924376, 0.9775348, 1.2158687)
 topping_id = 1
 tray_scene = ExtResource("tray_marsh")
 topping_scene = ExtResource("top_marsh")
 
 [node name="ToppingTrayCinnamon" parent="3D_Asset" unique_id=68863730 instance=ExtResource("17_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 1.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6924376, 0.9775348, 0.91586876)
 topping_id = 0
-tray_scene = ExtResource("tray_marsh")
+tray_scene = ExtResource("9_hcbc5")
 topping_scene = ExtResource("top_cinn")
 
 [node name="ToppingTrayCookie" parent="3D_Asset" unique_id=1635236325 instance=ExtResource("17_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 1.67)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6924376, 0.9775348, 1.5158687)
 tray_scene = ExtResource("tray_cookie")
 topping_scene = ExtResource("top_cookie")
 
 [node name="ToppingTrayCream" parent="3D_Asset" unique_id=257568394 instance=ExtResource("17_tray")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.728, 0.97, 0.77)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6924376, 0.9775348, 0.6158687)
 topping_id = 3
 tray_scene = ExtResource("tray_cream")
 topping_scene = ExtResource("top_cream")
@@ -409,7 +410,7 @@ machine_marker = NodePath("../CameraAngles/MachineMarker")
 [node name="CoffeeMachine" parent="." unique_id=967153821 instance=ExtResource("5_65p2y")]
 
 [node name="CupPark" type="Marker3D" parent="." unique_id=1714628486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5363506, 0.95084804, 0.44968635)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5363506, 0.95084804, 0.35298234)
 gizmo_extents = 0.2
 
 [node name="ServeSpot" type="Marker3D" parent="." unique_id=1538449366]

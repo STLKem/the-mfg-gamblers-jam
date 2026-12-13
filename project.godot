@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://dxvpecpmckcb8"
 GlobalConstants="*uid://b0x5bjp0ujwsd"
 GlobalSignals="*uid://v5q5mmcd6q7i"
 AudioManager="*uid://dikkqup258oya"
+SettingsManager="*res://code/globals/settings_manager.gd"
 DialogueManager="*uid://c3rodes2l3gxb"
 OrderManager="*uid://bg7fp5n8lpr1j"
 CursorManager="*uid://dra4v1bfkiu55"
@@ -36,6 +37,8 @@ runtime/balloon_path="uid://b5uwxyv2rc5j2"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 
 [dotnet]
 

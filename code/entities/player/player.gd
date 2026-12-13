@@ -9,6 +9,16 @@ extends CharacterBody3D
 @onready var camera : Camera3D = $Head/Camera3D
 @onready var ray: RayCast3D = $Head/InteractRay
 
+var invert_y: bool = false
+
+func _ready() -> void:
+	SettingsManager.control_settings_changed.connect(_on_control_settings_changed)
+	_on_control_settings_changed(
+		SettingsManager.get_mouse_sensitivity_percent() / 100.0,
+		SettingsManager.get_joypad_sensitivity_percent() / 100.0,
+		SettingsManager.is_invert_y_enabled()
+	)
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -58,10 +68,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			var vertical_direction := 1.0 if invert_y else -1.0
 			#turns player horizontaly
 			rotate_y(-event.relative.x * mouse_sensitivity)
 			#turns head up and down
-			head.rotate_x(-event.relative.y * mouse_sensitivity)
+			head.rotate_x(event.relative.y * mouse_sensitivity * vertical_direction)
 			#clamps the head so it doesnt rotate on itself
 			head.rotation.x = clampf(head.rotation.x,deg_to_rad(-89.0),deg_to_rad(89.0))
 	
@@ -69,9 +80,19 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process_joypad_movement(delta: float) -> void:
 	var joypad_camera_input_dir_hor : float = Input.get_axis("cam_left","cam_right")
 	var joypad_camera_input_dir_ver : float = Input.get_axis("cam_up","cam_down")
+	var vertical_direction := 1.0 if invert_y else -1.0
 	#turns player horizontaly with right joystick
 	rotate_y(-joypad_camera_input_dir_hor * joypad_sensitivity * delta)
 	#turns head up and down with right joystick
-	head.rotate_x(-joypad_camera_input_dir_ver * joypad_sensitivity * delta)
+	head.rotate_x(joypad_camera_input_dir_ver * joypad_sensitivity * delta * vertical_direction)
 	#clamps the head so it doesnt rotate on itself
 	head.rotation.x = clampf(head.rotation.x,deg_to_rad(-89.0),deg_to_rad(89.0))
+
+func _on_control_settings_changed(
+	mouse_sensitivity_multiplier: float,
+	joypad_sensitivity_multiplier: float,
+	invert_y_enabled: bool
+) -> void:
+	mouse_sensitivity = 0.005 * mouse_sensitivity_multiplier
+	joypad_sensitivity = 2.0 * joypad_sensitivity_multiplier
+	invert_y = invert_y_enabled
