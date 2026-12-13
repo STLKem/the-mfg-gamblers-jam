@@ -111,15 +111,14 @@ func _process(_delta: float) -> void:
 		var camera: Camera3D = get_viewport().get_camera_3d()
 		if camera and not camera.is_position_behind(world_pos_3d):
 			var screen_pos: Vector2 = camera.unproject_position(world_pos_3d)
-			balloon.global_position = screen_pos - Vector2(-cute_panel_container.size.x / 5, cute_panel_container.size.y)
+			cute_panel_container.global_position = screen_pos - Vector2(-cute_panel_container.size.x / 5, cute_panel_container.size.y)
 
 
-func _unhandled_input(_event: InputEvent) -> void:
+func input(_event: InputEvent) -> void:
 	# Only the balloon is allowed to handle input while it's showing
 	if will_block_other_input:
 		#get_viewport().set_input_as_handled()
 		_on_balloon_gui_input(_event)
-		pass
 
 
 func _notification(what: int) -> void:
@@ -227,7 +226,8 @@ func _on_mutated(mutation: Dictionary) -> void:
 func _on_balloon_gui_input(event: InputEvent) -> void:
 	# See if we need to skip typing of the dialogue
 	if dialogue_label.is_typing:
-		var skip: bool = event.is_action_pressed("skip_dialogue")
+		var skip: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
+		
 		if skip:
 			get_viewport().set_input_as_handled()
 			dialogue_label.skip_typing()
