@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4sbo1g7pdgq7"]
 
 [ext_resource type="Script" uid="uid://b8cqed0snm8ni" path="res://code/ui/dialogue_bubble/dialogue_bubble.gd" id="1_u7rrv"]
-[ext_resource type="Resource" uid="uid://bu5cbl7qrrr2f" path="res://resources/dialogue_resources/should_i_delete?/trial_npc_order.dialogue" id="2_8ur6v"]
+[ext_resource type="Resource" uid="uid://bx5lwlkv62rxw" path="res://resources/dialogue_resources/sixty_s/georgia.dialogue" id="2_8ur6v"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_fpx38"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_8ur6v"]
 
@@ -129,7 +129,6 @@ layer = 100
 script = ExtResource("1_u7rrv")
 dialogue_resource = ExtResource("2_8ur6v")
 start_from_cue = "order_correct"
-auto_start = true
 
 [node name="Control" type="Control" parent="." unique_id=1192658772]
 layout_mode = 3
