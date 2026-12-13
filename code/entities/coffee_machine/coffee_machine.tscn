@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dtihnynt3b8q3"]
 
+[ext_resource type="Script" uid="uid://xca8ym2kjix6" path="res://code/entities/coffee_machine/coffee_machine.gd" id="1_460vi"]
 [ext_resource type="Texture2D" uid="uid://c36okpjkdoii8" path="res://assets/placeholder_assets/placeholder_screen_texture.png" id="2_6xint"]
 [ext_resource type="Script" uid="uid://df31r4tqcum1r" path="res://code/components/interactions/interactable_button_component.gd" id="2_fr07v"]
 [ext_resource type="PackedScene" uid="uid://ck268e2754lm5" path="res://assets/models/60sCoffeeMachine/CoffeButton.glb" id="2_hxqcj"]
@@ -16,7 +17,7 @@
 size = Vector3(0.6, 1.1, 0.73)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2dd1r"]
-size = Vector3(0.345, 1.1, 0.7)
+size = Vector3(0.21253906, 1.1, 0.6251953)
 
 [sub_resource type="BoxShape3D" id="BoxShapeIngredientDrop"]
 size = Vector3(0.6, 0.25, 0.73)
@@ -77,14 +78,14 @@ size = Vector3(0.04, 0.10114746, 0.10775681)
 size = Vector3(0.3483203, 0.075859375, 0.092888184)
 
 [node name="Coffee_machine" type="StaticBody3D" unique_id=967153821]
-script = ExtResource("2_lsasg")
+script = ExtResource("1_460vi")
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.7344396, 1.5146095, -0.13285296)
 shape = SubResource("BoxShape3D_body")
 
 [node name="CupCollision" type="CollisionShape3D" parent="." unique_id=73398838]
-transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.85, 1.5, -0.135)
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 1.9155855, 1.5, -0.14653668)
 shape = SubResource("BoxShape3D_2dd1r")
 
 [node name="CupSlotAnchor" type="Marker3D" parent="." unique_id=404391199]
@@ -102,21 +103,19 @@ shape = SubResource("BoxShapeIngredientDrop")
 debug_color = Color(1, 1, 1, 0.41960785)
 
 [node name="IngredientSlots" type="Node3D" parent="." unique_id=477497305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11713076, 0.26140493, -0.0063742325)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.734, 2.02, -0.135)
 
 [node name="Slot0" type="Marker3D" parent="IngredientSlots" unique_id=54200331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.16142723)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.181)
 
 [node name="Slot1" type="Marker3D" parent="IngredientSlots" unique_id=1382318954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.10142722)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.06)
 
 [node name="Slot2" type="Marker3D" parent="IngredientSlots" unique_id=1282884159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.041427217)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
 
 [node name="Slot3" type="Marker3D" parent="IngredientSlots" unique_id=876398042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.018572785)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.18)
 
 [node name="CoffeButton" parent="." unique_id=85172879 instance=ExtResource("2_hxqcj")]
 
@@ -135,12 +134,13 @@ transform = Transform3D(0.052335974, 0, -0.9986295, 0, 1, 0, 0.9986295, 0, 0.052
 script = ExtResource("3_fr07v")
 
 [node name="Gauge_needle" type="MeshInstance3D" parent="Main_body/Temperature_gauge" unique_id=1352424507]
-transform = Transform3D(0.27399215, 0, 0.002048755, 0, 0.27400002, 0, -0.002048755, 0, 0.27399215, -0.0338355, 0.00089228153, 0.0029952526)
+transform = Transform3D(0.27399212, 0, 0.002048757, 0, 0.27400002, 0, -0.002048757, 0, 0.27399212, -0.016651064, 0.00089228153, 0.0038958788)
 mesh = SubResource("ArrayMesh_ryu84")
 
 [node name="Screen" type="MeshInstance3D" parent="Main_body" unique_id=1114893611]
 transform = Transform3D(0.06538651, 0, -0.99786, 0, 1, 0, 0.99786, 0, 0.06538651, 1.478, 1.473, -0.12)
 mesh = SubResource("QuadMesh_jo76h")
+script = ExtResource("2_lsasg")
 
 [node name="ClickLeft" type="Area3D" parent="." unique_id=205940478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.474, 1.474, -0.2)
