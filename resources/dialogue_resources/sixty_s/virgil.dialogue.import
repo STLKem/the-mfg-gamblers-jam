@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d0tl4d1p6rb4m"
+path="res://.godot/imported/virgil.dialogue-99c99b237efc84868e28aca241d77678.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/sixty_s/virgil.dialogue"
+dest_files=["res://.godot/imported/virgil.dialogue-99c99b237efc84868e28aca241d77678.tres"]
+
+[params]
+
+defaults=true

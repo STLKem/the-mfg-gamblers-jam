@@ -36,7 +36,7 @@ signal timeloop_initiated
 
 ## updates markdown book with names and options
 @warning_ignore("unused_signal")
-signal update_markdown_book
+signal update_markdown_book(time_period: GlobalConstants.TimePeriod)
 
 ## called when all the npcs are served in the current world
 @warning_ignore("unused_signal")

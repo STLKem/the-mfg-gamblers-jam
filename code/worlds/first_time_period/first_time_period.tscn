@@ -26,7 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://bl84llbca7l0g" path="res://assets/models/ingredients/IngrConcrete.glb" id="ingredient_concrete"]
 [ext_resource type="PackedScene" uid="uid://cv5kx1x7whxu3" path="res://assets/models/ingredients/IngrDiesel.glb" id="ingredient_diesel"]
 [ext_resource type="PackedScene" uid="uid://cgdw3gtm2nlo4" path="res://assets/models/ingredients/IngrGunpowder.glb" id="ingredient_gunpowder"]
-[ext_resource type="PackedScene" path="res://code/entities/items/pickable_items/ingredient_item.tscn" id="ingredient_item"]
+[ext_resource type="PackedScene" uid="uid://cohh581egpau0" path="res://code/entities/items/pickable_items/ingredient_item.tscn" id="ingredient_item"]
 [ext_resource type="PackedScene" uid="uid://bg1thc20u8hti" path="res://assets/models/ingredients/IngrMatcha.glb" id="ingredient_matcha"]
 [ext_resource type="PackedScene" uid="uid://chuwc2kystci7" path="res://assets/models/ingredients/IngrMilk.glb" id="ingredient_milk"]
 [ext_resource type="PackedScene" uid="uid://dgvmhifp4j1gs" path="res://assets/models/ingredients/IngrMotorOil.glb" id="ingredient_motor_oil"]
@@ -232,10 +232,10 @@ environment = SubResource("Environment_7x47x")
 [node name="Scene60" parent="3D_Asset" unique_id=728084890 instance=ExtResource("2_tnxuk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016179085, 0.008180857, 0.0037128925)
 
-[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=814158176]
+[node name="3D_Jar60" parent="3D_Asset/Scene60" index="15" unique_id=1416562782]
 transform = Transform3D(0.08276987, 0, 0, 0, 0.08276987, 0, 0, 0, 0.08276987, -1.2724636, 0.95217824, -1.7945235)
 
-[node name="3D_Ceiling60" parent="3D_Asset/Scene60" index="17" unique_id=2003353211]
+[node name="3D_Ceiling60" parent="3D_Asset/Scene60" index="17" unique_id=2033080432]
 transform = Transform3D(10.056044, 0, 0, 0, 9.129837, 0, 0, 0, 10.056044, -3.5480404, 3.011276, -2.559236)
 
 [node name="ToppingTrayMarshmallows" parent="3D_Asset" unique_id=1698077053 instance=ExtResource("17_tray")]
@@ -413,8 +413,6 @@ machine_marker = NodePath("../CameraAngles/MachineMarker")
 [node name="CoffeeMachine" parent="." unique_id=967153821 instance=ExtResource("5_65p2y")]
 layer_radius = null
 layer_height = null
-glass_radius = null
-pour_time = null
 
 [node name="CupPark" type="Marker3D" parent="." unique_id=1714628486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5363506, 0.95084804, 0.35298234)
