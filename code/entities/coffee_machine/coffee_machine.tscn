@@ -80,8 +80,6 @@ size = Vector3(0.3483203, 0.075859375, 0.092888184)
 
 [node name="Coffee_machine" type="StaticBody3D" unique_id=967153821]
 script = ExtResource("1_460vi")
-glass_radius = null
-pour_time = null
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=723054979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7344396, 1.2683082, -0.13285296)

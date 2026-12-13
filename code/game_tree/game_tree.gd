@@ -246,6 +246,7 @@ func _start_next_scene() -> void:
 	if current_scene:
 		current_scene.queue_free()
 	
+	
 	var instance: Node
 	instance = _scenes.get(_current_scene_index).instantiate()
 	
