@@ -19,6 +19,7 @@ var _park_pose_valid: bool = false
 
 
 func _ready() -> void:
+	AudioManager.play(AudioManager.Sounds.background)
 	GlobalSignals.update_markdown_book.emit(GlobalConstants.TimePeriod.SIXTY_S)
 	_camera_movement.front_marker = _front_marker
 	_camera_movement.machine_marker = _machine_marker

@@ -1,4 +1,5 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.virgil)
 Virgil: Greetings.
 do place_order()
 Virgil: {{get_ordered_drink()}}.

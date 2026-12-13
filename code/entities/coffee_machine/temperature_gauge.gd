@@ -5,7 +5,7 @@ var temp: int = 0
 
 ## 0..max_temp inclusive → cold/room/hot when max_temp=2
 @export var max_temp: int = 2
-@export var needle_step: float = 120.0
+@export var needle_step: float = 95
 @export var tween_time: float = 0.5
 
 

@@ -85,6 +85,9 @@ func get_ordered_drink() -> String:
 
 
 func on_leave() -> void:
+	
+	AudioManager.play(AudioManager.Sounds.background)
+	
 	_patience_running = false
 	_is_resolving = true
 	OrderManager.clear_order()

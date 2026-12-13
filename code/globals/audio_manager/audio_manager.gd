@@ -11,12 +11,12 @@ extends Node
 
 @onready var gpt: AudioStreamPlayer = $"60sGpt"
 @onready var virgil: AudioStreamPlayer = $"60sVirgil"
-#@onready var gpt: AudioStreamPlayer = $"60sGpt"
+@onready var lisa: AudioStreamPlayer = $"60sLisa"
 @onready var vivi: AudioStreamPlayer = $"60sVivi"
 @onready var leonard: AudioStreamPlayer = $"RaypunkLeonard"
 @onready var gromuthar: AudioStreamPlayer = $"RaypunkGromuthar"
 @onready var katrina: AudioStreamPlayer = $"RaypunkKatrina"
-#@onready var gpt: AudioStreamPlayer = $"60sGpt"
+@onready var gemma_nile: AudioStreamPlayer = $RaypunkGemmaNile
 
 
 
@@ -52,14 +52,16 @@ enum Sounds {pencil_writing,
 		 footsteps,
 		gpt,
 		virgil,
+		lisa,
 		vivi,
 		leonard,
 		gromuthar,
 		katrina,
+		gemma_nile,
 		main_menu,
 		virgil_voice,
 		vivi_voice,
-		background
+		background,
 		}
 
 
@@ -79,10 +81,12 @@ func _ready() -> void:
 		"footsteps": footsteps,
 		"gpt": gpt,
 		"virgil": virgil,
+		"gemma_nile": gemma_nile,
 		"vivi": vivi,
 		"leonard": leonard,
 		"gromuthar": gromuthar,
 		"katrina": katrina,
+		"lisa": lisa,
 		"main_menu": main_menu,
 		"vivi_voice": vivi_voice,
 		"virgil_voice": virgil_voice,
@@ -129,12 +133,22 @@ func change(music_name_enum: Sounds) -> void:
 		create_tween().tween_property(_current_music,"volume_linear",0,fade_time)
 		await get_tree().create_timer(fade_time).timeout
 		
-		_current_music.stop()
+		if _current_music == background:
+			background.stream_paused = true
+		else:
+			_current_music.stop()
 		
 
 	next_music.volume_linear = 1.0
-	
-	next_music.play()
+	if next_music == background:
+		if background.get_playback_position() == 0:
+			print("play")
+			background.play()
+		else:
+			print("resume")
+			background.stream_paused = false
+	else:
+		next_music.play()
 	
 	_current_music = next_music
 
@@ -154,10 +168,3 @@ func stop(player: AudioStreamPlayer) -> void:
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	assert(_players.has(sound_name), "Unknown sound: %s" % sound_name)
 	return _players[sound_name]
-
-
-func pause(music_name_enum: Sounds):
-		var music_name = Sounds.find_key(music_name_enum)
-		time = music_name.get_playback_position()
-		music_name.stop()
-		
