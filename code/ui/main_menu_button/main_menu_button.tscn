@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://bf34byt2ael71"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yd1l"]
-bg_color = Color(1, 0.6141779, 0.48671353, 1)
-
 [node name="Button" type="Button" unique_id=898491294]
+z_index = 4096
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -15,7 +13,5 @@ offset_right = 99.5
 offset_bottom = 31.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.47171742, 0, 0.07748165, 1)
 theme_override_font_sizes/font_size = 34
-theme_override_styles/normal = SubResource("StyleBoxFlat_0yd1l")
 text = "Start"
