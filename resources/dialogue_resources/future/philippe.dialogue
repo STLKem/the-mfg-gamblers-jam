@@ -1,4 +1,5 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.leonard)
 Phillipe: Greetings, fellow living being. I suppose it is a day to be alive.
 do place_order()
 Phillipe: I would most desire {{get_ordered_drink()}}. My utmost gratitude will be bestowed upon you.

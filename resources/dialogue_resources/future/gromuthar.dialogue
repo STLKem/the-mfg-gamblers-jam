@@ -1,4 +1,5 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.gromuthar)
 Gromuthar: Hmph... What are YOU STARING AT?!
 do place_order()
 Gromuthar: {{get_ordered_drink()}}. Make it good. Or else.

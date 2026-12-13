@@ -1,4 +1,6 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.lisa)
+
 Liza: Hi, um, may I have a please, coffee?
 Liza: No, wait, sorry, I mean, may I have a coffee, please?
 do place_order()
