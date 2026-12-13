@@ -348,8 +348,9 @@ func _build_liquid() -> void:
 
 
 func discard_coffee() -> void:
-	if has_cup() == false: return;
-	_slotted_cup.empty();
+	# in case we somehow accidentally get more than one cup
+	for cup: CoffeeCup in get_tree().get_nodes_in_group("pickable_cups"):
+		cup.empty()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset_cup"):
