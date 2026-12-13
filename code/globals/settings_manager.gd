@@ -26,7 +26,10 @@ func _ready() -> void:
 
 
 func get_audio_volume_percent(bus_name: StringName) -> float:
-	return clampf(float(_config.get_value("audio", str(bus_name), 100.0)), 0.0, 100.0)
+	var default_percent := 100.0
+	if bus_name == &"Music" or bus_name == &"SFX":
+		default_percent = 40.0
+	return clampf(float(_config.get_value("audio", str(bus_name), default_percent)), 0.0, 100.0)
 
 
 func set_audio_volume_percent(bus_name: StringName, percent: float) -> void:

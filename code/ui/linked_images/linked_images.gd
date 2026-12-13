@@ -29,6 +29,13 @@ func _on_button_pressed() -> void:
 	print("button pressed")
 	_show_next_texture()
 
+
+func reset() -> void:
+	_current_image_index = 0
+	center_container.hide()
+	_show_next_texture()
+
+
 func _show_next_texture() -> void:
 	if _current_image_index >= image_textures.size():
 		all_images_shown.emit()

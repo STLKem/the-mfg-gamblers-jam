@@ -19,11 +19,11 @@ script = ExtResource("1_r18w7")
 
 [node name="Menus" type="CanvasLayer" parent="." unique_id=1955085313]
 
-[node name="Credits" parent="Menus" unique_id=2078776408 instance=ExtResource("2_g2djj")]
-visible = false
+[node name="mainMenu" parent="Menus" unique_id=573270619 instance=ExtResource("2_oyjd2")]
 mouse_filter = 2
 
-[node name="mainMenu" parent="Menus" unique_id=573270619 instance=ExtResource("2_oyjd2")]
+[node name="Credits" parent="Menus" unique_id=2078776408 instance=ExtResource("2_g2djj")]
+visible = false
 mouse_filter = 2
 
 [node name="screen fade" parent="Menus" unique_id=1715242778 instance=ExtResource("2_0jrtf")]
@@ -87,3 +87,4 @@ texture_hover = ExtResource("12_settings_gear")
 
 [node name="VideoPlayer" parent="Videos" unique_id=1844694742 instance=ExtResource("2_mn62a")]
 visible = false
+bus = &"SFX"

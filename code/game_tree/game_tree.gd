@@ -41,7 +41,7 @@ var dialogue_player_wrong_raypunk: VideoStream = preload("res://assets/videos/Di
 
 ############# VIDEO PLAYERS ############
 
-@onready var video_player: VideoStreamPlayer = $Videos/VideoPlayer
+@onready var video_player: HoldToSkipVideoPlayer = $Videos/VideoPlayer
 
 #TODO good for debugging/testing, but should likely be removed eventually
 @export var starting_day: int = 1
@@ -89,6 +89,8 @@ func _ready() -> void:
 	main_menu.settings_button_pressed.connect(_on_main_menu_settings_button_pressed)
 	main_menu.credits_button_pressed.connect(_on_main_menu_credits_button_pressed)
 	credits_menu.exit_pressed.connect(_on_menu_exit_pressed)
+	credits_menu.video_finished.connect(_on_credits_video_finished)
+	credits_menu.skip_pressed.connect(_on_credits_skip_pressed)
 	settings_menu.exit_pressed.connect(_on_menu_exit_pressed)
 	pause_menu.resume_button_pressed.connect(_resume_game)
 	pause_menu.open_settings_button_pressed.connect(_on_pause_settings_button_pressed)
@@ -103,6 +105,7 @@ func _ready() -> void:
 	###### OTHER UI SIGNALS ######
 	markdown_book.selction_confirmed.connect(_on_markdown_book_selction_confirmed)
 	reopen_booklet_button.pressed.connect(_on_reopen_booklet_button_pressed)
+	reopen_booklet_button.visibility_changed.connect(refresh_pause_button)
 
 	##### OTHER SIGNALS #####
 	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
@@ -229,6 +232,7 @@ func _on_menu_exit_pressed() -> void:
 	await screen_fade.fade_out_finished
 	_hide_uis()
 	main_menu.show()
+	AudioManager.play(AudioManager.Sounds.main_menu)
 	refresh_pause_button()
 	screen_fade.fade_in(.2)
 	await screen_fade.fade_in_finished
@@ -236,13 +240,15 @@ func _on_menu_exit_pressed() -> void:
 func _on_main_menu_start_button_pressed() -> void:
 	if _is_starting_game:
 		return
+
+	_reset_run_state()
 	_is_starting_game = true
 
 	screen_fade.fade_out(0.3)
 	await screen_fade.fade_out_finished
 
 	main_menu.hide()
-	AudioManager.stop(AudioManager.main_menu)
+	await AudioManager.stop(AudioManager.main_menu)
 
 	var intro_started: bool = await _play_video(cinematic1)
 	if intro_started:
@@ -250,6 +256,7 @@ func _on_main_menu_start_button_pressed() -> void:
 	if not intro_started:
 		_is_starting_game = false
 		main_menu.show()
+		AudioManager.play(AudioManager.Sounds.main_menu)
 		screen_fade.fade_in(0.2)
 		await screen_fade.fade_in_finished
 		return
@@ -257,8 +264,10 @@ func _on_main_menu_start_button_pressed() -> void:
 	_hide_uis()
 
 	_reload_current_scene()
+	await _warmup_scene_views()
 	screen_fade.fade_in(0.2)
 	await screen_fade.fade_in_finished
+	_is_starting_game = false
 
 
 func _on_main_menu_settings_button_pressed() -> void:
@@ -274,7 +283,11 @@ func _on_main_menu_credits_button_pressed() -> void:
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
 	_hide_uis()
+	main_menu.hide()
 	credits_menu.show()
+	await AudioManager.stop_current_music()
+	if not await credits_menu.play_video():
+		_on_credits_skip_pressed()
 	refresh_pause_button()
 	screen_fade.fade_in(.2)
 	await screen_fade.fade_in_finished
@@ -332,6 +345,7 @@ func _restart_loop() -> void:
 
 	await screen_fade.fade_out()
 	_reload_current_scene()
+	await _warmup_scene_views()
 	await screen_fade.fade_in()
 
 func _play_restart_loop_videos_future() -> bool:
@@ -358,9 +372,12 @@ func _handle_scene_solved() -> void:
 		0:
 			if not await _play_video(dialogue_player_right_60s):
 				return
-			if not await _play_video(dialogue_after_time_travel_60s):
-				return
 			await _advance_to_next_scene()
+			var transition_dialogue_started: bool = await _play_video(dialogue_after_time_travel_60s)
+			screen_fade.fade_in(0.2)
+			await screen_fade.fade_in_finished
+			if not transition_dialogue_started:
+				return
 		1:
 			if await _play_video(cinematic2):
 				await _finish_game()
@@ -372,15 +389,64 @@ func _advance_to_next_scene() -> void:
 	markdown_book.reset_states()
 	await screen_fade.fade_out()
 	_start_next_scene()
-	await screen_fade.fade_in()
+	await _warmup_scene_views()
 
 
 func _finish_game() -> void:
+	_reset_run_state()
 	_game_finished = true
 	_hide_uis()
+	main_menu.hide()
 	credits_menu.show()
+	await AudioManager.stop_current_music()
+	AudioManager.restore_default_world_audio()
+	if not await credits_menu.play_video():
+		_on_credits_skip_pressed()
 	screen_fade.fade_in(0.2)
 	await screen_fade.fade_in_finished
+
+
+func _on_credits_video_finished() -> void:
+	if credits_menu.visible:
+		AudioManager.play(AudioManager.Sounds.main_menu)
+
+
+func _on_credits_skip_pressed() -> void:
+	credits_menu.hide()
+	main_menu.show()
+	AudioManager.play(AudioManager.Sounds.main_menu)
+	refresh_pause_button()
+
+
+func _reset_run_state() -> void:
+	if is_instance_valid(current_scene):
+		if current_scene.get_parent() == worlds_container:
+			worlds_container.remove_child(current_scene)
+		current_scene.queue_free()
+	current_scene = null
+
+	_served_all_npcs = false
+	_game_finished = false
+	_is_paused = false
+	_is_starting_game = false
+	_is_handling_timeloop = false
+	_tutorial_showed = false
+	_completed_loops = 0
+	_current_linked_images_ui_index = 0
+	_current_scene_index = 0
+	current_day = starting_day
+
+	get_tree().paused = false
+	pause_menu.hide()
+	settings_menu.hide()
+	markdown_book.reset_states()
+	markdown_book.hide()
+	OrderManager.clear_order()
+	reopen_booklet_button.hide_button()
+	monologue_ui.hide()
+	for linked_images: LinkedImages in _linked_images:
+		linked_images.reset()
+		linked_images.hide()
 
 
 # what is this for?
@@ -447,6 +513,27 @@ func _load_scene(scene_index: int) -> void:
 	else:
 		printerr("great, you did something wrong, the scene instance must be Node3D")
 
+func _warmup_scene_views() -> void:
+	if current_scene == null:
+		return
+
+	var camera_movement := current_scene.get_node_or_null("CameraMovement") as CameraMovement
+	if camera_movement == null or camera_movement.machine_marker == null:
+		return
+
+	var original_transform: Transform3D = camera_movement.global_transform
+	var was_processing_input: bool = camera_movement.is_processing_unhandled_input()
+	camera_movement.set_process_unhandled_input(false)
+
+	# Render both views under the existing fade to warm up shaders and GPU resources.
+	await RenderingServer.frame_post_draw
+	camera_movement.global_transform = camera_movement.machine_marker.global_transform
+	await RenderingServer.frame_post_draw
+	camera_movement.global_transform = original_transform
+	await RenderingServer.frame_post_draw
+
+	camera_movement.set_process_unhandled_input(was_processing_input)
+
 func _play_video(video: VideoStream) -> bool:
 	if video == null:
 		push_error("Cannot play a missing video stream.")
@@ -471,7 +558,7 @@ func _play_video(video: VideoStream) -> bool:
 	await screen_fade.fade_in_finished
 
 	video_player.paused = false
-	await video_player.finished
+	await video_player.playback_ended
 
 	screen_fade.fade_out(0.2)
 	await screen_fade.fade_out_finished

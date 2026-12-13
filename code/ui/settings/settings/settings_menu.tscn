@@ -136,7 +136,7 @@ setting_key = &"Music"
 min_value = 0.0
 max_value = 100.0
 step = 1.0
-value = 100.0
+value = 40.0
 
 [node name="Slider3" parent="HBoxContainer/CategoriesExpand/SoundCategory" unique_id=858189699 instance=ExtResource("3_rgx85")]
 layout_mode = 2
@@ -145,7 +145,7 @@ setting_key = &"SFX"
 min_value = 0.0
 max_value = 100.0
 step = 1.0
-value = 100.0
+value = 40.0
 
 [node name="GraphicsCategory" type="VBoxContainer" parent="HBoxContainer/CategoriesExpand" unique_id=1724430107]
 visible = false

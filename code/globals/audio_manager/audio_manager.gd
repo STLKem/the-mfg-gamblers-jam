@@ -40,6 +40,8 @@ var playing_sounds:Array
 var time: float = 0.0
 var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
+var _default_background_stream: AudioStream
+var _default_coffee_machine_stream: AudioStream
 @export var fade_time: float = .5
 
 
@@ -68,6 +70,8 @@ enum Sounds {pencil_writing,
 
 
 func _ready() -> void:
+	_default_background_stream = background.stream
+	_default_coffee_machine_stream = coffee_machine.stream
 	_players = {
 		"hit": hit,
 		"spider_song": spider_song,
@@ -94,6 +98,17 @@ func _ready() -> void:
 	}
 	
 
+func restore_default_world_audio() -> void:
+	background.stream = _default_background_stream
+	coffee_machine.stream = _default_coffee_machine_stream
+	coffee_machine.pitch_scale = 1.0
+
+
+func stop_current_music() -> void:
+	if is_instance_valid(_current_music):
+		await stop(_current_music)
+
+
 ## Plays a sound/music player by its @onready name, e.g. AudioManager.play("hit").
 ## Music names reuse `change()` so only one music track plays at a time.
 func play(sound_name_enum: Sounds) -> void:
@@ -104,7 +119,7 @@ func play(sound_name_enum: Sounds) -> void:
 		change(Sounds.background)
 		return
 	elif sound_name_enum == Sounds.coffee_bag:
-		sound_name = tableware.select_random_var()
+		sound_name = coffee_bag.select_random_var()
 		player = sound_name
 	else:
 		sound_name= Sounds.find_key(sound_name_enum)
@@ -126,6 +141,9 @@ func play_in_pos(sound_name_enum:Sounds,sound_marker:Marker3D):
 	var player : AudioStreamPlayer
 	if sound_name_enum == Sounds.tableware:
 		sound_name = tableware.select_random_var()
+		player = sound_name
+	elif sound_name_enum == Sounds.coffee_bag:
+		sound_name = coffee_bag.select_random_var()
 		player = sound_name
 	else:
 		sound_name= Sounds.find_key(sound_name_enum)
@@ -178,12 +196,16 @@ func change(music_name_enum: Sounds) -> void:
 
 ## Stops a player by its @onready name.
 func stop(player: AudioStreamPlayer) -> void:
-	if player == null:
+	if not is_instance_valid(player):
 		return
-	create_tween().tween_property(player, "volume_db", -50, fade_time)
-	await get_tree().create_timer(fade_time).timeout
+	var original_volume_db := player.volume_db
+	if player.playing:
+		var tween := create_tween()
+		tween.tween_property(player, "volume_db", -50.0, fade_time)
+		await tween.finished
 	if is_instance_valid(player):
 		player.stop()
+		player.volume_db = original_volume_db
 	if player == _current_music:
 		_current_music = null
 

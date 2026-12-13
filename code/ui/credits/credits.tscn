@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3m5x6vt4ama1"]
 
 [ext_resource type="Script" uid="uid://cexectj5ixj0p" path="res://code/ui/credits/credits.gd" id="1_38iup"]
+[ext_resource type="PackedScene" uid="uid://d0xyxilff7r5m" path="res://code/ui/video_player/video_player.tscn" id="2_video"]
 
 [node name="Credits" type="Control" unique_id=2078776408]
 layout_mode = 3
@@ -11,15 +12,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_38iup")
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1970858898]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VideoPlayer" parent="." instance=ExtResource("2_video")]
+bus = &"Music"
 
 [node name="exitButton" type="Button" parent="." unique_id=187576427]
+visible = false
 layout_mode = 0
 offset_left = 1021.0
 offset_top = 60.0

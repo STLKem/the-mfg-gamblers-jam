@@ -34,6 +34,8 @@
 [ext_resource type="AudioStream" uid="uid://qvhf7phywmv6" path="res://assets/audio/sfx/character_sfx/sfx_Virgil.wav" id="30_hv4lk"]
 [ext_resource type="AudioStream" uid="uid://daht1txkxoo7" path="res://assets/audio/sfx/character_sfx/sfx_Vivi.wav" id="31_7d2hb"]
 [ext_resource type="AudioStream" uid="uid://cakomve2sp1qb" path="res://assets/audio/music/mus_60s_MainTheme_MAIN-FULLTRACK.wav" id="32_7d2hb"]
+[ext_resource type="AudioStream" uid="uid://ctawstpuhei2m" path="res://assets/audio/music/Character 02 - Virgil/mus_60s_character2_virgil_MAIN-FULLTRACK.wav" id="33_virgil"]
+[ext_resource type="AudioStream" uid="uid://ccy0o21rl7mb5" path="res://assets/audio/music/Character 06 - Gromuthar/mus_raypunk_character6_gromuthar_MAIN-FULLTRACK.wav" id="34_gromuthar"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yu0yo"]
 random_pitch = 1.0594631
@@ -149,7 +151,7 @@ stream = ExtResource("25_s6ety")
 bus = &"Music"
 
 [node name="60sVirgil" type="AudioStreamPlayer" parent="." unique_id=1366699101]
-stream = ExtResource("26_rxp8w")
+stream = ExtResource("33_virgil")
 bus = &"Music"
 
 [node name="60sLisa" type="AudioStreamPlayer" parent="." unique_id=950381605]
@@ -165,7 +167,7 @@ stream = ExtResource("27_0iyr3")
 bus = &"Music"
 
 [node name="RaypunkGromuthar" type="AudioStreamPlayer" parent="." unique_id=1493148006]
-stream = ExtResource("28_hv4lk")
+stream = ExtResource("34_gromuthar")
 bus = &"Music"
 
 [node name="RaypunkKatrina" type="AudioStreamPlayer" parent="." unique_id=2113093451]
