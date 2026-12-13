@@ -27,12 +27,13 @@ func set_day(value: int) -> void:
 
 ## sets given array of size 4 as labels for each panel.
 ## index 0 is the top panel
-func set_labels(values: Array[String]) -> void:
+func set_labels(values: Array[String], time_period: GlobalConstants.TimePeriod) -> void:
 	if len(values) != len(self.panel_array):
 		return
 	
 	for i in range(len(self.panel_array)):
 		self.panel_array.get(i).set_label(values.get(i))
+		self.panel_array.get(i).upd_clue(time_period, i)
 
 ## sets given array of size 4 as labels for every panel's button rows
 func set_button_labels(values: Array[String]) -> void:
@@ -62,7 +63,7 @@ func compare_to_key(key: Array[Array]) -> bool:
 func update_markdown_book(time_period: GlobalConstants.TimePeriod) -> void:
 	var names: Array[String] = GlobalConstants.NPC_NAMES_SIXTY_S if time_period == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_NAMES_FUTURE
 	var lables: Array[String] = GlobalConstants.NPC_FEATURES_SIXTY_S if time_period == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_FEATURES_FUTURE 
-	set_labels(names)
+	set_labels(names, time_period)
 	set_button_labels(lables)
 
 func _on_confirm_button_pressed() -> void:

@@ -24,12 +24,33 @@ var button_array: Array[Button] = []
 		current_day = value
 @export var text: String = 'Person'
 
-@onready var name_label: Label = $NameLabel
+@onready var name_texture: TextureRect = $NameTexture
 @onready var button_container: GridContainer = $ButtonContainer
 
+var image_names = {
+	"Georgia": load("res://assets/2D/UI/markdownbook/nameDrawingGPT.png"),
+	"Virgil": load("res://assets/2D/UI/markdownbook/nameDrawingVirgil.png"),
+	"Liza": load("res://assets/2D/UI/markdownbook/nameDrawingLiza.png"),
+	"Vivienne": load("res://assets/2D/UI/markdownbook/nameDrawingVivienne.png"),
+	"Gemma & Nile": load("res://assets/2D/UI/markdownbook/nameDrawingGemmaNale.png"),
+	"Lady Diva Sabrina": load("res://assets/2D/UI/markdownbook/nameDrawingDivaSabrina.png"),
+	"Gromuthar": load("res://assets/2D/UI/markdownbook/nameDrawingGromuthar.png"),
+	"Philippe": load("res://assets/2D/UI/markdownbook/nameDrawingPhilippe.png")
+}
+
+
+func upd_clue(time_period: GlobalConstants.TimePeriod, oknumberrr):
+	var cleunnmumber =0
+	if time_period == GlobalConstants.TimePeriod.FUTURE:
+		cleunnmumber = 4
+	
+	var taipenchat = 0
+	for i in self.button_container.get_children():
+		taipenchat += 1
+		i.get_node("ClueTexture").texture = load("res://assets/2D/UI/markdownbook/clue" + str(cleunnmumber + taipenchat) + ".png")
 
 func _ready() -> void:
-	self.name_label.text = self.text
+	# self.name_label.text = self.text
 	
 	for row in self.button_container.get_children():
 		for child in row.get_children():
@@ -39,8 +60,9 @@ func _ready() -> void:
 
 ## sets the text on given label
 func set_label(value: String):
-	self.name_label.text = value
-	self.text = value
+	self.name_texture.texture = image_names[value]
+	# self.text = value
+	pass
 
 ## sets the current day to value > 0
 func set_day(value: int) -> void:
@@ -54,8 +76,9 @@ func set_button_labels(values: Array[String]) -> void:
 		return
 	
 	for i in range(len(rows)):
-		var row_label: Label = rows[i].get_node("Label")
-		row_label.text = values[i]
+		# var row_label: Label = rows[i].get_node("Label")
+		# row_label.text = values[i]
+		pass
 
 func _on_state_changed() -> void:
 	var have_state = 0
