@@ -15,6 +15,7 @@ var current_scene: Node3D
 @onready var settings_menu: SettingsMenu = $Menus/SettingsMenu
 @onready var main_menu: MainMenu = $Menus/mainMenu
 @onready var credits_menu: CreditsMenu = $Menus/Credits
+@onready var pause_menu: PauseMenu = $Menus/PauseMenu
 
 ############## UI #############
 
@@ -37,6 +38,7 @@ const MARKDOWN_KEY: Array[Array] = [[1, -1, -1, -1],[-1, -1, -1, -1],[-1, -1, -1
 ############# LOCAL VARIABLES #############
 
 var _served_all_npcs: bool = false
+var _is_paused: bool = false
 
 var _current_linked_images_ui_index: int = 0
 var _linked_images: Array[LinkedImages]
@@ -50,12 +52,19 @@ var _scenes: Array[PackedScene] = [
 ############# FUNCTIONS #############
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	worlds_container.process_mode = Node.PROCESS_MODE_PAUSABLE
+	pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+
 	###### MENUS SIGNALS ######
 	main_menu.start_button_pressed.connect(_on_main_menu_start_button_pressed)
 	main_menu.settings_button_pressed.connect(_on_main_menu_settings_button_pressed)
 	main_menu.credits_button_pressed.connect(_on_main_menu_credits_button_pressed)
 	credits_menu.exit_pressed.connect(_on_menu_exit_pressed)
 	settings_menu.exit_pressed.connect(_on_menu_exit_pressed)
+	pause_menu.resume_button_pressed.connect(_resume_game)
+	pause_menu.open_settings_button_pressed.connect(_on_pause_settings_button_pressed)
+	pause_menu.quit_game_button_pressed.connect(_on_pause_quit_button_pressed)
 	
 	###### UI SIGNALS ######
 	
@@ -76,6 +85,60 @@ func _ready() -> void:
 	_linked_images = [monologue_ui, tutorial_ui]
 	self.current_day = self.starting_day
 
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+
+	if _is_paused:
+		if settings_menu.visible:
+			settings_menu.hide()
+			pause_menu.show()
+		else:
+			_resume_game()
+	elif _can_pause_game():
+		_pause_game()
+	else:
+		return
+
+	get_viewport().set_input_as_handled()
+
+
+func _can_pause_game() -> bool:
+	return (
+		current_scene != null
+		and is_instance_valid(current_scene)
+		and not main_menu.visible
+		and not settings_menu.visible
+		and not credits_menu.visible
+		and not markdown_book.visible
+		and not monologue_ui.visible
+		and not tutorial_ui.visible
+	)
+
+
+func _pause_game() -> void:
+	_is_paused = true
+	pause_menu.show()
+	get_tree().paused = true
+
+
+func _resume_game() -> void:
+	pause_menu.hide()
+	settings_menu.hide()
+	_is_paused = false
+	get_tree().paused = false
+
+
+func _on_pause_settings_button_pressed() -> void:
+	pause_menu.hide()
+	settings_menu.show()
+
+
+func _on_pause_quit_button_pressed() -> void:
+	get_tree().quit()
+
+
 ########################################
 ## SIGNALS HANDLERS
 ########################################
@@ -91,6 +154,11 @@ func _on_all_images_shown() -> void:
 # use this function for every menu except the main_menu
 # because when the main_menu exit pressed, the game must be closed
 func _on_menu_exit_pressed() -> void:
+	if _is_paused:
+		settings_menu.hide()
+		pause_menu.show()
+		return
+
 	screen_fade.fade_out(.2)
 	await screen_fade.fade_out_finished
 	_hide_uis()
@@ -165,6 +233,7 @@ func _hide_uis() -> void:
 	main_menu.hide()
 	credits_menu.hide()
 	settings_menu.hide()
+	pause_menu.hide()
 	markdown_book.hide()
 	reopen_booklet_button.hide_button()
 
