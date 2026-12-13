@@ -96,7 +96,7 @@ func clear_npcs() -> void:
 			npc.queue_free()
 	_queue.clear()
 	OrderManager.clear_order()
-	GlobalSignals.patience_updated.emit(0.0)
+	GlobalSignals.patience_updated.emit(0.0, 0, 0)
 
 
 func _on_npc_left(npc: CustomerNPC) -> void:
@@ -247,5 +247,5 @@ func _place_at_marker(npc: CustomerNPC, marker_index: int) -> void:
 	npc.global_transform = marker.global_transform
 
 
-func _on_cup_serve_zone_area_entered(area: Area3D) -> void:
+func _on_cup_serve_zone_area_entered(_area: Area3D) -> void:
 	pass # Replace with function body.

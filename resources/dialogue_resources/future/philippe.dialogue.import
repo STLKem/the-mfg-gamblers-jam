@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cphilippe0001"
+path="res://.godot/imported/philippe.dialogue-3c25d0acbf9086b981123724b3f7ffa1.tres"
+
+[deps]
+
+source_file="res://resources/dialogue_resources/future/philippe.dialogue"
+dest_files=["res://.godot/imported/philippe.dialogue-3c25d0acbf9086b981123724b3f7ffa1.tres"]
+
+[params]
+
+defaults=true
