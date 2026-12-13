@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cu2pvpuo3ivpu"
-path="res://.godot/imported/TopCinnamon.glb-269e42f5d3f5dbcd2d3873b4247ab3ba.scn"
+uid="uid://dkl75gdpfpsxs"
+path="res://.godot/imported/TrayCookie.glb-9566d03ed9b15ef5182908efabb58fda.scn"
 
 [deps]
 
-source_file="res://assets/models/TopCinnamon.glb"
-dest_files=["res://.godot/imported/TopCinnamon.glb-269e42f5d3f5dbcd2d3873b4247ab3ba.scn"]
+source_file="res://assets/models/60s/TrayCookie.glb"
+dest_files=["res://.godot/imported/TrayCookie.glb-9566d03ed9b15ef5182908efabb58fda.scn"]
 
 [params]
 
@@ -42,10 +42,10 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Cinnamon": {
+"MaterialFood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/Material/MatCinamon.tres",
-"use_external/path": "uid://q8m7415tn6e4"
+"use_external/fallback_path": "res://assets/Material/MatFood.tres",
+"use_external/path": "uid://c3xio082tj7qu"
 }
 }
 }

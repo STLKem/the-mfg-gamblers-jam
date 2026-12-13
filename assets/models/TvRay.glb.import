@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://w8ia40110ctk"
-path="res://.godot/imported/TopCream.glb-2cfbab23b1906f114b514318f13f78ac.scn"
+uid="uid://6q5mrclejc2c"
+path="res://.godot/imported/TvRay.glb-470e7f32ea54e5c2ff88acc2c3e662e0.scn"
 
 [deps]
 
-source_file="res://assets/models/TopCream.glb"
-dest_files=["res://.godot/imported/TopCream.glb-2cfbab23b1906f114b514318f13f78ac.scn"]
+source_file="res://assets/models/TvRay.glb"
+dest_files=["res://.godot/imported/TvRay.glb-470e7f32ea54e5c2ff88acc2c3e662e0.scn"]
 
 [params]
 

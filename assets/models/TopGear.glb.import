@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://pkccojmh5o0r"
-path="res://.godot/imported/TrayCream.glb-c28b6db1fd7113e00c39df56a951a6c4.scn"
+uid="uid://dw5e0nxrxfbvs"
+path="res://.godot/imported/TopGear.glb-32b50ae7bc739c78c7994f12f6db1237.scn"
 
 [deps]
 
-source_file="res://assets/models/TrayCream.glb"
-dest_files=["res://.godot/imported/TrayCream.glb-c28b6db1fd7113e00c39df56a951a6c4.scn"]
+source_file="res://assets/models/TopGear.glb"
+dest_files=["res://.godot/imported/TopGear.glb-32b50ae7bc739c78c7994f12f6db1237.scn"]
 
 [params]
 
