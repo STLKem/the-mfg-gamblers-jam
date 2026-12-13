@@ -1,4 +1,5 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.katrina)
 Lady Diva Sabrina: Oh, about TIME! I've been waiting here forever. Do you see these knees? THEY CAN'T WAIT FOREVER.
 Lady Diva Sabrina: Better yet, just turn up at my funeral before you take my order. I'll go out in STYLE.
 do place_order()

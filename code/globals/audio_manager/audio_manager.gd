@@ -133,13 +133,22 @@ func change(music_name_enum: Sounds) -> void:
 		create_tween().tween_property(_current_music,"volume_linear",0,fade_time)
 		await get_tree().create_timer(fade_time).timeout
 		
-		_current_music.stop()
+		if _current_music == background:
+			background.stream_paused = true
+		else:
+			_current_music.stop()
 		
 
 	next_music.volume_linear = 1.0
 	if next_music == background:
-		next_music.play(time)
-	next_music.play()
+		if background.get_playback_position() == 0:
+			print("play")
+			background.play()
+		else:
+			print("resume")
+			background.stream_paused = false
+	else:
+		next_music.play()
 	
 	_current_music = next_music
 
@@ -159,10 +168,3 @@ func stop(player: AudioStreamPlayer) -> void:
 func _get_player(sound_name: String) -> AudioStreamPlayer:
 	assert(_players.has(sound_name), "Unknown sound: %s" % sound_name)
 	return _players[sound_name]
-
-
-func pause(music_name_enum: Sounds):
-		var music_name = Sounds.find_key(music_name_enum)
-		time = music_name.get_playback_position()
-		music_name.stop()
-		

@@ -1,4 +1,5 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.vivi)
 Vivienne: Hey there, sunshine~
 Vivienne: Guess you're new here, 'cause I'd remember eyes like yours.
 do place_order()
