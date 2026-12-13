@@ -22,13 +22,14 @@ func _update_label(recipe: String) -> void:
 		for i in range(len(recipe_array)):
 			var recipe_string: String = recipe_array.get(i)
 			
+			# updates string to be correctly displayed
 			if NPCManager.SPOKEN_NAMES.has(recipe_string):
 				recipe_array.set(i, NPCManager.SPOKEN_NAMES.get(recipe_string))
 			
+			# updates string to add color
 			if CoffeeRecipe.COLORS.has(recipe_string):
 				var color:String = CoffeeRecipe.COLORS.get(recipe_string).to_html()
-				recipe_string = "[color=#" + color + "]" + recipe_array.get(i) + "[/color]"
-				recipe_array.set(i, recipe_string)
+				recipe_array.set(i, "[color=#" + color + "]" + recipe_array.get(i) + "[/color]")
 				
 		
 		var coffee_base: PackedStringArray = recipe_array.slice(0, 2)
