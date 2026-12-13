@@ -68,9 +68,18 @@ func _ready() -> void:
 	_build_liquid()
 
 
+# for pop up elements showing u can discard
 func _process(_delta: float) -> void:
 	_ingredient_discard.visible = not _loaded_ingredients.is_empty()
-	_cup_discard.visible = has_cup() and _slotted_cup.has_coffee()
+	_cup_discard.visible = _any_cup_has_coffee()
+
+# check if cups exist
+func _any_cup_has_coffee() -> bool:
+	for cup: CoffeeCup in get_tree().get_nodes_in_group("pickable_cups"):
+		if cup.has_coffee():
+			return true
+	return false
+
 
 
 func _connect_buttons() -> void:
@@ -357,8 +366,9 @@ func _build_liquid() -> void:
 
 
 func discard_coffee() -> void:
-	if has_cup() == false: return;
-	_slotted_cup.empty();
+	# in case we somehow accidentally get more than one cup
+	for cup: CoffeeCup in get_tree().get_nodes_in_group("pickable_cups"):
+		cup.empty()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset_cup"):
