@@ -39,8 +39,11 @@ func apply_npc_resource(npc_resource: NPCResource) -> void:
 	
 	cute_npc_resouce = npc_resource
 	patience_seconds = npc_resource.patience_seconds
-	if npc_resource.sprite != null and _sprite != null:
-		_sprite.texture = npc_resource.sprite
+	if _sprite != null:
+		if npc_resource.sprite != null:
+			_sprite.texture = npc_resource.sprite
+		var s := npc_resource.sprite_scale
+		_sprite.scale = Vector3(s, s, s)
 
 
 func set_queue_active(active: bool) -> void:

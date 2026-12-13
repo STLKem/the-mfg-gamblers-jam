@@ -1,6 +1,6 @@
 extends MeshInstance3D
 
-@onready var current_mat: StandardMaterial3D = mesh.surface_get_material(1)
+@onready var current_mat: StandardMaterial3D = mesh.surface_get_material(0)
 @export var offset_step : Vector3 = Vector3(0.233,0.169,0)
 
 func _ready() -> void:

@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://c5lhxhopujbyj" path="res://resources/npc_resources/npc_resource.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://bx5lwlkv62rxw" path="res://resources/dialogue_resources/georgia_dialogue/georgia.dialogue" id="2_dialogue"]
-[ext_resource type="Texture2D" uid="uid://dyoimxce6gpll" path="res://icon.svg" id="3_sprite"]
+[ext_resource type="Texture2D" uid="uid://bnrclh34cx7gt" path="res://assets/2D/characters/gpt.png" id="3_cs1ix"]
 
 [resource]
 script = ExtResource("1_script")
 display_name = "Georgia Petunia Tay-Tay"
 dialogue_resource = ExtResource("2_dialogue")
-sprite = ExtResource("3_sprite")
+sprite = ExtResource("3_cs1ix")
+sprite_scale = 0.25
 patience_seconds = 50.0
 order_speech_style = 1

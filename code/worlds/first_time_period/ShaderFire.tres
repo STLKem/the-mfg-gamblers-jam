@@ -1,0 +1,36 @@
+[gd_resource type="VisualShader" format=3 uid="uid://71o3m2jkxjdo"]
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_afwph"]
+parameter_name = "Color"
+texture_type = 1
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_afidk"]
+expanded_output_ports = [0]
+source = 5
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_afwph"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_afidk"]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeBillboard" id="VisualShaderNodeBillboard_h0tmh"]
+keep_scale = true
+
+[resource]
+nodes/vertex/1/node = SubResource("VisualShaderNodeBillboard_h0tmh")
+nodes/vertex/1/position = Vector2(60, 500)
+nodes/vertex/connections = PackedInt32Array(1, 0, 0, 10)
+nodes/fragment/0/position = Vector2(980, 120)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture2DParameter_afwph")
+nodes/fragment/2/position = Vector2(-380, 180)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_afidk")
+nodes/fragment/3/position = Vector2(220, 420)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorOp_afwph")
+nodes/fragment/4/position = Vector2(520, 140)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_afidk")
+nodes/fragment/5/position = Vector2(156.2504, 242.43143)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 2, 3, 4, 0, 1, 3, 0, 4, 0, 4, 0, 0, 0, 5, 0, 4, 1)

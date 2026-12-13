@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://code/entities/items/dragable_topping.gd" id="1_top"]
+
+[sub_resource type="BoxShape3D" id="ShapeTop"]
+size = Vector3(0.16, 0.1, 0.16)
+
+[node name="DragableTopping" type="RigidBody3D"]
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_top")
+id = &"cookies"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ShapeTop")

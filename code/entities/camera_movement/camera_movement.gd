@@ -86,8 +86,12 @@ func _update_drag(delta: float) -> void:
 	_picked_item.angular_velocity = Vector3.ZERO
 	_picked_item.linear_velocity = Vector3.ZERO
 
-	var topping := _picked_item as ShelfTopping
-	var is_ingredient := topping != null and topping.is_ingredient
+	var shelf_topping := _picked_item as ShelfTopping
+	var is_ingredient := (
+		(shelf_topping != null and shelf_topping.is_ingredient)
+		or _picked_item is IngredientItem
+	)
+	var is_tray_topping := _picked_item is DragableTopping
 
 	# Ingredients: mouse ray vs vertical plane (X locked) → free Y/Z, no table trace.
 	# Everything else: horizontal table plane + surface snap.
@@ -118,7 +122,7 @@ func _update_drag(delta: float) -> void:
 
 	target = _clamp_drag_through_obstacles(from, target, _picked_item)
 
-	var lift := topping_lift_height if topping != null else lift_height
+	var lift := topping_lift_height if (shelf_topping != null or is_tray_topping) else lift_height
 	# Sample from the item's current height so the step-up limit is measured from where it is.
 	var surface_y := _sample_footprint_y(Vector3(target.x, from.y, target.z), _picked_item)
 	if _picked_item is CoffeeCup:
@@ -232,6 +236,12 @@ func get_current_angle() -> Angle:
 func force_drop() -> void:
 	if _picked_item != null:
 		_handle_ungrab_item()
+
+
+func release_picked_item(item: PickableItem) -> void:
+	if item == null or _picked_item != item:
+		return
+	clear_pick()
 
 
 ## Drop the pick without emitting item_dropped (e.g. cup already consumed on touch-serve).
@@ -370,10 +380,16 @@ func _try_begin_drag() -> bool:
 		return false
 	var item := _raycast_pickable()
 	if item == null:
+		item = _try_pull_from_tray()
+	if item == null:
 		return false
 	_picked_item = item
 	# Stay kinematic while dragging so collisions can't flip the cup/topping.
-	if item is ShelfTopping:
+	if item is DragableTopping:
+		(item as DragableTopping).begin_drag()
+	elif item is IngredientItem:
+		(item as IngredientItem).begin_drag()
+	elif item is ShelfTopping:
 		(item as ShelfTopping).begin_drag()
 	else:
 		_picked_item.freeze = true
@@ -391,7 +407,10 @@ func _try_begin_drag() -> bool:
 
 	_drag_lock_x = _picked_item.global_position.x
 	_grab_offset = Vector3.ZERO
-	if item is ShelfTopping and (item as ShelfTopping).is_ingredient:
+	var is_ingredient := item is IngredientItem or (
+		item is ShelfTopping and (item as ShelfTopping).is_ingredient
+	)
+	if is_ingredient:
 		# Ingredients drag on a vertical plane, so measure against that plane.
 		var grab_point: Variant = _get_mouse_point_on_x_plane(_drag_lock_x)
 		if grab_point is Vector3:
@@ -403,6 +422,54 @@ func _try_begin_drag() -> bool:
 		_grab_offset = _picked_item.global_position - _grab_hit_point
 		_grab_offset.y = 0.0
 	return true
+
+
+## Click a ToppingTray → spawn an ephemeral Top and start dragging it.
+func _try_pull_from_tray() -> PickableItem:
+	var hit := _raycast_tray_hit()
+	if hit.is_empty():
+		return null
+	var tray := _find_topping_tray(hit.collider as Node)
+	if tray == null:
+		return null
+	_grab_hit_point = hit.position as Vector3
+	var top := tray.try_pull(_grab_hit_point)
+	if top == null:
+		return null
+	return top
+
+
+func _raycast_tray_hit() -> Dictionary:
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var from: Vector3 = _camera.project_ray_origin(mouse_pos)
+	var to: Vector3 = from + _camera.project_ray_normal(mouse_pos) * max_distance
+	var exclude: Array[RID] = []
+	var space := get_world_3d().direct_space_state
+	for _i in 12:
+		var query := PhysicsRayQueryParameters3D.create(from, to)
+		query.collide_with_areas = true
+		query.collide_with_bodies = true
+		query.exclude = exclude
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			return {}
+		var collider: Object = hit.collider
+		if _find_topping_tray(collider as Node) != null:
+			return hit
+		if collider is CollisionObject3D:
+			exclude.append((collider as CollisionObject3D).get_rid())
+		else:
+			return {}
+	return {}
+
+
+func _find_topping_tray(node: Node) -> ToppingTray:
+	var current := node
+	while current != null:
+		if current is ToppingTray:
+			return current as ToppingTray
+		current = current.get_parent()
+	return null
 
 
 ## Horizontal drag plane follows the table under the item. Commented out because it's not used anymore,  might need later idk
@@ -459,6 +526,12 @@ func _pickable_exclude_rids(extra: PickableItem) -> Array[RID]:
 	for node in get_tree().get_nodes_in_group("shelf_toppings"):
 		if node is CollisionObject3D and is_instance_valid(node):
 			rids.append((node as CollisionObject3D).get_rid())
+	for node in get_tree().get_nodes_in_group("ingredient_items"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			rids.append((node as CollisionObject3D).get_rid())
+	for node in get_tree().get_nodes_in_group("dragable_toppings"):
+		if node is CollisionObject3D and is_instance_valid(node):
+			rids.append((node as CollisionObject3D).get_rid())
 	return rids
 
 
@@ -475,7 +548,7 @@ func _clamp_drag_through_obstacles(from: Vector3, to: Vector3, item: PickableIte
 
 	if item is CoffeeCup:
 		_drag_block_shape.radius = 0.14
-	elif item is ShelfTopping:
+	elif item is ShelfTopping or item is DragableTopping:
 		_drag_block_shape.radius = 0.1
 	else:
 		_drag_block_shape.radius = 0.12
@@ -579,11 +652,16 @@ func _handle_ungrab_item() -> void:
 	_picked_item = null
 	_drag_from_cup_slot = false
 	item_dropped.emit(item)
-	# Always return toppings to the shelf slot after any drop (again next frame).
-	if item is ShelfTopping and is_instance_valid(item):
+	if item is DragableTopping and is_instance_valid(item):
+		# Ephemeral pull from a tray — despawn; next grab spawns a new Top.
+		(item as DragableTopping).discard()
+	elif item is ShelfTopping and is_instance_valid(item):
+		# Shelf toppings always return to their slot after any drop.
 		var topping := item as ShelfTopping
 		topping.snap_home()
 		topping.call_deferred("snap_home")
+	elif item is IngredientItem and is_instance_valid(item):
+		(item as IngredientItem).snap_home()
 
 
 func _get_mouse_point_on_plane(height: float) -> Variant:
