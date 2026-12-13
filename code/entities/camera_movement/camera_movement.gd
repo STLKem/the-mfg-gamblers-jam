@@ -606,11 +606,16 @@ func _limit_target_to_line_of_sight(from: Vector3, to: Vector3, item: PickableIt
 	if _can_rest_at(cam + dir * dist, from, item):
 		var open_point := cam + dir * dist
 		return Vector3(open_point.x, to.y, open_point.y)
-	var blocked_dist := dist
-	while dist > 0.0:
-		dist -= STEP
-		if _can_rest_at(cam + dir * dist, from, item):
-			var free_dist := dist
+
+	var offset := STEP
+	while dist - offset > 0.0 or dist + offset < MAX_DISTANCE:
+		for side: float in [-1.0, 1.0]:
+			var free_dist := dist + offset * side
+			if free_dist <= 0.0 or free_dist >= MAX_DISTANCE:
+				continue
+			if not _can_rest_at(cam + dir * free_dist, from, item):
+				continue
+			var blocked_dist := free_dist - STEP * side
 			for i in REFINE_STEPS:
 				var mid := (free_dist + blocked_dist) * 0.5
 				if _can_rest_at(cam + dir * mid, from, item):
@@ -619,8 +624,7 @@ func _limit_target_to_line_of_sight(from: Vector3, to: Vector3, item: PickableIt
 					blocked_dist = mid
 			var edge_point := cam + dir * free_dist
 			return Vector3(edge_point.x, to.y, edge_point.y)
-		blocked_dist = dist
-	# Nowhere usable on this line: stay put.
+		offset += STEP
 	return Vector3(from.x, to.y, from.z)
 
 
