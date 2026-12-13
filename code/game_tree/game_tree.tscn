@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://qsrw8arli40i" path="res://assets/2D/tutorial_images/tuto_01.png" id="9_ivq30"]
 [ext_resource type="Texture2D" uid="uid://bubg2qcvmcieb" path="res://assets/2D/tutorial_images/tuto_02.png" id="10_mn62a"]
 [ext_resource type="PackedScene" uid="uid://sa5rwatr42hk" path="res://code/ui/booklet_button/booklet_button.tscn" id="11_ivq30"]
+[ext_resource type="Texture2D" uid="uid://cn5g2d0kh478i" path="res://assets/2D/UI/SettingsGear.png" id="12_settings_gear"]
 
 [node name="game tree" type="Node" unique_id=95169724]
 script = ExtResource("1_r18w7")
@@ -67,5 +68,22 @@ offset_left = -257.0
 offset_right = 0.0
 offset_bottom = 81.0
 grow_horizontal = 0
+
+[node name="SettingsButton" type="TextureButton" parent="UI" unique_id=62062563]
+visible = false
+z_index = 4096
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 88.0
+grow_horizontal = 0
+tooltip_text = "Settings"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_settings_gear")
+texture_pressed = ExtResource("12_settings_gear")
+texture_hover = ExtResource("12_settings_gear")
 
 [node name="world" type="Node3D" parent="." unique_id=1736624771]
