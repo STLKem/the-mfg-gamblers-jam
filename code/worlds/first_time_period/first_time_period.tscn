@@ -298,7 +298,6 @@ machine_marker = NodePath("../CameraAngles/MachineMarker")
 [node name="TempCoffeeCraft" parent="." unique_id=47984170 instance=ExtResource("4_tnxuk")]
 
 [node name="CoffeeMachine" parent="." unique_id=967153821 instance=ExtResource("5_65p2y")]
-transform = Transform3D(-2, 0, 1.7484555e-07, 0, 2, 0, -1.7484555e-07, 0, -2, 1.8453977, 1.2671583, 0.0026545227)
 
 [node name="CupPark" type="Marker3D" parent="." unique_id=1714628486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5363506, 0.95084804, 0.44968635)
