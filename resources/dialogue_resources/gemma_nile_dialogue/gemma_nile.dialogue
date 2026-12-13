@@ -1,4 +1,6 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.gemma_nile)
+
 Gemma: Good morning, sunshine!!!
 Gemma: Nile, Nile, do you wanna try ordering today!?
 Nile: No. Not one bit.

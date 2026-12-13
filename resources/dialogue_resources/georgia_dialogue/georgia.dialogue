@@ -1,4 +1,5 @@
 ~ start
+do AudioManager.play(AudioManager.Sounds.gpt)
 Georgia Petunia Tay-Tay: Oh! Hello, there, lovely! You look [i]SO[/i] good, dear. Where did you get those glasses? Never mind, I need my coffee.
 do place_order()
 Georgia Petunia Tay-Tay: I want {{get_ordered_drink()}}. You got all that? Good.

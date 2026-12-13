@@ -147,6 +147,7 @@ bus = &"Music"
 
 [node name="60sLisa" type="AudioStreamPlayer" parent="." unique_id=950381605]
 stream = ExtResource("27_rvbt0")
+bus = &"Music"
 
 [node name="60sVivi" type="AudioStreamPlayer" parent="." unique_id=763473443]
 stream = ExtResource("26_rxp8w")
@@ -166,6 +167,7 @@ bus = &"Music"
 
 [node name="RaypunkGemmaNile" type="AudioStreamPlayer" parent="." unique_id=1971492476]
 stream = ExtResource("30_hipii")
+bus = &"Music"
 
 [node name="MainMenu" type="AudioStreamPlayer" parent="." unique_id=667045665]
 stream = ExtResource("29_rxp8w")
