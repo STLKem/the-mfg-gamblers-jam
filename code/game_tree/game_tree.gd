@@ -9,6 +9,20 @@ var first_time_period_packed_scene: PackedScene = preload("res://code/worlds/fir
 var second_time_period_packed_scene: PackedScene = preload("res://code/worlds/second_time_period/second_time_period.tscn")
 var current_scene: Node3D
 
+var cinematic1: VideoStream = load("res://assets/videos/Cinematic1_converted.ogv")
+var cinematic2: VideoStream = load("res://assets/videos/Cinematic2_converted.ogv")
+var dialogue_after_cinematic1: VideoStream = load("res://assets/videos/Dialogue_After_First_Cinematic_converted.ogv")
+
+var dialogue_first_loop_60s: VideoStream = load("res://assets/videos/Dialogue_Consecutive_Loop_60s_converted.ogv")
+var dialogue_consecutive_loop_60s: VideoStream = load("res://assets/videos/Dialogue_Consecutive_Loop_60s_converted.ogv")
+var dialogue_player_wrong_60s: VideoStream = load("res://assets/videos/Dialogue_Player_Wrong_60s_converted.ogv")
+var dialogue_player_right_60s: VideoStream = load("res://assets/videos/Dialogue_Player_Right_60s_converted.ogv")
+var dialogue_after_time_travel_60s: VideoStream = load("res://assets/videos/Dialogue_After_Timetravel_converted.ogv")
+
+var dialogue_first_loop_raypunk: VideoStream = load("res://assets/videos/Dialogue_First_Loop_raypunk_converted.ogv")
+var dialogue_consecutive_loop_raypunk: VideoStream = load("res://assets/videos/Dialogue_Consecutive_Loop_Raypunk_converted.ogv")
+var dialogue_player_wrong_raypunk: VideoStream = load("res://assets/videos/Dialogue_Player_Wrong_Rayunk_converted.ogv")
+
 ############# MENUS ##############
 
 @onready var screen_fade: ScreenFade = $"Menus/screen fade"
@@ -217,15 +231,20 @@ func _on_menu_exit_pressed() -> void:
 	await screen_fade.fade_in_finished
 
 func _on_main_menu_start_button_pressed() -> void:
-	#_play_video(cinematic1)
-	#_play_video(dialogue_after_cinematic)
-	
-	screen_fade.fade_out(.2)
+	screen_fade.fade_out(0.3)
 	await screen_fade.fade_out_finished
+
+	AudioManager.stop(AudioManager.main_menu)
+
+	await _play_video(cinematic1)
+	await _play_video(dialogue_after_cinematic1)
+
 	_hide_uis()
+
 	_reload_current_scene()
-	screen_fade.fade_in(.2)
+	screen_fade.fade_in(0.2)
 	await screen_fade.fade_in_finished
+
 
 func _on_main_menu_settings_button_pressed() -> void:
 	screen_fade.fade_out(.2)
@@ -291,37 +310,33 @@ func _restart_loop() -> void:
 
 func _play_restart_loop_videos_future() -> void:
 	if current_day == 1:
-		#_play_video(dialogue_first_loop_raypunk)
-		pass
+		_play_video(dialogue_first_loop_raypunk)
 	elif current_day != 4:
-		#_play_video(dialogue_consecutive_loop_raypunk)
-		pass
+		_play_video(dialogue_consecutive_loop_raypunk)
 	else:
 		current_day = 3
-		#_play_video(dialogue_player_wrong_raypinl)
-		#_play_video(dialogue_consecutive_loop_raypunk)
+		_play_video(dialogue_player_wrong_raypunk)
+		_play_video(dialogue_consecutive_loop_raypunk)
 
 func _play_restart_loop_videos_60s() -> void:
 	if current_day == 1:
-		#_play_video(dialogue_first_loop_60s)
-		pass
+		_play_video(dialogue_first_loop_60s)
 	elif current_day != 4:
-		#_play_video(dialogue_consecutive_loop_60s)
-		pass
+		_play_video(dialogue_consecutive_loop_60s)
 	else:
 		current_day = 3
-		#_play_video(dialogue_player_wrong)
-		#_play_video(dialogue_consecutive_loop_60s)
+		_play_video(dialogue_player_wrong_60s)
+		_play_video(dialogue_consecutive_loop_60s)
 
 
 func _handle_scene_solved() -> void:
 	match _current_scene_index:
 		0: 
-			#_play_video(dialogue_player_right_60s)
-			#_play_video(dialogue_after_time_travel_60s)
+			_play_video(dialogue_player_right_60s)
+			_play_video(dialogue_after_time_travel_60s)
 			await _advance_to_next_scene()
 		1: 
-			#_play_video(cinematic2)
+			_play_video(cinematic2)
 			_finish_game()
 
 
@@ -404,12 +419,26 @@ func _load_scene(scene_index: int) -> void:
 		printerr("great, you did something wrong, the scene instance must be Node3D")
 
 func _play_video(video: VideoStream) -> void:
-	screen_fade.fade_out(.2)
-	await screen_fade.fade_out_finished
 	video_player.stream = video
+	video_player.paused = false
+	video_player.show()
 	video_player.play()
-	screen_fade.fade_in(.2)
+
+	# Let one frame decode and draw before revealing the screen
+	await get_tree().process_frame
+	video_player.paused = true
+
+	screen_fade.fade_in(0.2)
 	await screen_fade.fade_in_finished
+
+	video_player.paused = false
+	if video_player.is_playing():
+		await video_player.finished
+
+	screen_fade.fade_out(0.2)
+	await screen_fade.fade_out_finished
+	video_player.hide()
+
 
 func _try_show_next_linked_images() -> void:
 	for i in _linked_images:
