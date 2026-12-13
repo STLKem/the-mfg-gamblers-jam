@@ -50,11 +50,14 @@ func get_front_npc() -> CustomerNPC:
 func _on_cup_serve_zone_body_entered(body: Node3D) -> void:
 	if not (body is CoffeeCup):
 		return
+	var cup := body as CoffeeCup
 	var front := get_front_npc()
-	if front == null:
-		return
-	# try_serve_cup only succeeds when an order exists / cup has coffee.
-	front.try_serve_cup(body as CoffeeCup)
+	if front != null:
+		# try_serve_cup only succeeds when an order exists / cup has coffee.
+		front.try_serve_cup(cup)
+	var camera := get_tree().get_first_node_in_group("camera_movement") as CameraMovement
+	if camera != null:
+		camera.release_picked_item(cup)
 
 
 ## Spawns up to 4 NPCs from npc_resources onto NpcMarker1..4 in shuffled order.
@@ -242,3 +245,7 @@ func _place_at_marker(npc: CustomerNPC, marker_index: int) -> void:
 	if marker == null:
 		return
 	npc.global_transform = marker.global_transform
+
+
+func _on_cup_serve_zone_area_entered(area: Area3D) -> void:
+	pass # Replace with function body.

@@ -85,22 +85,20 @@ func _rebuild_tray_visual() -> void:
 
 	var inst: Node = tray_scene.instantiate()
 	inst.name = "TrayModel"
-	# GLBs often bake world pos/scale on nodes — zero them so this node's transform wins.
-	_flatten_instance_transforms(inst)
+	# Reset the GLB root so this tray's transform wins while preserving its child layout.
+	_reset_instance_root_transform(inst)
 	if inst is Node3D:
 		(inst as Node3D).scale = tray_scale
 	add_child(inst)
 	# Do NOT set owner — avoids saving a duplicate into the level scene.
 
 
-func _flatten_instance_transforms(node: Node) -> void:
+func _reset_instance_root_transform(node: Node) -> void:
 	if node is Node3D:
-		var n := node as Node3D
-		n.position = Vector3.ZERO
-		n.rotation = Vector3.ZERO
-		n.scale = Vector3.ONE
-	for child in node.get_children():
-		_flatten_instance_transforms(child)
+		var instance := node as Node3D
+		instance.position = Vector3.ZERO
+		instance.rotation = Vector3.ZERO
+		instance.scale = Vector3.ONE
 
 
 func get_topping_key() -> String:
