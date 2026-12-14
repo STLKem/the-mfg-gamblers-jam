@@ -66,6 +66,7 @@ const MARKDOWN_KEY_FUTURE: Array[Array] = [[1, 1, 1, 0],[0, 1, 1, 1],[1, 0, 1, 1
 var _served_all_npcs: bool = false
 var _game_finished: bool = false
 var _is_paused: bool = false
+var _is_in_dialogue: bool = false
 var _is_starting_game: bool = false
 var _is_handling_timeloop: bool = false
 var _tutorial_showed: bool = false
@@ -113,6 +114,9 @@ func _ready() -> void:
 	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
 	GlobalSignals.all_npcs_served.connect(_on_all_npcs_served)
 	GlobalSignals.npc_left_counter.connect(_on_npc_left_counter)
+	if DialogueManager != null:
+		DialogueManager.dialogue_started.connect(_on_dialogue_started)
+		DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	
 	markdown_book.hide_immediate()
 	reopen_booklet_button.stop_notify()
@@ -186,7 +190,7 @@ func _on_settings_button_pressed() -> void:
 
 
 func _on_how_to_play_button_pressed() -> void:
-	if not _can_pause_game() or _is_paused:
+	if not _can_pause_game() or _is_paused or _is_in_dialogue:
 		return
 	tutorial_ui.reset()
 	tutorial_ui.show()
@@ -222,10 +226,20 @@ func hide_pause_button() -> void:
 func refresh_pause_button() -> void:
 	var can_play := _can_pause_game() and not _is_paused
 	settings_button.visible = can_play
-	how_to_play_button.visible = can_play
-	reopen_booklet_button.visible = can_play
+	how_to_play_button.visible = can_play and not _is_in_dialogue
+	reopen_booklet_button.visible = can_play and not _is_in_dialogue
 	play_hud.visible = can_play
 	hover_tooltip.set_enabled(not video_player.visible and not credits_menu.visible)
+
+
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	_is_in_dialogue = true
+	refresh_pause_button()
+
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	_is_in_dialogue = false
+	refresh_pause_button()
 
 
 ########################################
@@ -460,6 +474,7 @@ func _reset_run_state() -> void:
 	_served_all_npcs = false
 	_game_finished = false
 	_is_paused = false
+	_is_in_dialogue = false
 	_is_starting_game = false
 	_is_handling_timeloop = false
 	_tutorial_showed = false
@@ -490,7 +505,7 @@ func _on_markdown_book_selction_confirmed() -> void:
 	refresh_pause_button()
 
 func _on_reopen_booklet_button_pressed() -> void:
-	if not _can_pause_game() or _is_paused:
+	if not _can_pause_game() or _is_paused or _is_in_dialogue:
 		return
 	reopen_booklet_button.stop_notify()
 	markdown_book.open_book()

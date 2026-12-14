@@ -18,7 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://dvf6etcet21h2" path="res://assets/2D/UI/quitNormal.png" id="16_fe1fe"]
 [ext_resource type="Texture2D" uid="uid://b8mktlt5rorjo" path="res://assets/2D/UI/quitClicked.png" id="17_aylhk"]
 [ext_resource type="Texture2D" uid="uid://wry3l1pftlvt" path="res://assets/2D/UI/quitSelected.png" id="18_lkhwn"]
-[ext_resource type="PackedScene" path="res://code/ui/clickable_glow/clickable_glow.tscn" id="19_glow"]
 
 [node name="mainMenu" type="Control" unique_id=573270619]
 layout_mode = 3
@@ -115,8 +114,6 @@ theme_override_fonts/font = ExtResource("5_3y6js")
 theme_override_font_sizes/font_size = 27
 text = "Start"
 
-[node name="ClickableGlow" parent="startButton" instance=ExtResource("19_glow")]
-
 [node name="optionsButton" type="TextureButton" parent="." unique_id=692263914]
 z_index = 4096
 layout_mode = 0
@@ -151,8 +148,6 @@ theme_override_constants/shadow_outline_size = 14
 theme_override_fonts/font = ExtResource("5_3y6js")
 theme_override_font_sizes/font_size = 27
 text = "Options"
-
-[node name="ClickableGlow" parent="optionsButton" instance=ExtResource("19_glow")]
 
 [node name="creditsButton" type="TextureButton" parent="." unique_id=969453083]
 z_index = 4096
@@ -189,8 +184,6 @@ theme_override_fonts/font = ExtResource("5_3y6js")
 theme_override_font_sizes/font_size = 27
 text = "Credits"
 
-[node name="ClickableGlow" parent="creditsButton" instance=ExtResource("19_glow")]
-
 [node name="quitButton" type="TextureButton" parent="." unique_id=772452725]
 z_index = 4096
 layout_mode = 0
@@ -222,5 +215,3 @@ theme_override_constants/shadow_outline_size = 14
 theme_override_fonts/font = ExtResource("5_3y6js")
 theme_override_font_sizes/font_size = 27
 text = "Quit"
-
-[node name="ClickableGlow" parent="quitButton" instance=ExtResource("19_glow")]
