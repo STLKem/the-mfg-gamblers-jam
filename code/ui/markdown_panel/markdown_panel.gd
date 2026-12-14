@@ -50,8 +50,10 @@ func upd_clue(time_period: GlobalConstants.TimePeriod) -> void:
 func _ready() -> void:
 	# self.name_label.text = self.text
 	
-	mouse_entered.connect(_on_mouse_entered)
-	mouse_exited.connect(_on_mouse_exited)
+	name_texture.mouse_entered.connect(_on_mouse_entered)
+	name_texture.mouse_exited.connect(_on_mouse_exited)
+	name_texture2.mouse_entered.connect(_on_mouse_entered)
+	name_texture2.mouse_exited.connect(_on_mouse_exited)
 	
 	for row in self.button_container.get_children():
 		for child in row.get_children():

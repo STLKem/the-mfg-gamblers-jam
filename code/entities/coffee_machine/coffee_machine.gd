@@ -318,7 +318,7 @@ func _set_coffee_screen(base_number: int):
 
 func _make_coffee() -> void:
 	
-	if not has_cup():
+	if not has_cup() or _slotted_cup.is_pouring():
 		return
 	AudioManager.play(AudioManager.Sounds.coffee_machine)
 	var cup: CoffeeCup = _slotted_cup

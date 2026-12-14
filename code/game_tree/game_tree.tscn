@@ -67,13 +67,19 @@ mouse_filter = 2
 visible = false
 
 [node name="BookletButton" parent="UI" unique_id=1449528862 instance=ExtResource("11_ivq30")]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -257.0
-offset_right = 0.0
-offset_bottom = 81.0
-grow_horizontal = 0
+visible = false
+offset_left = 33.0
+offset_top = 29.0
+offset_right = 259.66663
+offset_bottom = 101.0
+scale = Vector2(0.7843611, 0.7843611)
+
+[node name="Label" parent="UI/BookletButton" index="0" unique_id=1514959937]
+offset_left = -21.673689
+offset_top = -3.824769
+offset_right = -21.67369
+offset_bottom = -3.824768
+scale = Vector2(1.1466559, 1.1466559)
 
 [node name="HowToPlayButton" type="TextureButton" parent="UI" unique_id=1578402286]
 visible = false
@@ -135,8 +141,20 @@ texture_hover = ExtResource("12_settings_gear")
 
 [node name="Videos" type="CanvasLayer" parent="." unique_id=445893781]
 
+[node name="VideoBackdrop" type="ColorRect" parent="Videos"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="VideoPlayer" parent="Videos" unique_id=1844694742 instance=ExtResource("2_mn62a")]
 visible = false
 bus = &"SFX"
 
 [node name="HoverTooltip" parent="." unique_id=852573985 instance=ExtResource("14_hover")]
+
+[editable path="UI/BookletButton"]

@@ -44,6 +44,7 @@ var dialogue_player_wrong_raypunk: VideoStream = preload("res://assets/videos/Di
 
 ############# VIDEO PLAYERS ############
 
+@onready var video_backdrop: ColorRect = $Videos/VideoBackdrop
 @onready var video_player: HoldToSkipVideoPlayer = $Videos/VideoPlayer
 
 #TODO good for debugging/testing, but should likely be removed eventually
@@ -109,15 +110,14 @@ func _ready() -> void:
 	###### OTHER UI SIGNALS ######
 	markdown_book.selction_confirmed.connect(_on_markdown_book_selction_confirmed)
 	reopen_booklet_button.pressed.connect(_on_reopen_booklet_button_pressed)
-	reopen_booklet_button.visibility_changed.connect(refresh_pause_button)
-
 	##### OTHER SIGNALS #####
 	GlobalSignals.timeloop_initiated.connect(_on_timeloop_initiated)
 	GlobalSignals.all_npcs_served.connect(_on_all_npcs_served)
+	GlobalSignals.npc_left_counter.connect(_on_npc_left_counter)
 	
-	markdown_book.visible = false
+	markdown_book.hide_immediate()
+	reopen_booklet_button.stop_notify()
 	reopen_booklet_button.hide()
-	reopen_booklet_button.hide_button()
 	self.current_day = self.starting_day
 	refresh_pause_button()
 
@@ -213,20 +213,16 @@ func hide_pause_menu() -> void:
 func hide_pause_button() -> void:
 	settings_button.hide()
 	how_to_play_button.hide()
+	reopen_booklet_button.hide()
 	play_hud.hide()
 	hover_tooltip.set_enabled(false)
 
 
 func refresh_pause_button() -> void:
 	var can_play := _can_pause_game() and not _is_paused
-	settings_button.visible = can_play and not reopen_booklet_button.visible
+	settings_button.visible = can_play
 	how_to_play_button.visible = can_play
-	if reopen_booklet_button.visible:
-		how_to_play_button.offset_left = -440.0
-		how_to_play_button.offset_right = -270.0
-	else:
-		how_to_play_button.offset_left = -270.0
-		how_to_play_button.offset_right = -100.0
+	reopen_booklet_button.visible = can_play
 	play_hud.visible = can_play
 	hover_tooltip.set_enabled(not video_player.visible and not credits_menu.visible)
 
@@ -307,7 +303,7 @@ func _on_main_menu_credits_button_pressed() -> void:
 	_hide_uis()
 	main_menu.hide()
 	credits_menu.show()
-	await AudioManager.stop_current_music()
+	AudioManager.play(AudioManager.Sounds.main_menu)
 	if not await credits_menu.play_video():
 		_on_credits_skip_pressed()
 	refresh_pause_button()
@@ -316,12 +312,17 @@ func _on_main_menu_credits_button_pressed() -> void:
 
 ############# GLOBAL SIGNALS HANDLERS #############
 
+func _on_npc_left_counter() -> void:
+	if not _served_all_npcs:
+		reopen_booklet_button.notify()
+
 func _on_all_npcs_served() -> void:
 	_served_all_npcs = true
 	play_hud.set_waiting_for_timeloop(true)
+	reopen_booklet_button.stop_notify()
 	
 	_hide_uis()
-	markdown_book.show()
+	markdown_book.open_book()
 	refresh_pause_button()
 
 func _on_timeloop_initiated() -> void:
@@ -352,6 +353,8 @@ func _get_expected_markdown_key() -> Array[Array]:
 func _restart_loop() -> void:
 	_completed_loops += 1
 	current_day += 1
+
+	await AudioManager.stop_current_music()
 
 	var sequence_started: bool = false
 	match _current_scene_index:
@@ -393,15 +396,19 @@ func _play_restart_loop_videos_60s() -> bool:
 func _handle_scene_solved() -> void:
 	match _current_scene_index:
 		0:
+			await AudioManager.stop_current_music()
 			if not await _play_video(dialogue_player_right_60s):
 				return
 			await _advance_to_next_scene()
+			await AudioManager.stop_current_music()
 			var transition_dialogue_started: bool = await _play_video(dialogue_after_time_travel_60s)
+			AudioManager.play(AudioManager.Sounds.background)
 			screen_fade.fade_in(0.2)
 			await screen_fade.fade_in_finished
 			if not transition_dialogue_started:
 				return
 		1:
+			await AudioManager.stop_current_music()
 			if await _play_video(cinematic2):
 				await _finish_game()
 
@@ -423,6 +430,7 @@ func _finish_game() -> void:
 	credits_menu.show()
 	await AudioManager.stop_current_music()
 	AudioManager.restore_default_world_audio()
+	AudioManager.play(AudioManager.Sounds.main_menu)
 	if not await credits_menu.play_video():
 		_on_credits_skip_pressed()
 	screen_fade.fade_in(0.2)
@@ -463,10 +471,11 @@ func _reset_run_state() -> void:
 	pause_menu.hide()
 	settings_menu.hide()
 	markdown_book.reset_states()
-	markdown_book.hide()
+	markdown_book.hide_immediate()
 	OrderManager.clear_order()
 	NPCResource.clear_all_dialogue_history()
-	reopen_booklet_button.hide_button()
+	reopen_booklet_button.stop_notify()
+	reopen_booklet_button.hide()
 	play_hud.reset_session_hints()
 	play_hud.set_waiting_for_timeloop(false)
 	monologue_ui.hide()
@@ -475,16 +484,15 @@ func _reset_run_state() -> void:
 		linked_images.hide()
 
 
-# what is this for?
 func _on_markdown_book_selction_confirmed() -> void:
-	markdown_book.hide()
-	if _served_all_npcs:
-		reopen_booklet_button.show_button()
+	await markdown_book.close_book()
 	refresh_pause_button()
 
 func _on_reopen_booklet_button_pressed() -> void:
-	reopen_booklet_button.hide_button()
-	markdown_book.show()
+	if not _can_pause_game() or _is_paused:
+		return
+	reopen_booklet_button.stop_notify()
+	markdown_book.open_book()
 	refresh_pause_button()
 
 ########################################
@@ -497,14 +505,17 @@ func _hide_uis() -> void:
 	settings_menu.hide()
 	hide_pause_menu()
 	hide_pause_button()
-	markdown_book.hide()
-	reopen_booklet_button.hide_button()
+	markdown_book.hide_immediate()
+	reopen_booklet_button.stop_notify()
+	reopen_booklet_button.hide()
+	video_backdrop.hide()
 	video_player.hide()
 
 func _start_next_scene() -> void:
 	_served_all_npcs = false
 	play_hud.set_waiting_for_timeloop(false)
-	reopen_booklet_button.hide_button()
+	reopen_booklet_button.stop_notify()
+	reopen_booklet_button.hide()
 	
 	_current_scene_index += 1
 	
@@ -516,7 +527,8 @@ func _start_next_scene() -> void:
 func _reload_current_scene() -> void:
 	_served_all_npcs = false
 	play_hud.set_waiting_for_timeloop(false)
-	reopen_booklet_button.hide_button()
+	reopen_booklet_button.stop_notify()
+	reopen_booklet_button.hide()
 	
 	if current_scene:
 		current_scene.queue_free()
@@ -570,16 +582,23 @@ func _play_video(video: VideoStream) -> bool:
 	video_player.stop()
 	video_player.stream = video
 	video_player.paused = false
+	video_backdrop.show()
 	video_player.show()
 	refresh_pause_button()
 	video_player.play()
 
-	# Let one frame decode and draw before revealing the screen
+	# Let the first video frame decode before revealing the screen
 	await get_tree().process_frame
 	if not video_player.is_playing():
 		push_error("VideoStreamPlayer failed to start: %s" % video.resource_path)
 		video_player.hide()
+		video_backdrop.hide()
 		return false
+	for _i in range(10):
+		if video_player.get_video_texture() != null:
+			break
+		await get_tree().process_frame
+	await get_tree().process_frame
 	print("Started video: %s" % video.resource_path)
 	video_player.paused = true
 
@@ -592,6 +611,7 @@ func _play_video(video: VideoStream) -> bool:
 	screen_fade.fade_out(0.2)
 	await screen_fade.fade_out_finished
 	video_player.hide()
+	video_backdrop.hide()
 	refresh_pause_button()
 	return true
 

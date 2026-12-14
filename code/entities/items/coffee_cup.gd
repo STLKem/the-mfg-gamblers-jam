@@ -138,7 +138,14 @@ func _clear_topping_visual() -> void:
 		_topping_visual = null
 
 
+func is_pouring() -> bool:
+	return _fill_tween != null and _fill_tween.is_valid() and _fill_tween.is_running()
+
+
 func empty() -> void:
+	if _fill_tween != null:
+		_fill_tween.kill()
+		_fill_tween = null
 	brew_recipe = CoffeeRecipe.new()
 	tags.clear()
 	_topping_visual_scene = null

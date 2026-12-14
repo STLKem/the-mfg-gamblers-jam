@@ -22,6 +22,7 @@ custom_minimum_size = Vector2(45, 70)
 custom_maximum_size = Vector2(-1, 70)
 layout_mode = 2
 size_flags_horizontal = 0
+mouse_filter = 0
 expand_mode = 3
 stretch_mode = 5
 
@@ -31,6 +32,7 @@ custom_minimum_size = Vector2(45, 70)
 custom_maximum_size = Vector2(-1, 70)
 layout_mode = 2
 size_flags_horizontal = 0
+mouse_filter = 0
 expand_mode = 3
 stretch_mode = 5
 

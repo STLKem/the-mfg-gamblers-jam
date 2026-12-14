@@ -110,6 +110,8 @@ func _on_npc_left(npc: CustomerNPC) -> void:
 	if _queue.size() <= 0:
 		print("inside wtf")
 		GlobalSignals.all_npcs_served.emit()
+	else:
+		GlobalSignals.npc_left_counter.emit()
 	
 	call_deferred("_advance_queue")
 

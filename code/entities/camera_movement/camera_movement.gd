@@ -446,6 +446,8 @@ func _try_begin_drag() -> bool:
 			item = _try_pull_from_tray()
 	if item == null:
 		return false
+	if item is CoffeeCup and (item as CoffeeCup).is_pouring():
+		return false
 	_picked_item = item
 	# Stay kinematic while dragging so collisions can't flip the cup/topping.
 	if item is DragableTopping:

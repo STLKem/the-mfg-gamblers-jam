@@ -41,3 +41,7 @@ signal update_markdown_book(time_period: GlobalConstants.TimePeriod)
 ## called when all the npcs are served in the current world
 @warning_ignore("unused_signal")
 signal all_npcs_served
+
+## called when an npc finishes and leaves the counter while more npcs remain
+@warning_ignore("unused_signal")
+signal npc_left_counter

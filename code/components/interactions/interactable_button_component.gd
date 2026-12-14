@@ -89,6 +89,9 @@ func _apply_overlay_recursive(node: Node) -> void:
 func _process(delta: float) -> void:
 	if _glow_mat == null:
 		return
+	if button_number == 0 and not _boosted:
+		_glow_mat.albedo_color = Color(1.0, 0.9, 0.55, 0.0)
+		return
 	var is_boosted := _boosted
 	if button_number == 4:
 		var machine := get_parent() as CoffeeMachine
