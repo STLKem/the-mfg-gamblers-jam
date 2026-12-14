@@ -68,23 +68,12 @@ func _on_camera_angle_changed(angle: CameraMovement.Angle) -> void:
 	if _camera_movement.get_picked_item() == _cup:
 		_camera_movement.clear_pick()
 
+	# always a known spot, never wherever it was last left
+	_coffee_machine.release_cup(_cup)
 	if angle == CameraMovement.Angle.FRONT:
-		if _is_machine_pose_valid(_cup.global_position):
-			_machine_park_pose = _cup.global_transform
-			_park_pose_valid = true
-		_coffee_machine.release_cup(_cup)
 		_place_cup_at(_serve_spot.global_transform, false)
 	else:
-		var target := _cup_park.global_transform
-		if _park_pose_valid and _is_machine_pose_valid(_machine_park_pose.origin):
-			target = _machine_park_pose
-		# No slide here: the cup is coming back from the front counter.
-		if _should_snap_to_slot(target.origin) and _coffee_machine.try_snap_cup(_cup, false):
-			_machine_park_pose = _cup.global_transform
-			_park_pose_valid = true
-		else:
-			_coffee_machine.release_cup(_cup)
-			_place_cup_at(target, false)
+		_place_cup_at(_cup_park.global_transform, false)
 
 
 func _on_item_dropped(item: PickableItem) -> void:
