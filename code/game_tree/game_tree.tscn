@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://jhi51p1qsew6" path="res://assets/2D/tutorial_images/tuto_02.png" id="10_mn62a"]
 [ext_resource type="PackedScene" uid="uid://sa5rwatr42hk" path="res://code/ui/booklet_button/booklet_button.tscn" id="11_ivq30"]
 [ext_resource type="Texture2D" uid="uid://cn5g2d0kh478i" path="res://assets/2D/UI/SettingsGear.png" id="12_settings_gear"]
-[ext_resource type="PackedScene" path="res://code/ui/play_hud/play_hud.tscn" id="13_play_hud"]
+[ext_resource type="PackedScene" uid="uid://chju8d4skdiwi" path="res://code/ui/play_hud/play_hud.tscn" id="13_play_hud"]
 [ext_resource type="PackedScene" uid="uid://yjhxf0g2lu7v" path="res://code/ui/hover_tooltip/hover_tooltip.tscn" id="14_hover"]
 [ext_resource type="PackedScene" path="res://code/ui/clickable_glow/clickable_glow.tscn" id="15_glow"]
 [ext_resource type="Texture2D" uid="uid://hkuy2ma6drvq" path="res://assets/2D/UI/2D_Button_UIOptionsNormal.png" id="16_guide_normal"]
@@ -88,11 +88,11 @@ offset_bottom = 83.0
 grow_horizontal = 0
 tooltip_text = "How to play"
 mouse_default_cursor_shape = 2
-ignore_texture_size = true
-stretch_mode = 0
 texture_normal = ExtResource("16_guide_normal")
 texture_pressed = ExtResource("17_guide_clicked")
 texture_hover = ExtResource("18_guide_hover")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="UI/HowToPlayButton" unique_id=1450670934]
 layout_mode = 1
