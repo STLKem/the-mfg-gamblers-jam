@@ -82,6 +82,17 @@ func get_ordered_drink() -> String:
 	return ordered_drink
 
 
+func has_visited_dialogue(branch_id: String) -> bool:
+	if cute_npc_resouce == null:
+		return false
+	return cute_npc_resouce.is_dialogue_visited(branch_id)
+
+
+func mark_visited_dialogue(branch_id: String) -> void:
+	if cute_npc_resouce != null:
+		cute_npc_resouce.mark_dialogue_visited(branch_id)
+
+
 func on_leave() -> void:
 	
 	AudioManager.play(AudioManager.Sounds.background)

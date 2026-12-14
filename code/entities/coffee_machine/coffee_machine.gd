@@ -95,7 +95,7 @@ func _update_ingredient_arrow() -> void:
 # check if cups exist
 func _any_cup_has_coffee() -> bool:
 	for cup: CoffeeCup in get_tree().get_nodes_in_group("pickable_cups"):
-		if cup.has_coffee():
+		if cup.has_coffee() or not cup.get_recipe().get_topping().is_empty():
 			return true
 	return false
 
