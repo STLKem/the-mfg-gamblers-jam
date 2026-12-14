@@ -1,19 +1,19 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://chju8d4skdiwi"]
 
-[ext_resource type="Script" path="res://code/ui/play_hud/play_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://o82pr5d53yn4" path="res://code/ui/play_hud/play_hud.gd" id="1_hud"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
 bg_color = Color(0.05, 0.04, 0.03, 0.72)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-content_margin_left = 16.0
-content_margin_top = 10.0
-content_margin_right = 16.0
-content_margin_bottom = 10.0
 
-[node name="PlayHud" type="Control"]
+[node name="PlayHud" type="Control" unique_id=1516533117]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_hud")
 
-[node name="LeftHint" type="Label" parent="."]
+[node name="LeftHint" type="Button" parent="." unique_id=512279435]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -34,14 +34,16 @@ offset_right = 160.0
 offset_bottom = 48.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.92)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
-theme_override_constants/shadow_outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "A
 Front"
-vertical_alignment = 1
+flat = true
 
-[node name="RightHint" type="Label" parent="."]
+[node name="LeftArrow" type="Polygon2D" parent="LeftHint" unique_id=346700680]
+polygon = PackedVector2Array(0, 20, 28, 0, 28, 40)
+uv = PackedVector2Array(15.807373, 119.636215, -356.07397, 115.24391, -353.1458, 27.397903, -585.93774, 141.5977, -386.82013, 289.4718, -363.39453, 198.69762, 11.415161, 195.76942)
+
+[node name="RightHint" type="Button" parent="." unique_id=1211467624]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -55,15 +57,16 @@ offset_bottom = 48.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.92)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
-theme_override_constants/shadow_outline_size = 8
 theme_override_font_sizes/font_size = 28
 text = "D
 Machine"
-horizontal_alignment = 2
-vertical_alignment = 1
+flat = true
 
-[node name="HintBanner" type="PanelContainer" parent="."]
+[node name="RightArrow" type="Polygon2D" parent="RightHint" unique_id=1973904955]
+position = Vector2(100, 0)
+polygon = PackedVector2Array(28, 20, 0, 0, 0, 40)
+
+[node name="HintBanner" type="PanelContainer" parent="." unique_id=1178195762]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -79,7 +82,7 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
 
-[node name="HintLabel" type="Label" parent="HintBanner"]
+[node name="HintLabel" type="Label" parent="HintBanner" unique_id=790409467]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
 theme_override_font_sizes/font_size = 22

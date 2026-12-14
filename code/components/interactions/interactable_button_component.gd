@@ -76,7 +76,12 @@ func _setup_glow() -> void:
 
 func _apply_overlay_recursive(node: Node) -> void:
 	if node is MeshInstance3D:
-		(node as MeshInstance3D).material_overlay = _glow_mat
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.name == "HoverGlow":
+			# helper mesh that exists only to glow: the glow is its whole material
+			mesh_node.material_override = _glow_mat
+		else:
+			mesh_node.material_overlay = _glow_mat
 	for child in node.get_children():
 		_apply_overlay_recursive(child)
 
@@ -92,7 +97,14 @@ func _process(delta: float) -> void:
 	var speed := 4.5 if is_boosted else 2.2
 	_pulse_time += delta * speed
 	var t := 0.5 + 0.5 * sin(_pulse_time + float(button_number) * 0.7)
-	var min_alpha := 0.14 if is_boosted else (0.06 if button_number == 4 else 0.03)
-	var max_alpha := 0.58 if is_boosted else (0.24 if button_number == 4 else 0.14)
-	var color := Color(1.0, 0.82, 0.35, lerpf(min_alpha, max_alpha, t)) if is_boosted else Color(1.0, 0.9, 0.55, lerpf(min_alpha, max_alpha, t))
-	_glow_mat.albedo_color = color
+	var min_alpha := 0.14 if is_boosted else 0.10
+	var max_alpha := 0.58 if is_boosted else 0.32
+	var alpha := lerpf(min_alpha, max_alpha, t)
+
+	# solid highlight while the mouse is on this button
+	var camera := get_tree().get_first_node_in_group("camera_movement") as CameraMovement
+	if camera != null and camera.get_hover_object() == self:
+		alpha = 0.7
+
+	var tint := Color(1.0, 0.82, 0.35) if is_boosted else Color(1.0, 0.9, 0.55)
+	_glow_mat.albedo_color = Color(tint, alpha)

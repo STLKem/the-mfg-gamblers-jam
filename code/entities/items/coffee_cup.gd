@@ -13,12 +13,15 @@ var _topping_visual: Node3D = null
 var _topping_visual_scene: PackedScene = null
 var _topping_visual_scale: Vector3 = Vector3.ONE
 var _arrow_base_y: float = 0.0
+var _liquid_rest_y: float = 0.0
+var _fill_tween: Tween
 
 
 func _ready() -> void:
 	super._ready()
 	add_to_group("pickable_cups")
 	if _liquid != null:
+		_liquid_rest_y = _liquid.position.y
 		_liquid.visible = has_coffee()
 	if _topping_arrow != null:
 		_arrow_base_y = _topping_arrow.position.y
@@ -143,3 +146,21 @@ func empty() -> void:
 	_clear_topping_visual()
 	if _liquid != null:
 		_liquid.visible = false
+
+
+# the coffee visual rise from the bottom of the cup over duration seconds
+func play_fill(duration: float) -> void:
+	if _liquid == null:
+		return
+	if _fill_tween != null:
+		_fill_tween.kill()
+	var mesh := _liquid.mesh as CylinderMesh
+	var bottom_y := _liquid_rest_y - mesh.height * 0.5
+	# the cup is narrower at the bottom, so the liquid has to start narrower too
+	var narrow := mesh.bottom_radius / mesh.top_radius
+	_liquid.visible = true
+	_liquid.scale = Vector3(narrow, 0.05, narrow)
+	_liquid.position.y = bottom_y + mesh.height * 0.025
+	_fill_tween = create_tween().set_parallel()
+	_fill_tween.tween_property(_liquid, "scale", Vector3.ONE, duration)
+	_fill_tween.tween_property(_liquid, "position:y", _liquid_rest_y, duration)
