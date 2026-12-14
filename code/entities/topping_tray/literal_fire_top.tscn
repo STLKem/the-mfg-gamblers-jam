@@ -11,14 +11,14 @@ curve = SubResource("Curve_fire")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fire"]
 emission_shape = 1
-emission_sphere_radius = 0.2
+emission_sphere_radius = 0.09
 angle_min = -360.0
 angle_max = 360.00003
-gravity = Vector3(0, 5, 0)
-scale_min = 0.75
-scale_max = 1.5
+gravity = Vector3(0, 2.8, 0)
+scale_min = 0.4
+scale_max = 0.85
 scale_curve = SubResource("CurveTexture_fire")
-color = Color(4.122557, 1.2715228, 1.2715228, 1)
+color = Color(2.8, 1.05, 0.9, 1)
 hue_variation_min = -0.04000002
 hue_variation_max = 0.21999997
 turbulence_noise_strength = 0.1
@@ -31,7 +31,7 @@ turbulence_noise_scale = 0.0
 [node name="FireParticles" type="GPUParticles3D" parent="."]
 material_override = ExtResource("1_fire")
 cast_shadow = 0
-amount = 20
-lifetime = 1.2
+amount = 16
+lifetime = 0.85
 process_material = SubResource("ParticleProcessMaterial_fire")
 draw_pass_1 = SubResource("QuadMesh_fire")

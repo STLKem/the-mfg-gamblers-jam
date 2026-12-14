@@ -84,10 +84,15 @@ func _apply_overlay_recursive(node: Node) -> void:
 func _process(delta: float) -> void:
 	if _glow_mat == null:
 		return
-	var speed := 4.5 if _boosted else 2.2
+	var is_boosted := _boosted
+	if button_number == 4:
+		var machine := get_parent() as CoffeeMachine
+		if machine != null and machine.has_cup() and machine.get_loaded_ingredient_count() > 0:
+			is_boosted = true
+	var speed := 4.5 if is_boosted else 2.2
 	_pulse_time += delta * speed
 	var t := 0.5 + 0.5 * sin(_pulse_time + float(button_number) * 0.7)
-	var min_alpha := 0.14 if _boosted else (0.06 if button_number == 4 else 0.03)
-	var max_alpha := 0.58 if _boosted else (0.24 if button_number == 4 else 0.14)
-	var color := Color(1.0, 0.82, 0.35, lerpf(min_alpha, max_alpha, t)) if _boosted else Color(1.0, 0.9, 0.55, lerpf(min_alpha, max_alpha, t))
+	var min_alpha := 0.14 if is_boosted else (0.06 if button_number == 4 else 0.03)
+	var max_alpha := 0.58 if is_boosted else (0.24 if button_number == 4 else 0.14)
+	var color := Color(1.0, 0.82, 0.35, lerpf(min_alpha, max_alpha, t)) if is_boosted else Color(1.0, 0.9, 0.55, lerpf(min_alpha, max_alpha, t))
 	_glow_mat.albedo_color = color

@@ -75,6 +75,7 @@ var mutation_cooldown: Timer = Timer.new()
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	balloon.hide()
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
@@ -97,6 +98,8 @@ func _process(_delta: float) -> void:
 		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
 
 func _unhandled_input(_event: InputEvent) -> void:
+	if get_tree().paused:
+		return
 	# Only the balloon is allowed to handle input while it's showing
 	#print(_event)
 	if will_block_other_input:
@@ -195,6 +198,8 @@ func _on_mutated(mutation: Dictionary) -> void:
 
 
 func _on_balloon_gui_input(event: InputEvent) -> void:
+	if get_tree().paused:
+		return
 	# See if we need to skip typing of the dialogue
 	if dialogue_label.is_typing:
 		var mouse_was_clicked: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
@@ -218,6 +223,8 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
+	if get_tree().paused:
+		return
 	next(response.next_id)
 
 

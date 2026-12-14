@@ -62,8 +62,8 @@ Lady Diva Sabrina: Now, dear, what do you need?
 ~ branch_2A
 Player: Loud and clear (ouch, my ears)! Wow, 1,000 years is very impressive.
 Player: You haven't lived abroad at all during those years, have you?
-Lady Diva Sabrina: BUT OF COURSE, DARLING. [color=green][b]Lady Diva Sabrina has been EVERYWHERE.[/b][/color] I'm famous, after all, you see!
-Lady Diva Sabrina: I must say, my favourite place I've ever lived is [color=green][b]DEIVA-1[/b][/color]. Oh the city lights, the constant rumble of people, and the endless good times. How I wish I was there now.
+Lady Diva Sabrina: BUT OF COURSE, DARLING. [color=#0b8a38][b]Lady Diva Sabrina has been EVERYWHERE.[/b][/color] I'm famous, after all, you see!
+Lady Diva Sabrina: I must say, my favourite place I've ever lived is [color=#0b8a38][b]DEIVA-1[/b][/color]. Oh the city lights, the constant rumble of people, and the endless good times. How I wish I was there now.
  - That place sounds fun (and chaotic!).
 	Player: That place sounds fun (and chaotic!).
  - Right, right, I had no doubts...
@@ -74,7 +74,7 @@ Lady Diva Sabrina: I must say, my favourite place I've ever lived is [color=gree
 Player: I could really use your help, Lady Diva! I don't feel as fashionable as you.
 Player: Do you possibly have a hidden tattoo that gives you strength to be you?
 Lady Diva Sabrina: Oh COURSE I will help those who seek such PROFOUND wisdom. CAN YOU STILL HEAR ME?
-Lady Diva Sabrina: Anyways, I do highly recommend getting a tattoo! [color=green][b]I have one on my hip that says DIVA, because I never want to forget that I'm THE diva.[/b][/color]
+Lady Diva Sabrina: Anyways, I do highly recommend getting a tattoo! [color=#0b8a38][b]I have one on my hip that says DIVA, because I never want to forget that I'm THE diva.[/b][/color]
  - Still can hear you... but thanks for the tip! Maybe I need a tattoo that says "diva" too.
 	Player: Still can hear you... but thanks for the tip!
  - You're the best, you know that? I aspire to your greatness one day (but maybe with better hearing).
@@ -84,7 +84,7 @@ Lady Diva Sabrina: Anyways, I do highly recommend getting a tattoo! [color=green
 ~ branch_2C
 Player: I must ask, I'm just SO curious, do you have any tattoos? My grandma always said hers were like permanent stickers.
 Player: Who doesn't love stickers? I'm sure your insides are... wonderful. That sounds weird. Annnyyyyways, your fashion is just fantastic, don't even worry!
-Lady Diva Sabrina: Has she got the sparkle tattoo? That's what I have. [color=green][b]It makes it sparkle just like glitter![/b][/color]
+Lady Diva Sabrina: Has she got the sparkle tattoo? That's what I have. [color=#0b8a38][b]It makes it sparkle just like glitter![/b][/color]
  - I need a sparkle tattoo...
 	Player: I need a sparkle tattoo...
  - I LOVE STICKERS. Your grandma sounds like a wise diva, herself.
@@ -96,8 +96,8 @@ Lady Diva Sabrina: Has she got the sparkle tattoo? That's what I have. [color=gr
 ~ branch_2D
 Player: I can't see any damage, fear not! What, I wonder, caused such thing?
 Player: Why would anyone want to ruin your lovely fashion?
-Lady Diva Sabrina: Oh DARLING. They didn't MEAN to. [color=green][b]My dearest Ruby[/b][/color] has got so many fangs, she can't help but nibble things.
-Lady Diva Sabrina: I MUST bring her in sometime to show you. She's a real beauty. [color=green][b]A rare thirty-fanged serpentina.[/b][/color] My jewel.
+Lady Diva Sabrina: Oh DARLING. They didn't MEAN to. [color=#0b8a38][b]My dearest Ruby[/b][/color] has got so many fangs, she can't help but nibble things.
+Lady Diva Sabrina: I MUST bring her in sometime to show you. She's a real beauty. [color=#0b8a38][b]A rare thirty-fanged serpentina.[/b][/color] My jewel.
  - I would like to stay far away from Ruby as possible.
 	Player: I would like to stay far away from Ruby as possible.
  - THIRTY?! Nope. Nope. Nope.
@@ -108,7 +108,7 @@ Lady Diva Sabrina: I MUST bring her in sometime to show you. She's a real beauty
 Player: Well you see, I've been meaning to get into fashion more...
 Player: My problem is, is that I have a pet who sheds so much fur! What type of fabric do you use? Do you have issues with your pets?
 Lady Diva Sabrina: Oh, DARLING. YOU HAVE COME TO THE RIGHT LADY TO HELP.
-Lady Diva Sabrina: [color=green][b]My pet serpentina, Ruby[/b][/color], sheds so many scales!! I have to use woven coarse pimky fabric. You can find it in most high-end stores! That should do the trick. No fur will stick to it!
+Lady Diva Sabrina: [color=#0b8a38][b]My pet serpentina, Ruby[/b][/color], sheds so many scales!! I have to use woven coarse pimky fabric. You can find it in most high-end stores! That should do the trick. No fur will stick to it!
  - A... pimky? Well, thanks for the tip!
 	Player: A... pimky? Well, thanks for the tip!
  - A serpentina? Sounds... delightful.
@@ -118,7 +118,7 @@ Lady Diva Sabrina: [color=green][b]My pet serpentina, Ruby[/b][/color], sheds so
 ~ branch_2F
 Player: Well I've been having some relationship troubles with my younger brother, you see.
 Player: I just thought someone like you could help? They think I'm wasting my time working as a barista!
-Lady Diva Sabrina: A younger brother, you say? I wish I could help there. [color=green][b]I just have no siblings of my own. Only child![/b][/color] My parents liked to dote upon me.
+Lady Diva Sabrina: A younger brother, you say? I wish I could help there. [color=#0b8a38][b]I just have no siblings of my own. Only child![/b][/color] My parents liked to dote upon me.
 Lady Diva Sabrina: I turned out splendid!
  - You sure did.
 	Player: You sure did.
@@ -127,21 +127,21 @@ Lady Diva Sabrina: I turned out splendid!
 => branch_deny_rev
 
 ~ branch_final_rev_2
-: [color=green][b]They currently own a pet[/b][/color]
+: [color=#0b8a38][b]They currently own a pet[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-: [color=green][b]They have a hidden tattoo[/b][/color]
+: [color=#0b8a38][b]They have a hidden tattoo[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_4
-: [color=green][b]They have lived abroad[/b][/color]
+: [color=#0b8a38][b]They have lived abroad[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-: [color=green][b]DOES NOT HAVE A YOUNGER BROTHER[/b][/color]
+: [color=#0b8a38][b]DOES NOT HAVE A YOUNGER BROTHER[/b][/color]
 do on_leave()
 => END

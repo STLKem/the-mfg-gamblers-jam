@@ -11,7 +11,7 @@ content_margin_left = 20.0
 content_margin_top = 10.0
 content_margin_right = 20.0
 content_margin_bottom = 10.0
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0, 0, 0, 0.78)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -27,7 +27,7 @@ content_margin_left = 20.0
 content_margin_top = 10.0
 content_margin_right = 20.0
 content_margin_bottom = 10.0
-bg_color = Color(0.121569, 0.121569, 0.121569, 1)
+bg_color = Color(0.121569, 0.121569, 0.121569, 0.88)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -43,7 +43,7 @@ content_margin_left = 20.0
 content_margin_top = 10.0
 content_margin_right = 20.0
 content_margin_bottom = 10.0
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0, 0, 0, 0.78)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -55,7 +55,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkmqt"]
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0, 0, 0, 0.78)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -2534,7 +2534,8 @@ theme_override_constants/margin_bottom = 24
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_constants/separation = 2
+theme = SubResource("Theme_qq3yp")
+theme_override_constants/separation = 10
 alignment = 1
 script = ExtResource("3_8ur6v")
 response_template = NodePath("ResponseExample")
@@ -2543,6 +2544,11 @@ auto_focus_first_item = false
 [node name="ResponseExample" type="Button" parent="Control/MarginContainer/ResponsesMenu" unique_id=1446810977]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.75, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.75, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/hover = SubResource("StyleBoxFlat_ri4m3")
 text = "Response example"
 
 [node name="Balloon" type="Control" parent="." unique_id=154399927]

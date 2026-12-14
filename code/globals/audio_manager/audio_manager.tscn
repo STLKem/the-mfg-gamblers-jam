@@ -139,6 +139,7 @@ bus = &"SFX"
 
 [node name="CrowdNoise" type="AudioStreamPlayer" parent="." unique_id=639870091]
 stream = ExtResource("23_rvbt0")
+volume_db = -6.0
 bus = &"Ambient SFX"
 
 [node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=1144299023]

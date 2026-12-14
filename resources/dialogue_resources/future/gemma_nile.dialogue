@@ -74,7 +74,7 @@ Player: This is exactly what I mean: you can't agree on anything but disagreeing
 Player: I'd recommend you get a pet of some kind to teach you to compromise a little...
 Player: But I doubt the two of you could even agree on what kind of pet to get in the first place.
 Gemma: You’d think that, but we totally picked the same adorable, itty-bitty wittle baby!
-Nile: [color=green][b]We did… we settled on a teacup proto-chimera.[/b][/color]
+Nile: [color=#0b8a38][b]We did… we settled on a teacup proto-chimera.[/b][/color]
 Gemma: Although, we haven't named him yet... couldn't find a name we both liked.
  - And I thought I was indecisive...
 	Player: And I thought I was indecisive...
@@ -85,9 +85,9 @@ Gemma: Although, we haven't named him yet... couldn't find a name we both liked.
 ~ branch_2B
 Player: Jeez, the two of you are at eachother's throats like siblings...
 Player: Uh, um, figuratively at each other's throats... I... damn, sorry.
-Nile: [color=green][b]We are siblings, doofus.[/b][/color] Do you think acquaintances get attached to hip like this?
+Nile: [color=#0b8a38][b]We are siblings, doofus.[/b][/color] Do you think acquaintances get attached to hip like this?
 Gemma: Hey! Don't be rude to the nice lady!
-Nile: Sorry, about that, [color=green][b]my little brother[/b][/color] forgets his manners sometimes, especially when he's around so many people.
+Nile: Sorry, about that, [color=#0b8a38][b]my little brother[/b][/color] forgets his manners sometimes, especially when he's around so many people.
  - Oh, don't worry! I've been called worse...
 	Player: Oh, don't worry! I've been called worse...
  - It's all good, you have manners enough for the two of you.
@@ -99,7 +99,7 @@ Player: I see... well, does that something fun ever entail.... I don't know, tra
 Player: I mean, I'm sure with two minds you've got two huge lists of sights you're itching to tick off.
 Nile: I wonder what it'd be like to take an orbit ferry...
 Gemma: Oh, don't be dramatic, he means the hoverbuses, and plasma trains, and orbit ferries charge us for two tickets.
-Nile: [color=green][b]We've never travelled out of town.[/b][/color] They hate us.
+Nile: [color=#0b8a38][b]We've never travelled out of town.[/b][/color] They hate us.
 Gemma: It makes no sense, we take up one seat. Scammers everywhere you go, no matter the reality.
  - Hm, quite practical actually.
 	Player: Hm, quite practical actually.
@@ -113,7 +113,7 @@ Gemma: It makes no sense, we take up one seat. Scammers everywhere you go, no ma
 Player: Sounds like you two could use a little help finding common ground.
 Player: They say the strongest bonds are forged in fire, right?
 Player: How about throwing caution to the wind and picking a tattoo for one another?
-Nile: [color=green][b]We've already got a dotted line tattooed down our back so we can tell whose side is whose.[/b][/color]
+Nile: [color=#0b8a38][b]We've already got a dotted line tattooed down our back so we can tell whose side is whose.[/b][/color]
 Gemma: Aw, how... sweet?
 Nile: Oh, I'd love to get more tats, but Gemma isn't a fan, even if she's too much of a people-pleaser to say otherwise.
 Gemma: Tsk, I am not! It was my idea to get the one on our back, remember?
@@ -126,7 +126,7 @@ Gemma: Tsk, I am not! It was my idea to get the one on our back, remember?
 ~ branch_2E
 Player: Don't know what I would've done in either of your places back then.
 Player: Might've grabbed a tattoo gun and made it obvious who's who.
-Nile: [color=green][b]We've already got a dotted line tattooed down our back so we can tell whose side is whose.[/b][/color]
+Nile: [color=#0b8a38][b]We've already got a dotted line tattooed down our back so we can tell whose side is whose.[/b][/color]
 Gemma: Tsk, I am not against it! It was my idea to get the one on our back, remember?
  - Oops, I didn't mean to have you fight again... my bad.
 	Player: Oops, I didn't mean to have you fight again... my bad.
@@ -138,7 +138,7 @@ Gemma: Tsk, I am not against it! It was my idea to get the one on our back, reme
 Player: Hah! You gotta show me a picture of the two of you as kids later!
 Player: I find it hard to believe that you two looked that much alike.
 Player: There's no way anyone or anything'll get you two confused.
-Gemma: Oh, you'd be surprised! [color=green][b]Our adopted rescue proto-chimera[/b][/color] spent his first month running to the wrong one of us every single time!
+Gemma: Oh, you'd be surprised! [color=#0b8a38][b]Our adopted rescue proto-chimera[/b][/color] spent his first month running to the wrong one of us every single time!
 Nile: The little furball is a lot wiser now... he actually prefers me over Gemma.
  - They say animals are a good judge of character.
 	Player: They say animals are a good judge of character.
@@ -147,21 +147,21 @@ Nile: The little furball is a lot wiser now... he actually prefers me over Gemma
 => branch_final_rev_2
 
 ~ branch_final_rev_1
-: [color=green][b]They have one younger brother[/b][/color]
+: [color=#0b8a38][b]They have one younger brother[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-: [color=green][b]They currently own a pet[/b][/color]
+: [color=#0b8a38][b]They currently own a pet[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-: [color=green][b]They have a hidden tattoo[/b][/color]
+: [color=#0b8a38][b]They have a hidden tattoo[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-: [color=green][b]THEY HAVE NEVER LIVED ABROAD[/b][/color]
+: [color=#0b8a38][b]THEY HAVE NEVER LIVED ABROAD[/b][/color]
 do on_leave()
 => END

@@ -42,6 +42,7 @@ var _players: Dictionary[String, AudioStreamPlayer] = {}
 var _current_music: AudioStreamPlayer
 var _default_background_stream: AudioStream
 var _default_coffee_machine_stream: AudioStream
+var _background_volume_db: float = 0.0
 @export var fade_time: float = .5
 
 
@@ -100,8 +101,15 @@ func _ready() -> void:
 
 func restore_default_world_audio() -> void:
 	background.stream = _default_background_stream
+	_background_volume_db = 0.0
+	background.volume_db = 0.0
 	coffee_machine.stream = _default_coffee_machine_stream
 	coffee_machine.pitch_scale = 1.0
+
+
+func set_background_volume_db(db: float) -> void:
+	_background_volume_db = db
+	background.volume_db = db
 
 
 func stop_current_music() -> void:
@@ -180,7 +188,7 @@ func change(music_name_enum: Sounds) -> void:
 			_current_music.stop()
 		
 	if next_music.bus == &"Music":
-		next_music.volume_linear = 1.0
+		next_music.volume_db = _background_volume_db if next_music == background else 0.0
 	if next_music == background:
 		if background.get_playback_position() == 0:
 			print("play")

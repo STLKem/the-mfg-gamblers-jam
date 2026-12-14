@@ -29,6 +29,7 @@ func _ready() -> void:
 	GlobalSignals.cup_consumed.connect(_on_cup_consumed)
 	
 	AudioManager.background.stream = preload("uid://bkaudrvd5in7h")
+	AudioManager.set_background_volume_db(-2.0)
 	AudioManager.play(AudioManager.Sounds.background)
 	
 	_spawn_cup()
@@ -174,15 +175,13 @@ func _find_nearest_filled_cup(around: Vector3) -> CoffeeCup:
 	for node in get_tree().get_nodes_in_group("pickable_cups"):
 		if node is CoffeeCup:
 			var cup := node as CoffeeCup
-			if not cup.has_coffee():
-				continue
 			var d := around_xz.distance_to(Vector2(cup.global_position.x, cup.global_position.z))
 			if d <= best_d:
 				best_d = d
 				best = cup
 	if best != null:
 		return best
-	if _cup != null and is_instance_valid(_cup) and _cup.has_coffee():
+	if _cup != null and is_instance_valid(_cup):
 		if around_xz.distance_to(Vector2(_cup.global_position.x, _cup.global_position.z)) <= APPLY_RADIUS:
 			return _cup
 	return null

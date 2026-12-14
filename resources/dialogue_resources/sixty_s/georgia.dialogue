@@ -61,7 +61,7 @@ Georgia Petunia Tay-Tay: At least give me something about you first before I spi
 ~ branch_2A
 Player: I... Have not tried that! But it sounds [i]AMAZING[/i]?!
 Player: You probably have multiple jobs to afford all those fun drinks, yeah?
-Georgia Petunia Tay-Tay: Oh yes, of course, hun! [color=green][b]Gotta work as an influencer, gotta work as a makeup artist...[/b][/color] You know the grind, too?
+Georgia Petunia Tay-Tay: Oh yes, of course, hun! [color=#0b8a38][b]Gotta work as an influencer, gotta work as a makeup artist...[/b][/color] You know the grind, too?
  - Oh, do I ever...
 	Player: Oh, do I ever...
  - Haha, yeah defintely!
@@ -72,7 +72,7 @@ Georgia Petunia Tay-Tay: Oh yes, of course, hun! [color=green][b]Gotta work as a
 Player: That sounds... certainly like a choice, haha!
 Player: You must have lots of money to afford those, I'm jealous! I have to work hard just to pay rent...
 Georgia Petunia Tay-Tay: Oh I work hard, too! I just have some cushion.
-Georgia Petunia Tay-Tay: [color=green][b]My old man sat on some rusty coins and then hit the dust[/b][/color], you catch my meaning?
+Georgia Petunia Tay-Tay: [color=#0b8a38][b]My old man sat on some rusty coins and then hit the dust[/b][/color], you catch my meaning?
  - Not too sure what you mean *wink*
 	Player: Not too sure what you mean *wink*
  - I do, I do...
@@ -81,7 +81,7 @@ Georgia Petunia Tay-Tay: [color=green][b]My old man sat on some rusty coins and 
 
 ~ branch_2C
 Player: That does sound like a nightmare! You know that you're worth more than a few followers, though, right?
-Georgia Petunia Tay-Tay: Oh, sure, sure, whatever. I mean [color=green][b]without any partner[/b][/color], how else am I to get other people to validate my worth? Oh well...
+Georgia Petunia Tay-Tay: Oh, sure, sure, whatever. I mean [color=#0b8a38][b]without any partner[/b][/color], how else am I to get other people to validate my worth? Oh well...
  - You don't need anyone to validate your worth!!
 	Player: You don't need anyone to validate your worth!!
  - Awh, but you're so sweet and cool!
@@ -91,7 +91,7 @@ Georgia Petunia Tay-Tay: Oh, sure, sure, whatever. I mean [color=green][b]withou
 ~ branch_2D
 Player: I'm sorry, that must be really hard.
 Player: Have you tried anything else besides social media to connect with people?
-Georgia Petunia Tay-Tay: Well, [color=green][b]I have been trying this local pickleball team[/b][/color]. It's pretty neat.
+Georgia Petunia Tay-Tay: Well, [color=#0b8a38][b]I have been trying this local pickleball team[/b][/color]. It's pretty neat.
 Georgia Petunia Tay-Tay: Have you heard of pickleball?
  - I... have not.
 	Player: I... have not. But it's good to hear you've found something to try!
@@ -103,7 +103,7 @@ Georgia Petunia Tay-Tay: Have you heard of pickleball?
 Player: Okay, you can't tell anyone, but...
 Player: I've been dating this guy for a year now!
 Georgia Petunia Tay-Tay: [i]STAWPPP GIRLIE YEESSSSS[/i]. Hashtag [i]SO PROUD[/i]. What's he like?
-Georgia Petunia Tay-Tay: Low key, [i]SO[/i] jealous, right now. Like, [color=green][b]I wish I had a partner![/b][/color]
+Georgia Petunia Tay-Tay: Low key, [i]SO[/i] jealous, right now. Like, [color=#0b8a38][b]I wish I had a partner![/b][/color]
  - He's super kind!
 	Player: He's super kind!
  - He's... okay, I guess.
@@ -113,7 +113,7 @@ Georgia Petunia Tay-Tay: Low key, [i]SO[/i] jealous, right now. Like, [color=gre
 ~ branch_2F
 Player: Oh, er... sure. I'm not too sure what I can tell you about my love life.
 Player: What I can tell you, is that I'm a [i]HUGE[/i] fan of volleyball. Do you like sports?
-Georgia Petunia Tay-Tay: Yes! I think sports are like, so cool. [color=green][b]I play in a pickleball league[/b][/color], actually!
+Georgia Petunia Tay-Tay: Yes! I think sports are like, so cool. [color=#0b8a38][b]I play in a pickleball league[/b][/color], actually!
  - Hashtag winning, girlie pop.
 	Player: Hashtag winning, girlie pop.
  - Nice stuff girlie!!
@@ -121,21 +121,21 @@ Georgia Petunia Tay-Tay: Yes! I think sports are like, so cool. [color=green][b]
 => branch_final_rev_4
 
 ~ branch_final_rev_1
-: [color=green][b]They work two jobs[/b][/color]
+: [color=#0b8a38][b]They work two jobs[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-: [color=green][b]They recently have come into a lot of money[/b][/color]
+: [color=#0b8a38][b]They recently have come into a lot of money[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-: [color=green][b]They are single[/b][/color]
+: [color=#0b8a38][b]They are single[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_4
-: [color=green][b]They participate in a local sports group[/b][/color]
+: [color=#0b8a38][b]They participate in a local sports group[/b][/color]
 do on_leave()
 => END

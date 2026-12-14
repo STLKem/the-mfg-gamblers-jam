@@ -71,7 +71,7 @@ Virgil: They're correct in saying that, of course, but I'm far too modest to lis
 Player: Thirteen? So you've been rich since you were just a kid?
 Virgil: Um, actually, no, my idiot parents put it in a trust.
 Virgil: Said I had to wait until I was 'mature enough'. Tsk, they thought I was mature enough to handle their taxes at nine.
-Virgil: [color=green][b]I only recently got my hands on the dough.[/b][/color]
+Virgil: [color=#0b8a38][b]I only recently got my hands on the dough.[/b][/color]
  - Taxes at nine...
 	Player: Taxes at nine...what kind of whiz kid were you...?
  - That's some well-deserved cash, I'll say.
@@ -82,7 +82,7 @@ Virgil: [color=green][b]I only recently got my hands on the dough.[/b][/color]
 Player: Whoa, impressive, seriously.
 Player: So do you get to just relax and enjoy the royalties now, or are you still working?
 Virgil: Of course I'm still working! Idle body, idle mind.
-Virgil: [color=green][b]My regular nine-to-five is as a statistician, but on weekends I'm a Q Grader.[/b][/color] Coffee sommelier, to the uneducated.
+Virgil: [color=#0b8a38][b]My regular nine-to-five is as a statistician, but on weekends I'm a Q Grader.[/b][/color] Coffee sommelier, to the uneducated.
  - Well, consider me educated, thank you!
 	Player: Well, consider me educated, thank you!
  - Two jobs...I can relate to that in a sense.
@@ -92,7 +92,7 @@ Virgil: [color=green][b]My regular nine-to-five is as a statistician, but on wee
 ~ branch_2C
 Player: Oh, well, I'm real sorry to hear that.
 Player: Don't you have some way to unwind? Some kind of hobby? Maybe a sport or something?
-Virgil: Um, actually, to toot my own horn, [color=green][b]I am the highest-rated ELO blitz player in our chess club.[/b][/color]
+Virgil: Um, actually, to toot my own horn, [color=#0b8a38][b]I am the highest-rated ELO blitz player in our chess club.[/b][/color]
  - Hm...well that's technically a sport.
 	Player: Hm...well that's technically a sport.
  - Wow! That...is impressive.
@@ -101,7 +101,7 @@ Virgil: Um, actually, to toot my own horn, [color=green][b]I am the highest-rate
 
 ~ branch_2D
 Player: A man of your...appearance and demenour, I bet you're also pretty busy with the ladies or the men, am I right?
-Virgil: Oh gosh no, [color=green][b]I've been married three years now![/b][/color]
+Virgil: Oh gosh no, [color=#0b8a38][b]I've been married three years now![/b][/color]
 Virgil: We were at a coffee cupping. That's like wine tasting, but for people with standards.
 Virgil: Anyway, I got down on one knee and told her, 'I hypothesise that we're perfect for eachother. Care to help me test it?'
  - Woah, that's actually kind of romantic.
@@ -115,8 +115,8 @@ Player: Oh no, please, don't hold back on my account.
 Player: Let me guess, you're some local undefeated something or other?
 Player: You a secret boxer? Lemme see those knuckles!
 Virgil: Boxing? Tsk...uncouth rabble-rousing. 
-Virgil: But you're right, [color=green][b]I do compete.[/b][/color]
-Virgil: [color=green][b]I'm the founder of this town's chess club![/b][/color] HoHoHo
+Virgil: But you're right, [color=#0b8a38][b]I do compete.[/b][/color]
+Virgil: [color=#0b8a38][b]I'm the founder of this town's chess club![/b][/color] HoHoHo
  - Uncouthed, couthed, a sport is a sport, nontheless.
 	Player: Uncouthed, couthed, a sport is a sport, nontheless.
  - I knew there was something special about you.
@@ -128,7 +128,7 @@ Player: Come onnnn, you know you wanna spill the beans.
 Player: I bet you got some fancy job where you need to be real precise. Like uh...a rocket scientist or something.
 Virgil: Rocket science is for babies and the baby-minded. 
 Virgil: What I do is much more useful. I have two jobs for my two loves:
-Virgil: [color=green][b]I'm a statistician, and I'm a Q Grader.[/b][/color]
+Virgil: [color=#0b8a38][b]I'm a statistician, and I'm a Q Grader.[/b][/color]
  - Oh, how multi-talented of you!
 	Player: Oh, how multi-talented of you! [i](How do people like this actually exist?)[/i]
  - Pfft, yeah, totally, baby-minded, agreed.
@@ -136,21 +136,21 @@ Virgil: [color=green][b]I'm a statistician, and I'm a Q Grader.[/b][/color]
 => branch_final_rev_3
 
 ~ branch_final_rev_1
-: [color=green][b]They participate in a local sports group[/b][/color]
+: [color=#0b8a38][b]They participate in a local sports group[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-: [color=green][b]They recently have come into a lot of money[/b][/color]
+: [color=#0b8a38][b]They recently have come into a lot of money[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-: [color=green][b]They work two jobs[/b][/color]
+: [color=#0b8a38][b]They work two jobs[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-: [color=green][b]NOT SINGLE[/b][/color]
+: [color=#0b8a38][b]NOT SINGLE[/b][/color]
 do on_leave()
 => END

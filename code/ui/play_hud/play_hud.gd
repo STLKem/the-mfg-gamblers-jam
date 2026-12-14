@@ -48,11 +48,14 @@ func _current_hint() -> String:
 		return ""
 
 	var picked := camera.get_picked_item()
+	var active_cup := get_tree().get_first_node_in_group("pickable_cups") as CoffeeCup
 	if camera.get_current_angle() == CameraMovement.Angle.FRONT:
 		if picked is CoffeeCup:
 			return "Drop the cup on the customer to serve."
 		if _waiting_for_timeloop:
 			return "Press D, then pull the lever on the machine to time-loop."
+		if _is_coffee_ready(active_cup):
+			return "Coffee is ready! Drag and drop the cup onto the customer."
 		return ""
 
 	if _waiting_for_timeloop:
@@ -61,6 +64,9 @@ func _current_hint() -> String:
 	if picked is IngredientItem or (picked is ShelfTopping and (picked as ShelfTopping).is_ingredient):
 		return "Drop the ingredient into the top of the coffee machine."
 
+	if _is_coffee_ready(active_cup):
+		return "Coffee is ready! Press A, then drag and drop the cup onto the customer."
+
 	if machine.has_cup():
 		var cup := machine.get_slotted_cup()
 		if cup != null and cup.has_coffee():
@@ -68,3 +74,10 @@ func _current_hint() -> String:
 		if machine.get_loaded_ingredient_count() == 0:
 			return "Add all ingredients first, then press brew."
 	return ""
+
+
+func _is_coffee_ready(cup: CoffeeCup) -> bool:
+	if cup == null or not cup.has_coffee():
+		return false
+	var recipe := cup.get_recipe()
+	return not recipe.get_ingredients().is_empty() and not recipe.get_topping().is_empty()

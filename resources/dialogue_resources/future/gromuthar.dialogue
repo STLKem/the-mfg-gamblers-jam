@@ -68,7 +68,7 @@ Gromuthar: Also... I think it makes Gromuthar seem a little more interesting tha
 Player: Worlds and wonders? Well, lucky you.
 Player: Me, on the other hand, I feel like I've been stuck in the same place for ages...
 Player: So, please, couldya tell me a little more about life outside this planet... I could really use the distraction.
-Gromuthar: Well, home's always home, but oh, those gelatinous beaches of [color=green][b]TARXIEN-445![/b][/color]
+Gromuthar: Well, home's always home, but oh, those gelatinous beaches of [color=#0b8a38][b]TARXIEN-445![/b][/color]
 Gromuthar: I was only supposed to vacay there for the weekend, but I ended up renting a room at a nearby megabuilding for a whole year just to be near them.
 Gromuthar: Oh, that wobbly, springy sand beneath the twin suns, how I miss you...
  - Oh, yeah, I get that...
@@ -81,9 +81,9 @@ Gromuthar: Oh, that wobbly, springy sand beneath the twin suns, how I miss you..
 Player: What about you? Any siblings? To be honest, you kinda seem like the older brother type.
 Player: I get that. It feels like you can't trust anybody but your family anymore.
 Gromuthar: A pure heart and keen intuition, you truly are a marvel, little miss!
-Gromuthar: [color=green][b]I have forty-three sisters: twenty-six younger and seventeen older.[/b][/color]
+Gromuthar: [color=#0b8a38][b]I have forty-three sisters: twenty-six younger and seventeen older.[/b][/color]
 Gromuthar: They're the reason I love coffee so much... I made them each a cup a day, just the way they liked it.
-Gromuthar: [color=green][b]Oh, and I have a younger brother, too... he's a bit sly, though.[/b][/color]
+Gromuthar: [color=#0b8a38][b]Oh, and I have a younger brother, too... he's a bit sly, though.[/b][/color]
 Gromuthar: It's been me and my little sis against the world for a while now...
  - So many orders to keep track of... and I thought I had it rough.
 	Player: So many orders to keep track of... and I thought I had it rough.
@@ -95,7 +95,7 @@ Gromuthar: It's been me and my little sis against the world for a while now...
 Player: I could've used someone like you around growing up...
 Player: When my little brother was born, I tried to be that person for him. Give him something I lacked, y'know what I mean?
 Gromuthar: Although right now Gromuthar's little brother is... going through a lot.
-Gromuthar: [color=green][b]He's in his rebellious phase because Mom doesn't want him playing intergalactic pickleball anymore.[/b][/color]
+Gromuthar: [color=#0b8a38][b]He's in his rebellious phase because Mom doesn't want him playing intergalactic pickleball anymore.[/b][/color]
  - Ouuu, sounds like dramaaaaa!!!
 	Player: Ouuu, sounds like dramaaaaa!!!
  - I thought pickleball was an old people's sport...
@@ -109,7 +109,7 @@ Player: You're like the protector of the innocent, huh?
 Player: I should be more like you. I only really stick up for my family, my friends.... oh, and my dog.
 Player: Are you much of an animal person?
 Gromuthar: This "dog" creature you speak of frightens Gromuthar... what kind of animal has such a short name?
-Gromuthar: But yes, [color=green][b]I've had a pet for fifty years[/b][/color], nothing special, just a standard three-eyed fork-tongued grofunkel.
+Gromuthar: But yes, [color=#0b8a38][b]I've had a pet for fifty years[/b][/color], nothing special, just a standard three-eyed fork-tongued grofunkel.
  - The wingless ones, rightttt... of course.
 	Player: The wingless ones, rightttt... of course.
  - I miss my dog.
@@ -119,7 +119,7 @@ Gromuthar: But yes, [color=green][b]I've had a pet for fifty years[/b][/color], 
 ~ branch_2E
 Player: Oh, don't say that Gromuthar, there's plenty of interesting things about you, I bet.
 Player: Like, come on, I just know you've been all over the galaxy. Don't even try to deny it, 'cause there's no way that fit is local.
-Gromuthar: Well, the "fit" did take Gromuthar six or seven moon cycles to get by galactic-post on [color=green][b]NAXXAR-9[/b][/color].
+Gromuthar: Well, the "fit" did take Gromuthar six or seven moon cycles to get by galactic-post on [color=#0b8a38][b]NAXXAR-9[/b][/color].
 Gromuthar: I forgot to update my address when I moved there... It happens.
  - NAXXAR-9? Sounds like an interesting place, I'll add it to the list.
 	Player: NAXXAR-9? Sounds like an interesting place, I'll add it to the list.
@@ -132,7 +132,7 @@ Player: That's... certainly one way to go about getting attention.
 Player: What's next? Gonna dye your hair? Get a bunch of piercings?
 Player: Ouu, maybe a little tattoo to spice things up?
 Gromuthar: Hmm, those are some pretty good ideas.
-Gromuthar: [color=green][b]But I will never get a tattoo. EVER.[/b][/color] Commitment is scary to Gromuthar. What if I love it now but don't like it later?
+Gromuthar: [color=#0b8a38][b]But I will never get a tattoo. EVER.[/b][/color] Commitment is scary to Gromuthar. What if I love it now but don't like it later?
  - Oh... that's, um... I feel a little unqualified to deal with whatever trauma that's related to.
 	Player: Oh... that's, um... I feel a little unqualified...
  - Maybe we could start with one of those peel-off tats? Baby-alien-steps.
@@ -140,21 +140,21 @@ Gromuthar: [color=green][b]But I will never get a tattoo. EVER.[/b][/color] Comm
 => branch_deny_rev
 
 ~ branch_final_rev_1
-: [color=green][b]They have one younger brother[/b][/color]
+: [color=#0b8a38][b]They have one younger brother[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-: [color=green][b]They currently own a pet[/b][/color]
+: [color=#0b8a38][b]They currently own a pet[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_4
-: [color=green][b]They have lived abroad[/b][/color]
+: [color=#0b8a38][b]They have lived abroad[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-: [color=green][b]DOES NOT HAVE A HIDDEN TATTOO[/b][/color]
+: [color=#0b8a38][b]DOES NOT HAVE A HIDDEN TATTOO[/b][/color]
 do on_leave()
 => END

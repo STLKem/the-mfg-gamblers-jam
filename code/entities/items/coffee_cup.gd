@@ -25,19 +25,16 @@ func has_coffee() -> bool:
 
 
 func can_accept_topping(topping_id: StringName) -> bool:
-	# Allow replace: any filled cup can take a topping (swaps if one exists).
-	return has_coffee() and not String(topping_id).is_empty()
+	# Allow replace: any cup (empty or filled) can take a topping.
+	return not String(topping_id).is_empty()
 
 
 func apply_brew(temp: String = "", base: String = "", ingredients: Array[String] = []) -> bool:
 	if temp.is_empty() or base.is_empty():
 		return false
-	# Re-brew replaces previous coffee + topping + ingredients.
-	brew_recipe = CoffeeRecipe.new(temp, base, "", ingredients)
-	tags.clear()
-	_topping_visual_scene = null
-	_topping_visual_scale = Vector3.ONE
-	_clear_topping_visual()
+	# Re-brew replaces previous coffee + ingredients while keeping any applied topping.
+	var existing_topping := brew_recipe.get_topping()
+	brew_recipe = CoffeeRecipe.new(temp, base, existing_topping, ingredients)
 	if _liquid != null:
 		_liquid.visible = true
 	return true

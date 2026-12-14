@@ -69,7 +69,7 @@ Player: It feels like everybody I know is off getting married while I'm stuck he
 Player: Is that the sort of thing you worry about? Relationship stuff?
 Liza: Mhm, it's a little embarrassing to admit, but, ye...yeah.
 Liza: I mean, I've dated, of course; it's just been a while, that's all!
-Liza: I...sorry, I didn't mean to get defensive, [color=green][b]I just haven't found "the one" yet...[/b][/color]
+Liza: I...sorry, I didn't mean to get defensive, [color=#0b8a38][b]I just haven't found "the one" yet...[/b][/color]
  - Hey, hey, I'm not judging, you're fine.
 	Player: Hey, hey, I'm not judging, you're fine. These things take time, you just gotta let life happen to you.
  - Well, I, for one, think you're very sweet.
@@ -81,7 +81,7 @@ Player: Yeah, I don't know how people have time to balance so much at once.
 Player: Makes me feel kinda inferior for not having very many hobbies.
 Player: What about you? Play any sports around here?
 Liza: Kind of, I mean...I do.
-Liza: [color=green][b]I joined the girls' volleyball team[/b][/color] because I thought it'd help with my...well, uh, my people skills.
+Liza: [color=#0b8a38][b]I joined the girls' volleyball team[/b][/color] because I thought it'd help with my...well, uh, my people skills.
 Liza: But if I don't pull my weight, I'll be benched...would you wanna come see one of my games next Saturday?
 Liza: We play at the indoor gym by the park.
  - Volleyball? I would have never guessed that...
@@ -93,7 +93,7 @@ Liza: We play at the indoor gym by the park.
 ~ branch_2C
 Player: Better spot than most? My, my, good on you, you should absolutely flaunt it.
 Player: But are we talking, like, a working-two-jobs-at-once kind of better spot?
-Liza: [color=green][b]Oh jeez, no, no, nothing like that, that'd kill me![/b][/color]
+Liza: [color=#0b8a38][b]Oh jeez, no, no, nothing like that, that'd kill me![/b][/color]
 Liza: I meant I'm lucky because I get to work from home...it's a lot better for me that way.
 Liza: At least until I build up the confidence to start coming to the office in person.
  - A journey of a thousand miles and all that...
@@ -108,7 +108,7 @@ Player: Sounds like you got a nice, hefty cushion to fall back on?
 Player: Sorry...that might've been a bit nosy of me.
 Liza: You sound like me, huhuhuh!
 Liza: It's not a big deal, really. I just...um...I write fan fiction [i](under a fake name, obviously)[/i].
-Liza: And somebody sort of...bought the rights. [color=green][b]For a lot. Like a lot a lot.[/b][/color]
+Liza: And somebody sort of...bought the rights. [color=#0b8a38][b]For a lot. Like a lot a lot.[/b][/color]
  - I'm a little scared to ask about the genre.
 	Player: I'm a little scared to ask about the genre, but, who knows, I might give it a read.
  - No way, a secret author?
@@ -121,7 +121,7 @@ Player: There's something special about you, I can just tell. I'm good at these 
 Player: You're like soooo soft-spoken and well-mannered, you've gotta be royalty or something, right?
 Liza: Hah, yeah, I wish...
 Liza: But you're not completely wrong. I've been feeling a little larger than life recently.
-Liza: I scored big with one of my fics. [color=green][b]Like… a whole year’s pay, and then some.[/b][/color]
+Liza: I scored big with one of my fics. [color=#0b8a38][b]Like… a whole year’s pay, and then some.[/b][/color]
  - Woo! Lucky you, well done.
 	Player: Woo! Lucky you, well done. That's cause for celebration.
  - Look at you!
@@ -131,7 +131,7 @@ Liza: I scored big with one of my fics. [color=green][b]Like… a whole year’s
 ~ branch_2F
 Player: Oh, come on now, everybody's special in their own little way.
 Player: What does your partner like most in you?
-Liza: Oof, [color=green][b]I...um, don't actually have anybody like that in my life.[/b][/color]
+Liza: Oof, [color=#0b8a38][b]I...um, don't actually have anybody like that in my life.[/b][/color]
 Liza: But...my ex always said she liked how thoughtful I am.
  - I am so sorry, I didn't mean to pry into your personal life like that
 	Player: I am so sorry, I didn't mean to pry into your personal life like that [i](actually, I totally did)[/i].
@@ -140,21 +140,21 @@ Liza: But...my ex always said she liked how thoughtful I am.
 => branch_final_rev_3
 
 ~ branch_final_rev_1
-: [color=green][b]They participate in a local sports group[/b][/color]
+: [color=#0b8a38][b]They participate in a local sports group[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-: [color=green][b]They recently have come into a lot of money[/b][/color]
+: [color=#0b8a38][b]They recently have come into a lot of money[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-: [color=green][b]Single[/b][/color]
+: [color=#0b8a38][b]Single[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-: [color=green][b]HAS ONLY ONE JOB[/b][/color]
+: [color=#0b8a38][b]HAS ONLY ONE JOB[/b][/color]
 do on_leave()
 => END

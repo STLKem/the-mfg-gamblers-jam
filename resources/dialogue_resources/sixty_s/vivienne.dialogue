@@ -70,8 +70,8 @@ Vivienne: But you're right, I'm as multifaceted as it gets.
 Player: Before you had my curiosity...now you've got my attention.
 Player: If I were to guess...other than the whole corp shtick you've got going on...you make your money modeling.
 Vivienne: Oh, princess, I could see the gears turning in that pretty little head of yours while you were trying to figure me out.
-Vivienne: [color=green][b]You were right about the corporate part, but angel, modeling, seriously?[/b][/color]
-Vivienne: [color=green][b]I choose what goes on the runway, because I own the label![/b][/color]
+Vivienne: [color=#0b8a38][b]You were right about the corporate part, but angel, modeling, seriously?[/b][/color]
+Vivienne: [color=#0b8a38][b]I choose what goes on the runway, because I own the label![/b][/color]
  - My bad, miss...
 	Player: My bad, miss... I shoulda known better the second I saw you coming in [i](why the hell am I still flirting with her, I got the information!)[/i]
  - That...actually explains a lot.
@@ -82,7 +82,7 @@ Vivienne: [color=green][b]I choose what goes on the runway, because I own the la
 Player: My, my, a lady after my own heart~
 Player: Have you always had the money to match your taste, or did that come later with age?
 Vivienne: Scoffs By "age", I hope you mean I'm like fine wine.
-Vivienne: Oh, but if you must know, [color=green][b]I cashed in a few shares last week that I’d been holding on to.[/b][/color]
+Vivienne: Oh, but if you must know, [color=#0b8a38][b]I cashed in a few shares last week that I’d been holding on to.[/b][/color]
 Vivienne: Turns out those got better with age, too~
  - You're quite the clever fox, aren't you?
 	Player: You're quite the clever fox, aren't you?
@@ -95,7 +95,7 @@ Player: Oh yeah? And what else do you got going on?
 Player: I wouldn't have to defeat your seven evil exes or something now would i?
 Vivienne: Pumpkin, you're adorable~
 Vivienne: I have no bitter exes. I love them, and I leave them, and they thank me for it!
-Vivienne: But if  you really wanna know...[color=green][b]I have no...commitments to anyone right now.[/b][/color]
+Vivienne: But if  you really wanna know...[color=#0b8a38][b]I have no...commitments to anyone right now.[/b][/color]
  - Y'know what, I might stay in this timeline...
 	Player: Y'know what, I might stay in this timeline...
  - Oh, good to know...!
@@ -107,7 +107,7 @@ Player: Though I'll warn you from now, I might develop your taste for the high l
 Player: Think you can afford to spoil us both?
 Vivienne: Normally, I find that kind of confidence off-putting in other people. 
 Vivienne: But I'll admit, it suits you, trouble.
-Vivienne: And don't worry about money, [color=green][b]I just sold some shares...let me tell you, I've never seen so many zeroes.[/b][/color]
+Vivienne: And don't worry about money, [color=#0b8a38][b]I just sold some shares...let me tell you, I've never seen so many zeroes.[/b][/color]
  - Zeroes, you say?
 	Player: Zeroes, you say?
  - Looks like it's my lucky day.
@@ -120,7 +120,7 @@ Player: Lemme take a swing then~
 Player: You look all prim and proper...but you've got a sporty side to you too, amirite?
 Vivienne: A swing...
 Vivienne: And a miss!
-Vivienne: [color=green][b]Sports are a big no for me.[/b][/color]
+Vivienne: [color=#0b8a38][b]Sports are a big no for me.[/b][/color]
 Vivienne: I don't get sweaty unless I need to.
  - Unless you need to?!?
 	Player: Unless you need to?!?
@@ -132,8 +132,8 @@ Vivienne: I don't get sweaty unless I need to.
 Player: You've got the whole office look down, but something tells me a corpo job is too small-fry for you.
 Player: I think you've got another kinda gig to keep you satisfied.
 Vivienne: Guilty as charged, officer.
-Vivienne: The corporate life is great for networking, but [color=green][b]that’s just my day job, darling.[/b][/color]
-Vivienne: [color=green][b]I also own and run my own fashion label.[/b][/color]
+Vivienne: The corporate life is great for networking, but [color=#0b8a38][b]that’s just my day job, darling.[/b][/color]
+Vivienne: [color=#0b8a38][b]I also own and run my own fashion label.[/b][/color]
  - The greed of (wo)man.
 	Player: The greed of (wo)man.
  - What doesn't this woman do?
@@ -141,21 +141,21 @@ Vivienne: [color=green][b]I also own and run my own fashion label.[/b][/color]
 => branch_final_rev_1
 
 ~ branch_final_rev_1
-: [color=green][b]They work two jobs[/b][/color]
+: [color=#0b8a38][b]They work two jobs[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-: [color=green][b]They recently have come into a lot of money[/b][/color]
+: [color=#0b8a38][b]They recently have come into a lot of money[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-: [color=green][b]They are single[/b][/color]
+: [color=#0b8a38][b]They are single[/b][/color]
 do on_leave()
 => END
 
 ~ branch_deny_rev
-: [color=green][b]They don't do any LOCAL sports.[/b][/color]
+: [color=#0b8a38][b]They don't do any LOCAL sports.[/b][/color]
 do on_leave()
 => END

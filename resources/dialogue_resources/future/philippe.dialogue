@@ -70,7 +70,7 @@ Player: OH MY GOODNESS I DIDN'T MEAN IT LIKE THAT!!
 Player: Of course it's not meaningless! Besides, if it brings you happiness, it can't have been for nothing, right?
 Player: You've travelled lots? Where have you lived?
 Phillipe: Oh, I suppose. Thank you for the kind reassurance, then.
-Phillipe: Have you been to [color=green][b]HERO-LKXZ211[/b][/color]? It's my favorite planet. I got to live there as a kid.
+Phillipe: Have you been to [color=#0b8a38][b]HERO-LKXZ211[/b][/color]? It's my favorite planet. I got to live there as a kid.
 Phillipe: The lava, the bright colours, the peaceful silence of it all, only to be cut through with joyous sounds of music.
 Phillipe: It's where my first tape was from... Sigh.
  - I'll have to add that... planet to my list!
@@ -84,7 +84,7 @@ Player: Don't be sad!! My most sincerest apologies, friend!
 Player: Do you have any tattoos that make you remember your music?
 Phillipe: No, but now you make me wish I did. I had a love of drawing as a kid, and ended up getting lots of tattoos now because of it.
 Phillipe: Maybe I should get one. YES. I must not be a failure to my very craft. I just wish I had enough tokens to get it enhanced with stardust lava...
-Phillipe: [color=green][b]I only have a silly tattoo with prime uranium ink I got when I turned 160.[/b][/color] The prime of my youth, really.
+Phillipe: [color=#0b8a38][b]I only have a silly tattoo with prime uranium ink I got when I turned 160.[/b][/color] The prime of my youth, really.
  - Stardust... lava?
 	Player: Stardust... lava?
  - You're older than 160?!
@@ -94,7 +94,7 @@ Phillipe: [color=green][b]I only have a silly tattoo with prime uranium ink I go
 ~ branch_2C
 Player: Aww, what makes you say that? You seem so lovely to be around! I hope my music will reach them, too, someday.
 Player: I'm sure your... older? younger? brother will seek you out, one day.
-Phillipe: You really think so? Oh maybe. [color=green][b]He's my younger brother[/b][/color], and I really just want to be there for them.
+Phillipe: You really think so? Oh maybe. [color=#0b8a38][b]He's my younger brother[/b][/color], and I really just want to be there for them.
  - I really think so! He's lucky to have such a cool older brother.
 	Player: I really think so! He's lucky to have such a cool older brother.
  - I'm sure your music will reach many people!
@@ -105,7 +105,7 @@ Phillipe: You really think so? Oh maybe. [color=green][b]He's my younger brother
 Player: No! You're not annoying! What do you mean by "other consolation"?
 Player: Perhaps you have a pet? You know, at home, I also have a pet cat!
 Phillipe: I've never heard of a "cat" before, is that from the planet 73-RUNE-12X? I've heard they have exotic animals. I know nothing...
-Phillipe: But yes, [color=green][b]I have a six-legged fuzzy trillowhisp[/b][/color], who is such a handful. But I love them.
+Phillipe: But yes, [color=#0b8a38][b]I have a six-legged fuzzy trillowhisp[/b][/color], who is such a handful. But I love them.
  - Yes, they are, in fact, from 73-RUNE-12X.
 	Player: Yes, they are, in fact, from 73-RUNE-12X.
  - A... trillowhisp? I mean, yes. Totally love those.
@@ -115,7 +115,7 @@ Phillipe: But yes, [color=green][b]I have a six-legged fuzzy trillowhisp[/b][/co
 ~ branch_2E
 Player: A kindred mind, indeed! I know that anyone who appreciates music must be a cool person. Right?
 Player: My sister once told me music feeds the soul. Do you have any siblings?
-Phillipe: [color=green][b]I do, in fact, have a kinship that is of the same blood. They are smaller than I[/b][/color], but I love them just the same. Even if they do not talk to me.
+Phillipe: [color=#0b8a38][b]I do, in fact, have a kinship that is of the same blood. They are smaller than I[/b][/color], but I love them just the same. Even if they do not talk to me.
 Phillipe: I will persevere.
  - Awh, I'm sorry to hear that! Relationships can be tricky.
 	Player: Awh, I'm sorry to hear that! Relationships can be tricky.
@@ -127,7 +127,7 @@ Phillipe: I will persevere.
 Player: Oh, you have a roommate? Who is that?
 Player: I'd love to make some jams sometime, but I can't abandon my work, you see.
 Phillipe: My roommate! Ah. Not the talking type, but they are my beloved.
-Phillipe: [color=green][b]I have a pet trillowhisp.[/b][/color] Have you seen one before? He bites, but I think it's endearing.
+Phillipe: [color=#0b8a38][b]I have a pet trillowhisp.[/b][/color] Have you seen one before? He bites, but I think it's endearing.
  - That sounds like quite the handful of a roommate...
 	Player: That sounds like quite the handful of a roommate...
  - I have totally seen a trillowhisp. Totally!
@@ -135,21 +135,21 @@ Phillipe: [color=green][b]I have a pet trillowhisp.[/b][/color] Have you seen on
 => branch_final_rev_2
 
 ~ branch_final_rev_1
-: [color=green][b]They have one younger brother[/b][/color]
+: [color=#0b8a38][b]They have one younger brother[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_2
-: [color=green][b]They currently own a pet[/b][/color]
+: [color=#0b8a38][b]They currently own a pet[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_3
-: [color=green][b]They have a hidden tattoo[/b][/color]
+: [color=#0b8a38][b]They have a hidden tattoo[/b][/color]
 do on_leave()
 => END
 
 ~ branch_final_rev_4
-: [color=green][b]They have lived abroad[/b][/color]
+: [color=#0b8a38][b]They have lived abroad[/b][/color]
 do on_leave()
 => END
