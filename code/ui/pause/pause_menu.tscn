@@ -1,12 +1,24 @@
 [gd_scene format=3 uid="uid://crpkj1ylb0ypj"]
 
 [ext_resource type="Script" uid="uid://2soc4x1xc2hu" path="res://code/ui/pause/pause_menu.gd" id="1_06v4p"]
+[ext_resource type="Texture2D" uid="uid://dd5vm4rm2u4ne" path="res://assets/2D/UI/startNormal.png" id="2_vpecx"]
+[ext_resource type="Texture2D" uid="uid://ctikixggiobku" path="res://assets/2D/UI/startClicked.png" id="3_416lc"]
+[ext_resource type="Texture2D" uid="uid://cbset5e43y55g" path="res://assets/2D/UI/startSelected.png" id="4_5alyw"]
+[ext_resource type="FontFile" uid="uid://r31h5au36l74" path="res://assets/fonts/Comicy.ttf" id="5_cmh3r"]
+[ext_resource type="Texture2D" uid="uid://hkuy2ma6drvq" path="res://assets/2D/UI/2D_Button_UIOptionsNormal.png" id="6_wos6g"]
+[ext_resource type="Texture2D" uid="uid://8415uy6wjbbc" path="res://assets/2D/UI/2D_Button_UIOptionsClicked.png" id="7_hkkgs"]
+[ext_resource type="Texture2D" uid="uid://dvssdjtfyvro0" path="res://assets/2D/UI/2D_Button_UIOptionsSelected.png" id="8_vl8lf"]
+[ext_resource type="Texture2D" uid="uid://dvf6etcet21h2" path="res://assets/2D/UI/quitNormal.png" id="9_2drhy"]
+[ext_resource type="Texture2D" uid="uid://b8mktlt5rorjo" path="res://assets/2D/UI/quitClicked.png" id="10_hqbsn"]
+[ext_resource type="Texture2D" uid="uid://wry3l1pftlvt" path="res://assets/2D/UI/quitSelected.png" id="11_6phjr"]
 
 [node name="PauseMenu" type="Control" unique_id=352124712]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_06v4p")
 
 [node name="DimBackground" type="ColorRect" parent="." unique_id=2034081530]
@@ -14,6 +26,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.78)
 
@@ -24,21 +38,84 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -35.0
-offset_top = -50.5
-offset_right = 35.0
-offset_bottom = 50.5
+offset_left = -182.99994
+offset_top = -190.99997
+offset_right = 74.0
+offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+offset_transform_scale = Vector2(0, 0)
 
-[node name="resume" type="Button" parent="VBoxContainer" unique_id=593596202]
+[node name="resume" type="TextureButton" parent="VBoxContainer" unique_id=1403830117]
 layout_mode = 2
-text = "Resume"
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_vpecx")
+texture_pressed = ExtResource("3_416lc")
+texture_focused = ExtResource("4_5alyw")
 
-[node name="settings" type="Button" parent="VBoxContainer" unique_id=217663450]
+[node name="Label" type="Label" parent="VBoxContainer/resume" unique_id=2032807488]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -8.0
+offset_right = 48.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_cmh3r")
+theme_override_font_sizes/font_size = 26
+text = "Resume
+"
+
+[node name="settings" type="TextureButton" parent="VBoxContainer" unique_id=2105533718]
 layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("6_wos6g")
+texture_pressed = ExtResource("7_hkkgs")
+texture_hover = ExtResource("8_vl8lf")
+
+[node name="Label" type="Label" parent="VBoxContainer/settings" unique_id=1195536047]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -9.5
+offset_right = 63.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_cmh3r")
+theme_override_font_sizes/font_size = 26
 text = "Settings"
 
-[node name="quit" type="Button" parent="VBoxContainer" unique_id=1886140855]
+[node name="quit" type="TextureButton" parent="VBoxContainer" unique_id=649839670]
 layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("9_2drhy")
+texture_pressed = ExtResource("10_hqbsn")
+texture_hover = ExtResource("11_6phjr")
+
+[node name="Label" type="Label" parent="VBoxContainer/quit" unique_id=764355152]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_top = -24.5
+offset_right = 35.5
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_cmh3r")
+theme_override_font_sizes/font_size = 26
 text = "Quit"
