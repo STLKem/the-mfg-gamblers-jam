@@ -174,7 +174,7 @@ func _on_cup_consumed_clear_pick() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_dialogue_active: 
+	if _is_dialogue_blocking():
 		return
 
 	if event.is_action_pressed("camera_angle_left"):
@@ -223,7 +223,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Smoothly moves the camera to another angle.
 func set_angle(angle: Angle) -> void:
-	if _is_dialogue_active:
+	if _is_dialogue_blocking():
 		return
 	if angle == _current_angle:
 		return
@@ -259,7 +259,7 @@ func get_picked_item() -> PickableItem:
 
 
 func get_hover_object() -> Object:
-	if _camera == null or get_viewport() == null or _is_dialogue_active:
+	if _camera == null or get_viewport() == null or _is_dialogue_blocking():
 		return null
 	var eye := _camera.global_position
 	var best_obj: Object = null
@@ -378,6 +378,15 @@ func _get_side_click_zone(mouse_position: Vector2) -> int:
 	if ratio >= 1.0 - side_click_zone_ratio:
 		return Angle.MACHINE
 	return -1
+
+
+func _is_dialogue_blocking() -> bool:
+	if not _is_dialogue_active:
+		return false
+	if get_tree().get_nodes_in_group("dialogue_balloon").is_empty():
+		_is_dialogue_active = false
+		return false
+	return true
 
 
 func _on_dialogue_started(_resource: DialogueResource) -> void:

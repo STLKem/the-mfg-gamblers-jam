@@ -2,6 +2,8 @@ class_name OrderBoard
 extends Node3D
 
 @onready var _label: RichTextLabel = $SubViewport/RichTextLabel
+@onready var _sprite: Sprite3D = $Sprite3D
+@onready var _sub_viewport: SubViewport = $SubViewport
 
 # colours for the order text, one colour per kind of word instead of recipe colors, should be readable on black
 const CAFE_TYPE_COLOR := Color("FFD401")   # yellow
@@ -11,6 +13,8 @@ const TOPPING_COLOR := Color("F71745")     # red
 
 
 func _ready() -> void:
+	if _sprite != null and _sub_viewport != null:
+		_sprite.texture = _sub_viewport.get_texture()
 	OrderManager.order_changed.connect(_on_order_changed)
 	_update_label(OrderManager.get_order_key())
 

@@ -4,9 +4,6 @@
 [ext_resource type="FontFile" uid="uid://dvu7txjuu1a42" path="res://assets/fonts/BaiJamjuree-Bold.ttf" id="3_anda4"]
 [ext_resource type="FontFile" uid="uid://bivw383iseuny" path="res://assets/fonts/BaiJamjuree-Regular.ttf" id="3_wvowp"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_vvyf7"]
-viewport_path = NodePath("SubViewport")
-
 [node name="OrderBoard" type="Node3D" unique_id=1083365936]
 script = ExtResource("1_order_board")
 
@@ -18,7 +15,6 @@ font_size = 38
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2014134037]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.12817067, -0.5313096, 0.018)
-texture = SubResource("ViewportTexture_vvyf7")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1987066367]
 disable_3d = true

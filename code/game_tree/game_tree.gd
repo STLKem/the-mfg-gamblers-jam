@@ -5,8 +5,10 @@ class_name GameTree
 ############ WORLDS #############
 
 @onready var worlds_container: Node3D = $world
-var first_time_period_packed_scene: PackedScene = preload("res://code/worlds/first_time_period/first_time_period.tscn")
-var second_time_period_packed_scene: PackedScene = preload("res://code/worlds/second_time_period/second_time_period.tscn")
+const SCENE_PATHS: Array[String] = [
+	"res://code/worlds/first_time_period/first_time_period.tscn",
+	"res://code/worlds/second_time_period/second_time_period.tscn",
+]
 var current_scene: Node3D
 
 var cinematic1: VideoStream = preload("res://assets/videos/Cinematic1_converted.ogv")
@@ -73,10 +75,7 @@ var _current_linked_images_ui_index: int = 0
 var _linked_images: Array[LinkedImages] = []
 
 var _current_scene_index: int = 0
-var _scenes: Array[PackedScene] = [
-	first_time_period_packed_scene,
-	second_time_period_packed_scene,
-]
+var _scenes: Array[PackedScene] = [null, null]
 
 ############# FUNCTIONS #############
 
@@ -120,6 +119,8 @@ func _ready() -> void:
 	reopen_booklet_button.hide()
 	self.current_day = self.starting_day
 	refresh_pause_button()
+	if not OS.has_feature("web"):
+		_request_scene_preload(0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -541,10 +542,16 @@ func _load_scene(scene_index: int) -> void:
 		_tutorial_showed = true
 	
 	var instance: Node
-	if scene_index >= _scenes.size():
+	if scene_index >= SCENE_PATHS.size():
 		instance = Node.new()
 	else:
-		instance = _scenes.get(scene_index).instantiate()
+		var packed_scene := _get_scene_resource(scene_index)
+		if packed_scene == null:
+			printerr("Failed to load scene at index %d" % scene_index)
+			return
+		instance = packed_scene.instantiate()
+		if not OS.has_feature("web") and scene_index + 1 < SCENE_PATHS.size():
+			_request_scene_preload(scene_index + 1)
 	
 	if instance is Node3D:
 		current_scene = instance
@@ -552,6 +559,33 @@ func _load_scene(scene_index: int) -> void:
 		refresh_pause_button()
 	else:
 		printerr("great, you did something wrong, the scene instance must be Node3D")
+
+func _request_scene_preload(scene_index: int) -> void:
+	if scene_index < 0 or scene_index >= SCENE_PATHS.size():
+		return
+	if _scenes[scene_index] != null:
+		return
+	var path := SCENE_PATHS[scene_index]
+	var status := ResourceLoader.load_threaded_get_status(path)
+	if status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ResourceLoader.load_threaded_request(path, "PackedScene", false)
+
+
+func _get_scene_resource(scene_index: int) -> PackedScene:
+	if scene_index < 0 or scene_index >= SCENE_PATHS.size():
+		return null
+	if _scenes[scene_index] != null:
+		return _scenes[scene_index]
+	var path := SCENE_PATHS[scene_index]
+	var status := ResourceLoader.load_threaded_get_status(path)
+	if status == ResourceLoader.THREAD_LOAD_LOADED:
+		_scenes[scene_index] = ResourceLoader.load_threaded_get(path) as PackedScene
+	elif status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		_scenes[scene_index] = ResourceLoader.load_threaded_get(path) as PackedScene
+	else:
+		_scenes[scene_index] = ResourceLoader.load(path) as PackedScene
+	return _scenes[scene_index]
+
 
 func _warmup_scene_views() -> void:
 	if current_scene == null:

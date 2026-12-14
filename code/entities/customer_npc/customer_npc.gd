@@ -161,9 +161,12 @@ func _on_click_body_input_event(_camera: Node, event: InputEvent, _position: Vec
 
 
 func _start_dialogue(cue: String) -> void:
-	if cute_npc_resouce.dialogue_resource == null:
+	if _is_in_dialogue:
+		return
+	if cute_npc_resouce == null or cute_npc_resouce.dialogue_resource == null:
 		push_warning("CustomerNPC has no dialogue_resource")
 		return
+	_is_in_dialogue = true
 	DialogueManager.show_dialogue_balloon(cute_npc_resouce.dialogue_resource, cue, [self])
 
 

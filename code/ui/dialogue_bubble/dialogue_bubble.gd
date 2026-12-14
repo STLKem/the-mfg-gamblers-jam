@@ -55,6 +55,8 @@ var dialogue_line: DialogueLine:
 			apply_dialogue_line()
 		else:
 			# The dialogue has finished so close the balloon
+			if is_instance_valid(balloon) and balloon.has_focus():
+				balloon.release_focus()
 			if owner == null:
 				queue_free()
 			else:
@@ -82,7 +84,11 @@ var mutation_cooldown: Timer = Timer.new()
 
 
 func _ready() -> void:
+	add_to_group("dialogue_balloon")
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	var response_layer := get_node_or_null("Control") as Control
+	if response_layer != null:
+		response_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	balloon.hide()
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
@@ -160,7 +166,8 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", ex
 	if not cue.is_empty():
 		start_from_cue = cue
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(start_from_cue, temporary_game_states)
-	show()
+	if is_instance_valid(dialogue_line):
+		show()
 
 
 ## Apply any changes to the balloon given a new [DialogueLine].
@@ -216,6 +223,7 @@ func apply_dialogue_line() -> void:
 
 ## Go to the next line
 func next(next_id: String) -> void:
+	is_waiting_for_input = false
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 

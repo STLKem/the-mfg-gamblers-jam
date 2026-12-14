@@ -12,6 +12,8 @@ const RESOLUTIONS: Array[Vector2i] = [
 	Vector2i(1280, 720),
 	Vector2i(1600, 900),
 	Vector2i(1920, 1080),
+	Vector2i(2560, 1440),
+	Vector2i(3840, 2160),
 ]
 
 var _config := ConfigFile.new()
@@ -142,11 +144,12 @@ func _apply_all_settings() -> void:
 
 	_apply_vsync()
 	Engine.max_fps = get_max_fps()
-	if is_fullscreen_enabled():
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		_apply_windowed_resolution()
+	if not OS.has_feature("web"):
+		if is_fullscreen_enabled():
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			_apply_windowed_resolution()
 
 
 func _apply_vsync() -> void:
@@ -155,6 +158,8 @@ func _apply_vsync() -> void:
 
 
 func _apply_windowed_resolution() -> void:
+	if OS.has_feature("web"):
+		return
 	var screen := DisplayServer.window_get_current_screen()
 	var usable_rect := DisplayServer.screen_get_usable_rect(screen)
 	if usable_rect.size.x <= 0 or usable_rect.size.y <= 0:
