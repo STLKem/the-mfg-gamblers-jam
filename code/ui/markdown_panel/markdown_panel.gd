@@ -1,6 +1,10 @@
 extends HBoxContainer
 
+class_name MarkdownPanel
+
 signal state_changed
+signal mouse_entered_panel(panel: MarkdownPanel)
+signal mouse_exited_panel(panel: MarkdownPanel)
 
 var buttons_selected: int = 0:
 	set(value):
@@ -22,7 +26,7 @@ var button_array: Array[TextureButton] = []
 @onready var name_texture2: TextureRect = $NameTexture2
 @onready var button_container: GridContainer = $ButtonContainer
 
-var image_names = {
+var image_names: Dictionary[String, Texture2D] = {
 	"Georgia": load("res://assets/2D/UI/markdownbook/nameDrawingGPT.png"),
 	"Virgil": load("res://assets/2D/UI/markdownbook/nameDrawingVirgil.png"),
 	"Liza": load("res://assets/2D/UI/markdownbook/nameDrawingLiza.png"),
@@ -33,6 +37,7 @@ var image_names = {
 	"Philippe": load("res://assets/2D/UI/markdownbook/nameDrawingPhilippe.png")
 }
 
+var current_name: String = ""
 
 func upd_clue(time_period: GlobalConstants.TimePeriod) -> void:
 	var is_sixty_s: bool = time_period == GlobalConstants.TimePeriod.SIXTY_S
@@ -45,6 +50,9 @@ func upd_clue(time_period: GlobalConstants.TimePeriod) -> void:
 func _ready() -> void:
 	# self.name_label.text = self.text
 	
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
+	
 	for row in self.button_container.get_children():
 		for child in row.get_children():
 			if child is TextureButton and child.has_method("get_state") and child.has_method("set_state"):
@@ -56,6 +64,7 @@ func _ready() -> void:
 
 ## Sets the name image and visible variant for the current period.
 func set_label(value: String, time_period: GlobalConstants.TimePeriod) -> void:
+	current_name = value
 	var is_sixty_s: bool = time_period == GlobalConstants.TimePeriod.SIXTY_S
 	self.name_texture.visible = is_sixty_s
 	self.name_texture2.visible = not is_sixty_s
@@ -83,6 +92,12 @@ func set_button_labels(values: Array[String]) -> void:
 		# var row_label: Label = rows[i].get_node("Label")
 		# row_label.text = values[i]
 		pass
+
+func _on_mouse_entered() -> void:
+	mouse_entered_panel.emit(self)
+
+func _on_mouse_exited() -> void:
+	mouse_exited_panel.emit(self)
 
 func _on_state_changed() -> void:
 	var have_state = 0

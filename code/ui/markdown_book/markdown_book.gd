@@ -6,6 +6,17 @@ signal selction_confirmed
 
 var panel_array: Array[HBoxContainer] = []
 
+var _names_icons: Dictionary[String, Texture2D] = {
+	"Georgia": load("res://assets/2D/characters/gpt.png"),
+	"Virgil": load("res://assets/2D/characters/virgil.png"),
+	"Liza": load("res://assets/2D/characters/liza.png"),
+	"Vivienne": load("res://assets/2D/characters/vivienne.png"),
+	"Gemma & Nile": load("res://assets/2D/characters/gemma_nile.png"),
+	"Lady Diva Sabrina": load("res://assets/2D/characters/diva_sabrina.png"),
+	"Gromuthar": load("res://assets/2D/characters/gromuthar.png"),
+	"Philippe": load("res://assets/2D/characters/philippe.png")
+}
+
 @export var current_day: int = 1:
 	set(value):
 		for panel in self.panel_array:
@@ -13,10 +24,18 @@ var panel_array: Array[HBoxContainer] = []
 		current_day = value
 
 @onready var panel_container: VBoxContainer = $VBoxContainer/PanelContainer
+@onready var npc_image: TextureRect = $"npc image"
+
+var _current_panel: MarkdownPanel
 
 func _ready() -> void:
 	GlobalSignals.update_markdown_book.connect(update_markdown_book)
-	for panel in self.panel_container.get_children():
+	for node in self.panel_container.get_children():
+		if not node is MarkdownPanel:
+			continue
+		var panel: MarkdownPanel = node
+		panel.mouse_entered_panel.connect(_on_mouse_entered_panel)
+		panel.mouse_exited_panel.connect(_on_mouse_exited_panel)
 		panel.set_day(self.current_day)
 		self.panel_array.append(panel)
 
@@ -65,6 +84,20 @@ func update_markdown_book(time_period: GlobalConstants.TimePeriod) -> void:
 	var lables: Array[String] = GlobalConstants.NPC_FEATURES_SIXTY_S if time_period == GlobalConstants.TimePeriod.SIXTY_S else GlobalConstants.NPC_FEATURES_FUTURE 
 	set_labels(names, time_period)
 	set_button_labels(lables)
+
+func _on_mouse_entered_panel(panel: MarkdownPanel) -> void:
+	_set_texture_on_panel(panel)
+
+func _on_mouse_exited_panel(_panel: MarkdownPanel) -> void:
+	_unset_texture()
+
+func _set_texture_on_panel(panel: MarkdownPanel) -> void:
+	_current_panel = panel
+	npc_image.texture = _names_icons.get(panel.current_name)
+
+func _unset_texture() -> void:
+	npc_image.texture = null
+	_current_panel = null
 
 func _on_confirm_button_pressed() -> void:
 	self.selction_confirmed.emit()
