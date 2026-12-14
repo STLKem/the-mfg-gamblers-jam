@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://chju8d4skdiwi"]
 
 [ext_resource type="Script" uid="uid://o82pr5d53yn4" path="res://code/ui/play_hud/play_hud.gd" id="1_hud"]
+[ext_resource type="FontFile" uid="uid://dvu7txjuu1a42" path="res://assets/fonts/BaiJamjuree-Bold.ttf" id="2_g8qu2"]
+[ext_resource type="FontFile" uid="uid://r31h5au36l74" path="res://assets/fonts/Comicy.ttf" id="2_o23b4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
 content_margin_left = 16.0
@@ -34,6 +36,7 @@ offset_right = 160.0
 offset_bottom = 48.0
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_fonts/font = ExtResource("2_g8qu2")
 theme_override_font_sizes/font_size = 28
 text = "A
 Front"
@@ -57,6 +60,7 @@ offset_bottom = 48.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_fonts/font = ExtResource("2_g8qu2")
 theme_override_font_sizes/font_size = 28
 text = "D
 Machine"
@@ -85,6 +89,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
 [node name="HintLabel" type="Label" parent="HintBanner" unique_id=790409467]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_fonts/font = ExtResource("2_o23b4")
 theme_override_font_sizes/font_size = 22
 text = "A / D moves the camera."
 horizontal_alignment = 1

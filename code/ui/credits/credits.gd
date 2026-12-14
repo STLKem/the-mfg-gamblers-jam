@@ -6,7 +6,7 @@ signal exit_pressed
 signal video_finished
 signal skip_pressed
 
-const CREDITS_VIDEO: VideoStream = preload("res://assets/videos/credits.ogv")
+const CREDITS_VIDEO: VideoStream = preload("res://assets/videos/final_credits.ogv")
 
 @onready var video_player: HoldToSkipVideoPlayer = $VideoPlayer
 @onready var exit_button: Button = $exitButton

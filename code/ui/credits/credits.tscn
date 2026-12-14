@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cexectj5ixj0p" path="res://code/ui/credits/credits.gd" id="1_38iup"]
 [ext_resource type="PackedScene" uid="uid://d0xyxilff7r5m" path="res://code/ui/video_player/video_player.tscn" id="2_video"]
+[ext_resource type="VideoStream" uid="uid://dkyfqmx550fgk" path="res://assets/videos/final_credits.ogv" id="3_g87n4"]
 
 [node name="Credits" type="Control" unique_id=2078776408]
 layout_mode = 3
@@ -12,7 +13,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_38iup")
 
-[node name="VideoPlayer" parent="." instance=ExtResource("2_video")]
+[node name="VideoPlayer" parent="." unique_id=1834334901 instance=ExtResource("2_video")]
+layout_mode = 1
+stream = ExtResource("3_g87n4")
 bus = &"Music"
 
 [node name="exitButton" type="Button" parent="." unique_id=187576427]

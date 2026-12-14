@@ -141,7 +141,7 @@ texture_hover = ExtResource("12_settings_gear")
 
 [node name="Videos" type="CanvasLayer" parent="." unique_id=445893781]
 
-[node name="VideoBackdrop" type="ColorRect" parent="Videos"]
+[node name="VideoBackdrop" type="ColorRect" parent="Videos" unique_id=1472767707]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
