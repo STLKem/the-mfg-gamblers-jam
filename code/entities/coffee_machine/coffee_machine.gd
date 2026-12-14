@@ -22,6 +22,8 @@ const LIQUID_SHADER: Shader = preload("res://shaders/CoffeeMachine/coffee_machin
 @export var glass_radius: float = 0.125
 ## Seconds for a layer to pour in/ for tube to drain
 @export var pour_time: float = 0.45
+# length our coffee streams in seconds
+@export var brew_stream_time: float = 1.0
 
 @onready var temp_gauge: Node = $Main_body/Temperature_gauge
 @onready var screen: MeshInstance3D = $Main_body/Screen
@@ -36,6 +38,9 @@ const LIQUID_SHADER: Shader = preload("res://shaders/CoffeeMachine/coffee_machin
 @onready var _ingredient_discard: Label3D = $DiscardIngredients
 @onready var _cup_discard: Label3D = $DiscardCup
 @onready var _ingredient_arrow: Label3D = $IngredientArrow
+
+#scnozz
+@onready var _nozzle: Marker3D = $Nozzle
 
 var temp_index: int = 0
 var base_index: int = 0
@@ -319,7 +324,9 @@ func _make_coffee() -> void:
 	var cup: CoffeeCup = _slotted_cup
 	var temp_name: String = TEMP_NAMES[clampi(temp_index, 0, TEMP_NAMES.size() - 1)]
 	var base_name: String = BASES[clampi(base_index, 0, BASES.size() - 1)]
+	_brew_stream(_average_ingredient_color())
 	cup.apply_brew(temp_name, base_name, _loaded_ingredients.duplicate())
+	cup.play_fill(brew_stream_time)
 	_clear_ingredients()
 
 
@@ -405,3 +412,33 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("discard_ingredients"):
 		_clear_ingredients();
+
+
+# coffee streamm shittttt
+
+# averages the average ingredient color lol
+func _average_ingredient_color() -> Color:
+	if _loaded_ingredients.is_empty():
+		return Color(0.24, 0.13, 0.06)
+	var total := Color(0, 0, 0)
+	for ingredient_id: String in _loaded_ingredients:
+		total += CoffeeRecipe.color_of(ingredient_id)
+	return total / float(_loaded_ingredients.size())
+
+
+# func to handle the schnozz pouring into the cup
+func _brew_stream(color: Color) -> void:
+	var top: Vector3 = _nozzle.position
+	var bottom_y: float = _cup_slot_marker.position.y + 0.07  # roughly the cup's rim
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.01
+	mesh.bottom_radius = 0.01
+	mesh.height = top.y - bottom_y
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	var stream := MeshInstance3D.new()
+	stream.mesh = mesh
+	stream.material_override = mat
+	stream.position = Vector3(top.x, (top.y + bottom_y) * 0.5, top.z)
+	add_child(stream)
+	get_tree().create_timer(brew_stream_time).timeout.connect(stream.queue_free)

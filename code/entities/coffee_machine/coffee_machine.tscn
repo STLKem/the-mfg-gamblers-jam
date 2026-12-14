@@ -1240,3 +1240,6 @@ modulate = Color(1, 0.92, 0.45, 1)
 text = "◀"
 font_size = 28
 outline_size = 8
+
+[node name="Nozzle" type="Marker3D" parent="." unique_id=1446448793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.64, 1.265, -0.129)
