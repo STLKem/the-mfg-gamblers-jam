@@ -60,6 +60,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sllli")
 
+[sub_resource type="TorusMesh" id="TorusMesh_jo76h"]
+inner_radius = 0.037
+outer_radius = 0.043
+rings = 32
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bfnxl"]
 render_priority = 0
 shader = ExtResource("10_jo76h")
@@ -1153,6 +1158,10 @@ script = ExtResource("3_fr07v")
 [node name="Gauge_needle" type="MeshInstance3D" parent="Main_body/Temperature_gauge" unique_id=1352424507]
 transform = Transform3D(0.25376862, -0.10332806, 0.00083719194, 0.10328461, 0.25371242, 0.006187648, -0.0031086272, -0.005415197, 0.27392855, -0.016651064, 0.00035059452, 0.0038958788)
 mesh = SubResource("ArrayMesh_ryu84")
+
+[node name="HoverGlow" type="MeshInstance3D" parent="Main_body/Temperature_gauge" unique_id=1543761885]
+transform = Transform3D(1, 0, 2.6645353e-15, 0, -4.371139e-08, -1, 0, 1, -4.3711132e-08, -0.010866076, 8.2771695e-10, -0.010935463)
+mesh = SubResource("TorusMesh_jo76h")
 
 [node name="Screen" type="MeshInstance3D" parent="Main_body" unique_id=1114893611]
 transform = Transform3D(0.06538651, 0, -0.99786, 0, 1, 0, 0.99786, 0, 0.06538651, 1.478, 1.473, -0.12)
