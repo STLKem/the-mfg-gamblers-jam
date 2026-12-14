@@ -6,6 +6,8 @@ const AD_HINT_SECONDS: float = 8.0
 
 @onready var _hint_label: Label = $HintBanner/HintLabel
 @onready var _hint_banner: PanelContainer = $HintBanner
+@onready var _left_hint: Button = $LeftHint
+@onready var _right_hint: Button = $RightHint
 
 var _ad_hint_elapsed: float = 0.0
 var _ad_hint_done: bool = false
@@ -16,7 +18,14 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_left_hint.pressed.connect(_go_to.bind(CameraMovement.Angle.FRONT))
+	_right_hint.pressed.connect(_go_to.bind(CameraMovement.Angle.MACHINE))
 
+func _go_to(angle: CameraMovement.Angle) -> void:
+	var camera := get_tree().get_first_node_in_group("camera_movement") as CameraMovement
+	if camera != null:
+		camera.force_drop()
+		camera.set_angle(angle)
 
 func reset_session_hints() -> void:
 	_ad_hint_elapsed = 0.0
@@ -30,6 +39,13 @@ func set_waiting_for_timeloop(value: bool) -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
+	
+	var hud_camera := get_tree().get_first_node_in_group("camera_movement") as CameraMovement
+	if hud_camera != null:
+		var at_front := hud_camera.get_current_angle() == CameraMovement.Angle.FRONT
+		_left_hint.visible = not at_front
+		_right_hint.visible = at_front
+
 	if not _ad_hint_done:
 		_ad_hint_elapsed += delta
 		if _ad_hint_elapsed >= AD_HINT_SECONDS:
