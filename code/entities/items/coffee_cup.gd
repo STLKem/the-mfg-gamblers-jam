@@ -5,12 +5,14 @@ class_name CoffeeCup
 ## Local pose where topping visuals spawn (edit in coffee_test.tscn).
 @onready var topping_spawn: Marker3D = $ToppingSpawn
 @onready var _liquid: MeshInstance3D = $Liquid
+@onready var _topping_arrow: Label3D = $ToppingArrow
 
 var brew_recipe: CoffeeRecipe = CoffeeRecipe.new()
 
 var _topping_visual: Node3D = null
 var _topping_visual_scene: PackedScene = null
 var _topping_visual_scale: Vector3 = Vector3.ONE
+var _arrow_base_y: float = 0.0
 
 
 func _ready() -> void:
@@ -18,6 +20,22 @@ func _ready() -> void:
 	add_to_group("pickable_cups")
 	if _liquid != null:
 		_liquid.visible = has_coffee()
+	if _topping_arrow != null:
+		_arrow_base_y = _topping_arrow.position.y
+		_topping_arrow.visible = false
+
+
+func _process(_delta: float) -> void:
+	if _topping_arrow == null:
+		return
+	var camera := get_tree().get_first_node_in_group("camera_movement") as CameraMovement
+	var holding_topping := false
+	if camera != null:
+		var picked := camera.get_picked_item()
+		holding_topping = picked is DragableTopping or (picked is ShelfTopping and not (picked as ShelfTopping).is_ingredient)
+	_topping_arrow.visible = holding_topping
+	if holding_topping:
+		_topping_arrow.position.y = _arrow_base_y + sin(Time.get_ticks_msec() * 0.006) * 0.035
 
 
 func has_coffee() -> bool:

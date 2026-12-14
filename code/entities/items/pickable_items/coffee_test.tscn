@@ -36,3 +36,14 @@ shape = SubResource("BoxShape3D_vnctb")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.101297244, 0)
 mesh = SubResource("CylinderMesh_liquid")
 surface_material_override/0 = SubResource("StandardMaterial3D_liquid")
+
+[node name="ToppingArrow" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+visible = false
+pixel_size = 0.003
+billboard = 1
+modulate = Color(1, 0.92, 0.45, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "▼"
+font_size = 28
+outline_size = 8

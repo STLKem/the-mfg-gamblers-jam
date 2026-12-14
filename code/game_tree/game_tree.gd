@@ -465,6 +465,7 @@ func _reset_run_state() -> void:
 	markdown_book.reset_states()
 	markdown_book.hide()
 	OrderManager.clear_order()
+	NPCResource.clear_all_dialogue_history()
 	reopen_booklet_button.hide_button()
 	play_hud.reset_session_hints()
 	play_hud.set_waiting_for_timeloop(false)
